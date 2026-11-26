@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>OnPush migration report</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #f6f7f9;
+  --text: #1c2128;
+  --muted: #5f6b7a;
+  --border: #dde1e6;
+  --accent: #2457c5;
+  --row-hover: #f0f4fb;
+  --eager-bg: #fdf0d5;
+  --eager-text: #8a4b00;
+  --onpush-bg: #dcf3e3;
+  --onpush-text: #1a6b3a;
+  --ready-bg: #dde8fd;
+  --ready-text: #1f4fa8;
+  --ambiguous-bg: #f1e4fb;
+  --ambiguous-text: #6c2c96;
+  --bar: #4f7fd9;
+  --shadow: 0 6px 24px rgb(15 23 42 / 0.16);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171c;
+    --surface: #1c2027;
+    --text: #e3e7ec;
+    --muted: #97a1ad;
+    --border: #2f3540;
+    --accent: #8ab4ff;
+    --row-hover: #1f2631;
+    --eager-bg: #47320d;
+    --eager-text: #f7c96b;
+    --onpush-bg: #173a25;
+    --onpush-text: #7fdc9f;
+    --ready-bg: #1d3157;
+    --ready-text: #a9c6ff;
+    --ambiguous-bg: #3b2450;
+    --ambiguous-text: #d7b0f5;
+    --bar: #5d8ee8;
+    --shadow: 0 6px 24px rgb(0 0 0 / 0.5);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+code {
+  font: 12.5px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+h1 .muted {
+  font-weight: 400;
+}
+
+h2 {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+
+h3 {
+  font-size: 14px;
+  margin: 24px 0 8px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.page-header,
+main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.page-header {
+  padding-top: 20px;
+  padding-bottom: 12px;
+}
+
+main {
+  padding-bottom: 48px;
+}
+
+.page-header p {
+  margin: 4px 0 0;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+  align-content: start;
+}
+
+.stat,
+.waves {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+button.stat {
+  display: flex;
+  flex-direction: column;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+button.stat:hover {
+  border-color: var(--accent);
+}
+
+button.stat:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button.stat[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  background: var(--row-hover);
+}
+
+.stat-value,
+.stat-label {
+  display: block;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  color: var(--muted);
+}
+
+.meter,
+.wave-bar {
+  display: block;
+  height: 6px;
+  margin-top: 6px;
+  border-radius: 3px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.meter span,
+.wave-bar span {
+  display: block;
+  height: 100%;
+  background: var(--bar);
+}
+
+.meter span {
+  background: var(--onpush-text);
+}
+
+.wave-row {
+  display: grid;
+  grid-template-columns: 56px 1fr 40px;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wave-row .wave-bar {
+  height: 10px;
+  margin: 0;
+}
+
+.filters td {
+  background: var(--surface);
+  vertical-align: middle;
+}
+
+.filters input,
+.filters select {
+  font: inherit;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.name-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.name-filters input {
+  flex: 1 1 160px;
+}
+
+.name-filters select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+#match-count {
+  white-space: nowrap;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 6px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.components {
+  min-width: 860px;
+}
+
+.components thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.components thead th {
+  background: var(--surface);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+th.group {
+  text-align: center;
+  color: var(--muted);
+  font-weight: 500;
+  border-bottom: none;
+}
+
+th button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+th[aria-sort] button {
+  color: var(--accent);
+}
+
+th[aria-sort="ascending"] button::after {
+  content: " \25B2";
+  font-size: 10px;
+}
+
+th[aria-sort="descending"] button::after {
+  content: " \25BC";
+  font-size: 10px;
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.components tbody tr:hover {
+  background: var(--row-hover);
+}
+
+.name .sub,
+.edges .sub {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.badge,
+.tag {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.badge.eager {
+  background: var(--eager-bg);
+  color: var(--eager-text);
+}
+
+.badge.onpush {
+  background: var(--onpush-bg);
+  color: var(--onpush-text);
+}
+
+.badge.ready {
+  background: var(--ready-bg);
+  color: var(--ready-text);
+}
+
+.tag {
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.tag.ambiguous {
+  border-color: transparent;
+  background: var(--ambiguous-bg);
+  color: var(--ambiguous-text);
+}
+
+button.count {
+  font: inherit;
+  color: var(--accent);
+  background: none;
+  border: none;
+  border-bottom: 1px dotted var(--accent);
+  padding: 0;
+  cursor: pointer;
+}
+
+.popover {
+  position: fixed;
+  z-index: 10;
+  width: 400px;
+  max-width: calc(100vw - 16px);
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 8px 0;
+  text-align: left;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.popover-title {
+  padding: 0 12px 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.popover ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.popover li {
+  padding: 2px 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.popover .more {
+  display: block;
+  padding: 4px 12px 0;
+}
+
+.empty {
+  padding: 24px 0;
+  text-align: center;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.detail-title {
+  font-size: 20px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+  margin: 12px 0 0;
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 0 32px;
+}
+
+.edges {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.edges li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.warnings th {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+@media (max-width: 760px) {
+  .summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+<body>
+<header class="page-header">
+  <h1><span id="workspace"></span> <span class="muted">OnPush migration</span></h1>
+  <p id="meta" class="muted"></p>
+</header>
+<main>
+  <section id="list-view">
+    <div id="summary" class="summary"></div>
+    <table class="components">
+      <thead>
+        <tr>
+          <th rowspan="2"><button type="button" data-sort="name">Component</button></th>
+          <th rowspan="2"><button type="button" data-sort="state">State</button></th>
+          <th rowspan="2"><button type="button" data-sort="ready">Ready</button></th>
+          <th rowspan="2" class="num"><button type="button" data-sort="wave">Wave</button></th>
+          <th colspan="2" class="group">Dependents</th>
+          <th colspan="2" class="group">Dependencies</th>
+          <th rowspan="2" class="num"><button type="button" data-sort="warnings">Warnings</button></th>
+        </tr>
+        <tr>
+          <th class="num"><button type="button" data-sort="dependents">direct</button></th>
+          <th class="num"><button type="button" data-sort="transitiveDependents">transitive</button></th>
+          <th class="num"><button type="button" data-sort="dependencies">direct</button></th>
+          <th class="num"><button type="button" data-sort="transitiveDependencies">transitive</button></th>
+        </tr>
+        <tr id="filters" class="filters">
+          <td>
+            <div class="name-filters">
+              <input id="query" type="search" placeholder="Search name, selector or file" aria-label="Search name, selector or file">
+              <select id="project" aria-label="Project">
+                <option value="">All projects</option>
+              </select>
+            </div>
+          </td>
+          <td>
+            <select id="state" aria-label="Change detection">
+              <option value="">All states</option>
+              <option value="eager">Eager</option>
+              <option value="onpush">OnPush</option>
+            </select>
+          </td>
+          <td>
+            <select id="ready" aria-label="Ready to migrate">
+              <option value="">All</option>
+              <option value="ready">Ready</option>
+              <option value="not-ready">Not ready</option>
+            </select>
+          </td>
+          <td colspan="6" class="num"><output id="match-count" class="muted"></output></td>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="empty" class="empty muted" hidden>No components match the filters.</p>
+  </section>
+  <section id="detail-view" hidden></section>
+</main>
+<script id="report-data" type="application/json">{"meta":{"generatedAt":"2026-11-18T15:24:41.019Z","workspace":"rtr-nettest__open-rmbt-website","angularVersion":"22.2.3","gitCommit":"c960aa43944e663b47936aafa787dc561b66bfdc","counts":{"total":90,"eager":70,"onpush":20,"ready":32,"perWave":{"0":32,"1":23,"2":7,"3":4,"4":2,"5":2},"cycles":0}},"components":[{"id":"src/app/app.component.ts#AppComponent","name":"AppComponent","file":"src/app/app.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-root","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/app.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/announcer/announcer.component.ts#AnnouncerComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/skip-link/skip-link.component.ts#SkipLinkComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-progress-bar","router-outlet"],"warnings":[]},{"id":"src/app/modules/certified/components/certified-breadcrumbs/certified-breadcrumbs.component.ts#CertifiedBreadcrumbsComponent","name":"CertifiedBreadcrumbsComponent","file":"src/app/modules/certified/components/certified-breadcrumbs/certified-breadcrumbs.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-certified-breadcrumbs","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/certified/components/certified-breadcrumbs/certified-breadcrumbs.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/certified/screens/certified-result-screen/certified-result-screen.component.ts#CertifiedResultScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/certified/screens/step-1/step-1.component.ts#Step1Component","kind":"template","ambiguous":false},{"from":"src/app/modules/certified/screens/step-2/step-2.component.ts#Step2Component","kind":"template","ambiguous":false},{"from":"src/app/modules/certified/screens/step-3/step-3.component.ts#Step3Component","kind":"template","ambiguous":false},{"from":"src/app/modules/certified/screens/step-4/step-4.component.ts#Step4Component","kind":"template","ambiguous":false},{"from":"src/app/modules/history/screens/history-screen/history-screen.component.ts#HistoryScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/loop/screens/loop-result-screen/loop-result-screen.component.ts#LoopResultScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/loop/screens/step-1/step-1.component.ts#Step1Component","kind":"template","ambiguous":false},{"from":"src/app/modules/loop/screens/step-2/step-2.component.ts#Step2Component","kind":"template","ambiguous":false},{"from":"src/app/modules/loop/screens/step-3/step-3.component.ts#Step3Component","kind":"template","ambiguous":false},{"from":"src/app/modules/test/screens/test-screen/test-screen.component.ts#TestScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":11,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/certified/screens/certified-result-screen/certified-result-screen.component.ts#CertifiedResultScreenComponent","name":"CertifiedResultScreenComponent","file":"src/app/modules/certified/screens/certified-result-screen/certified-result-screen.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-loop-result-screen","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"src/app/modules/loop/screens/loop-result-screen/loop-result-screen.component.ts#LoopResultScreenComponent","implements":[]},"template":{"file":"src/app/modules/history/screens/history-screen/history-screen.component.html","line":1},"dependencies":[{"to":"src/app/modules/certified/components/certified-breadcrumbs/certified-breadcrumbs.component.ts#CertifiedBreadcrumbsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/history/components/action-buttons/action-buttons.component.ts#ActionButtonsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/history/components/recent-history/recent-history.component.ts#RecentHistoryComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/loop/screens/loop-result-screen/loop-result-screen.component.ts#LoopResultScreenComponent","kind":"extends","ambiguous":false},{"to":"src/app/modules/shared/components/breadcrumbs/breadcrumbs.component.ts#BreadcrumbsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/footer/footer.component.ts#FooterComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/header/header.component.ts#HeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/html-wrapper/html-wrapper.component.ts#HtmlWrapperComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/loading-overlay/loading-overlay.component.ts#LoadingOverlayComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/main-content/main-content.component.ts#MainContentComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/scroll-top/scroll-top.component.ts#ScrollTopComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/top-nav/top-nav.component.ts#TopNavComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":17,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":5,"unmatchedElements":["mat-slide-toggle"],"warnings":[]},{"id":"src/app/modules/certified/screens/step-1/step-1.component.ts#Step1Component","name":"Step1Component","file":"src/app/modules/certified/screens/step-1/step-1.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-step-1","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","implements":[]},"template":{"file":"src/app/modules/certified/screens/step-1/step-1.component.html","line":1},"dependencies":[{"to":"src/app/modules/certified/components/certified-breadcrumbs/certified-breadcrumbs.component.ts#CertifiedBreadcrumbsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/breadcrumbs/breadcrumbs.component.ts#BreadcrumbsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/footer/footer.component.ts#FooterComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/header/header.component.ts#HeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/main-content/main-content.component.ts#MainContentComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","kind":"extends","ambiguous":false},{"to":"src/app/modules/shared/components/top-nav/top-nav.component.ts#TopNavComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":7,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/certified/screens/step-2/step-2.component.ts#Step2Component","name":"Step2Component","file":"src/app/modules/certified/screens/step-2/step-2.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-step-2","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","implements":[]},"template":{"file":"src/app/modules/certified/screens/step-2/step-2.component.html","line":1},"dependencies":[{"to":"src/app/modules/certified/components/certified-breadcrumbs/certified-breadcrumbs.component.ts#CertifiedBreadcrumbsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/breadcrumbs/breadcrumbs.component.ts#BreadcrumbsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/footer/footer.component.ts#FooterComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/header/header.component.ts#HeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/main-content/main-content.component.ts#MainContentComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","kind":"extends","ambiguous":false},{"to":"src/app/modules/shared/components/top-nav/top-nav.component.ts#TopNavComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":7,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-error","mat-form-field","mat-label","mat-radio-button","mat-radio-group"],"warnings":[]},{"id":"src/app/modules/certified/screens/step-3/step-3.component.ts#Step3Component","name":"Step3Component","file":"src/app/modules/certified/screens/step-3/step-3.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-step-3","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","implements":[]},"template":{"file":"src/app/modules/certified/screens/step-3/step-3.component.html","line":1},"dependencies":[{"to":"src/app/modules/certified/components/certified-breadcrumbs/certified-breadcrumbs.component.ts#CertifiedBreadcrumbsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/breadcrumbs/breadcrumbs.component.ts#BreadcrumbsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/footer/footer.component.ts#FooterComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/header/header.component.ts#HeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/main-content/main-content.component.ts#MainContentComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","kind":"extends","ambiguous":false},{"to":"src/app/modules/shared/components/top-nav/top-nav.component.ts#TopNavComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":7,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-checkbox","mat-error","mat-form-field","mat-icon"],"warnings":[]},{"id":"src/app/modules/certified/screens/step-4/step-4.component.ts#Step4Component","name":"Step4Component","file":"src/app/modules/certified/screens/step-4/step-4.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-step-4","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"src/app/modules/loop/screens/step-3/step-3.component.ts#Step3Component","implements":[]},"template":{"file":"src/app/modules/test/screens/test-screen/test-screen.component.html","line":1},"dependencies":[{"to":"src/app/modules/certified/components/certified-breadcrumbs/certified-breadcrumbs.component.ts#CertifiedBreadcrumbsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/history/components/recent-history/recent-history.component.ts#RecentHistoryComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/loop/screens/step-3/step-3.component.ts#Step3Component","kind":"extends","ambiguous":false},{"to":"src/app/modules/shared/components/breadcrumbs/breadcrumbs.component.ts#BreadcrumbsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/footer/footer.component.ts#FooterComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/header/header.component.ts#HeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/main-content/main-content.component.ts#MainContentComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/spacer/spacer.component.ts#SpacerComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/top-nav/top-nav.component.ts#TopNavComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/test/components/gauge/gauge.component.ts#GaugeComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/test/components/iframe-test/iframe-test.component.ts#IframeTestComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/test/components/interim-results/interim-results.component.ts#InterimResultsComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":17,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":5,"unmatchedElements":["mat-progress-bar"],"warnings":[]},{"id":"src/app/modules/charts/components/fences-chart/fences-chart.component.ts#FencesChartComponent","name":"FencesChartComponent","file":"src/app/modules/charts/components/fences-chart/fences-chart.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-fences-chart","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/charts/components/fences-chart/fences-chart.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/history/screens/result-screen/result-screen.component.ts#ResultScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/charts/components/signal-chart/signal-chart.component.ts#SignalChartComponent","name":"SignalChartComponent","file":"src/app/modules/charts/components/signal-chart/signal-chart.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-signal-chart","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/charts/components/signal-chart/signal-chart.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/history/screens/result-screen/result-screen.component.ts#ResultScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/charts/components/test-chart/test-chart.component.ts#TestChartComponent","name":"TestChartComponent","file":"src/app/modules/charts/components/test-chart/test-chart.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-test-chart","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/charts/components/test-chart/test-chart.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/history/screens/result-screen/result-screen.component.ts#ResultScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/test/components/interim-results/interim-results.component.ts#InterimResultsComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":5,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/error/screens/page-not-found/page-not-found.component.ts#PageNotFoundComponent","name":"PageNotFoundComponent","file":"src/app/modules/error/screens/page-not-found/page-not-found.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-page-not-found","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","implements":[]},"template":{"file":"src/app/modules/error/screens/page-not-found/page-not-found.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","kind":"extends","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/history/components/action-buttons/action-buttons.component.ts#ActionButtonsComponent","name":"ActionButtonsComponent","file":"src/app/modules/history/components/action-buttons/action-buttons.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-action-buttons","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/history/components/action-buttons/action-buttons.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/certified/screens/certified-result-screen/certified-result-screen.component.ts#CertifiedResultScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/history/screens/history-screen/history-screen.component.ts#HistoryScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/history/screens/result-screen/result-screen.component.ts#ResultScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/loop/screens/loop-result-screen/loop-result-screen.component.ts#LoopResultScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/opendata/screens/opendata-screen/opendata-screen.component.ts#OpendataScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":5,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/history/components/cell-info/cell-info.component.ts#CellInfoComponent","name":"CellInfoComponent","file":"src/app/modules/history/components/cell-info/cell-info.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-cell-info","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/history/components/cell-info/cell-info.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/history/components/coverage-dialog/coverage-dialog.component.ts#CoverageDialogComponent","name":"CoverageDialogComponent","file":"src/app/modules/history/components/coverage-dialog/coverage-dialog.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-coverage-dialog","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/history/components/coverage-dialog/coverage-dialog.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/close-dialog-header/close-dialog-header.component.ts#CloseDialogHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/html-wrapper/html-wrapper.component.ts#HtmlWrapperComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/tables/components/table/table.component.ts#TableComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["mat-dialog-content"],"warnings":[]},{"id":"src/app/modules/history/components/fences-details/fences-details.component.ts#FencesDetailsComponent","name":"FencesDetailsComponent","file":"src/app/modules/history/components/fences-details/fences-details.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-fences-details","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":"src/app/modules/shared/components/show-details/show-details.component.ts#ShowDetailsComponent","implements":[]},"template":{"file":"src/app/modules/shared/components/show-details/show-details.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/expansion-panel/expansion-panel.component.ts#ExpansionPanelComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/show-details/show-details.component.ts#ShowDetailsComponent","kind":"extends","ambiguous":false},{"to":"src/app/modules/tables/components/table/table.component.ts#TableComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/modules/history/screens/result-screen/result-screen.component.ts#ResultScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":4,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/history/components/fences-map/fences-map.component.ts#FencesMapComponent","name":"FencesMapComponent","file":"src/app/modules/history/components/fences-map/fences-map.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-fences-map","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/history/components/fences-map/fences-map.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/history/screens/result-screen/result-screen.component.ts#ResultScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/history/components/location-details/location-details.component.ts#LocationDetailsComponent","name":"LocationDetailsComponent","file":"src/app/modules/history/components/location-details/location-details.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-location-details","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":"src/app/modules/shared/components/show-details/show-details.component.ts#ShowDetailsComponent","implements":[]},"template":{"file":"src/app/modules/shared/components/show-details/show-details.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/expansion-panel/expansion-panel.component.ts#ExpansionPanelComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/show-details/show-details.component.ts#ShowDetailsComponent","kind":"extends","ambiguous":false},{"to":"src/app/modules/tables/components/table/table.component.ts#TableComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/modules/history/screens/result-screen/result-screen.component.ts#ResultScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":4,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/history/components/map/map.component.ts#MapComponent","name":"MapComponent","file":"src/app/modules/history/components/map/map.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-map","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/history/components/map/map.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/history/screens/result-screen/result-screen.component.ts#ResultScreenComponent","kind":"template","ambiguous":true},{"from":"src/app/modules/home/screens/home/home.component.ts#HomeComponent","kind":"template","ambiguous":true},{"from":"src/app/modules/map/screens/live-screen/live-screen.component.ts#LiveScreenComponent","kind":"template","ambiguous":true},{"from":"src/app/modules/opendata/screens/opendata-screen/opendata-screen.component.ts#OpendataScreenComponent","kind":"template","ambiguous":true}],"transitiveDependencies":0,"transitiveDependents":4,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/history/components/ping-details/ping-details.component.ts#PingDetailsComponent","name":"PingDetailsComponent","file":"src/app/modules/history/components/ping-details/ping-details.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-ping-details","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":"src/app/modules/shared/components/show-details/show-details.component.ts#ShowDetailsComponent","implements":[]},"template":{"file":"src/app/modules/shared/components/show-details/show-details.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/expansion-panel/expansion-panel.component.ts#ExpansionPanelComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/show-details/show-details.component.ts#ShowDetailsComponent","kind":"extends","ambiguous":false},{"to":"src/app/modules/tables/components/table/table.component.ts#TableComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/modules/history/screens/result-screen/result-screen.component.ts#ResultScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":4,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/history/components/qoe-bar/qoe-bar.component.ts#QoeBarComponent","name":"QoeBarComponent","file":"src/app/modules/history/components/qoe-bar/qoe-bar.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-qoe-bar","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/history/components/qoe-bar/qoe-bar.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/history/components/recent-history/recent-history.component.ts#RecentHistoryComponent","name":"RecentHistoryComponent","file":"src/app/modules/history/components/recent-history/recent-history.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-recent-history","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/history/components/recent-history/recent-history.component.html","line":1},"dependencies":[{"to":"src/app/modules/tables/components/table/table.component.ts#TableComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/modules/certified/screens/certified-result-screen/certified-result-screen.component.ts#CertifiedResultScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/certified/screens/step-4/step-4.component.ts#Step4Component","kind":"template","ambiguous":false},{"from":"src/app/modules/history/screens/history-screen/history-screen.component.ts#HistoryScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/loop/screens/loop-result-screen/loop-result-screen.component.ts#LoopResultScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/loop/screens/step-3/step-3.component.ts#Step3Component","kind":"template","ambiguous":false},{"from":"src/app/modules/test/screens/test-screen/test-screen.component.ts#TestScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":6,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/history/components/share-result/share-result.component.ts#ShareResultComponent","name":"ShareResultComponent","file":"src/app/modules/history/components/share-result/share-result.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-share-result","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/history/components/share-result/share-result.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/history/screens/result-screen/result-screen.component.ts#ResultScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-form-field","mat-label"],"warnings":[]},{"id":"src/app/modules/history/components/signal-details/signal-details.component.ts#SignalDetailsComponent","name":"SignalDetailsComponent","file":"src/app/modules/history/components/signal-details/signal-details.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-signal-details","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":"src/app/modules/shared/components/show-details/show-details.component.ts#ShowDetailsComponent","implements":[]},"template":{"file":"src/app/modules/shared/components/show-details/show-details.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/expansion-panel/expansion-panel.component.ts#ExpansionPanelComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/show-details/show-details.component.ts#ShowDetailsComponent","kind":"extends","ambiguous":false},{"to":"src/app/modules/tables/components/table/table.component.ts#TableComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/modules/history/screens/result-screen/result-screen.component.ts#ResultScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":4,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/history/components/speed-details/speed-details.component.ts#SpeedDetailsComponent","name":"SpeedDetailsComponent","file":"src/app/modules/history/components/speed-details/speed-details.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-speed-details","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":"src/app/modules/shared/components/show-details/show-details.component.ts#ShowDetailsComponent","implements":[]},"template":{"file":"src/app/modules/shared/components/show-details/show-details.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/expansion-panel/expansion-panel.component.ts#ExpansionPanelComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/show-details/show-details.component.ts#ShowDetailsComponent","kind":"extends","ambiguous":false},{"to":"src/app/modules/tables/components/table/table.component.ts#TableComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/modules/history/screens/result-screen/result-screen.component.ts#ResultScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":4,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/history/components/sync-dialog/sync-dialog.component.ts#SyncDialogComponent","name":"SyncDialogComponent","file":"src/app/modules/history/components/sync-dialog/sync-dialog.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-sync-dialog","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/history/components/sync-dialog/sync-dialog.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/close-dialog-header/close-dialog-header.component.ts#CloseDialogHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-dialog-content","mat-error","mat-form-field"],"warnings":[]},{"id":"src/app/modules/history/screens/history-screen/history-screen.component.ts#HistoryScreenComponent","name":"HistoryScreenComponent","file":"src/app/modules/history/screens/history-screen/history-screen.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-history-screen","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"src/app/modules/shared/components/load-on-scroll/load-on-scroll.component.ts#LoadOnScrollComponent","implements":[]},"template":{"file":"src/app/modules/history/screens/history-screen/history-screen.component.html","line":1},"dependencies":[{"to":"src/app/modules/certified/components/certified-breadcrumbs/certified-breadcrumbs.component.ts#CertifiedBreadcrumbsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/history/components/action-buttons/action-buttons.component.ts#ActionButtonsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/history/components/recent-history/recent-history.component.ts#RecentHistoryComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/breadcrumbs/breadcrumbs.component.ts#BreadcrumbsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/footer/footer.component.ts#FooterComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/header/header.component.ts#HeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/html-wrapper/html-wrapper.component.ts#HtmlWrapperComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/load-on-scroll/load-on-scroll.component.ts#LoadOnScrollComponent","kind":"extends","ambiguous":false},{"to":"src/app/modules/shared/components/loading-overlay/loading-overlay.component.ts#LoadingOverlayComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/main-content/main-content.component.ts#MainContentComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/scroll-top/scroll-top.component.ts#ScrollTopComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/top-nav/top-nav.component.ts#TopNavComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/modules/loop/screens/loop-result-screen/loop-result-screen.component.ts#LoopResultScreenComponent","kind":"extends","ambiguous":false}],"transitiveDependencies":15,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":3,"unmatchedElements":["mat-slide-toggle"],"warnings":[]},{"id":"src/app/modules/history/screens/result-screen/result-screen.component.ts#ResultScreenComponent","name":"ResultScreenComponent","file":"src/app/modules/history/screens/result-screen/result-screen.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-result-screen","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","implements":[]},"template":{"file":"src/app/modules/history/screens/result-screen/result-screen.component.html","line":1},"dependencies":[{"to":"src/app/modules/charts/components/fences-chart/fences-chart.component.ts#FencesChartComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/charts/components/signal-chart/signal-chart.component.ts#SignalChartComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/charts/components/test-chart/test-chart.component.ts#TestChartComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/history/components/action-buttons/action-buttons.component.ts#ActionButtonsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/history/components/fences-details/fences-details.component.ts#FencesDetailsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/history/components/fences-map/fences-map.component.ts#FencesMapComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/history/components/location-details/location-details.component.ts#LocationDetailsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/history/components/map/map.component.ts#MapComponent","kind":"template","ambiguous":true},{"to":"src/app/modules/history/components/ping-details/ping-details.component.ts#PingDetailsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/history/components/share-result/share-result.component.ts#ShareResultComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/history/components/signal-details/signal-details.component.ts#SignalDetailsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/history/components/speed-details/speed-details.component.ts#SpeedDetailsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/map/components/map/map.component.ts#MapComponent","kind":"template","ambiguous":true},{"to":"src/app/modules/shared/components/breadcrumbs/breadcrumbs.component.ts#BreadcrumbsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/footer/footer.component.ts#FooterComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/header/header.component.ts#HeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/main-content/main-content.component.ts#MainContentComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","kind":"extends","ambiguous":false},{"to":"src/app/modules/shared/components/top-nav/top-nav.component.ts#TopNavComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/tables/components/table/table.component.ts#TableComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":23,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["mat-slide-toggle"],"warnings":[]},{"id":"src/app/modules/home/components/card-button/card-button.component.ts#CardButtonComponent","name":"CardButtonComponent","file":"src/app/modules/home/components/card-button/card-button.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-card-button","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/home/components/card-button/card-button.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/home/screens/home/home.component.ts#HomeComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/home/components/ip-info/ip-info.component.ts#IpInfoComponent","name":"IpInfoComponent","file":"src/app/modules/home/components/ip-info/ip-info.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-ip-info","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/home/components/ip-info/ip-info.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/home/screens/home/home.component.ts#HomeComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-spinner"],"warnings":[]},{"id":"src/app/modules/home/screens/home/home.component.ts#HomeComponent","name":"HomeComponent","file":"src/app/modules/home/screens/home/home.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-landing","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","implements":[]},"template":{"file":"src/app/modules/home/screens/home/home.component.html","line":1},"dependencies":[{"to":"src/app/modules/history/components/map/map.component.ts#MapComponent","kind":"template","ambiguous":true},{"to":"src/app/modules/home/components/card-button/card-button.component.ts#CardButtonComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/home/components/ip-info/ip-info.component.ts#IpInfoComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/map/components/map/map.component.ts#MapComponent","kind":"template","ambiguous":true},{"to":"src/app/modules/shared/components/breadcrumbs/breadcrumbs.component.ts#BreadcrumbsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/footer/footer.component.ts#FooterComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/header/header.component.ts#HeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/main-content/main-content.component.ts#MainContentComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","kind":"extends","ambiguous":false},{"to":"src/app/modules/shared/components/top-nav/top-nav.component.ts#TopNavComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/tables/components/table/table.component.ts#TableComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":12,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/loop/screens/loop-result-screen/loop-result-screen.component.ts#LoopResultScreenComponent","name":"LoopResultScreenComponent","file":"src/app/modules/loop/screens/loop-result-screen/loop-result-screen.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-loop-result-screen","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"src/app/modules/history/screens/history-screen/history-screen.component.ts#HistoryScreenComponent","implements":[]},"template":{"file":"src/app/modules/history/screens/history-screen/history-screen.component.html","line":1},"dependencies":[{"to":"src/app/modules/certified/components/certified-breadcrumbs/certified-breadcrumbs.component.ts#CertifiedBreadcrumbsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/history/components/action-buttons/action-buttons.component.ts#ActionButtonsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/history/components/recent-history/recent-history.component.ts#RecentHistoryComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/history/screens/history-screen/history-screen.component.ts#HistoryScreenComponent","kind":"extends","ambiguous":false},{"to":"src/app/modules/shared/components/breadcrumbs/breadcrumbs.component.ts#BreadcrumbsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/footer/footer.component.ts#FooterComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/header/header.component.ts#HeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/html-wrapper/html-wrapper.component.ts#HtmlWrapperComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/loading-overlay/loading-overlay.component.ts#LoadingOverlayComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/main-content/main-content.component.ts#MainContentComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/scroll-top/scroll-top.component.ts#ScrollTopComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/top-nav/top-nav.component.ts#TopNavComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/modules/certified/screens/certified-result-screen/certified-result-screen.component.ts#CertifiedResultScreenComponent","kind":"extends","ambiguous":false}],"transitiveDependencies":16,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":4,"unmatchedElements":["mat-slide-toggle"],"warnings":[]},{"id":"src/app/modules/loop/screens/step-1/step-1.component.ts#Step1Component","name":"Step1Component","file":"src/app/modules/loop/screens/step-1/step-1.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-step-1","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","implements":[]},"template":{"file":"src/app/modules/loop/screens/step-1/step-1.component.html","line":1},"dependencies":[{"to":"src/app/modules/certified/components/certified-breadcrumbs/certified-breadcrumbs.component.ts#CertifiedBreadcrumbsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/breadcrumbs/breadcrumbs.component.ts#BreadcrumbsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/footer/footer.component.ts#FooterComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/header/header.component.ts#HeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/main-content/main-content.component.ts#MainContentComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","kind":"extends","ambiguous":false},{"to":"src/app/modules/shared/components/top-nav/top-nav.component.ts#TopNavComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":7,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/loop/screens/step-2/step-2.component.ts#Step2Component","name":"Step2Component","file":"src/app/modules/loop/screens/step-2/step-2.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-step-2","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","implements":[]},"template":{"file":"src/app/modules/loop/screens/step-2/step-2.component.html","line":1},"dependencies":[{"to":"src/app/modules/certified/components/certified-breadcrumbs/certified-breadcrumbs.component.ts#CertifiedBreadcrumbsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/breadcrumbs/breadcrumbs.component.ts#BreadcrumbsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/footer/footer.component.ts#FooterComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/header/header.component.ts#HeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/main-content/main-content.component.ts#MainContentComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","kind":"extends","ambiguous":false},{"to":"src/app/modules/shared/components/top-nav/top-nav.component.ts#TopNavComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":7,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-form-field","mat-label"],"warnings":[]},{"id":"src/app/modules/loop/screens/step-3/step-3.component.ts#Step3Component","name":"Step3Component","file":"src/app/modules/loop/screens/step-3/step-3.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-step-3","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"src/app/modules/test/screens/test-screen/test-screen.component.ts#TestScreenComponent","implements":[]},"template":{"file":"src/app/modules/test/screens/test-screen/test-screen.component.html","line":1},"dependencies":[{"to":"src/app/modules/certified/components/certified-breadcrumbs/certified-breadcrumbs.component.ts#CertifiedBreadcrumbsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/history/components/recent-history/recent-history.component.ts#RecentHistoryComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/breadcrumbs/breadcrumbs.component.ts#BreadcrumbsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/footer/footer.component.ts#FooterComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/header/header.component.ts#HeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/main-content/main-content.component.ts#MainContentComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/spacer/spacer.component.ts#SpacerComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/top-nav/top-nav.component.ts#TopNavComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/test/components/gauge/gauge.component.ts#GaugeComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/test/components/iframe-test/iframe-test.component.ts#IframeTestComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/test/components/interim-results/interim-results.component.ts#InterimResultsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/test/screens/test-screen/test-screen.component.ts#TestScreenComponent","kind":"extends","ambiguous":false}],"dependents":[{"from":"src/app/modules/certified/screens/step-4/step-4.component.ts#Step4Component","kind":"extends","ambiguous":false}],"transitiveDependencies":16,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":4,"unmatchedElements":["mat-progress-bar"],"warnings":[]},{"id":"src/app/modules/map/components/basemap-picker/basemap-picker.component.ts#BasemapPickerComponent","name":"BasemapPickerComponent","file":"src/app/modules/map/components/basemap-picker/basemap-picker.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-basemap-picker","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/map/components/basemap-picker/basemap-picker.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/close-dialog-header/close-dialog-header.component.ts#CloseDialogHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-dialog-content","mat-radio-button","mat-radio-group"],"warnings":[]},{"id":"src/app/modules/map/components/filters/filters.component.ts#FiltersComponent","name":"FiltersComponent","file":"src/app/modules/map/components/filters/filters.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-filters","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/map/components/filters/filters.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/close-dialog-header/close-dialog-header.component.ts#CloseDialogHeaderComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/modules/opendata/screens/opendata-screen/opendata-screen.component.ts#OpendataScreenComponent","kind":"template","ambiguous":true},{"from":"src/app/modules/statistics/screens/statistics-screen/statistics-screen.component.ts#StatisticsScreenComponent","kind":"template","ambiguous":true}],"transitiveDependencies":1,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-dialog-content","mat-icon","mat-radio-button","mat-radio-group","mat-tab","mat-tab-group"],"warnings":[]},{"id":"src/app/modules/map/components/heatmap-legend/heatmap-legend.component.ts#HeatmapLegendComponent","name":"HeatmapLegendComponent","file":"src/app/modules/map/components/heatmap-legend/heatmap-legend.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-heatmap-legend","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/map/components/heatmap-legend/heatmap-legend.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/map/screens/map-screen/map-screen.component.ts#MapScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/map/components/map/map.component.ts#MapComponent","name":"MapComponent","file":"src/app/modules/map/components/map/map.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-map","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/map/components/map/map.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/history/screens/result-screen/result-screen.component.ts#ResultScreenComponent","kind":"template","ambiguous":true},{"from":"src/app/modules/home/screens/home/home.component.ts#HomeComponent","kind":"template","ambiguous":true},{"from":"src/app/modules/map/screens/live-screen/live-screen.component.ts#LiveScreenComponent","kind":"template","ambiguous":true},{"from":"src/app/modules/opendata/screens/opendata-screen/opendata-screen.component.ts#OpendataScreenComponent","kind":"template","ambiguous":true}],"transitiveDependencies":0,"transitiveDependents":4,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/map/components/search/search.component.ts#SearchComponent","name":"SearchComponent","file":"src/app/modules/map/components/search/search.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-search","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/map/components/search/search.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/map/screens/map-screen/map-screen.component.ts#MapScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-form-field","mat-label"],"warnings":[]},{"id":"src/app/modules/map/screens/live-screen/live-screen.component.ts#LiveScreenComponent","name":"LiveScreenComponent","file":"src/app/modules/map/screens/live-screen/live-screen.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-live-screen","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","implements":[]},"template":{"file":"src/app/modules/map/screens/live-screen/live-screen.component.html","line":1},"dependencies":[{"to":"src/app/modules/history/components/map/map.component.ts#MapComponent","kind":"template","ambiguous":true},{"to":"src/app/modules/map/components/map/map.component.ts#MapComponent","kind":"template","ambiguous":true},{"to":"src/app/modules/shared/components/breadcrumbs/breadcrumbs.component.ts#BreadcrumbsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/footer/footer.component.ts#FooterComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/header/header.component.ts#HeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","kind":"extends","ambiguous":false},{"to":"src/app/modules/shared/components/top-nav/top-nav.component.ts#TopNavComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":7,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/map/screens/map-screen/map-screen.component.ts#MapScreenComponent","name":"MapScreenComponent","file":"src/app/modules/map/screens/map-screen/map-screen.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-map-screen","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","implements":[]},"template":{"file":"src/app/modules/map/screens/map-screen/map-screen.component.html","line":1},"dependencies":[{"to":"src/app/modules/map/components/heatmap-legend/heatmap-legend.component.ts#HeatmapLegendComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/map/components/search/search.component.ts#SearchComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/breadcrumbs/breadcrumbs.component.ts#BreadcrumbsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/footer/footer.component.ts#FooterComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/header/header.component.ts#HeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/main-content/main-content.component.ts#MainContentComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","kind":"extends","ambiguous":false},{"to":"src/app/modules/shared/components/top-nav/top-nav.component.ts#TopNavComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":8,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[{"kind":"async-assignment","message":"this.mapInfo assigned inside subscribe() callback without markForCheck","line":117,"file":"src/app/modules/map/screens/map-screen/map-screen.component.ts"},{"kind":"async-assignment","message":"this.map assigned inside subscribe() callback without markForCheck","line":166,"file":"src/app/modules/map/screens/map-screen/map-screen.component.ts"}]},{"id":"src/app/modules/opendata/components/base-filter/base-filter.component.ts#BaseFilterComponent","name":"BaseFilterComponent","file":"src/app/modules/opendata/components/base-filter/base-filter.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-base-filter","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/opendata/components/base-filter/base-filter.component.ts","line":10},"dependencies":[],"dependents":[{"from":"src/app/modules/opendata/components/date-time-filter/date-time-filter.component.ts#DateTimeFilterComponent","kind":"extends","ambiguous":false},{"from":"src/app/modules/opendata/components/inputs-filter/inputs-filter.component.ts#InputsFilterComponent","kind":"extends","ambiguous":false},{"from":"src/app/modules/opendata/components/ranges-filter/ranges-filter.component.ts#RangesFilterComponent","kind":"extends","ambiguous":false},{"from":"src/app/modules/opendata/components/selects-filter/selects-filter.component.ts#SelectsFilterComponent","kind":"extends","ambiguous":false},{"from":"src/app/modules/opendata/components/timespan-filter/timespan-filter.component.ts#TimespanFilterComponent","kind":"extends","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":8,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/opendata/components/date-time-filter/date-time-filter.component.ts#DateTimeFilterComponent","name":"DateTimeFilterComponent","file":"src/app/modules/opendata/components/date-time-filter/date-time-filter.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-date-time-filter","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"src/app/modules/opendata/components/base-filter/base-filter.component.ts#BaseFilterComponent","implements":[]},"template":{"file":"src/app/modules/opendata/components/date-time-filter/date-time-filter.component.html","line":1},"dependencies":[{"to":"src/app/modules/opendata/components/base-filter/base-filter.component.ts#BaseFilterComponent","kind":"extends","ambiguous":false}],"dependents":[{"from":"src/app/modules/opendata/components/filters/filters.component.ts#FiltersComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":3,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-datepicker","mat-datepicker-toggle","mat-form-field","mat-timepicker","mat-timepicker-toggle"],"warnings":[]},{"id":"src/app/modules/opendata/components/filters/filters.component.ts#FiltersComponent","name":"FiltersComponent","file":"src/app/modules/opendata/components/filters/filters.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-filters","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/opendata/components/filters/filters.component.html","line":1},"dependencies":[{"to":"src/app/modules/opendata/components/date-time-filter/date-time-filter.component.ts#DateTimeFilterComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/opendata/components/inputs-filter/inputs-filter.component.ts#InputsFilterComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/opendata/components/ranges-filter/ranges-filter.component.ts#RangesFilterComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/opendata/components/selects-filter/selects-filter.component.ts#SelectsFilterComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/opendata/components/timespan-filter/timespan-filter.component.ts#TimespanFilterComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/modules/opendata/screens/opendata-screen/opendata-screen.component.ts#OpendataScreenComponent","kind":"template","ambiguous":true},{"from":"src/app/modules/statistics/screens/statistics-screen/statistics-screen.component.ts#StatisticsScreenComponent","kind":"template","ambiguous":true}],"transitiveDependencies":6,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/opendata/components/histogram/histogram.component.ts#HistogramComponent","name":"HistogramComponent","file":"src/app/modules/opendata/components/histogram/histogram.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-histogram","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/opendata/components/histogram/histogram.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/opendata/screens/opendata-screen/opendata-screen.component.ts#OpendataScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-spinner"],"warnings":[]},{"id":"src/app/modules/opendata/components/inputs-filter/inputs-filter.component.ts#InputsFilterComponent","name":"InputsFilterComponent","file":"src/app/modules/opendata/components/inputs-filter/inputs-filter.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-inputs-filter","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"src/app/modules/opendata/components/base-filter/base-filter.component.ts#BaseFilterComponent","implements":[]},"template":{"file":"src/app/modules/opendata/components/inputs-filter/inputs-filter.component.html","line":1},"dependencies":[{"to":"src/app/modules/opendata/components/base-filter/base-filter.component.ts#BaseFilterComponent","kind":"extends","ambiguous":false}],"dependents":[{"from":"src/app/modules/opendata/components/filters/filters.component.ts#FiltersComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":3,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-form-field"],"warnings":[]},{"id":"src/app/modules/opendata/components/intraday/intraday.component.ts#IntradayComponent","name":"IntradayComponent","file":"src/app/modules/opendata/components/intraday/intraday.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-intraday","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/opendata/components/intraday/intraday.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/opendata/screens/opendata-screen/opendata-screen.component.ts#OpendataScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-spinner"],"warnings":[]},{"id":"src/app/modules/opendata/components/opendata-table/opendata-table.component.ts#OpendataTableComponent","name":"OpendataTableComponent","file":"src/app/modules/opendata/components/opendata-table/opendata-table.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-opendata-table","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":"src/app/modules/tables/components/table/table.component.ts#TableComponent","implements":[]},"template":{"file":"src/app/modules/opendata/components/opendata-table/opendata-table.component.html","line":1},"dependencies":[{"to":"src/app/modules/tables/components/table/table.component.ts#TableComponent","kind":"extends","ambiguous":false}],"dependents":[{"from":"src/app/modules/opendata/screens/opendata-screen/opendata-screen.component.ts#OpendataScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-cell","mat-header-cell","mat-header-row","mat-row","mat-table"],"warnings":[]},{"id":"src/app/modules/opendata/components/ranges-filter/ranges-filter.component.ts#RangesFilterComponent","name":"RangesFilterComponent","file":"src/app/modules/opendata/components/ranges-filter/ranges-filter.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-ranges-filter","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"src/app/modules/opendata/components/base-filter/base-filter.component.ts#BaseFilterComponent","implements":[]},"template":{"file":"src/app/modules/opendata/components/ranges-filter/ranges-filter.component.html","line":1},"dependencies":[{"to":"src/app/modules/opendata/components/base-filter/base-filter.component.ts#BaseFilterComponent","kind":"extends","ambiguous":false}],"dependents":[{"from":"src/app/modules/opendata/components/filters/filters.component.ts#FiltersComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":3,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-form-field"],"warnings":[]},{"id":"src/app/modules/opendata/components/selects-filter/selects-filter.component.ts#SelectsFilterComponent","name":"SelectsFilterComponent","file":"src/app/modules/opendata/components/selects-filter/selects-filter.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-selects-filter","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"src/app/modules/opendata/components/base-filter/base-filter.component.ts#BaseFilterComponent","implements":[]},"template":{"file":"src/app/modules/opendata/components/selects-filter/selects-filter.component.html","line":1},"dependencies":[{"to":"src/app/modules/opendata/components/base-filter/base-filter.component.ts#BaseFilterComponent","kind":"extends","ambiguous":false}],"dependents":[{"from":"src/app/modules/opendata/components/filters/filters.component.ts#FiltersComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":3,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-option","mat-select"],"warnings":[]},{"id":"src/app/modules/opendata/components/timespan-filter/timespan-filter.component.ts#TimespanFilterComponent","name":"TimespanFilterComponent","file":"src/app/modules/opendata/components/timespan-filter/timespan-filter.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-timespan-filter","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"src/app/modules/opendata/components/base-filter/base-filter.component.ts#BaseFilterComponent","implements":[]},"template":{"file":"src/app/modules/opendata/components/timespan-filter/timespan-filter.component.html","line":1},"dependencies":[{"to":"src/app/modules/opendata/components/base-filter/base-filter.component.ts#BaseFilterComponent","kind":"extends","ambiguous":false}],"dependents":[{"from":"src/app/modules/opendata/components/filters/filters.component.ts#FiltersComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":3,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-form-field","mat-option","mat-select"],"warnings":[]},{"id":"src/app/modules/opendata/screens/interface-screen/interface-screen.component.ts#InterfaceScreenComponent","name":"InterfaceScreenComponent","file":"src/app/modules/opendata/screens/interface-screen/interface-screen.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-interface-screen","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","implements":[]},"template":{"file":"src/app/modules/opendata/screens/interface-screen/interface-screen.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/breadcrumbs/breadcrumbs.component.ts#BreadcrumbsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/footer/footer.component.ts#FooterComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/header/header.component.ts#HeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/html-wrapper/html-wrapper.component.ts#HtmlWrapperComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/main-content/main-content.component.ts#MainContentComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","kind":"extends","ambiguous":false},{"to":"src/app/modules/shared/components/top-nav/top-nav.component.ts#TopNavComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":7,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-option","mat-select"],"warnings":[]},{"id":"src/app/modules/opendata/screens/opendata-screen/opendata-screen.component.ts#OpendataScreenComponent","name":"OpendataScreenComponent","file":"src/app/modules/opendata/screens/opendata-screen/opendata-screen.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-opendata-screen","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"src/app/modules/shared/components/load-on-scroll/load-on-scroll.component.ts#LoadOnScrollComponent","implements":[]},"template":{"file":"src/app/modules/opendata/screens/opendata-screen/opendata-screen.component.html","line":1},"dependencies":[{"to":"src/app/modules/history/components/action-buttons/action-buttons.component.ts#ActionButtonsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/history/components/map/map.component.ts#MapComponent","kind":"template","ambiguous":true},{"to":"src/app/modules/map/components/filters/filters.component.ts#FiltersComponent","kind":"template","ambiguous":true},{"to":"src/app/modules/map/components/map/map.component.ts#MapComponent","kind":"template","ambiguous":true},{"to":"src/app/modules/opendata/components/filters/filters.component.ts#FiltersComponent","kind":"template","ambiguous":true},{"to":"src/app/modules/opendata/components/histogram/histogram.component.ts#HistogramComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/opendata/components/intraday/intraday.component.ts#IntradayComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/opendata/components/opendata-table/opendata-table.component.ts#OpendataTableComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/breadcrumbs/breadcrumbs.component.ts#BreadcrumbsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/expansion-panel/expansion-panel.component.ts#ExpansionPanelComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/footer/footer.component.ts#FooterComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/header/header.component.ts#HeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/load-on-scroll/load-on-scroll.component.ts#LoadOnScrollComponent","kind":"extends","ambiguous":false},{"to":"src/app/modules/shared/components/loading-overlay/loading-overlay.component.ts#LoadingOverlayComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/main-content/main-content.component.ts#MainContentComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/top-nav/top-nav.component.ts#TopNavComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/statistics/components/filters/filters.component.ts#FiltersComponent","kind":"template","ambiguous":true}],"dependents":[],"transitiveDependencies":27,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":3,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/options/screens/options-screen/options-screen.component.ts#OptionsScreenComponent","name":"OptionsScreenComponent","file":"src/app/modules/options/screens/options-screen/options-screen.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-options-screen","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","implements":[]},"template":{"file":"src/app/modules/options/screens/options-screen/options-screen.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/breadcrumbs/breadcrumbs.component.ts#BreadcrumbsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/footer/footer.component.ts#FooterComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/header/header.component.ts#HeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/main-content/main-content.component.ts#MainContentComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","kind":"extends","ambiguous":false},{"to":"src/app/modules/shared/components/top-nav/top-nav.component.ts#TopNavComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":6,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-form-field","mat-label","mat-radio-button","mat-radio-group","mat-slide-toggle"],"warnings":[]},{"id":"src/app/modules/server-status/screens/server-status-screen/server-status-screen.component.ts#ServerStatusScreenComponent","name":"ServerStatusScreenComponent","file":"src/app/modules/server-status/screens/server-status-screen/server-status-screen.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-server-status-screen","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","implements":[]},"template":{"file":"src/app/modules/server-status/screens/server-status-screen/server-status-screen.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/breadcrumbs/breadcrumbs.component.ts#BreadcrumbsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/footer/footer.component.ts#FooterComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/header/header.component.ts#HeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/loading-overlay/loading-overlay.component.ts#LoadingOverlayComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/main-content/main-content.component.ts#MainContentComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","kind":"extends","ambiguous":false},{"to":"src/app/modules/shared/components/top-nav/top-nav.component.ts#TopNavComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/tables/components/table/table.component.ts#TableComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":9,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/shared/components/agreement/agreement.component.ts#AgreementComponent","name":"AgreementComponent","file":"src/app/modules/shared/components/agreement/agreement.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-agreement","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/agreement/agreement.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/scroll-bottom/scroll-bottom.component.ts#ScrollBottomComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/modules/test/screens/terms-conditions-screen/terms-conditions-screen.component.ts#TermsConditionsScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[{"kind":"async-assignment","message":"this.isRead assigned inside setInterval() callback without markForCheck","line":41,"file":"src/app/modules/shared/components/agreement/agreement.component.ts"}]},{"id":"src/app/modules/shared/components/announcer/announcer.component.ts#AnnouncerComponent","name":"AnnouncerComponent","file":"src/app/modules/shared/components/announcer/announcer.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-announcer","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/announcer/announcer.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/app.component.ts#AppComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/shared/components/breadcrumbs/breadcrumbs.component.ts#BreadcrumbsComponent","name":"BreadcrumbsComponent","file":"src/app/modules/shared/components/breadcrumbs/breadcrumbs.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-breadcrumbs","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/breadcrumbs/breadcrumbs.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/certified/screens/certified-result-screen/certified-result-screen.component.ts#CertifiedResultScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/certified/screens/step-1/step-1.component.ts#Step1Component","kind":"template","ambiguous":false},{"from":"src/app/modules/certified/screens/step-2/step-2.component.ts#Step2Component","kind":"template","ambiguous":false},{"from":"src/app/modules/certified/screens/step-3/step-3.component.ts#Step3Component","kind":"template","ambiguous":false},{"from":"src/app/modules/certified/screens/step-4/step-4.component.ts#Step4Component","kind":"template","ambiguous":false},{"from":"src/app/modules/history/screens/history-screen/history-screen.component.ts#HistoryScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/history/screens/result-screen/result-screen.component.ts#ResultScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/home/screens/home/home.component.ts#HomeComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/loop/screens/loop-result-screen/loop-result-screen.component.ts#LoopResultScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/loop/screens/step-1/step-1.component.ts#Step1Component","kind":"template","ambiguous":false},{"from":"src/app/modules/loop/screens/step-2/step-2.component.ts#Step2Component","kind":"template","ambiguous":false},{"from":"src/app/modules/loop/screens/step-3/step-3.component.ts#Step3Component","kind":"template","ambiguous":false},{"from":"src/app/modules/map/screens/live-screen/live-screen.component.ts#LiveScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/map/screens/map-screen/map-screen.component.ts#MapScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/opendata/screens/interface-screen/interface-screen.component.ts#InterfaceScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/opendata/screens/opendata-screen/opendata-screen.component.ts#OpendataScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/options/screens/options-screen/options-screen.component.ts#OptionsScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/server-status/screens/server-status-screen/server-status-screen.component.ts#ServerStatusScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/sitemap/screens/sitemap/sitemap.component.ts#SitemapComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/statistics/screens/statistics-screen/statistics-screen.component.ts#StatisticsScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/test/screens/test-screen/test-screen.component.ts#TestScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/usage/screens/usage-screen/usage-screen.component.ts#UsageScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":22,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/shared/components/close-dialog-header/close-dialog-header.component.ts#CloseDialogHeaderComponent","name":"CloseDialogHeaderComponent","file":"src/app/modules/shared/components/close-dialog-header/close-dialog-header.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-close-dialog-header","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/close-dialog-header/close-dialog-header.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/history/components/coverage-dialog/coverage-dialog.component.ts#CoverageDialogComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/history/components/sync-dialog/sync-dialog.component.ts#SyncDialogComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/map/components/basemap-picker/basemap-picker.component.ts#BasemapPickerComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/map/components/filters/filters.component.ts#FiltersComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":6,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/modules/shared/components/confirm-dialog/confirm-dialog.component.ts#ConfirmDialogComponent","name":"ConfirmDialogComponent","file":"src/app/modules/shared/components/confirm-dialog/confirm-dialog.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-confirm-dialog","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/confirm-dialog/confirm-dialog.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/shared/components/expand-arrow/expand-arrow.component.ts#ExpandArrowComponent","name":"ExpandArrowComponent","file":"src/app/modules/shared/components/expand-arrow/expand-arrow.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-expand-arrow","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/expand-arrow/expand-arrow.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/modules/shared/components/expansion-panel/expansion-panel.component.ts#ExpansionPanelComponent","name":"ExpansionPanelComponent","file":"src/app/modules/shared/components/expansion-panel/expansion-panel.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-expansion-panel","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/expansion-panel/expansion-panel.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/history/components/fences-details/fences-details.component.ts#FencesDetailsComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/history/components/location-details/location-details.component.ts#LocationDetailsComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/history/components/ping-details/ping-details.component.ts#PingDetailsComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/history/components/signal-details/signal-details.component.ts#SignalDetailsComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/history/components/speed-details/speed-details.component.ts#SpeedDetailsComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/opendata/screens/opendata-screen/opendata-screen.component.ts#OpendataScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/shared/components/show-details/show-details.component.ts#ShowDetailsComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":8,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-expansion-panel","mat-expansion-panel-header","mat-panel-title"],"warnings":[]},{"id":"src/app/modules/shared/components/footer/footer.component.ts#FooterComponent","name":"FooterComponent","file":"src/app/modules/shared/components/footer/footer.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-footer","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/footer/footer.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/certified/screens/certified-result-screen/certified-result-screen.component.ts#CertifiedResultScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/certified/screens/step-1/step-1.component.ts#Step1Component","kind":"template","ambiguous":false},{"from":"src/app/modules/certified/screens/step-2/step-2.component.ts#Step2Component","kind":"template","ambiguous":false},{"from":"src/app/modules/certified/screens/step-3/step-3.component.ts#Step3Component","kind":"template","ambiguous":false},{"from":"src/app/modules/certified/screens/step-4/step-4.component.ts#Step4Component","kind":"template","ambiguous":false},{"from":"src/app/modules/history/screens/history-screen/history-screen.component.ts#HistoryScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/history/screens/result-screen/result-screen.component.ts#ResultScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/home/screens/home/home.component.ts#HomeComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/loop/screens/loop-result-screen/loop-result-screen.component.ts#LoopResultScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/loop/screens/step-1/step-1.component.ts#Step1Component","kind":"template","ambiguous":false},{"from":"src/app/modules/loop/screens/step-2/step-2.component.ts#Step2Component","kind":"template","ambiguous":false},{"from":"src/app/modules/loop/screens/step-3/step-3.component.ts#Step3Component","kind":"template","ambiguous":false},{"from":"src/app/modules/map/screens/live-screen/live-screen.component.ts#LiveScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/map/screens/map-screen/map-screen.component.ts#MapScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/opendata/screens/interface-screen/interface-screen.component.ts#InterfaceScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/opendata/screens/opendata-screen/opendata-screen.component.ts#OpendataScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/options/screens/options-screen/options-screen.component.ts#OptionsScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/server-status/screens/server-status-screen/server-status-screen.component.ts#ServerStatusScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/sitemap/screens/sitemap/sitemap.component.ts#SitemapComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/statistics/screens/statistics-screen/statistics-screen.component.ts#StatisticsScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/test/screens/test-screen/test-screen.component.ts#TestScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/usage/screens/usage-screen/usage-screen.component.ts#UsageScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":22,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/shared/components/header/header.component.ts#HeaderComponent","name":"HeaderComponent","file":"src/app/modules/shared/components/header/header.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-header","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/header/header.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/certified/screens/certified-result-screen/certified-result-screen.component.ts#CertifiedResultScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/certified/screens/step-1/step-1.component.ts#Step1Component","kind":"template","ambiguous":false},{"from":"src/app/modules/certified/screens/step-2/step-2.component.ts#Step2Component","kind":"template","ambiguous":false},{"from":"src/app/modules/certified/screens/step-3/step-3.component.ts#Step3Component","kind":"template","ambiguous":false},{"from":"src/app/modules/certified/screens/step-4/step-4.component.ts#Step4Component","kind":"template","ambiguous":false},{"from":"src/app/modules/history/screens/history-screen/history-screen.component.ts#HistoryScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/history/screens/result-screen/result-screen.component.ts#ResultScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/home/screens/home/home.component.ts#HomeComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/loop/screens/loop-result-screen/loop-result-screen.component.ts#LoopResultScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/loop/screens/step-1/step-1.component.ts#Step1Component","kind":"template","ambiguous":false},{"from":"src/app/modules/loop/screens/step-2/step-2.component.ts#Step2Component","kind":"template","ambiguous":false},{"from":"src/app/modules/loop/screens/step-3/step-3.component.ts#Step3Component","kind":"template","ambiguous":false},{"from":"src/app/modules/map/screens/live-screen/live-screen.component.ts#LiveScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/map/screens/map-screen/map-screen.component.ts#MapScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/opendata/screens/interface-screen/interface-screen.component.ts#InterfaceScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/opendata/screens/opendata-screen/opendata-screen.component.ts#OpendataScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/options/screens/options-screen/options-screen.component.ts#OptionsScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/server-status/screens/server-status-screen/server-status-screen.component.ts#ServerStatusScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/sitemap/screens/sitemap/sitemap.component.ts#SitemapComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/statistics/screens/statistics-screen/statistics-screen.component.ts#StatisticsScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/test/screens/test-screen/test-screen.component.ts#TestScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/usage/screens/usage-screen/usage-screen.component.ts#UsageScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":22,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/modules/shared/components/html-wrapper/html-wrapper.component.ts#HtmlWrapperComponent","name":"HtmlWrapperComponent","file":"src/app/modules/shared/components/html-wrapper/html-wrapper.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-html-wrapper","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/html-wrapper/html-wrapper.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/certified/screens/certified-result-screen/certified-result-screen.component.ts#CertifiedResultScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/history/components/coverage-dialog/coverage-dialog.component.ts#CoverageDialogComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/history/screens/history-screen/history-screen.component.ts#HistoryScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/loop/screens/loop-result-screen/loop-result-screen.component.ts#LoopResultScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/opendata/screens/interface-screen/interface-screen.component.ts#InterfaceScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/statistics/screens/statistics-screen/statistics-screen.component.ts#StatisticsScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":6,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/shared/components/load-on-scroll/load-on-scroll.component.ts#LoadOnScrollComponent","name":"LoadOnScrollComponent","file":"src/app/modules/shared/components/load-on-scroll/load-on-scroll.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-load-on-scroll","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","implements":[]},"template":{"file":"src/app/modules/shared/components/load-on-scroll/load-on-scroll.component.ts","line":8},"dependencies":[{"to":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","kind":"extends","ambiguous":false}],"dependents":[{"from":"src/app/modules/history/screens/history-screen/history-screen.component.ts#HistoryScreenComponent","kind":"extends","ambiguous":false},{"from":"src/app/modules/opendata/screens/opendata-screen/opendata-screen.component.ts#OpendataScreenComponent","kind":"extends","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":4,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/shared/components/loading-overlay/loading-overlay.component.ts#LoadingOverlayComponent","name":"LoadingOverlayComponent","file":"src/app/modules/shared/components/loading-overlay/loading-overlay.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-loading-overlay","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/loading-overlay/loading-overlay.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/certified/screens/certified-result-screen/certified-result-screen.component.ts#CertifiedResultScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/history/screens/history-screen/history-screen.component.ts#HistoryScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/loop/screens/loop-result-screen/loop-result-screen.component.ts#LoopResultScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/opendata/screens/opendata-screen/opendata-screen.component.ts#OpendataScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/server-status/screens/server-status-screen/server-status-screen.component.ts#ServerStatusScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/statistics/screens/statistics-screen/statistics-screen.component.ts#StatisticsScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/usage/screens/usage-screen/usage-screen.component.ts#UsageScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":7,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-progress-spinner","mat-spinner"],"warnings":[]},{"id":"src/app/modules/shared/components/main-content/main-content.component.ts#MainContentComponent","name":"MainContentComponent","file":"src/app/modules/shared/components/main-content/main-content.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-main-content","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/main-content/main-content.component.ts","line":7},"dependencies":[],"dependents":[{"from":"src/app/modules/certified/screens/certified-result-screen/certified-result-screen.component.ts#CertifiedResultScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/certified/screens/step-1/step-1.component.ts#Step1Component","kind":"template","ambiguous":false},{"from":"src/app/modules/certified/screens/step-2/step-2.component.ts#Step2Component","kind":"template","ambiguous":false},{"from":"src/app/modules/certified/screens/step-3/step-3.component.ts#Step3Component","kind":"template","ambiguous":false},{"from":"src/app/modules/certified/screens/step-4/step-4.component.ts#Step4Component","kind":"template","ambiguous":false},{"from":"src/app/modules/history/screens/history-screen/history-screen.component.ts#HistoryScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/history/screens/result-screen/result-screen.component.ts#ResultScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/home/screens/home/home.component.ts#HomeComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/loop/screens/loop-result-screen/loop-result-screen.component.ts#LoopResultScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/loop/screens/step-1/step-1.component.ts#Step1Component","kind":"template","ambiguous":false},{"from":"src/app/modules/loop/screens/step-2/step-2.component.ts#Step2Component","kind":"template","ambiguous":false},{"from":"src/app/modules/loop/screens/step-3/step-3.component.ts#Step3Component","kind":"template","ambiguous":false},{"from":"src/app/modules/map/screens/map-screen/map-screen.component.ts#MapScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/opendata/screens/interface-screen/interface-screen.component.ts#InterfaceScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/opendata/screens/opendata-screen/opendata-screen.component.ts#OpendataScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/options/screens/options-screen/options-screen.component.ts#OptionsScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/server-status/screens/server-status-screen/server-status-screen.component.ts#ServerStatusScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/sitemap/screens/sitemap/sitemap.component.ts#SitemapComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/statistics/screens/statistics-screen/statistics-screen.component.ts#StatisticsScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/test/screens/terms-conditions-screen/terms-conditions-screen.component.ts#TermsConditionsScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/test/screens/test-screen/test-screen.component.ts#TestScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/usage/screens/usage-screen/usage-screen.component.ts#UsageScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":22,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/shared/components/scroll-bottom/scroll-bottom.component.ts#ScrollBottomComponent","name":"ScrollBottomComponent","file":"src/app/modules/shared/components/scroll-bottom/scroll-bottom.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-scroll-bottom","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/scroll-bottom/scroll-bottom.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/shared/components/agreement/agreement.component.ts#AgreementComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/shared/components/scroll-top/scroll-top.component.ts#ScrollTopComponent","name":"ScrollTopComponent","file":"src/app/modules/shared/components/scroll-top/scroll-top.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-scroll-top","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/scroll-top/scroll-top.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/certified/screens/certified-result-screen/certified-result-screen.component.ts#CertifiedResultScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/history/screens/history-screen/history-screen.component.ts#HistoryScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/loop/screens/loop-result-screen/loop-result-screen.component.ts#LoopResultScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":3,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","name":"SeoComponent","file":"src/app/modules/shared/components/seo/seo.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-seo","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/seo/seo.component.ts","line":21},"dependencies":[],"dependents":[{"from":"src/app/modules/certified/screens/step-1/step-1.component.ts#Step1Component","kind":"extends","ambiguous":false},{"from":"src/app/modules/certified/screens/step-2/step-2.component.ts#Step2Component","kind":"extends","ambiguous":false},{"from":"src/app/modules/certified/screens/step-3/step-3.component.ts#Step3Component","kind":"extends","ambiguous":false},{"from":"src/app/modules/error/screens/page-not-found/page-not-found.component.ts#PageNotFoundComponent","kind":"extends","ambiguous":false},{"from":"src/app/modules/history/screens/result-screen/result-screen.component.ts#ResultScreenComponent","kind":"extends","ambiguous":false},{"from":"src/app/modules/home/screens/home/home.component.ts#HomeComponent","kind":"extends","ambiguous":false},{"from":"src/app/modules/loop/screens/step-1/step-1.component.ts#Step1Component","kind":"extends","ambiguous":false},{"from":"src/app/modules/loop/screens/step-2/step-2.component.ts#Step2Component","kind":"extends","ambiguous":false},{"from":"src/app/modules/map/screens/live-screen/live-screen.component.ts#LiveScreenComponent","kind":"extends","ambiguous":false},{"from":"src/app/modules/map/screens/map-screen/map-screen.component.ts#MapScreenComponent","kind":"extends","ambiguous":false},{"from":"src/app/modules/opendata/screens/interface-screen/interface-screen.component.ts#InterfaceScreenComponent","kind":"extends","ambiguous":false},{"from":"src/app/modules/options/screens/options-screen/options-screen.component.ts#OptionsScreenComponent","kind":"extends","ambiguous":false},{"from":"src/app/modules/server-status/screens/server-status-screen/server-status-screen.component.ts#ServerStatusScreenComponent","kind":"extends","ambiguous":false},{"from":"src/app/modules/shared/components/load-on-scroll/load-on-scroll.component.ts#LoadOnScrollComponent","kind":"extends","ambiguous":false},{"from":"src/app/modules/sitemap/screens/sitemap/sitemap.component.ts#SitemapComponent","kind":"extends","ambiguous":false},{"from":"src/app/modules/statistics/screens/statistics-screen/statistics-screen.component.ts#StatisticsScreenComponent","kind":"extends","ambiguous":false},{"from":"src/app/modules/test/screens/iframe/iframe.component.ts#IframeComponent","kind":"extends","ambiguous":false},{"from":"src/app/modules/test/screens/terms-conditions-screen/terms-conditions-screen.component.ts#TermsConditionsScreenComponent","kind":"extends","ambiguous":false},{"from":"src/app/modules/test/screens/test-screen/test-screen.component.ts#TestScreenComponent","kind":"extends","ambiguous":false},{"from":"src/app/modules/usage/screens/usage-screen/usage-screen.component.ts#UsageScreenComponent","kind":"extends","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":26,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/shared/components/show-details/show-details.component.ts#ShowDetailsComponent","name":"ShowDetailsComponent","file":"src/app/modules/shared/components/show-details/show-details.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-show-details","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/show-details/show-details.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/expansion-panel/expansion-panel.component.ts#ExpansionPanelComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/tables/components/table/table.component.ts#TableComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/modules/history/components/fences-details/fences-details.component.ts#FencesDetailsComponent","kind":"extends","ambiguous":false},{"from":"src/app/modules/history/components/location-details/location-details.component.ts#LocationDetailsComponent","kind":"extends","ambiguous":false},{"from":"src/app/modules/history/components/ping-details/ping-details.component.ts#PingDetailsComponent","kind":"extends","ambiguous":false},{"from":"src/app/modules/history/components/signal-details/signal-details.component.ts#SignalDetailsComponent","kind":"extends","ambiguous":false},{"from":"src/app/modules/history/components/speed-details/speed-details.component.ts#SpeedDetailsComponent","kind":"extends","ambiguous":false}],"transitiveDependencies":3,"transitiveDependents":6,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/shared/components/skip-link/skip-link.component.ts#SkipLinkComponent","name":"SkipLinkComponent","file":"src/app/modules/shared/components/skip-link/skip-link.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-skip-link","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/skip-link/skip-link.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/app.component.ts#AppComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/test/screens/terms-conditions-screen/terms-conditions-screen.component.ts#TermsConditionsScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/shared/components/spacer/spacer.component.ts#SpacerComponent","name":"SpacerComponent","file":"src/app/modules/shared/components/spacer/spacer.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-spacer","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/spacer/spacer.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/certified/screens/step-4/step-4.component.ts#Step4Component","kind":"template","ambiguous":false},{"from":"src/app/modules/loop/screens/step-3/step-3.component.ts#Step3Component","kind":"template","ambiguous":false},{"from":"src/app/modules/test/screens/test-screen/test-screen.component.ts#TestScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":3,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/shared/components/top-nav/top-nav.component.ts#TopNavComponent","name":"TopNavComponent","file":"src/app/modules/shared/components/top-nav/top-nav.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-top-nav","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/top-nav/top-nav.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/certified/screens/certified-result-screen/certified-result-screen.component.ts#CertifiedResultScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/certified/screens/step-1/step-1.component.ts#Step1Component","kind":"template","ambiguous":false},{"from":"src/app/modules/certified/screens/step-2/step-2.component.ts#Step2Component","kind":"template","ambiguous":false},{"from":"src/app/modules/certified/screens/step-3/step-3.component.ts#Step3Component","kind":"template","ambiguous":false},{"from":"src/app/modules/certified/screens/step-4/step-4.component.ts#Step4Component","kind":"template","ambiguous":false},{"from":"src/app/modules/history/screens/history-screen/history-screen.component.ts#HistoryScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/history/screens/result-screen/result-screen.component.ts#ResultScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/home/screens/home/home.component.ts#HomeComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/loop/screens/loop-result-screen/loop-result-screen.component.ts#LoopResultScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/loop/screens/step-1/step-1.component.ts#Step1Component","kind":"template","ambiguous":false},{"from":"src/app/modules/loop/screens/step-2/step-2.component.ts#Step2Component","kind":"template","ambiguous":false},{"from":"src/app/modules/loop/screens/step-3/step-3.component.ts#Step3Component","kind":"template","ambiguous":false},{"from":"src/app/modules/map/screens/live-screen/live-screen.component.ts#LiveScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/map/screens/map-screen/map-screen.component.ts#MapScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/opendata/screens/interface-screen/interface-screen.component.ts#InterfaceScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/opendata/screens/opendata-screen/opendata-screen.component.ts#OpendataScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/options/screens/options-screen/options-screen.component.ts#OptionsScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/server-status/screens/server-status-screen/server-status-screen.component.ts#ServerStatusScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/sitemap/screens/sitemap/sitemap.component.ts#SitemapComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/statistics/screens/statistics-screen/statistics-screen.component.ts#StatisticsScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/test/screens/test-screen/test-screen.component.ts#TestScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/usage/screens/usage-screen/usage-screen.component.ts#UsageScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":22,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/modules/sitemap/screens/sitemap/sitemap.component.ts#SitemapComponent","name":"SitemapComponent","file":"src/app/modules/sitemap/screens/sitemap/sitemap.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-sitemap","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","implements":[]},"template":{"file":"src/app/modules/sitemap/screens/sitemap/sitemap.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/breadcrumbs/breadcrumbs.component.ts#BreadcrumbsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/footer/footer.component.ts#FooterComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/header/header.component.ts#HeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/main-content/main-content.component.ts#MainContentComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","kind":"extends","ambiguous":false},{"to":"src/app/modules/shared/components/top-nav/top-nav.component.ts#TopNavComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":6,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/statistics/components/filters/filters.component.ts#FiltersComponent","name":"FiltersComponent","file":"src/app/modules/statistics/components/filters/filters.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-filters","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/statistics/components/filters/filters.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/opendata/screens/opendata-screen/opendata-screen.component.ts#OpendataScreenComponent","kind":"template","ambiguous":true},{"from":"src/app/modules/statistics/screens/statistics-screen/statistics-screen.component.ts#StatisticsScreenComponent","kind":"template","ambiguous":true}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-datepicker","mat-datepicker-toggle","mat-form-field","mat-icon","mat-option","mat-select"],"warnings":[]},{"id":"src/app/modules/statistics/components/percentile/percentile.component.ts#PercentileComponent","name":"PercentileComponent","file":"src/app/modules/statistics/components/percentile/percentile.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-percentile","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/statistics/components/percentile/percentile.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-menu"],"warnings":[]},{"id":"src/app/modules/statistics/screens/statistics-screen/statistics-screen.component.ts#StatisticsScreenComponent","name":"StatisticsScreenComponent","file":"src/app/modules/statistics/screens/statistics-screen/statistics-screen.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-statistics-screen","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","implements":[]},"template":{"file":"src/app/modules/statistics/screens/statistics-screen/statistics-screen.component.html","line":1},"dependencies":[{"to":"src/app/modules/map/components/filters/filters.component.ts#FiltersComponent","kind":"template","ambiguous":true},{"to":"src/app/modules/opendata/components/filters/filters.component.ts#FiltersComponent","kind":"template","ambiguous":true},{"to":"src/app/modules/shared/components/breadcrumbs/breadcrumbs.component.ts#BreadcrumbsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/footer/footer.component.ts#FooterComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/header/header.component.ts#HeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/html-wrapper/html-wrapper.component.ts#HtmlWrapperComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/loading-overlay/loading-overlay.component.ts#LoadingOverlayComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/main-content/main-content.component.ts#MainContentComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","kind":"extends","ambiguous":false},{"to":"src/app/modules/shared/components/top-nav/top-nav.component.ts#TopNavComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/statistics/components/filters/filters.component.ts#FiltersComponent","kind":"template","ambiguous":true},{"to":"src/app/modules/tables/components/table/table.component.ts#TableComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":20,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":3,"unmatchedElements":[],"warnings":[{"kind":"async-assignment","message":"this.progress assigned inside setInterval() callback without markForCheck","line":308,"file":"src/app/modules/statistics/screens/statistics-screen/statistics-screen.component.ts"}]},{"id":"src/app/modules/tables/components/paginator/paginator.component.ts#PaginatorComponent","name":"PaginatorComponent","file":"src/app/modules/tables/components/paginator/paginator.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-paginator","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/tables/components/paginator/paginator.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/tables/components/table/table.component.ts#TableComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":23,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-paginator"],"warnings":[]},{"id":"src/app/modules/tables/components/table/table.component.ts#TableComponent","name":"TableComponent","file":"src/app/modules/tables/components/table/table.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-table","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/tables/components/table/table.component.html","line":1},"dependencies":[{"to":"src/app/modules/tables/components/paginator/paginator.component.ts#PaginatorComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/modules/history/components/coverage-dialog/coverage-dialog.component.ts#CoverageDialogComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/history/components/fences-details/fences-details.component.ts#FencesDetailsComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/history/components/location-details/location-details.component.ts#LocationDetailsComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/history/components/ping-details/ping-details.component.ts#PingDetailsComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/history/components/recent-history/recent-history.component.ts#RecentHistoryComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/history/components/signal-details/signal-details.component.ts#SignalDetailsComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/history/components/speed-details/speed-details.component.ts#SpeedDetailsComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/history/screens/result-screen/result-screen.component.ts#ResultScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/home/screens/home/home.component.ts#HomeComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/opendata/components/opendata-table/opendata-table.component.ts#OpendataTableComponent","kind":"extends","ambiguous":false},{"from":"src/app/modules/server-status/screens/server-status-screen/server-status-screen.component.ts#ServerStatusScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/shared/components/show-details/show-details.component.ts#ShowDetailsComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/statistics/screens/statistics-screen/statistics-screen.component.ts#StatisticsScreenComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/usage/components/usage-section/usage-section.component.ts#UsageSectionComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":22,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-cell","mat-footer-cell","mat-footer-row","mat-header-cell","mat-header-row","mat-icon","mat-row","mat-spinner","mat-table"],"warnings":[]},{"id":"src/app/modules/test/components/gauge/gauge.component.ts#GaugeComponent","name":"GaugeComponent","file":"src/app/modules/test/components/gauge/gauge.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-gauge","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/test/components/gauge/gauge.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/certified/screens/step-4/step-4.component.ts#Step4Component","kind":"template","ambiguous":false},{"from":"src/app/modules/loop/screens/step-3/step-3.component.ts#Step3Component","kind":"template","ambiguous":false},{"from":"src/app/modules/test/screens/test-screen/test-screen.component.ts#TestScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":3,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/test/components/iframe-intro/iframe-intro.component.ts#IframeIntroComponent","name":"IframeIntroComponent","file":"src/app/modules/test/components/iframe-intro/iframe-intro.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-iframe-intro","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/test/components/iframe-intro/iframe-intro.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/test/screens/iframe/iframe.component.ts#IframeComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-checkbox"],"warnings":[]},{"id":"src/app/modules/test/components/iframe-test/iframe-test.component.ts#IframeTestComponent","name":"IframeTestComponent","file":"src/app/modules/test/components/iframe-test/iframe-test.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-iframe-test","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/test/components/iframe-test/iframe-test.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/certified/screens/step-4/step-4.component.ts#Step4Component","kind":"template","ambiguous":false},{"from":"src/app/modules/loop/screens/step-3/step-3.component.ts#Step3Component","kind":"template","ambiguous":false},{"from":"src/app/modules/test/screens/iframe/iframe.component.ts#IframeComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/test/screens/test-screen/test-screen.component.ts#TestScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":4,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-spinner"],"warnings":[]},{"id":"src/app/modules/test/components/interim-results/interim-results.component.ts#InterimResultsComponent","name":"InterimResultsComponent","file":"src/app/modules/test/components/interim-results/interim-results.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-interim-results","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/test/components/interim-results/interim-results.component.html","line":1},"dependencies":[{"to":"src/app/modules/charts/components/test-chart/test-chart.component.ts#TestChartComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/modules/certified/screens/step-4/step-4.component.ts#Step4Component","kind":"template","ambiguous":false},{"from":"src/app/modules/loop/screens/step-3/step-3.component.ts#Step3Component","kind":"template","ambiguous":false},{"from":"src/app/modules/test/screens/test-screen/test-screen.component.ts#TestScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":3,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-spinner"],"warnings":[]},{"id":"src/app/modules/test/screens/iframe/iframe.component.ts#IframeComponent","name":"IframeComponent","file":"src/app/modules/test/screens/iframe/iframe.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-iframe","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","implements":[]},"template":{"file":"src/app/modules/test/screens/iframe/iframe.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","kind":"extends","ambiguous":false},{"to":"src/app/modules/test/components/iframe-intro/iframe-intro.component.ts#IframeIntroComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/test/components/iframe-test/iframe-test.component.ts#IframeTestComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":3,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/test/screens/terms-conditions-screen/terms-conditions-screen.component.ts#TermsConditionsScreenComponent","name":"TermsConditionsScreenComponent","file":"src/app/modules/test/screens/terms-conditions-screen/terms-conditions-screen.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-terms-conditions-screen","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","implements":[]},"template":{"file":"src/app/modules/test/screens/terms-conditions-screen/terms-conditions-screen.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/agreement/agreement.component.ts#AgreementComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/main-content/main-content.component.ts#MainContentComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","kind":"extends","ambiguous":false},{"to":"src/app/modules/shared/components/skip-link/skip-link.component.ts#SkipLinkComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/test/screens/test-screen/test-screen.component.ts#TestScreenComponent","name":"TestScreenComponent","file":"src/app/modules/test/screens/test-screen/test-screen.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-test-screen","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","implements":[]},"template":{"file":"src/app/modules/test/screens/test-screen/test-screen.component.html","line":1},"dependencies":[{"to":"src/app/modules/certified/components/certified-breadcrumbs/certified-breadcrumbs.component.ts#CertifiedBreadcrumbsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/history/components/recent-history/recent-history.component.ts#RecentHistoryComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/breadcrumbs/breadcrumbs.component.ts#BreadcrumbsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/footer/footer.component.ts#FooterComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/header/header.component.ts#HeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/main-content/main-content.component.ts#MainContentComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","kind":"extends","ambiguous":false},{"to":"src/app/modules/shared/components/spacer/spacer.component.ts#SpacerComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/top-nav/top-nav.component.ts#TopNavComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/test/components/gauge/gauge.component.ts#GaugeComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/test/components/iframe-test/iframe-test.component.ts#IframeTestComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/test/components/interim-results/interim-results.component.ts#InterimResultsComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/modules/loop/screens/step-3/step-3.component.ts#Step3Component","kind":"extends","ambiguous":false}],"transitiveDependencies":15,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":3,"unmatchedElements":["mat-progress-bar"],"warnings":[]},{"id":"src/app/modules/usage/components/usage-section/usage-section.component.ts#UsageSectionComponent","name":"UsageSectionComponent","file":"src/app/modules/usage/components/usage-section/usage-section.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-usage-section","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/usage/components/usage-section/usage-section.component.html","line":1},"dependencies":[{"to":"src/app/modules/tables/components/table/table.component.ts#TableComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/modules/usage/screens/usage-screen/usage-screen.component.ts#UsageScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/usage/screens/usage-screen/usage-screen.component.ts#UsageScreenComponent","name":"UsageScreenComponent","file":"src/app/modules/usage/screens/usage-screen/usage-screen.component.ts","project":"open-rmbt-angular","projectAssigned":true,"selector":"app-usage-screen","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","implements":[]},"template":{"file":"src/app/modules/usage/screens/usage-screen/usage-screen.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/breadcrumbs/breadcrumbs.component.ts#BreadcrumbsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/footer/footer.component.ts#FooterComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/header/header.component.ts#HeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/loading-overlay/loading-overlay.component.ts#LoadingOverlayComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/main-content/main-content.component.ts#MainContentComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/seo/seo.component.ts#SeoComponent","kind":"extends","ambiguous":false},{"to":"src/app/modules/shared/components/top-nav/top-nav.component.ts#TopNavComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/usage/components/usage-section/usage-section.component.ts#UsageSectionComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":10,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-option","mat-select"],"warnings":[]}],"cycles":[]}</script>
+<script type="module">
+const report = JSON.parse(document.getElementById("report-data").textContent);
+const { components } = report;
+const byId = new Map(components.map((component) => [component.id, component]));
+
+const POPOVER_LIMIT = 50;
+const STATE_LABELS = { eager: "Eager", onpush: "OnPush" };
+const STATE_ORDER = { eager: 0, onpush: 1 };
+
+const $ = (selector) => document.querySelector(selector);
+const listView = $("#list-view");
+const detailView = $("#detail-view");
+const tbody = $("#rows");
+const filters = {
+  query: $("#query"),
+  project: $("#project"),
+  state: $("#state"),
+  ready: $("#ready"),
+};
+
+/** Filter values set by the summary boxes; "all" resets every filter. */
+const PRESETS = {
+  all: { query: "", project: "", state: "", ready: "" },
+  onpush: { state: "onpush", ready: "" },
+  eager: { state: "eager", ready: "" },
+  ready: { state: "", ready: "ready" },
+};
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
+}
+
+function detailHref(id) {
+  return `#/c/${encodeURIComponent(id)}`;
+}
+
+function stateBadge(component) {
+  return `<span class="badge ${component.changeDetection}">${STATE_LABELS[component.changeDetection]}</span>`;
+}
+
+function componentLink(component) {
+  return `<a href="${detailHref(component.id)}" title="${escapeHtml(component.file)}">${escapeHtml(component.name)}</a>`;
+}
+
+function byStateThenName(a, b) {
+  return STATE_ORDER[a.changeDetection] - STATE_ORDER[b.changeDetection] || compareValues(a.name, b.name) || compareValues(a.id, b.id);
+}
+
+function compareValues(a, b) {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
+function distinctComponents(ids) {
+  return [...new Set(ids)].map((id) => byId.get(id)).sort(byStateThenName);
+}
+
+/** Neighbour components, eager first; edges to one component with several kinds count once. */
+const neighbours = new Map(
+  components.map((component) => [
+    component.id,
+    {
+      dependents: distinctComponents(component.dependents.map(({ from }) => from)),
+      dependencies: distinctComponents(component.dependencies.map(({ to }) => to)),
+    },
+  ]),
+);
+
+const searchText = new Map(
+  components.map((component) => [
+    component.id,
+    `${component.name}\n${component.selector ?? ""}\n${component.file}`.toLowerCase(),
+  ]),
+);
+
+function renderHeader() {
+  const { meta } = report;
+  document.title = `${meta.workspace} - OnPush migration`;
+  $("#workspace").textContent = meta.workspace;
+  const commit = meta.gitCommit === null
+    ? "not a git repository"
+    : `commit <code title="${escapeHtml(meta.gitCommit)}">${escapeHtml(meta.gitCommit.slice(0, 10))}</code>`;
+  $("#meta").innerHTML = [
+    `Angular ${escapeHtml(meta.angularVersion)}`,
+    commit,
+    `generated ${escapeHtml(new Date(meta.generatedAt).toLocaleString())}`,
+  ].join(" &middot; ");
+}
+
+function renderSummary() {
+  const { total, eager, onpush, ready, perWave, cycles } = report.meta.counts;
+  const percent = total === 0 ? 0 : Math.round((onpush / total) * 100);
+  const statContent = (label, value, note) =>
+    `<span class="stat-value">${value}</span><span class="stat-label">${label}</span>${note}`;
+  const stat = (label, value) => `<div class="stat">${statContent(label, value, "")}</div>`;
+  const presetStat = (preset, label, value, note = "") =>
+    `<button type="button" class="stat" data-preset="${preset}">${statContent(label, value, note)}</button>`;
+  const waves = Object.entries(perWave).sort(([a], [b]) => Number(a) - Number(b));
+  const largestWave = Math.max(1, ...waves.map(([, count]) => count));
+  const waveRows = waves
+    .map(
+      ([wave, count]) =>
+        `<div class="wave-row"><span>Wave ${wave}</span><span class="wave-bar"><span style="width:${(count / largestWave) * 100}%"></span></span><span class="num">${count}</span></div>`,
+    )
+    .join("");
+  $("#summary").innerHTML = `
+    <div class="stats">
+      ${presetStat("all", "components", total)}
+      ${presetStat("onpush", "OnPush", `${percent}%`, `<span class="meter" title="${onpush} of ${total} OnPush"><span style="width:${percent}%"></span></span>`)}
+      ${presetStat("eager", "eager", eager)}
+      ${presetStat("ready", "ready now", ready)}
+      ${stat("cycle groups", cycles)}
+    </div>
+    <div class="waves">
+      <h2>Eager components per migration wave</h2>
+      ${waveRows || '<p class="muted">No eager components left.</p>'}
+    </div>`;
+}
+
+function countCell(component, list) {
+  const count = neighbours.get(component.id)[list].length;
+  const content = count === 0
+    ? '<span class="muted">0</span>'
+    : `<button type="button" class="count" data-list="${list}" aria-haspopup="true">${count}</button>`;
+  return `<td class="num">${content}</td>`;
+}
+
+function rowHtml(component) {
+  return `<tr data-id="${escapeHtml(component.id)}">
+    <td class="name">${componentLink(component)}<span class="sub">${escapeHtml(component.project)}</span></td>
+    <td>${stateBadge(component)}</td>
+    <td>${component.ready ? '<span class="badge ready">ready</span>' : ""}</td>
+    <td class="num">${component.wave ?? ""}</td>
+    ${countCell(component, "dependents")}
+    <td class="num">${component.transitiveDependents}</td>
+    ${countCell(component, "dependencies")}
+    <td class="num">${component.transitiveDependencies}</td>
+    <td class="num">${component.warnings.length || ""}</td>
+  </tr>`;
+}
+
+const rows = (() => {
+  const template = document.createElement("template");
+  template.innerHTML = components.map(rowHtml).join("");
+  return new Map([...template.content.children].map((row) => [row.dataset.id, row]));
+})();
+
+/** `value` may return null for "not applicable", which sorts last in both directions. */
+const SORTS = {
+  name: { value: (c) => c.name, firstDirection: 1 },
+  state: { value: (c) => STATE_ORDER[c.changeDetection], firstDirection: 1 },
+  ready: { value: (c) => (c.ready ? 1 : 0), firstDirection: -1 },
+  wave: { value: (c) => c.wave, firstDirection: 1 },
+  dependents: { value: (c) => neighbours.get(c.id).dependents.length, firstDirection: -1 },
+  transitiveDependents: { value: (c) => c.transitiveDependents, firstDirection: -1 },
+  dependencies: { value: (c) => neighbours.get(c.id).dependencies.length, firstDirection: -1 },
+  transitiveDependencies: { value: (c) => c.transitiveDependencies, firstDirection: -1 },
+  warnings: { value: (c) => c.warnings.length, firstDirection: -1 },
+};
+
+const sort = { key: "ready", direction: -1 };
+
+function comparator({ key, direction }) {
+  const { value } = SORTS[key];
+  return (a, b) => {
+    const va = value(a);
+    const vb = value(b);
+    if (va !== vb) {
+      if (va === null) return 1;
+      if (vb === null) return -1;
+      return compareValues(va, vb) * direction;
+    }
+    // Among equals, the components that unblock the most others come first.
+    return b.transitiveDependents - a.transitiveDependents || compareValues(a.name, b.name) || compareValues(a.id, b.id);
+  };
+}
+
+// Already-migrated components are neither ready nor blocked, so "not ready" means eager and blocked.
+function matchesReadiness(component) {
+  switch (filters.ready.value) {
+    case "ready":
+      return component.ready;
+    case "not-ready":
+      return component.changeDetection === "eager" && !component.ready;
+    default:
+      return true;
+  }
+}
+
+function matchesFilters(component) {
+  const query = filters.query.value.trim().toLowerCase();
+  return (
+    (filters.state.value === "" || component.changeDetection === filters.state.value) &&
+    (filters.project.value === "" || component.project === filters.project.value) &&
+    matchesReadiness(component) &&
+    (query === "" || searchText.get(component.id).includes(query))
+  );
+}
+
+function renderRows() {
+  hidePopover();
+  const shown = components.filter(matchesFilters).sort(comparator(sort));
+  tbody.replaceChildren(...shown.map((component) => rows.get(component.id)));
+  $("#match-count").textContent = `${shown.length} of ${components.length} components`;
+  $("#empty").hidden = shown.length > 0;
+  for (const button of document.querySelectorAll("thead [data-sort]")) {
+    const th = button.parentElement;
+    if (button.dataset.sort === sort.key) {
+      th.setAttribute("aria-sort", sort.direction === 1 ? "ascending" : "descending");
+    } else {
+      th.removeAttribute("aria-sort");
+    }
+  }
+  for (const box of document.querySelectorAll("[data-preset]")) {
+    const preset = Object.entries(PRESETS[box.dataset.preset]);
+    box.setAttribute("aria-pressed", String(preset.every(([filter, value]) => filters[filter].value === value)));
+  }
+}
+
+function renderProjectOptions() {
+  const counts = new Map();
+  for (const { project } of components) {
+    counts.set(project, (counts.get(project) ?? 0) + 1);
+  }
+  const options = [...counts].sort(([a], [b]) => compareValues(a, b)).map(([project, count]) => {
+    const option = document.createElement("option");
+    option.value = project;
+    option.textContent = `${project} (${count})`;
+    return option;
+  });
+  filters.project.append(...options);
+}
+
+const popover = document.createElement("div");
+popover.className = "popover";
+popover.hidden = true;
+let popoverAnchor = null;
+let hideTimer;
+
+function showPopover(button) {
+  clearTimeout(hideTimer);
+  if (popoverAnchor === button && !popover.hidden) return;
+  const component = byId.get(button.closest("tr").dataset.id);
+  const list = button.dataset.list;
+  const related = neighbours.get(component.id)[list];
+  const items = related
+    .slice(0, POPOVER_LIMIT)
+    .map((other) => `<li>${stateBadge(other)} ${componentLink(other)} <span class="muted">${escapeHtml(other.project)}</span></li>`)
+    .join("");
+  const more = related.length > POPOVER_LIMIT
+    ? `<a class="more" href="${detailHref(component.id)}">+${related.length - POPOVER_LIMIT} more in the details</a>`
+    : "";
+  const title = `${list === "dependents" ? "Used by" : "Uses"} ${related.length} ${related.length === 1 ? "component" : "components"}`;
+  popover.innerHTML = `<div class="popover-title">${title}</div><ul>${items}</ul>${more}`;
+  popoverAnchor = button;
+  // Inside the cell so that Tab moves from the count into the list.
+  button.after(popover);
+  popover.hidden = false;
+  placePopover(button);
+}
+
+function placePopover(button) {
+  const anchor = button.getBoundingClientRect();
+  const margin = 8;
+  const { offsetWidth: width, offsetHeight: height } = popover;
+  const left = Math.max(margin, Math.min(anchor.right - width, window.innerWidth - width - margin));
+  const fitsBelow = anchor.bottom + height + margin <= window.innerHeight;
+  popover.style.left = `${left}px`;
+  popover.style.top = `${fitsBelow ? anchor.bottom + 4 : Math.max(margin, anchor.top - height - 4)}px`;
+}
+
+function hidePopover() {
+  clearTimeout(hideTimer);
+  popover.hidden = true;
+  popoverAnchor = null;
+}
+
+function scheduleHidePopover() {
+  clearTimeout(hideTimer);
+  hideTimer = setTimeout(hidePopover, 200);
+}
+
+function onPopoverTarget(event, handler) {
+  const button = event.target.closest(".count");
+  if (button !== null) {
+    handler(button);
+  } else if (event.target.closest(".popover") !== null) {
+    clearTimeout(hideTimer);
+  }
+}
+
+function attachListListeners() {
+  $("#filters").addEventListener("input", renderRows);
+  $("#summary").addEventListener("click", (event) => {
+    const preset = event.target.closest("[data-preset]")?.dataset.preset;
+    if (preset === undefined) return;
+    for (const [filter, value] of Object.entries(PRESETS[preset])) {
+      filters[filter].value = value;
+    }
+    renderRows();
+  });
+  $("thead").addEventListener("click", (event) => {
+    const key = event.target.closest("[data-sort]")?.dataset.sort;
+    if (key === undefined) return;
+    sort.direction = sort.key === key ? -sort.direction : SORTS[key].firstDirection;
+    sort.key = key;
+    renderRows();
+  });
+  tbody.addEventListener("mouseover", (event) => onPopoverTarget(event, showPopover));
+  tbody.addEventListener("focusin", (event) => onPopoverTarget(event, showPopover));
+  tbody.addEventListener("click", (event) => onPopoverTarget(event, showPopover));
+  tbody.addEventListener("mouseout", (event) => {
+    if (event.target.closest(".count, .popover") !== null) scheduleHidePopover();
+  });
+  tbody.addEventListener("focusout", scheduleHidePopover);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && popoverAnchor !== null) {
+      // Focus first: focusing the anchor while the popover is hidden would show it again.
+      popoverAnchor.focus();
+      hidePopover();
+    }
+  });
+  const followAnchor = () => {
+    if (popoverAnchor !== null) placePopover(popoverAnchor);
+  };
+  window.addEventListener("scroll", followAnchor, { passive: true });
+  window.addEventListener("resize", followAnchor);
+}
+
+function edgeList(edges, otherId, emptyText) {
+  if (edges.length === 0) return `<p class="muted">${emptyText}</p>`;
+  const items = edges
+    .map((edge) => ({ edge, other: byId.get(otherId(edge)) }))
+    .sort((a, b) => byStateThenName(a.other, b.other) || compareValues(a.edge.kind, b.edge.kind))
+    .map(({ edge, other }) => {
+      const ambiguous = edge.ambiguous
+        ? ' <span class="tag ambiguous" title="The template element also matches other components\' selectors">ambiguous</span>'
+        : "";
+      return `<li>${stateBadge(other)} ${componentLink(other)} <span class="tag">${edge.kind}</span>${ambiguous}<span class="sub">${escapeHtml(other.project)}</span></li>`;
+    })
+    .join("");
+  return `<ul class="edges">${items}</ul>`;
+}
+
+function readiness(component) {
+  if (component.changeDetection === "onpush") return "already OnPush";
+  if (component.ready) {
+    return component.cycleId === null
+      ? "yes, all dependencies are OnPush"
+      : "yes, together with its cycle group: all dependencies outside the group are OnPush";
+  }
+  const blockers = component.dependencies
+    .map(({ to }) => byId.get(to))
+    .filter((other) => other.changeDetection === "eager" && (component.cycleId === null || other.cycleId !== component.cycleId));
+  const count = new Set(blockers).size;
+  return count === 0 ? "no" : `no, waiting for ${count} eager ${count === 1 ? "dependency" : "dependencies"}`;
+}
+
+function detailHtml(component) {
+  const fact = (label, value) => `<dt>${label}</dt><dd>${value}</dd>`;
+  const code = (text) => `<code>${escapeHtml(text)}</code>`;
+  const { dependents, dependencies } = neighbours.get(component.id);
+  const cycle = component.cycleId === null
+    ? ""
+    : `<h3>Cycle group ${component.cycleId}</h3><p class="muted">Members migrate together.</p><ul class="edges">${report.cycles[component.cycleId]
+        .map((id) => byId.get(id))
+        .map((member) => `<li>${stateBadge(member)} ${componentLink(member)}</li>`)
+        .join("")}</ul>`;
+  const warnings = component.warnings.length === 0
+    ? '<p class="muted">None.</p>'
+    : `<table class="warnings"><thead><tr><th>Kind</th><th>Message</th><th>Location</th></tr></thead><tbody>${component.warnings
+        .map((w) => `<tr><td><span class="tag">${escapeHtml(w.kind)}</span></td><td>${escapeHtml(w.message)}</td><td>${code(`${w.file}:${w.line}`)}</td></tr>`)
+        .join("")}</tbody></table>`;
+  const unmatched = component.unmatchedElements.length === 0
+    ? ""
+    : `<h3>Unmatched elements</h3><p class="muted">Custom elements in the template that match no component selector.</p><p>${component.unmatchedElements.map(code).join(" ")}</p>`;
+  const explicit = component.changeDetectionExplicit ? "explicit" : "implicit default";
+  return `
+    <a class="back" href="#/">&larr; All components</a>
+    <h2 class="detail-title">${escapeHtml(component.name)} ${stateBadge(component)}${component.ready ? ' <span class="badge ready">ready</span>' : ""}</h2>
+    <dl class="facts">
+      ${fact("Change detection", `${STATE_LABELS[component.changeDetection]} (${explicit})`)}
+      ${fact("Ready to migrate", readiness(component))}
+      ${fact("Wave", component.wave ?? "-")}
+      ${fact("Project", `${escapeHtml(component.project)}${component.projectAssigned ? "" : ' <span class="muted">(not in angular.json)</span>'}`)}
+      ${fact("File", code(component.file))}
+      ${fact("Selector", component.selector === null ? '<span class="muted">none</span>' : code(component.selector))}
+      ${fact("Template", code(`${component.template.file}:${component.template.line}`))}
+      ${fact("Standalone", component.standalone ? "yes" : "no")}
+      ${fact("Dependents", `${dependents.length} direct, ${component.transitiveDependents} transitive`)}
+      ${fact("Dependencies", `${dependencies.length} direct, ${component.transitiveDependencies} transitive`)}
+    </dl>
+    ${cycle}
+    <h3>Warnings (${component.warnings.length})</h3>
+    ${warnings}
+    ${unmatched}
+    <div class="columns">
+      <div><h3>Dependencies (${dependencies.length})</h3>${edgeList(component.dependencies, (edge) => edge.to, "Uses no other components.")}</div>
+      <div><h3>Dependents (${dependents.length})</h3>${edgeList(component.dependents, (edge) => edge.from, "Not used by other components.")}</div>
+    </div>`;
+}
+
+let listScrollY = 0;
+
+function route() {
+  hidePopover();
+  const match = /^#\/c\/(.+)$/.exec(location.hash);
+  if (match === null) {
+    detailView.hidden = true;
+    listView.hidden = false;
+    window.scrollTo(0, listScrollY);
+    return;
+  }
+  if (!listView.hidden) listScrollY = window.scrollY;
+  const id = decodeURIComponent(match[1]);
+  const component = byId.get(id);
+  detailView.innerHTML = component === undefined
+    ? `<a class="back" href="#/">&larr; All components</a><p>No component with id ${escapeHtml(id)} in this report.</p>`
+    : detailHtml(component);
+  listView.hidden = true;
+  detailView.hidden = false;
+  window.scrollTo(0, 0);
+}
+
+history.scrollRestoration = "manual";
+renderHeader();
+renderSummary();
+renderProjectOptions();
+renderRows();
+attachListListeners();
+window.addEventListener("hashchange", route);
+route();
+
+</script>
+</body>
+</html>

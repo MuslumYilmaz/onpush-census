@@ -1,0 +1,966 @@
+{
+ "full_name": "rdamazio/efis-editor",
+ "angular_major": 22,
+ "eager_only": true,
+ "main": false,
+ "results": [
+  {
+   "class": "AboutComponent",
+   "file": "src/app/about/about.component.ts",
+   "line": 6,
+   "selector": "app-about",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AppComponent",
+   "file": "src/app/app.component.ts",
+   "line": 5,
+   "selector": "app-root",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "NavComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChecklistTreeBarComponent",
+   "file": "src/app/checklists/checklist-tree/bar/bar.component.ts",
+   "line": 8,
+   "selector": "checklist-tree-bar",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "tree"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChecklistTreeComponent",
+   "file": "src/app/checklists/checklist-tree/checklist-tree.component.ts",
+   "line": 50,
+   "selector": "checklist-tree",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "datasource-write",
+     "detail": "dataSource.data (method); the template only binds dataSource",
+     "line": 122
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ChecklistTreeNodeComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "dataSource",
+     "dragging"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "childrenAccessor",
+     "groupEnterPredicate",
+     "groupDropSortPredicate",
+     "selectedChecklist",
+     "allDropLists",
+     "hasChild",
+     "groupDropListIds",
+     "leafEnterPredicate",
+     "leafDropSortPredicate",
+     "selectedChecklistGroup"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChecklistTreeNodeComponent",
+   "file": "src/app/checklists/checklist-tree/node/node.component.ts",
+   "line": 13,
+   "selector": "checklist-tree-node",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 7,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "hideButtons",
+     "_groupCategories"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "node",
+     "disableButtonHover"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChecklistsComponent",
+   "file": "src/app/checklists/checklists.component.ts",
+   "line": 53,
+   "selector": "app-checklists",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedFile written in method via promise:ref",
+     "file": "src/app/checklists/checklists.component.ts",
+     "line": 647,
+     "snippet": "this.selectedFile.metadata = updatedMetadata",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedFile written in method via subscribe:call",
+     "file": "src/app/checklists/checklists.component.ts",
+     "line": 679,
+     "snippet": "this.selectedFile = file",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showFilePicker written in after-await",
+     "file": "src/app/checklists/checklists.component.ts",
+     "line": 508,
+     "snippet": "this.showFilePicker = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showFilePicker written in method via subscribe:call",
+     "file": "src/app/checklists/checklists.component.ts",
+     "line": 619,
+     "snippet": "this.showFilePicker = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showFilePicker written in after-await",
+     "file": "src/app/checklists/checklists.component.ts",
+     "line": 662,
+     "snippet": "this.showFilePicker = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showFileUpload written in after-await",
+     "file": "src/app/checklists/checklists.component.ts",
+     "line": 509,
+     "snippet": "this.showFileUpload = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showFileUpload written in after-await",
+     "file": "src/app/checklists/checklists.component.ts",
+     "line": 562,
+     "snippet": "this.showFileUpload = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showFileUpload written in method via subscribe:call",
+     "file": "src/app/checklists/checklists.component.ts",
+     "line": 620,
+     "snippet": "this.showFileUpload = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "store": "ChecklistStorage"
+   },
+   "children": {
+    "resolved": [
+     "ChecklistCommandBarComponent",
+     "ChecklistFilePickerComponent",
+     "ChecklistFileUploadComponent",
+     "ChecklistTreeBarComponent",
+     "ChecklistTreeComponent",
+     "ChecklistItemsComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "selectedFile",
+     "showFilePicker",
+     "showFileUpload"
+    ],
+    "service": [
+     "store"
+    ],
+    "unknown": [],
+    "safe": [
+     "_downloadSpinner",
+     "confirmUnsavedChanges"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChecklistCommandBarComponent",
+   "file": "src/app/checklists/command-bar/command-bar.component.ts",
+   "line": 13,
+   "selector": "checklist-command-bar",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 8,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "downloadFormats"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "hasFiles",
+     "fileIsOpen"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChecklistInfoComponent",
+   "file": "src/app/checklists/dialogs/checklist-info/checklist-info.ts",
+   "line": 18,
+   "selector": "checklist-info-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 13,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data",
+     "_completionActions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DeleteDialogComponent",
+   "file": "src/app/checklists/dialogs/delete-dialog/delete-dialog.component.ts",
+   "line": 19,
+   "selector": "checklist-delete-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChecklistFileInfoComponent",
+   "file": "src/app/checklists/dialogs/file-info/file-info.component.ts",
+   "line": 23,
+   "selector": "checklist-info-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 17,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PrintDialogComponent",
+   "file": "src/app/checklists/dialogs/print-dialog/print-dialog.component.ts",
+   "line": 23,
+   "selector": "checklist-print-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 74,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "options"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TitleDialogComponent",
+   "file": "src/app/checklists/dialogs/title-dialog/title-dialog.component.ts",
+   "line": 22,
+   "selector": "checklist-title-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data",
+     "title"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UnsavedChangesDialogComponent",
+   "file": "src/app/checklists/dialogs/unsaved-changes-dialog/unsaved-changes-dialog.component.ts",
+   "line": 13,
+   "selector": "checklist-unsaved-changes-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChecklistFilePickerComponent",
+   "file": "src/app/checklists/file-picker/file-picker.component.ts",
+   "line": 5,
+   "selector": "checklist-file-picker",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "selectedFile",
+     "fileNames"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChecklistFileUploadComponent",
+   "file": "src/app/checklists/file-upload/file-upload.component.ts",
+   "line": 9,
+   "selector": "checklist-file-upload",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "_acceptExtensions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChecklistItemComponent",
+   "file": "src/app/checklists/items-list/item/item.component.ts",
+   "line": 10,
+   "selector": "checklist-item",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "EditableLabelComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "itemType"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "item"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChecklistItemsComponent",
+   "file": "src/app/checklists/items-list/items-list.component.ts",
+   "line": 27,
+   "selector": "checklist-items",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ChecklistItemComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "itemTypes"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "checklist",
+     "dynamicPadding",
+     "groupDropListIds",
+     "isAtBottom"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NavComponent",
+   "file": "src/app/nav/nav.component.ts",
+   "line": 18,
+   "selector": "app-nav",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "_hotkeys.getHotkeys()"
+    }
+   ],
+   "injected_types": {
+    "_hotkeys": "HotkeysService"
+   },
+   "children": {
+    "resolved": [
+     "EditableLabelComponent",
+     "GoogleDriveComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 8,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "navData"
+    ],
+    "service": [
+     "_hotkeys"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EditableLabelComponent",
+   "file": "src/app/shared/editable-label/editable-label.component.ts",
+   "line": 21,
+   "selector": "editable-label",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "control"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "editing",
+     "dynamicData",
+     "value",
+     "isExpectation",
+     "label",
+     "disableSave"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GoogleDriveConnectDialogComponent",
+   "file": "src/app/shared/gdrive/connect-dialog/gdrive-connect-dialog.component.ts",
+   "line": 13,
+   "selector": "gdrive-connect-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GoogleDriveDisconnectDialogComponent",
+   "file": "src/app/shared/gdrive/disconnect-dialog/gdrive-disconnect-dialog.component.ts",
+   "line": 22,
+   "selector": "gdrive-disconnect-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "formData"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GoogleDriveComponent",
+   "file": "src/app/shared/gdrive/gdrive.component.ts",
+   "line": 13,
+   "selector": "gdrive-nav",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "cloudIconDisabled",
+     "cloudIconTooltip",
+     "cloudIcon",
+     "disconnectCloudDisabled"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HelpComponent",
+   "file": "src/app/shared/hotkeys/help/help.component.ts",
+   "line": 9,
+   "selector": "app-help",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "hotkeys",
+     "columns"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "WelcomeComponent",
+   "file": "src/app/welcome/welcome.component.ts",
+   "line": 10,
+   "selector": "app-welcome",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "_formatRegistry"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "showStorageWarning",
+     "installUrl"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

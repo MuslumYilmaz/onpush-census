@@ -1,0 +1,5192 @@
+{
+ "full_name": "aneoconsulting/ArmoniK.Admin.GUI",
+ "angular_major": 20,
+ "eager_only": false,
+ "main": true,
+ "results": [
+  {
+   "class": "AppComponent",
+   "file": "src/app/app.component.ts",
+   "line": 5,
+   "selector": "app-root",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "NavigationComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ApplicationsTableComponent",
+   "file": "src/app/applications/components/table.component.ts",
+   "line": 16,
+   "selector": "app-application-table",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "statusesGroups written in subscribe (.subscribe)",
+     "file": "src/app/types/components/table.ts",
+     "line": 93,
+     "snippet": "this.statusesGroups = result.groups",
+     "inherited": "AbstractTaskByStatusTableComponent"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TableComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "columns",
+     "options",
+     "lockColumns",
+     "actions",
+     "statusesGroups"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "trackBy",
+     "data",
+     "total"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "AbstractTaskByStatusTableComponent",
+    "AbstractTableComponent"
+   ],
+   "base_files": [
+    "src/app/types/components/table.ts",
+    "src/app/types/components/table.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "IndexComponent",
+   "file": "src/app/applications/index.component.ts",
+   "line": 37,
+   "selector": "app-applications-index",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "tableDataService.loading, filters"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PageHeaderComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FiltersToolbarComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ApplicationsTableComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "iconsService": "IconsService",
+    "tableDataService": "ApplicationsDataService",
+    "autoRefreshService": "AutoRefreshService"
+   },
+   "children": {
+    "resolved": [
+     "PageHeaderComponent",
+     "TableIndexActionsToolbarComponent",
+     "FiltersToolbarComponent",
+     "ApplicationsTableComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "sharableURL",
+     "intervalValue",
+     "columnsLabels",
+     "displayedColumnsKeys",
+     "availableColumns",
+     "lockColumns",
+     "showFilters"
+    ],
+    "service": [
+     "iconsService",
+     "tableDataService",
+     "autoRefreshService"
+    ],
+    "unknown": [],
+    "safe": [
+     "displayedColumns"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "TableHandler"
+   ],
+   "base_files": [
+    "src/app/types/components/index.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "AutoCompleteComponent",
+   "file": "src/app/components/auto-complete.component.ts",
+   "line": 13,
+   "selector": "app-autocomplete",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AutoRefreshButtonComponent",
+   "file": "src/app/components/auto-refresh-button.component.ts",
+   "line": 8,
+   "selector": "app-auto-refresh-button",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AutoRefreshDialogComponent",
+   "file": "src/app/components/auto-refresh-dialog.component.ts",
+   "line": 7,
+   "selector": "app-auto-refresh-dialog",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "AutoCompleteComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "options",
+     "value"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ColumnsButtonComponent",
+   "file": "src/app/components/columns-button.component.ts",
+   "line": 12,
+   "selector": "app-columns-button",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "iconsService": "IconsService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "disabled"
+    ],
+    "service": [
+     "iconsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CountTasksByStatusComponent",
+   "file": "src/app/components/count-tasks-by-status.component.ts",
+   "line": 11,
+   "selector": "app-count-tasks-by-status",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "signal-written-in-same-callback",
+     "detail": "loading with statusesCount",
+     "line": 73
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ViewTasksByStatusComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "queryParams",
+     "loading",
+     "_statusesGroups"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "statusesCount"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ColumnsModifyDialogComponent",
+   "file": "src/app/components/dialogs/columns-modify-dialog/columns-modify-dialog.component.ts",
+   "line": 13,
+   "selector": "app-add-columns-dialog",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ColumnsModifyAreaComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "selectedColumns",
+     "commonColumns",
+     "columnsLabels",
+     "dateColumns",
+     "objectArrayColumns",
+     "optionsColumns",
+     "customColumns"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ColumnsModifyAreaComponent",
+   "file": "src/app/components/dialogs/columns-modify-dialog/components/columns-modify-area.component.ts",
+   "line": 9,
+   "selector": "app-columns-modify-area",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ColumnsModifyDialogComponent mutates commonColumns bound to [columns]=\"commonColumns\"",
+     "file": "src/app/components/dialogs/columns-modify-dialog/columns-modify-dialog.component.ts",
+     "line": 56,
+     "snippet": "this.commonColumns.push(column.key)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ColumnsModifyDialogComponent mutates dateColumns bound to [columns]=\"dateColumns\"",
+     "file": "src/app/components/dialogs/columns-modify-dialog/columns-modify-dialog.component.ts",
+     "line": 52,
+     "snippet": "this.dateColumns.push(column.key)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ColumnsModifyDialogComponent mutates objectArrayColumns bound to [columns]=\"objectArrayColumns\"",
+     "file": "src/app/components/dialogs/columns-modify-dialog/columns-modify-dialog.component.ts",
+     "line": 54,
+     "snippet": "this.objectArrayColumns.push(column.key)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ColumnsModifyDialogComponent mutates optionsColumns bound to [columns]=\"optionsColumns\"",
+     "file": "src/app/components/dialogs/columns-modify-dialog/columns-modify-dialog.component.ts",
+     "line": 50,
+     "snippet": "this.optionsColumns.push(column.key)"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfirmationDialogComponent",
+   "file": "src/app/components/dialogs/confirmation/confirmation.dialog.ts",
+   "line": 6,
+   "selector": "app-confirmation-dialog",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data",
+     "defaultTitle",
+     "defaultActions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FiltersDialogAndComponent",
+   "file": "src/app/components/filters/dialog/filters-dialog-and.component.ts",
+   "line": 19,
+   "selector": "app-filters-dialog-and",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FiltersDialogFieldComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FiltersDialogOperatorComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FiltersDialogInputComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "dataFiltersService": "DataFilterService",
+    "filtersService": "FiltersService",
+    "iconsService": "IconsService"
+   },
+   "children": {
+    "resolved": [
+     "FiltersDialogFieldComponent",
+     "FiltersDialogOperatorComponent",
+     "FiltersDialogInputComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "filterAnd",
+     "customProperties"
+    ],
+    "service": [
+     "dataFiltersService",
+     "filtersService",
+     "iconsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FiltersDialogFieldComponent",
+   "file": "src/app/components/filters/dialog/filters-dialog-field.component.ts",
+   "line": 10,
+   "selector": "app-filters-dialog-field",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "value written in cva-callback",
+     "file": "src/app/components/filters/dialog/filters-dialog-field.component.ts",
+     "line": 50,
+     "snippet": "this.value = this.retrieveLabel({ for: this.filter.value.for, field: Number(value) } as FilterDefinition<F, O>)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "value written in cva-callback",
+     "file": "src/app/components/filters/dialog/filters-dialog-field.component.ts",
+     "line": 62,
+     "snippet": "this.value = value",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "value written in cva-callback",
+     "file": "src/app/components/filters/dialog/filters-dialog-field.component.ts",
+     "line": 74,
+     "snippet": "this.value = null",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "AutoCompleteComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "labelledProperties",
+     "value"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FiltersDialogInputComponent",
+   "file": "src/app/components/filters/dialog/filters-dialog-input.component.ts",
+   "line": 13,
+   "selector": "app-filters-dialog-input",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "value written in cva-callback",
+     "file": "src/app/components/filters/dialog/filters-dialog-input.component.ts",
+     "line": 128,
+     "snippet": "this.value = value",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "dateForm (cva-callback); the template only binds dateForm",
+     "line": 126
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "AutoCompleteComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 7,
+    "library_unknown": 3
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "type",
+     "value",
+     "dateForm",
+     "statusesList",
+     "statusesMap"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FiltersDialogOperatorComponent",
+   "file": "src/app/components/filters/dialog/filters-dialog-operator.component.ts",
+   "line": 5,
+   "selector": "app-filters-dialog-operator",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "value written in cva-callback",
+     "file": "src/app/components/filters/dialog/filters-dialog-operator.component.ts",
+     "line": 38,
+     "snippet": "this.value = value",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "AutoCompleteComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "operatorsLabels",
+     "value"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FiltersDialogComponent",
+   "file": "src/app/components/filters/dialog/filters-dialog.component.ts",
+   "line": 18,
+   "selector": "app-filters-dialog",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FiltersDialogAndComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "iconsService": "IconsService"
+   },
+   "children": {
+    "resolved": [
+     "FiltersDialogAndComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 7,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form",
+     "customProperties"
+    ],
+    "service": [
+     "iconsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FiltersChipsComponent",
+   "file": "src/app/components/filters/filters-chips.component.ts",
+   "line": 7,
+   "selector": "app-filters-chips",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "filters"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FiltersToolbarComponent",
+   "file": "src/app/components/filters/filters-toolbar.component.ts",
+   "line": 13,
+   "selector": "app-filters-toolbar",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "hasFilters written in method via subscribe:call",
+     "file": "src/app/components/filters/filters-toolbar.component.ts",
+     "line": 65,
+     "snippet": "this.hasFilters = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "hasFilters written in method via subscribe:call",
+     "file": "src/app/components/filters/filters-toolbar.component.ts",
+     "line": 69,
+     "snippet": "this.hasFilters = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "hasOneOrFilter written in method via subscribe:call",
+     "file": "src/app/components/filters/filters-toolbar.component.ts",
+     "line": 61,
+     "snippet": "this.hasOneOrFilter = this.filters.length === 1",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "iconsService": "IconsService"
+   },
+   "children": {
+    "resolved": [
+     "FiltersChipsComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "hasFilters",
+     "showFilters",
+     "hasOneOrFilter",
+     "_filters"
+    ],
+    "service": [
+     "iconsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GraphLegendComponent",
+   "file": "src/app/components/graph/graph-legend.component.ts",
+   "line": 12,
+   "selector": "app-graph-legend",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GraphComponent",
+   "file": "src/app/components/graph/graph.component.ts",
+   "line": 133,
+   "selector": "app-graph",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HistogramComponent",
+   "file": "src/app/components/histogram.component.ts",
+   "line": 8,
+   "selector": "app-histogram",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconPickerDialogComponent",
+   "file": "src/app/components/icon-picker-dialog.component.ts",
+   "line": 11,
+   "selector": "app-icon-picker",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "iconsService": "IconsService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "icon",
+     "iconFormControl"
+    ],
+    "service": [
+     "iconsService"
+    ],
+    "unknown": [],
+    "safe": [
+     "filteredIcons"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InspectListComponent",
+   "file": "src/app/components/inspect-list.component.ts",
+   "line": 20,
+   "selector": "app-inspect-list",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ByteArrayComponent",
+   "file": "src/app/components/inspection/byte-array.component.ts",
+   "line": 15,
+   "selector": "app-byte-array-inspection",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "iconsService": "IconsService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "label",
+     "byteLength",
+     "decodedData"
+    ],
+    "service": [
+     "iconsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FieldContentComponent",
+   "file": "src/app/components/inspection/field-content.component.ts",
+   "line": 20,
+   "selector": "app-field-content",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InspectionCardComponent",
+   "file": "src/app/components/inspection/inspection-card.component.ts",
+   "line": 9,
+   "selector": "app-inspection-card",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InspectionJsonComponent",
+   "file": "src/app/components/inspection/inspection-json.component.ts",
+   "line": 12,
+   "selector": "app-json-inspection",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "JsonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 5,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "copyIcon",
+     "display",
+     "hideToolTip",
+     "displayToolTip",
+     "arrowDownIcon",
+     "arrowUpIcon",
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InspectionListGridComponent",
+   "file": "src/app/components/inspection/inspection-list-grid.component.ts",
+   "line": 7,
+   "selector": "app-inspection-list-grid",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InspectionObjectComponent",
+   "file": "src/app/components/inspection/inspection-object.component.ts",
+   "line": 12,
+   "selector": "app-inspection-object",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InspectionComponent",
+   "file": "src/app/components/inspection/inspection.component.ts",
+   "line": 9,
+   "selector": "app-inspection",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "JsonComponent",
+   "file": "src/app/components/inspection/json.component.ts",
+   "line": 4,
+   "selector": "app-json",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "keys",
+     "_data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MessageComponent",
+   "file": "src/app/components/inspection/message.component.ts",
+   "line": 9,
+   "selector": "app-message",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "message",
+     "_label"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "copyIcon"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InspectionHeaderComponent",
+   "file": "src/app/components/inspection-header.component.ts",
+   "line": 14,
+   "selector": "app-inspection-header",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PageHeaderComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "iconsService": "IconsService"
+   },
+   "children": {
+    "resolved": [
+     "PageHeaderComponent",
+     "StatusChipComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "sharableURL",
+     "_id",
+     "status"
+    ],
+    "service": [
+     "iconsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InspectionToolbarComponent",
+   "file": "src/app/components/inspection-toolbar.component.ts",
+   "line": 7,
+   "selector": "app-inspection-toolbar",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "refreshIcon"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ManageCustomColumnDialogComponent",
+   "file": "src/app/components/manage-custom-dialog.component.ts",
+   "line": 11,
+   "selector": "app-add-custom-col-dialog",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 7,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "displayedColumnsList",
+     "separatorKeysCodes",
+     "existingColumnList"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AddSideBarItemDialogComponent",
+   "file": "src/app/components/navigation/add-sidebar-item-dialog/add-sidebar-item.dialog.component.ts",
+   "line": 9,
+   "selector": "app-add-sidebar-item-dialog",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "AutoCompleteComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "availableSidebars"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChangeLanguageButtonComponent",
+   "file": "src/app/components/navigation/change-language-button.component.ts",
+   "line": 11,
+   "selector": "app-change-language-button",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "router.url"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "iconsService": "IconsService",
+    "router": "Router"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "languageButtonTip",
+     "availableLanguages",
+     "selectedLanguage"
+    ],
+    "service": [
+     "iconsService",
+     "router"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AddEnvironmentDialogComponent",
+   "file": "src/app/components/navigation/environment/dialog/add-environment.dialog.ts",
+   "line": 17,
+   "selector": "app-add-environment-dialog",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "customEnvironmentForm written in a valueChanges/statusChanges subscription",
+     "file": "src/app/components/navigation/environment/dialog/add-environment.dialog.ts",
+     "line": 79,
+     "snippet": "this.customEnvironmentForm.disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "customEnvironmentForm written in a valueChanges/statusChanges subscription",
+     "file": "src/app/components/navigation/environment/dialog/add-environment.dialog.ts",
+     "line": 81,
+     "snippet": "this.customEnvironmentForm.enable()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "testedEnvironment written in a valueChanges/statusChanges subscription",
+     "file": "src/app/components/navigation/environment/dialog/add-environment.dialog.ts",
+     "line": 72,
+     "snippet": "this.testedEnvironment = value",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SpinnerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 12,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "hostForm",
+     "choiceForm",
+     "customEnvironmentForm",
+     "testedEnvironment"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loading"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConflictingEnvironmentDialogComponent",
+   "file": "src/app/components/navigation/environment/dialog/conflicting-environment.dialog.ts",
+   "line": 11,
+   "selector": "app-conflicting-environment-dialog",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EnvironmentComponent",
+   "file": "src/app/components/navigation/environment/environment.component.ts",
+   "line": 18,
+   "selector": "app-environment",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ExternalServicesComponent",
+   "file": "src/app/components/navigation/external-services/external-services.component.ts",
+   "line": 13,
+   "selector": "app-external-services",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FormExternalServiceComponent",
+   "file": "src/app/components/navigation/external-services/form-external-service.component.ts",
+   "line": 13,
+   "selector": "app-form-external-service",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "iconsService": "IconsService"
+   },
+   "children": {
+    "resolved": [
+     "IconPickerDialogComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "externalServiceForm",
+     "externalService"
+    ],
+    "service": [
+     "iconsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ManageExternalServicesDialogComponent",
+   "file": "src/app/components/navigation/external-services/manage-external-services-dialog.component.ts",
+   "line": 11,
+   "selector": "app-manage-external-services",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "iconsService": "IconsService"
+   },
+   "children": {
+    "resolved": [
+     "FormExternalServiceComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "data",
+     "editedService"
+    ],
+    "service": [
+     "iconsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NavigationComponent",
+   "file": "src/app/components/navigation/navigation.component.ts",
+   "line": 31,
+   "selector": "app-navigation",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SchemeSwitcherComponent",
+   "file": "src/app/components/navigation/scheme-switcher/scheme-switcher.component.ts",
+   "line": 10,
+   "selector": "app-scheme-switcher",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "iconsService": "IconsService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 7,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "currentScheme"
+    ],
+    "service": [
+     "iconsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SettingsButtonComponent",
+   "file": "src/app/components/navigation/settings-button/settings-button.component.ts",
+   "line": 8,
+   "selector": "app-settings-button",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RepositoryVersionComponent",
+   "file": "src/app/components/navigation/version-menu/repository-version.component.ts",
+   "line": 6,
+   "selector": "app-repository-version",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "link",
+     "version",
+     "realIcon",
+     "label"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "VersionsMenuComponent",
+   "file": "src/app/components/navigation/version-menu/versions-menu.component.ts",
+   "line": 10,
+   "selector": "app-versions-menu",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "iconsService": "IconsService"
+   },
+   "children": {
+    "resolved": [
+     "RepositoryVersionComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "version",
+     "repositories"
+    ],
+    "service": [
+     "iconsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PageHeaderComponent",
+   "file": "src/app/components/page-header.component.ts",
+   "line": 4,
+   "selector": "app-page-header",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ShareUrlComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ShareUrlComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "sharableURL"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PageSectionHeaderComponent",
+   "file": "src/app/components/page-section-header.component.ts",
+   "line": 4,
+   "selector": "app-page-section-header",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "icon"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RefreshButtonComponent",
+   "file": "src/app/components/refresh-button.component.ts",
+   "line": 7,
+   "selector": "app-refresh-button",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "iconsService": "IconsService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "tooltip"
+    ],
+    "service": [
+     "iconsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ShareUrlComponent",
+   "file": "src/app/components/share-url.component.ts",
+   "line": 8,
+   "selector": "app-share-url",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "copied written in timer (setTimeout)",
+     "file": "src/app/components/share-url.component.ts",
+     "line": 32,
+     "snippet": "this.copied = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "iconsService": "IconsService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "sharableURL",
+     "copied"
+    ],
+    "service": [
+     "iconsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ShowActionAreaComponent",
+   "file": "src/app/components/show-action-area.component.ts",
+   "line": 7,
+   "selector": "app-show-action-area",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isDisabled written in subscribe (.subscribe)",
+     "file": "src/app/components/show-action-area.component.ts",
+     "line": 32,
+     "snippet": "this.isDisabled[entry.id] = value",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "_actions",
+     "isDisabled"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ShowActionsComponent",
+   "file": "src/app/components/show-actions.component.ts",
+   "line": 11,
+   "selector": "app-show-actions",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ShowActionAreaComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "_iconsService": "IconsService"
+   },
+   "children": {
+    "resolved": [
+     "ShowActionAreaComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "leftActions",
+     "rightActions"
+    ],
+    "service": [
+     "_iconsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ShowCardContentComponent",
+   "file": "src/app/components/show-card-content.component.ts",
+   "line": 12,
+   "selector": "app-show-card-content",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "_data",
+     "keys"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ShowCardComponent",
+   "file": "src/app/components/show-card.component.ts",
+   "line": 7,
+   "selector": "app-show-card",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ShowCardContentComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ShowPageComponent",
+   "file": "src/app/components/show-page.component.ts",
+   "line": 13,
+   "selector": "app-show-page",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SpinnerComponent",
+   "file": "src/app/components/spinner.component.ts",
+   "line": 4,
+   "selector": "app-spinner",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "StatusChipComponent",
+   "file": "src/app/components/status-chip.component.ts",
+   "line": 8,
+   "selector": "app-status-chip",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "StatusColorPickerComponent",
+   "file": "src/app/components/status-color-picker.component.ts",
+   "line": 11,
+   "selector": "app-status-color-picker",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "iconsService": "IconsService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "iconsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "StatusColorPickerDialogComponent",
+   "file": "src/app/components/status-color-picker.dialog.component.ts",
+   "line": 15,
+   "selector": "app-status-picker-dialog",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AddStatusesGroupDialogComponent",
+   "file": "src/app/components/statuses/add-statuses-group-dialog.component.ts",
+   "line": 6,
+   "selector": "app-add-statuses-group-dialog",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "FormStatusesGroupComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EditStatusesGroupDialogComponent",
+   "file": "src/app/components/statuses/edit-status-group-dialog.component.ts",
+   "line": 6,
+   "selector": "app-edit-statuses-group-dialog",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "FormStatusesGroupComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "group",
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FormStatusesGroupComponent",
+   "file": "src/app/components/statuses/form-statuses-group.component.ts",
+   "line": 12,
+   "selector": "app-form-statuses-group",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ManageGroupsDialogComponent",
+   "file": "src/app/components/statuses/manage-groups-dialog.component.ts",
+   "line": 18,
+   "selector": null,
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ByteArrayComponent",
+   "file": "src/app/components/table/cells/byte-array-cell.component.ts",
+   "line": 18,
+   "selector": "app-byte-array-cell",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "iconsService": "IconsService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "decodedData",
+     "byteLength",
+     "copyTip",
+     "label",
+     "downloadTip"
+    ],
+    "service": [
+     "iconsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TableActionsComponent",
+   "file": "src/app/components/table/table-actions.component.ts",
+   "line": 11,
+   "selector": "app-table-actions",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "iconsService": "IconsService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "actions",
+     "element"
+    ],
+    "service": [
+     "iconsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TableCellComponent",
+   "file": "src/app/components/table/table-cell.component.ts",
+   "line": 21,
+   "selector": "app-table-cell",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TableInspectObjectComponent",
+     "TableInspectMessageComponent",
+     "StatusChipComponent",
+     "CountTasksByStatusComponent",
+     "ByteArrayComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "_column",
+     "_element",
+     "_value",
+     "statusesService",
+     "refreshStatuses",
+     "statusesGroups",
+     "isSelected"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TableColumnHeaderComponent",
+   "file": "src/app/components/table/table-column-header.component.ts",
+   "line": 11,
+   "selector": "app-table-column-header",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "StatusColorPickerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "_type",
+     "_name",
+     "_icon",
+     "checked",
+     "isSelectionIndeterminate",
+     "checkBoxLabel"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TableGrpcActionsComponent",
+   "file": "src/app/components/table/table-grpc-actions.component.ts",
+   "line": 9,
+   "selector": "app-table-grpc-actions",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "grpcActionsService.actions"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "grpcActionsService": "GrpcActionsService",
+    "iconsService": "IconsService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "selectDisplayed",
+     "selection"
+    ],
+    "service": [
+     "grpcActionsService",
+     "iconsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TableInspectMessageDialogComponent",
+   "file": "src/app/components/table/table-inspect-message-dialog.component.ts",
+   "line": 15,
+   "selector": "app-inspect-message-dialog",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "iconsService": "IconsService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data"
+    ],
+    "service": [
+     "iconsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TableInspectMessageComponent",
+   "file": "src/app/components/table/table-inspect-message.component.ts",
+   "line": 12,
+   "selector": "app-table-inspect-message",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "iconsService": "IconsService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "_croppedMessage",
+     "_displayEye"
+    ],
+    "service": [
+     "iconsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TableInspectObjectDialogComponent",
+   "file": "src/app/components/table/table-inspect-object-dialog.component.ts",
+   "line": 11,
+   "selector": "app-table-inspect-object-dialog",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ShowCardContentComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "label",
+     "object"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TableInspectObjectComponent",
+   "file": "src/app/components/table/table-inspect-object.component.ts",
+   "line": 10,
+   "selector": "app-table-inspect-object",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "iconsService": "IconsService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "object"
+    ],
+    "service": [
+     "iconsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TableComponent",
+   "file": "src/app/components/table/table.component.ts",
+   "line": 19,
+   "selector": "app-table",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ResultsTableComponent mutates actions bound to [actions]=\"actions\"",
+     "file": "src/app/results/components/table.component.ts",
+     "line": 40,
+     "snippet": "this.actions.push(...this.grpcActions.actions)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "SessionsTableComponent mutates actions bound to [actions]=\"actions\"",
+     "file": "src/app/sessions/components/table.component.ts",
+     "line": 96,
+     "snippet": "this.actions.push(...this.grpcActions.actions)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "TasksTableComponent mutates actions bound to [actions]=\"actions\"",
+     "file": "src/app/tasks/components/table.component.ts",
+     "line": 111,
+     "snippet": "this.actions.push(...this.grpcActionsService.actions)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "TasksTableComponent mutates actions.[] bound to [actions]=\"actions\"",
+     "file": "src/app/tasks/components/table.component.ts",
+     "line": 146,
+     "snippet": "this.actions[4] = { ...this.actions[4], label: this._serviceName, icon: this._serviceIcon, }"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "TasksTableComponent mutates actions bound to [actions]=\"actions\"",
+     "file": "src/app/tasks/components/table.component.ts",
+     "line": 152,
+     "snippet": "this.actions.push({ label: this._serviceName, icon: this._serviceIcon, click: (tasks: TaskSummary[]) => this.openViewInL"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TableActionsToolbarComponent",
+   "file": "src/app/components/table-actions-toolbar.component.ts",
+   "line": 15,
+   "selector": "app-table-actions-toolbar",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "iconsService": "IconsService"
+   },
+   "children": {
+    "resolved": [
+     "RefreshButtonComponent",
+     "AutoRefreshButtonComponent",
+     "SpinnerComponent",
+     "ColumnsButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 5,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "refreshTooltip",
+     "intervalValue",
+     "loading",
+     "columnsLabels",
+     "displayedColumns",
+     "availableColumns",
+     "customColumns",
+     "lockColumns"
+    ],
+    "service": [
+     "iconsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TableContainerComponent",
+   "file": "src/app/components/table-container.component.ts",
+   "line": 3,
+   "selector": "app-table-container",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TableDashboardActionsToolbarComponent",
+   "file": "src/app/components/table-dashboard-actions-toolbar.component.ts",
+   "line": 10,
+   "selector": "app-table-dashboard-actions-toolbar",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "ApplicationsLineComponent mutates columnsLabels.[] bound to [columnsLabels]; this template does not look at that inside columnsLabels"
+    },
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "PartitionsLineComponent mutates columnsLabels.[] bound to [columnsLabels]; this template does not look at that inside columnsLabels"
+    },
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "ResultsLineComponent mutates columnsLabels.[] bound to [columnsLabels]; this template does not look at that inside columnsLabels"
+    },
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "SessionsLineComponent mutates columnsLabels.[] bound to [columnsLabels]; this template does not look at that inside columnsLabels"
+    },
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "TasksLineComponent mutates columnsLabels.[] bound to [columnsLabels]; this template does not look at that inside columnsLabels"
+    }
+   ],
+   "injected_types": {
+    "iconsService": "IconsService"
+   },
+   "children": {
+    "resolved": [
+     "TableActionsToolbarComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "loading",
+     "refreshTooltip",
+     "intervalValue",
+     "columnsLabels",
+     "displayedColumns",
+     "availableColumns",
+     "customColumns",
+     "lockColumns"
+    ],
+    "service": [
+     "iconsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TableIndexActionsToolbarComponent",
+   "file": "src/app/components/table-index-actions-toolbar.component.ts",
+   "line": 10,
+   "selector": "app-table-index-actions-toolbar",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "IndexComponent mutates columnsLabels.[] bound to [columnsLabels]=\"columnsLabels\"",
+     "file": "src/app/types/components/index.ts",
+     "line": 75,
+     "snippet": "this.columnsLabels[column.key] = column.name"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "IndexComponent mutates columnsLabels.[] bound to [columnsLabels]=\"columnsLabels\"",
+     "file": "src/app/types/components/index.ts",
+     "line": 75,
+     "snippet": "this.columnsLabels[column.key] = column.name"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "IndexComponent mutates columnsLabels.[] bound to [columnsLabels]=\"columnsLabels\"",
+     "file": "src/app/types/components/index.ts",
+     "line": 75,
+     "snippet": "this.columnsLabels[column.key] = column.name"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "IndexComponent mutates columnsLabels.[] bound to [columnsLabels]=\"columnsLabels\"",
+     "file": "src/app/types/components/index.ts",
+     "line": 75,
+     "snippet": "this.columnsLabels[column.key] = column.name"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "IndexComponent mutates columnsLabels.[] bound to [columnsLabels]=\"columnsLabels\"",
+     "file": "src/app/types/components/index.ts",
+     "line": 75,
+     "snippet": "this.columnsLabels[column.key] = column.name"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ViewTasksByStatusComponent",
+   "file": "src/app/components/view-tasks-by-status.component.ts",
+   "line": 11,
+   "selector": "app-view-tasks-by-status",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AddLineDialogComponent",
+   "file": "src/app/dashboard/components/add-line-dialog.component.ts",
+   "line": 11,
+   "selector": "app-add-line-dialog",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "AutoCompleteComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "formGroup",
+     "types",
+     "type",
+     "typeLabel",
+     "validType"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EditNameLineDialogComponent",
+   "file": "src/app/dashboard/components/edit-name-line-dialog.component.ts",
+   "line": 8,
+   "selector": "app-edit-name-line-dialog",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "nameForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ApplicationsLineComponent",
+   "file": "src/app/dashboard/components/lines/applications-line.component.ts",
+   "line": 24,
+   "selector": "app-dashboard-applications-line",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "line written in subscribe (.subscribe)",
+     "file": "src/app/types/components/dashboard-line-table.ts",
+     "line": 156,
+     "snippet": "this.line.name = result",
+     "inherited": "DashboardLineTableComponent"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "tableDataService.loading, filters"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FiltersToolbarComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ApplicationsTableComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "tableDataService": "ApplicationsDataService",
+    "autoRefreshService": "AutoRefreshService"
+   },
+   "children": {
+    "resolved": [
+     "TableDashboardActionsToolbarComponent",
+     "FiltersToolbarComponent",
+     "ApplicationsTableComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "line",
+     "intervalValue",
+     "columnsLabels",
+     "displayedColumnsKeys",
+     "availableColumns",
+     "lockColumns",
+     "showFilters"
+    ],
+    "service": [
+     "tableDataService",
+     "autoRefreshService"
+    ],
+    "unknown": [],
+    "safe": [
+     "displayedColumns"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "DashboardLineTableComponent"
+   ],
+   "base_files": [
+    "src/app/types/components/dashboard-line-table.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "PartitionsLineComponent",
+   "file": "src/app/dashboard/components/lines/partitions-line.component.ts",
+   "line": 20,
+   "selector": "app-dashboard-partitions-line",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "line written in subscribe (.subscribe)",
+     "file": "src/app/types/components/dashboard-line-table.ts",
+     "line": 156,
+     "snippet": "this.line.name = result",
+     "inherited": "DashboardLineTableComponent"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "tableDataService.loading, filters"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FiltersToolbarComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PartitionsTableComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "tableDataService": "PartitionsDataService",
+    "autoRefreshService": "AutoRefreshService"
+   },
+   "children": {
+    "resolved": [
+     "TableDashboardActionsToolbarComponent",
+     "FiltersToolbarComponent",
+     "PartitionsTableComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "line",
+     "intervalValue",
+     "columnsLabels",
+     "displayedColumnsKeys",
+     "availableColumns",
+     "lockColumns",
+     "showFilters"
+    ],
+    "service": [
+     "tableDataService",
+     "autoRefreshService"
+    ],
+    "unknown": [],
+    "safe": [
+     "displayedColumns"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "DashboardLineTableComponent"
+   ],
+   "base_files": [
+    "src/app/types/components/dashboard-line-table.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "ResultsLineComponent",
+   "file": "src/app/dashboard/components/lines/results-line.component.ts",
+   "line": 26,
+   "selector": "app-dashboard-results-line",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "line written in subscribe (.subscribe)",
+     "file": "src/app/types/components/dashboard-line-table.ts",
+     "line": 156,
+     "snippet": "this.line.name = result",
+     "inherited": "DashboardLineTableComponent"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "tableDataService.loading, filters, refresh$"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FiltersToolbarComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "TableGrpcActionsComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "tableDataService": "ResultsDataService",
+    "autoRefreshService": "AutoRefreshService"
+   },
+   "children": {
+    "resolved": [
+     "TableDashboardActionsToolbarComponent",
+     "FiltersToolbarComponent",
+     "TableGrpcActionsComponent",
+     "ResultsTableComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "line",
+     "intervalValue",
+     "columnsLabels",
+     "displayedColumnsKeys",
+     "availableColumns",
+     "lockColumns",
+     "showFilters",
+     "selection"
+    ],
+    "service": [
+     "tableDataService",
+     "autoRefreshService"
+    ],
+    "unknown": [],
+    "safe": [
+     "displayedColumns"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "DashboardLineTableComponent"
+   ],
+   "base_files": [
+    "src/app/types/components/dashboard-line-table.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "SessionsLineComponent",
+   "file": "src/app/dashboard/components/lines/sessions-line.component.ts",
+   "line": 30,
+   "selector": "app-dashboard-sessions-line",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "line written in subscribe (.subscribe)",
+     "file": "src/app/types/components/dashboard-line-table.ts",
+     "line": 254,
+     "snippet": "this.line.displayedColumns = this.displayedColumnsKeys",
+     "inherited": "DashboardLineCustomColumnsComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "line written in subscribe (.subscribe)",
+     "file": "src/app/types/components/dashboard-line-table.ts",
+     "line": 255,
+     "snippet": "this.line.customColumns = result",
+     "inherited": "DashboardLineCustomColumnsComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "line written in subscribe (.subscribe)",
+     "file": "src/app/types/components/dashboard-line-table.ts",
+     "line": 156,
+     "snippet": "this.line.name = result",
+     "inherited": "DashboardLineTableComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "displayedColumnsKeys written in subscribe (.subscribe)",
+     "file": "src/app/types/components/dashboard-line-table.ts",
+     "line": 251,
+     "snippet": "this.displayedColumnsKeys = this.displayedColumnsKeys.filter(column => !column.toString().startsWith('options.options.')",
+     "inherited": "DashboardLineCustomColumnsComponent"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "tableDataService.loading, filters, refresh$"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FiltersToolbarComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "TableGrpcActionsComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SessionsTableComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "displayedColumnsKeys (subscribe); the same function just assigned displayedColumnsKeys",
+     "line": 252
+    }
+   ],
+   "injected_types": {
+    "tableDataService": "SessionsDataService",
+    "autoRefreshService": "AutoRefreshService",
+    "iconsService": "IconsService"
+   },
+   "children": {
+    "resolved": [
+     "TableDashboardActionsToolbarComponent",
+     "FiltersToolbarComponent",
+     "TableGrpcActionsComponent",
+     "SessionsTableComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 5,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "line",
+     "intervalValue",
+     "columnsLabels",
+     "displayedColumnsKeys",
+     "availableColumns",
+     "lockColumns",
+     "showFilters",
+     "selection"
+    ],
+    "service": [
+     "tableDataService",
+     "autoRefreshService",
+     "iconsService"
+    ],
+    "unknown": [],
+    "safe": [
+     "displayedColumns"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "DashboardLineCustomColumnsComponent",
+    "DashboardLineTableComponent"
+   ],
+   "base_files": [
+    "src/app/types/components/dashboard-line-table.ts",
+    "src/app/types/components/dashboard-line-table.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "TaskByStatusLineComponent",
+   "file": "src/app/dashboard/components/lines/task-by-status-line.component.ts",
+   "line": 34,
+   "selector": "app-dashboard-task-status-line",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TasksLineComponent",
+   "file": "src/app/dashboard/components/lines/tasks-line.component.ts",
+   "line": 29,
+   "selector": "app-dashboard-tasks-line",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "line written in subscribe (.subscribe)",
+     "file": "src/app/types/components/dashboard-line-table.ts",
+     "line": 254,
+     "snippet": "this.line.displayedColumns = this.displayedColumnsKeys",
+     "inherited": "DashboardLineCustomColumnsComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "line written in subscribe (.subscribe)",
+     "file": "src/app/types/components/dashboard-line-table.ts",
+     "line": 255,
+     "snippet": "this.line.customColumns = result",
+     "inherited": "DashboardLineCustomColumnsComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "line written in subscribe (.subscribe)",
+     "file": "src/app/types/components/dashboard-line-table.ts",
+     "line": 156,
+     "snippet": "this.line.name = result",
+     "inherited": "DashboardLineTableComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "displayedColumnsKeys written in subscribe (.subscribe)",
+     "file": "src/app/types/components/dashboard-line-table.ts",
+     "line": 251,
+     "snippet": "this.displayedColumnsKeys = this.displayedColumnsKeys.filter(column => !column.toString().startsWith('options.options.')",
+     "inherited": "DashboardLineCustomColumnsComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "serviceIcon written in subscribe (.subscribe)",
+     "file": "src/app/dashboard/components/lines/tasks-line.component.ts",
+     "line": 115,
+     "snippet": "this.serviceIcon = result.serviceIcon",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "serviceName written in subscribe (.subscribe)",
+     "file": "src/app/dashboard/components/lines/tasks-line.component.ts",
+     "line": 116,
+     "snippet": "this.serviceName = result.serviceName",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "urlTemplate written in subscribe (.subscribe)",
+     "file": "src/app/dashboard/components/lines/tasks-line.component.ts",
+     "line": 117,
+     "snippet": "this.urlTemplate = result.urlTemplate",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "tableDataService.loading, filters, refresh$"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FiltersToolbarComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "TableGrpcActionsComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "displayedColumnsKeys (subscribe); the same function just assigned displayedColumnsKeys",
+     "line": 252
+    }
+   ],
+   "injected_types": {
+    "tableDataService": "TasksDataService",
+    "autoRefreshService": "AutoRefreshService",
+    "iconsService": "IconsService"
+   },
+   "children": {
+    "resolved": [
+     "TableDashboardActionsToolbarComponent",
+     "FiltersToolbarComponent",
+     "TableGrpcActionsComponent",
+     "TasksTableComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "line",
+     "intervalValue",
+     "columnsLabels",
+     "displayedColumnsKeys",
+     "availableColumns",
+     "lockColumns",
+     "showFilters",
+     "selection",
+     "serviceIcon",
+     "serviceName",
+     "urlTemplate"
+    ],
+    "service": [
+     "tableDataService",
+     "autoRefreshService",
+     "iconsService"
+    ],
+    "unknown": [],
+    "safe": [
+     "displayedColumns"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "DashboardLineCustomColumnsComponent",
+    "DashboardLineTableComponent"
+   ],
+   "base_files": [
+    "src/app/types/components/dashboard-line-table.ts",
+    "src/app/types/components/dashboard-line-table.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "ReorganizeLinesDialogComponent",
+   "file": "src/app/dashboard/components/reorganize-lines-dialog.component.ts",
+   "line": 13,
+   "selector": "app-dashboard-reorganize-lines-dialog",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "lines written in subscribe (.subscribe)",
+     "file": "src/app/dashboard/components/reorganize-lines-dialog.component.ts",
+     "line": 79,
+     "snippet": "line.name = result",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "iconsService": "IconsService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 5,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "lines"
+    ],
+    "service": [
+     "iconsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SplitLinesDialogComponent",
+   "file": "src/app/dashboard/components/split-lines-dialog.component.ts",
+   "line": 7,
+   "selector": "app-split-lines-dialog",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "columns"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "StatusesGroupCardComponent",
+   "file": "src/app/dashboard/components/statuses-group-card.component.ts",
+   "line": 14,
+   "selector": "app-statuses-group-card",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IndexComponent",
+   "file": "src/app/dashboard/index.component.ts",
+   "line": 39,
+   "selector": "app-dashboard-index",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PageHeaderComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ApplicationsLineComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ResultsLineComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PartitionsLineComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SessionsLineComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "TasksLineComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "signal-written-in-same-callback",
+     "detail": "lines with hasOnlyOneLine",
+     "line": 134
+    },
+    {
+     "note": "signal-written-in-same-callback",
+     "detail": "lines with hasOnlyOneLine",
+     "line": 169
+    },
+    {
+     "note": "signal-written-in-same-callback",
+     "detail": "lines with hasOnlyOneLine",
+     "line": 189
+    }
+   ],
+   "injected_types": {
+    "#iconsService": "IconsService"
+   },
+   "children": {
+    "resolved": [
+     "PageHeaderComponent",
+     "PageSectionHeaderComponent",
+     "TaskByStatusLineComponent",
+     "ApplicationsLineComponent",
+     "ResultsLineComponent",
+     "PartitionsLineComponent",
+     "SessionsLineComponent",
+     "TasksLineComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 5,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "sharableURL",
+     "showFabActions",
+     "lines"
+    ],
+    "service": [
+     "#iconsService"
+    ],
+    "unknown": [],
+    "safe": [
+     "hasOnlyOneLine",
+     "columns"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HealthCheckComponent",
+   "file": "src/app/healthcheck/healthcheck.component.ts",
+   "line": 17,
+   "selector": "app-healthcheck",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "data written in subscribe (.subscribe)",
+     "file": "src/app/healthcheck/healthcheck.component.ts",
+     "line": 63,
+     "snippet": "this.data = data?.services ?? undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "globalStatus written in rxjs-operator (catchError)",
+     "file": "src/app/healthcheck/healthcheck.component.ts",
+     "line": 59,
+     "snippet": "this.globalStatus = HealthStatusEnum.HEALTH_STATUS_ENUM_UNSPECIFIED",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "globalStatus written in method via subscribe:call",
+     "file": "src/app/healthcheck/healthcheck.component.ts",
+     "line": 78,
+     "snippet": "this.globalStatus = HealthStatusEnum.HEALTH_STATUS_ENUM_HEALTHY",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "globalStatus written in method via subscribe:call",
+     "file": "src/app/healthcheck/healthcheck.component.ts",
+     "line": 80,
+     "snippet": "this.globalStatus = this.data[statusCount].healthy",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "iconsService": "IconsService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data",
+     "globalStatus"
+    ],
+    "service": [
+     "iconsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PartitionsTableComponent",
+   "file": "src/app/partitions/components/table.component.ts",
+   "line": 11,
+   "selector": "app-partitions-table",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "statusesGroups written in subscribe (.subscribe)",
+     "file": "src/app/types/components/table.ts",
+     "line": 93,
+     "snippet": "this.statusesGroups = result.groups",
+     "inherited": "AbstractTaskByStatusTableComponent"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TableComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "columns",
+     "lockColumns",
+     "options",
+     "statusesGroups"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "trackBy",
+     "data",
+     "total"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "AbstractTaskByStatusTableComponent",
+    "AbstractTableComponent"
+   ],
+   "base_files": [
+    "src/app/types/components/table.ts",
+    "src/app/types/components/table.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "IndexComponent",
+   "file": "src/app/partitions/index.component.ts",
+   "line": 36,
+   "selector": "app-partitions-index",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "tableDataService.loading, filters"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PageHeaderComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FiltersToolbarComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PartitionsTableComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "iconsService": "IconsService",
+    "tableDataService": "PartitionsDataService",
+    "autoRefreshService": "AutoRefreshService"
+   },
+   "children": {
+    "resolved": [
+     "PageHeaderComponent",
+     "TableIndexActionsToolbarComponent",
+     "FiltersToolbarComponent",
+     "PartitionsTableComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "sharableURL",
+     "intervalValue",
+     "columnsLabels",
+     "displayedColumnsKeys",
+     "availableColumns",
+     "lockColumns",
+     "showFilters"
+    ],
+    "service": [
+     "iconsService",
+     "tableDataService",
+     "autoRefreshService"
+    ],
+    "unknown": [],
+    "safe": [
+     "displayedColumns"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "TableHandler"
+   ],
+   "base_files": [
+    "src/app/types/components/index.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "ShowComponent",
+   "file": "src/app/partitions/show.component.ts",
+   "line": 23,
+   "selector": "app-partitions-show",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IndexComponent",
+   "file": "src/app/profile/index.component.ts",
+   "line": 10,
+   "selector": "app-profile-index",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "userService.user"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PageHeaderComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "userService": "UserService",
+    "iconsService": "IconsService"
+   },
+   "children": {
+    "resolved": [
+     "PageHeaderComponent",
+     "PageSectionHeaderComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "sharableURL"
+    ],
+    "service": [
+     "userService",
+     "iconsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ResultsTableComponent",
+   "file": "src/app/results/components/table.component.ts",
+   "line": 15,
+   "selector": "app-results-table",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "statusesService": "StatusService"
+   },
+   "children": {
+    "resolved": [
+     "TableComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "columns",
+     "actions",
+     "options",
+     "lockColumns"
+    ],
+    "service": [
+     "statusesService"
+    ],
+    "unknown": [],
+    "safe": [
+     "trackBy",
+     "isDataRawEqual",
+     "data",
+     "total"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "AbstractTableComponent"
+   ],
+   "base_files": [
+    "src/app/types/components/table.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "IndexComponent",
+   "file": "src/app/results/index.component.ts",
+   "line": 39,
+   "selector": "app-results-index",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "tableDataService.loading, filters, refresh$"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PageHeaderComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FiltersToolbarComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "TableGrpcActionsComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "iconsService": "IconsService",
+    "tableDataService": "ResultsDataService",
+    "autoRefreshService": "AutoRefreshService"
+   },
+   "children": {
+    "resolved": [
+     "PageHeaderComponent",
+     "TableIndexActionsToolbarComponent",
+     "FiltersToolbarComponent",
+     "TableGrpcActionsComponent",
+     "ResultsTableComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 5,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "sharableURL",
+     "intervalValue",
+     "columnsLabels",
+     "displayedColumnsKeys",
+     "availableColumns",
+     "lockColumns",
+     "showFilters",
+     "selection"
+    ],
+    "service": [
+     "iconsService",
+     "tableDataService",
+     "autoRefreshService"
+    ],
+    "unknown": [],
+    "safe": [
+     "displayedColumns"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "TableHandler"
+   ],
+   "base_files": [
+    "src/app/types/components/index.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "ShowComponent",
+   "file": "src/app/results/show.component.ts",
+   "line": 27,
+   "selector": "app-result-show",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HistogramCardComponent",
+   "file": "src/app/sessions/components/histogram-card.component.ts",
+   "line": 15,
+   "selector": "app-histogram-card",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SessionsTableComponent",
+   "file": "src/app/sessions/components/table.component.ts",
+   "line": 19,
+   "selector": "app-sessions-table",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "statusesGroups written in subscribe (.subscribe)",
+     "file": "src/app/types/components/table.ts",
+     "line": 93,
+     "snippet": "this.statusesGroups = result.groups",
+     "inherited": "AbstractTaskByStatusTableComponent"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "statusesService": "StatusService"
+   },
+   "children": {
+    "resolved": [
+     "TableComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "columns",
+     "options",
+     "lockColumns",
+     "actions",
+     "statusesGroups"
+    ],
+    "service": [
+     "statusesService"
+    ],
+    "unknown": [],
+    "safe": [
+     "trackBy",
+     "isDataRawEqual",
+     "data",
+     "total"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "AbstractTaskByStatusTableComponent",
+    "AbstractTableComponent"
+   ],
+   "base_files": [
+    "src/app/types/components/table.ts",
+    "src/app/types/components/table.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "SessionGraphComponent",
+   "file": "src/app/sessions/graph.component.ts",
+   "line": 9,
+   "selector": "app-session-graph",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IndexComponent",
+   "file": "src/app/sessions/index.component.ts",
+   "line": 46,
+   "selector": "app-sessions-index",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "displayedColumnsKeys written in subscribe (.subscribe)",
+     "file": "src/app/types/components/index.ts",
+     "line": 232,
+     "snippet": "this.displayedColumnsKeys = this.displayedColumnsKeys.filter(column => !column.toString().startsWith('options.options.')",
+     "inherited": "TableHandlerCustomValues"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "customColumns written in subscribe (.subscribe)",
+     "file": "src/app/types/components/index.ts",
+     "line": 231,
+     "snippet": "this.customColumns = result",
+     "inherited": "TableHandlerCustomValues"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "tableDataService.loading, filters, refresh$"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PageHeaderComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FiltersToolbarComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "TableGrpcActionsComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SessionsTableComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "displayedColumnsKeys (subscribe); the same function just assigned displayedColumnsKeys",
+     "line": 233
+    }
+   ],
+   "injected_types": {
+    "iconsService": "IconsService",
+    "tableDataService": "SessionsDataService",
+    "autoRefreshService": "AutoRefreshService"
+   },
+   "children": {
+    "resolved": [
+     "PageHeaderComponent",
+     "TableIndexActionsToolbarComponent",
+     "FiltersToolbarComponent",
+     "TableGrpcActionsComponent",
+     "SessionsTableComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "sharableURL",
+     "intervalValue",
+     "columnsLabels",
+     "displayedColumnsKeys",
+     "availableColumns",
+     "customColumns",
+     "lockColumns",
+     "showFilters",
+     "selection"
+    ],
+    "service": [
+     "iconsService",
+     "tableDataService",
+     "autoRefreshService"
+    ],
+    "unknown": [],
+    "safe": [
+     "displayedColumns"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "TableHandlerCustomValues",
+    "TableHandler"
+   ],
+   "base_files": [
+    "src/app/types/components/index.ts",
+    "src/app/types/components/index.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "ShowComponent",
+   "file": "src/app/sessions/show.component.ts",
+   "line": 37,
+   "selector": "app-sessions-show",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SessionStatisticsComponent",
+   "file": "src/app/sessions/statistics.component.ts",
+   "line": 16,
+   "selector": "app-session-statistics",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ClearAllDialogComponent",
+   "file": "src/app/settings/component/clear-all-dialog.component.ts",
+   "line": 5,
+   "selector": "app-clear-all-dialog",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ThemeSelectorComponent",
+   "file": "src/app/settings/component/theme-selector.component.ts",
+   "line": 10,
+   "selector": "app-theme-selector",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "themeService.currentTheme"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "iconsService": "IconsService",
+    "themeService": "ThemeService"
+   },
+   "children": {
+    "resolved": [
+     "PageSectionHeaderComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "availableThemes"
+    ],
+    "service": [
+     "iconsService",
+     "themeService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IndexComponent",
+   "file": "src/app/settings/index.component.ts",
+   "line": 24,
+   "selector": "app-settings-index",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "keys written in method via subscribe:call",
+     "file": "src/app/settings/index.component.ts",
+     "line": 133,
+     "snippet": "this.keys.delete(key)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "keys written in after-await",
+     "file": "src/app/settings/index.component.ts",
+     "line": 193,
+     "snippet": "this.keys = this.sortKeys(this.storageService.restoreKeys())",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "filtersCacheService.isDataCached"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PageHeaderComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "ThemeSelectorComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "iconsService": "IconsService",
+    "navigationService": "NavigationService",
+    "filtersCacheService": "FiltersCacheService"
+   },
+   "children": {
+    "resolved": [
+     "PageHeaderComponent",
+     "PageSectionHeaderComponent",
+     "ThemeSelectorComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "sharableURL",
+     "keys",
+     "selectedKeys",
+     "fileName"
+    ],
+    "service": [
+     "iconsService",
+     "navigationService",
+     "filtersCacheService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ManageViewInLogsDialogComponent",
+   "file": "src/app/tasks/components/manage-view-in-logs-dialog.component.ts",
+   "line": 12,
+   "selector": "app-tasks-manage-view-in-logs-dialog",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IconPickerDialogComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 7,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "viewInLogsForm",
+     "icon"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TasksTableComponent",
+   "file": "src/app/tasks/components/table.component.ts",
+   "line": 17,
+   "selector": "app-tasks-table",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "tasksStatusesService": "StatusService"
+   },
+   "children": {
+    "resolved": [
+     "TableComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "columns",
+     "options",
+     "lockColumns",
+     "actions"
+    ],
+    "service": [
+     "tasksStatusesService"
+    ],
+    "unknown": [],
+    "safe": [
+     "trackBy",
+     "isDataRawEqual",
+     "data",
+     "total"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "AbstractTableComponent"
+   ],
+   "base_files": [
+    "src/app/types/components/table.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "IndexComponent",
+   "file": "src/app/tasks/index.component.ts",
+   "line": 40,
+   "selector": "app-tasks-index",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "displayedColumnsKeys written in subscribe (.subscribe)",
+     "file": "src/app/types/components/index.ts",
+     "line": 232,
+     "snippet": "this.displayedColumnsKeys = this.displayedColumnsKeys.filter(column => !column.toString().startsWith('options.options.')",
+     "inherited": "TableHandlerCustomValues"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "customColumns written in subscribe (.subscribe)",
+     "file": "src/app/types/components/index.ts",
+     "line": 231,
+     "snippet": "this.customColumns = result",
+     "inherited": "TableHandlerCustomValues"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "serviceName written in subscribe (.subscribe)",
+     "file": "src/app/tasks/index.component.ts",
+     "line": 148,
+     "snippet": "this.serviceName = result.serviceName",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "serviceIcon written in subscribe (.subscribe)",
+     "file": "src/app/tasks/index.component.ts",
+     "line": 147,
+     "snippet": "this.serviceIcon = result.serviceIcon",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "urlTemplate written in subscribe (.subscribe)",
+     "file": "src/app/tasks/index.component.ts",
+     "line": 149,
+     "snippet": "this.urlTemplate = result.urlTemplate",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "tableDataService.loading, filters, refresh$"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PageHeaderComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FiltersToolbarComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "TableGrpcActionsComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "displayedColumnsKeys (subscribe); the same function just assigned displayedColumnsKeys",
+     "line": 233
+    }
+   ],
+   "injected_types": {
+    "iconsService": "IconsService",
+    "tableDataService": "TasksDataService",
+    "autoRefreshService": "AutoRefreshService"
+   },
+   "children": {
+    "resolved": [
+     "PageHeaderComponent",
+     "TableIndexActionsToolbarComponent",
+     "FiltersToolbarComponent",
+     "TableGrpcActionsComponent",
+     "TasksTableComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 7,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "sharableURL",
+     "intervalValue",
+     "columnsLabels",
+     "displayedColumnsKeys",
+     "availableColumns",
+     "customColumns",
+     "lockColumns",
+     "showFilters",
+     "selection",
+     "serviceName",
+     "serviceIcon",
+     "urlTemplate"
+    ],
+    "service": [
+     "iconsService",
+     "tableDataService",
+     "autoRefreshService"
+    ],
+    "unknown": [],
+    "safe": [
+     "displayedColumns"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "TableHandlerCustomValues",
+    "TableHandler"
+   ],
+   "base_files": [
+    "src/app/types/components/index.ts",
+    "src/app/types/components/index.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "ShowComponent",
+   "file": "src/app/tasks/show.component.ts",
+   "line": 31,
+   "selector": "app-tasks-show",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DashboardLineTableComponent",
+   "file": "src/app/types/components/dashboard-line-table.ts",
+   "line": 20,
+   "selector": "app-dashboard-line-table",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DashboardLineCustomColumnsComponent",
+   "file": "src/app/types/components/dashboard-line-table.ts",
+   "line": 212,
+   "selector": "app-dashboard-line-table",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "DashboardLineTableComponent"
+   ],
+   "base_files": [
+    "src/app/types/components/dashboard-line-table.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "AbstractTableComponent",
+   "file": "src/app/types/components/table.ts",
+   "line": 22,
+   "selector": "app-abstract-table",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AbstractTaskByStatusTableComponent",
+   "file": "src/app/types/components/table.ts",
+   "line": 68,
+   "selector": "app-results-table",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "AbstractTableComponent"
+   ],
+   "base_files": [
+    "src/app/types/components/table.ts"
+   ],
+   "base_unresolved": null
+  }
+ ]
+}

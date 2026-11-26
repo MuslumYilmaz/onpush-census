@@ -1,0 +1,4194 @@
+{
+ "full_name": "UnstableDesign/AdaCAD",
+ "angular_major": 22,
+ "eager_only": true,
+ "main": true,
+ "results": [
+  {
+   "class": "AppComponent",
+   "file": "projects/ui/src/app/app.component.ts",
+   "line": 63,
+   "selector": "app-root",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "connection_state written in subscribe (.subscribe)",
+     "file": "projects/ui/src/app/app.component.ts",
+     "line": 173,
+     "snippet": "this.connection_state = data",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "user_auth_state written in subscribe (.subscribe)",
+     "file": "projects/ui/src/app/app.component.ts",
+     "line": 180,
+     "snippet": "this.user_auth_state = (this.fb.auth.currentUser !== null) ? true : false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "user_auth_state written in subscribe (.subscribe)",
+     "file": "projects/ui/src/app/app.component.ts",
+     "line": 187,
+     "snippet": "this.user_auth_state = (user !== null) ? true : false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "user_auth_state written in subscribe (.subscribe)",
+     "file": "projects/ui/src/app/app.component.ts",
+     "line": 193,
+     "snippet": "this.user_auth_state = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filename_form written in subscribe (.subscribe)",
+     "file": "projects/ui/src/app/app.component.ts",
+     "line": 251,
+     "snippet": "this.filename_form.setValue((<FileMetaStateAction>action).before.name, { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filename_form written in subscribe (.subscribe)",
+     "file": "projects/ui/src/app/app.component.ts",
+     "line": 262,
+     "snippet": "this.filename_form.setValue(name, { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filename_form written in method via promise:call",
+     "file": "projects/ui/src/app/app.component.ts",
+     "line": 1071,
+     "snippet": "this.filename_form.setValue(meta.name)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filename_form written in method via subscribe:call",
+     "file": "projects/ui/src/app/app.component.ts",
+     "line": 1103,
+     "snippet": "this.filename_form.setValue(name)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filename_form written in method via subscribe:call",
+     "file": "projects/ui/src/app/app.component.ts",
+     "line": 1170,
+     "snippet": "this.filename_form.setValue(result.meta.name)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selected_editor_mode written in promise (.then)",
+     "file": "projects/ui/src/app/app.component.ts",
+     "line": 1185,
+     "snippet": "this.selected_editor_mode = 'mixer'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selected_editor_mode written in promise (.then)",
+     "file": "projects/ui/src/app/app.component.ts",
+     "line": 1187,
+     "snippet": "this.selected_editor_mode = 'editor'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selected_editor_mode written in promise (.then)",
+     "file": "projects/ui/src/app/app.component.ts",
+     "line": 1190,
+     "snippet": "this.selected_editor_mode = 'mixer'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "user_auth_name written in subscribe (.subscribe)",
+     "file": "projects/ui/src/app/app.component.ts",
+     "line": 181,
+     "snippet": "this.user_auth_name = (this.fb.auth.currentUser !== null && this.user_auth_state) ? this.fb.auth.currentUser.displayName",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "user_auth_name written in subscribe (.subscribe)",
+     "file": "projects/ui/src/app/app.component.ts",
+     "line": 188,
+     "snippet": "this.user_auth_name = (user !== null && this.user_auth_state) ? user.displayName ?? '' : ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "user_auth_name written in subscribe (.subscribe)",
+     "file": "projects/ui/src/app/app.component.ts",
+     "line": 194,
+     "snippet": "this.user_auth_name = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "vs.showing"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "vas.left, right"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "ss.history"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "multiselect.selected, copy"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "LibraryComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MixerComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "EditorComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ViewadjustComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ViewerComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "zoom_form (method); the template only binds zoom_form",
+     "line": 2389
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "zoom_form (method); the template only binds zoom_form",
+     "line": 2393
+    }
+   ],
+   "injected_types": {
+    "vs": "ViewerService",
+    "vas": "ViewadjustService",
+    "zs": "ZoomService",
+    "ss": "StateService",
+    "multiselect": "MultiselectService"
+   },
+   "children": {
+    "resolved": [
+     "DownloadComponent",
+     "LibraryComponent",
+     "MixerComponent",
+     "EditorComponent",
+     "ViewadjustComponent",
+     "ViewerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 9,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "current_version",
+     "connection_state",
+     "user_auth_state",
+     "filename_form",
+     "selected_editor_mode",
+     "editorModes",
+     "user_auth_name",
+     "zoom_form"
+    ],
+    "service": [
+     "vs",
+     "vas",
+     "zs",
+     "ss",
+     "multiselect"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BlankdraftModal",
+   "file": "projects/ui/src/app/core/ui/blankdraft/blankdraft.modal.ts",
+   "line": 9,
+   "selector": "app-blankdraft",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 10,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "warps",
+     "wefts"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DownloadComponent",
+   "file": "projects/ui/src/app/core/ui/download/download.component.ts",
+   "line": 15,
+   "selector": "app-download",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "origin",
+     "ids"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DraftRenderingComponent",
+   "file": "projects/ui/src/app/core/ui/draft-rendering/draft-rendering.component.ts",
+   "line": 25,
+   "selector": "app-draft-rendering",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isRedrawing written in method via subscribe:call",
+     "file": "projects/ui/src/app/core/ui/draft-rendering/draft-rendering.component.ts",
+     "line": 1313,
+     "snippet": "this.isRedrawing = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isRedrawing written in method via subscribe:call",
+     "file": "projects/ui/src/app/core/ui/draft-rendering/draft-rendering.component.ts",
+     "line": 1328,
+     "snippet": "this.isRedrawing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isRedrawing written in unknown-callback (.addToQueue)",
+     "file": "projects/ui/src/app/core/ui/draft-rendering/draft-rendering.component.ts",
+     "line": 1342,
+     "snippet": "this.isRedrawing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isRedrawing written in method via subscribe:call",
+     "file": "projects/ui/src/app/core/ui/draft-rendering/draft-rendering.component.ts",
+     "line": 1348,
+     "snippet": "this.isRedrawing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "oversize written in method via subscribe:call",
+     "file": "projects/ui/src/app/core/ui/draft-rendering/draft-rendering.component.ts",
+     "line": 1322,
+     "snippet": "this.oversize = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "oversize written in method via subscribe:call",
+     "file": "projects/ui/src/app/core/ui/draft-rendering/draft-rendering.component.ts",
+     "line": 1323,
+     "snippet": "this.oversize = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "draft_edit_source written in after-view-hook",
+     "file": "projects/ui/src/app/core/ui/draft-rendering/draft-rendering.component.ts",
+     "line": 238,
+     "snippet": "this.draft_edit_source = dn.draft_editing_source",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "draft_edit_source written in after-view-hook",
+     "file": "projects/ui/src/app/core/ui/draft-rendering/draft-rendering.component.ts",
+     "line": 241,
+     "snippet": "this.draft_edit_source = 'drawdown'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "draft_edit_source written in after-view-hook",
+     "file": "projects/ui/src/app/core/ui/draft-rendering/draft-rendering.component.ts",
+     "line": 243,
+     "snippet": "this.draft_edit_source = 'loom'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "warp_text_div_width written in method via subscribe:call",
+     "file": "projects/ui/src/app/core/ui/draft-rendering/draft-rendering.component.ts",
+     "line": 1387,
+     "snippet": "this.warp_text_div_width = this.canvases.warp_mats.style.width",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "colSystemMapping written in subscribe (.subscribe)",
+     "file": "projects/ui/src/app/core/ui/draft-rendering/draft-rendering.component.ts",
+     "line": 386,
+     "snippet": "this.colSystemMapping = draft !== null ? draft.colSystemMapping.slice() : []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selected_loom_type written in subscribe (.subscribe)",
+     "file": "projects/ui/src/app/core/ui/draft-rendering/draft-rendering.component.ts",
+     "line": 389,
+     "snippet": "this.selected_loom_type = (loom_settings != null) ? loom_settings.type as 'jacquard' | 'frame' | 'direct' : 'jacquard'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "weft_text_div_height written in method via subscribe:call",
+     "file": "projects/ui/src/app/core/ui/draft-rendering/draft-rendering.component.ts",
+     "line": 1386,
+     "snippet": "this.weft_text_div_height = this.canvases.weft_mats.style.height",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "rowSystemMapping written in subscribe (.subscribe)",
+     "file": "projects/ui/src/app/core/ui/draft-rendering/draft-rendering.component.ts",
+     "line": 388,
+     "snippet": "this.rowSystemMapping = draft !== null ? draft.rowSystemMapping.slice() : []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "rowSystemMapping written in method via subscribe:call",
+     "file": "projects/ui/src/app/core/ui/draft-rendering/draft-rendering.component.ts",
+     "line": 929,
+     "snippet": "this.rowSystemMapping = draft.rowSystemMapping.slice()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "overTimeLimit$ written in method via subscribe:call",
+     "file": "projects/ui/src/app/core/ui/draft-rendering/draft-rendering.component.ts",
+     "line": 1315,
+     "snippet": "this.overTimeLimit$ = of(false)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "overTimeLimit$ written in timer (setTimeout)",
+     "file": "projects/ui/src/app/core/ui/draft-rendering/draft-rendering.component.ts",
+     "line": 1317,
+     "snippet": "this.overTimeLimit$ = of(true)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "ws.selected_origin_option, oversize_dim_threshold"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "EditorComponent calls weaveRef.setDraftEditSource() through a view/content query of DraftRenderingComponent; setDraftEditSource writes draft_edit_source",
+     "file": "projects/ui/src/app/editor/editor.component.ts",
+     "line": 137,
+     "snippet": "this.weaveRef.setDraftEditSource('drawdown')"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "EditorComponent calls weaveRef.setDraftEditSource() through a view/content query of DraftRenderingComponent; setDraftEditSource writes draft_edit_source",
+     "file": "projects/ui/src/app/editor/editor.component.ts",
+     "line": 159,
+     "snippet": "this.weaveRef.setDraftEditSource(value, true)"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "EditorComponent calls weaveRef.clearAll() through a view/content query of DraftRenderingComponent; clearAll writes colSystemMapping",
+     "file": "projects/ui/src/app/editor/editor.component.ts",
+     "line": 401,
+     "snippet": "this.weaveRef.clearAll()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "EditorComponent calls weaveRef.onNewDraftLoaded() through a view/content query of DraftRenderingComponent; onNewDraftLoaded writes id",
+     "file": "projects/ui/src/app/editor/editor.component.ts",
+     "line": 508,
+     "snippet": "this.weaveRef.onNewDraftLoaded(id)"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "EditorComponent calls weaveRef.setDraftEditSource() through a view/content query of DraftRenderingComponent; setDraftEditSource writes draft_edit_source",
+     "file": "projects/ui/src/app/editor/editor.component.ts",
+     "line": 518,
+     "snippet": "this.weaveRef.setDraftEditSource(draftNode.draft_editing_source)"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "EditorComponent calls weaveRef.setDraftEditSource() through a view/content query of DraftRenderingComponent; setDraftEditSource writes draft_edit_source",
+     "file": "projects/ui/src/app/editor/editor.component.ts",
+     "line": 522,
+     "snippet": "this.weaveRef.setDraftEditSource('drawdown')"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "EditorComponent calls weaveRef.setDraftEditSource() through a view/content query of DraftRenderingComponent; setDraftEditSource writes draft_edit_source",
+     "file": "projects/ui/src/app/editor/editor.component.ts",
+     "line": 525,
+     "snippet": "this.weaveRef.setDraftEditSource('loom')"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "EditorComponent calls weaveRef.redraw() through a view/content query of DraftRenderingComponent; redraw writes isRedrawing",
+     "file": "projects/ui/src/app/editor/editor.component.ts",
+     "line": 596,
+     "snippet": "this.weaveRef.redraw(draft, loom, loom_settings, flags)"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "viewchild-write-not-rendered",
+     "detail": "EditorComponent writes weaveRef.view_only; this template does not show view_only"
+    },
+    {
+     "note": "viewchild-write-not-rendered",
+     "detail": "EditorComponent writes weaveRef.view_only; this template does not show view_only"
+    }
+   ],
+   "injected_types": {
+    "ws": "WorkspaceService"
+   },
+   "children": {
+    "resolved": [
+     "SelectionComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "source",
+     "id",
+     "isRedrawing",
+     "oversize",
+     "ignoreOversize",
+     "scale",
+     "draft_edit_source",
+     "warp_text_div_width",
+     "colSystemMapping",
+     "cell_size",
+     "epi",
+     "selected_loom_type",
+     "weft_text_div_height",
+     "rowSystemMapping"
+    ],
+    "service": [
+     "ws"
+    ],
+    "unknown": [],
+    "safe": [
+     "overTimeLimit$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": true,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SelectionComponent",
+   "file": "projects/ui/src/app/core/ui/draft-rendering/selection/selection.component.ts",
+   "line": 15,
+   "selector": "app-selection",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "id",
+     "has_selection",
+     "width",
+     "height",
+     "has_copy"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ExamplesComponent",
+   "file": "projects/ui/src/app/core/ui/examples/examples.component.ts",
+   "line": 17,
+   "selector": "app-examples",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "community_examples written in subscribe (.subscribe)",
+     "file": "projects/ui/src/app/core/ui/examples/examples.component.ts",
+     "line": 53,
+     "snippet": "this.community_examples = files.public.slice().map( ex => ({ obj: ex, img_src: null }))",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 17,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "local_examples",
+     "community_examples"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FilebrowserComponent",
+   "file": "projects/ui/src/app/core/ui/filebrowser/filebrowser.component.ts",
+   "line": 24,
+   "selector": "app-filebrowser",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "has_db_connection written in subscribe (.subscribe)",
+     "file": "projects/ui/src/app/core/ui/filebrowser/filebrowser.component.ts",
+     "line": 90,
+     "snippet": "this.has_db_connection = status",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "user_files_display written in method via subscribe:call",
+     "file": "projects/ui/src/app/core/ui/filebrowser/filebrowser.component.ts",
+     "line": 155,
+     "snippet": "this.user_files_display = this.sortFiles(userFiles, this.userSortBy, this.userSortOrder)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "currently_open_id written in subscribe (.subscribe)",
+     "file": "projects/ui/src/app/core/ui/filebrowser/filebrowser.component.ts",
+     "line": 110,
+     "snippet": "this.currently_open_id = meta.id",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "rename_mode_id written in promise (.then)",
+     "file": "projects/ui/src/app/core/ui/filebrowser/filebrowser.component.ts",
+     "line": 299,
+     "snippet": "this.rename_mode_id = -1",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "rename_mode_id written in promise (.catch)",
+     "file": "projects/ui/src/app/core/ui/filebrowser/filebrowser.component.ts",
+     "line": 304,
+     "snippet": "this.rename_mode_id = -1",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "shared_files_display written in method via subscribe:call",
+     "file": "projects/ui/src/app/core/ui/filebrowser/filebrowser.component.ts",
+     "line": 156,
+     "snippet": "this.shared_files_display = this.sortFiles(sharedFiles, this.sharedSortBy, this.sharedSortOrder)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "ws.getCurrentFile()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "renameForm (promise); the template only binds renameForm",
+     "line": 300
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "renameForm (promise); the template only binds renameForm",
+     "line": 305
+    }
+   ],
+   "injected_types": {
+    "ws": "WorkspaceService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 13,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data",
+     "has_db_connection",
+     "user_files_display",
+     "currently_open_id",
+     "selectedFileIds",
+     "userSortBy",
+     "userSortOrder",
+     "rename_mode_id",
+     "renameForm",
+     "sharedSortBy",
+     "sharedSortOrder",
+     "shared_files_display"
+    ],
+    "service": [
+     "ws"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HistoryComponent",
+   "file": "projects/ui/src/app/core/ui/history/history.component.ts",
+   "line": 15,
+   "selector": "app-history",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "historyReversed written in method via subscribe:call",
+     "file": "projects/ui/src/app/core/ui/history/history.component.ts",
+     "line": 57,
+     "snippet": "this.historyReversed = this.stateService.history.slice().reverse() .map(change => ({ change, description: this.formatSta",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "historyReversed"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ImageeditorComponent",
+   "file": "projects/ui/src/app/core/ui/imageeditor/imageeditor.component.ts",
+   "line": 13,
+   "selector": "app-imageeditor",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "editable",
+     "img",
+     "media_id",
+     "color_table",
+     "resulting_color_space"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LoadfileComponent",
+   "file": "projects/ui/src/app/core/ui/loadfile/loadfile.component.ts",
+   "line": 10,
+   "selector": "app-loadfile",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "connection_state written in subscribe (.subscribe)",
+     "file": "projects/ui/src/app/core/ui/loadfile/loadfile.component.ts",
+     "line": 47,
+     "snippet": "this.connection_state = data",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "UploadFormComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "UploadFormComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "title",
+     "connection_state",
+     "multiple",
+     "type",
+     "accepts",
+     "errorstring"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LoadingComponent",
+   "file": "projects/ui/src/app/core/ui/loading/loading.component.ts",
+   "line": 4,
+   "selector": "app-loading",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "name"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LoginComponent",
+   "file": "projects/ui/src/app/core/ui/login/login.component.ts",
+   "line": 20,
+   "selector": "app-login",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in promise (.then)",
+     "file": "projects/ui/src/app/core/ui/login/login.component.ts",
+     "line": 51,
+     "snippet": "this.error = err?.code ?? 'unknown error'",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 8,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "useemail",
+     "emailFormControl",
+     "matcher",
+     "passwordFormControl",
+     "error"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LoomsettingsComponent",
+   "file": "projects/ui/src/app/core/ui/loomsettings/loomsettings.component.ts",
+   "line": 8,
+   "selector": "app-loomsettings",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "frames written in a valueChanges/statusChanges subscription",
+     "file": "projects/ui/src/app/core/ui/loomsettings/loomsettings.component.ts",
+     "line": 60,
+     "snippet": "this.frames.disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "frames written in a valueChanges/statusChanges subscription",
+     "file": "projects/ui/src/app/core/ui/loomsettings/loomsettings.component.ts",
+     "line": 64,
+     "snippet": "this.frames.enable()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "frames written in a valueChanges/statusChanges subscription",
+     "file": "projects/ui/src/app/core/ui/loomsettings/loomsettings.component.ts",
+     "line": 68,
+     "snippet": "this.frames.enable()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "frames written in a valueChanges/statusChanges subscription",
+     "file": "projects/ui/src/app/core/ui/loomsettings/loomsettings.component.ts",
+     "line": 72,
+     "snippet": "this.frames.enable()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "treadles written in a valueChanges/statusChanges subscription",
+     "file": "projects/ui/src/app/core/ui/loomsettings/loomsettings.component.ts",
+     "line": 61,
+     "snippet": "this.treadles.disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "treadles written in a valueChanges/statusChanges subscription",
+     "file": "projects/ui/src/app/core/ui/loomsettings/loomsettings.component.ts",
+     "line": 65,
+     "snippet": "this.treadles.disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "treadles written in a valueChanges/statusChanges subscription",
+     "file": "projects/ui/src/app/core/ui/loomsettings/loomsettings.component.ts",
+     "line": 69,
+     "snippet": "this.treadles.enable()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "treadles written in a valueChanges/statusChanges subscription",
+     "file": "projects/ui/src/app/core/ui/loomsettings/loomsettings.component.ts",
+     "line": 73,
+     "snippet": "this.treadles.enable()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 16,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "type",
+     "loomTypes",
+     "units",
+     "densityUnits",
+     "epi",
+     "ppi",
+     "frames",
+     "treadles"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MaterialComponent",
+   "file": "projects/ui/src/app/core/ui/material/material.ts",
+   "line": 16,
+   "selector": "app-material",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "ms.materials"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "ms": "MaterialsService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 16,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "materialsForm",
+     "newMaterialForm"
+    ],
+    "service": [
+     "ms"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RenameComponent",
+   "file": "projects/ui/src/app/core/ui/rename/rename.component.ts",
+   "line": 13,
+   "selector": "app-rename",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "nameForm written in a valueChanges/statusChanges subscription",
+     "file": "projects/ui/src/app/core/ui/rename/rename.component.ts",
+     "line": 60,
+     "snippet": "this.nameForm.markAsDirty()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "notesForm written in a valueChanges/statusChanges subscription",
+     "file": "projects/ui/src/app/core/ui/rename/rename.component.ts",
+     "line": 64,
+     "snippet": "this.notesForm.markAsDirty()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "nameForm",
+     "gen_name",
+     "notesForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SaveAsComponent",
+   "file": "projects/ui/src/app/core/ui/saveas/saveas.component.ts",
+   "line": 9,
+   "selector": "app-saveas",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "nameForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ShareComponent",
+   "file": "projects/ui/src/app/core/ui/share/share.component.ts",
+   "line": 25,
+   "selector": "app-share",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "share_in_history written in promise (.then)",
+     "file": "projects/ui/src/app/core/ui/share/share.component.ts",
+     "line": 88,
+     "snippet": "this.share_in_history = share_obj",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "shared_id written in promise (.then)",
+     "file": "projects/ui/src/app/core/ui/share/share.component.ts",
+     "line": 166,
+     "snippet": "this.shared_id = this.fileid.toString()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "shared_id written in promise (.then)",
+     "file": "projects/ui/src/app/core/ui/share/share.component.ts",
+     "line": 174,
+     "snippet": "this.shared_id = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "shared_id written in after-await",
+     "file": "projects/ui/src/app/core/ui/share/share.component.ts",
+     "line": 309,
+     "snippet": "this.shared_id = shared_id",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "share_obj written in a valueChanges/statusChanges subscription",
+     "file": "projects/ui/src/app/core/ui/share/share.component.ts",
+     "line": 109,
+     "snippet": "this.share_obj.license = this.license.value",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "share_obj written in a valueChanges/statusChanges subscription",
+     "file": "projects/ui/src/app/core/ui/share/share.component.ts",
+     "line": 117,
+     "snippet": "this.share_obj.filename = this.filename.value",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "share_obj written in a valueChanges/statusChanges subscription",
+     "file": "projects/ui/src/app/core/ui/share/share.component.ts",
+     "line": 125,
+     "snippet": "this.share_obj.desc = this.desc.value",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "share_obj written in a valueChanges/statusChanges subscription",
+     "file": "projects/ui/src/app/core/ui/share/share.component.ts",
+     "line": 130,
+     "snippet": "this.share_obj.owner_creditline = this.owner_creditline.value",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "share_obj written in a valueChanges/statusChanges subscription",
+     "file": "projects/ui/src/app/core/ui/share/share.component.ts",
+     "line": 135,
+     "snippet": "this.share_obj.owner_url = this.owner_url.value",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "share_obj written in a valueChanges/statusChanges subscription",
+     "file": "projects/ui/src/app/core/ui/share/share.component.ts",
+     "line": 140,
+     "snippet": "this.share_obj.public = this.public.value",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "share_obj written in promise (.then)",
+     "file": "projects/ui/src/app/core/ui/share/share.component.ts",
+     "line": 165,
+     "snippet": "this.share_obj = share_obj",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "share_obj written in promise (.then)",
+     "file": "projects/ui/src/app/core/ui/share/share.component.ts",
+     "line": 175,
+     "snippet": "this.share_obj = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "share_obj written in after-await",
+     "file": "projects/ui/src/app/core/ui/share/share.component.ts",
+     "line": 310,
+     "snippet": "this.share_obj = share_obj",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "share_url written in promise (.then)",
+     "file": "projects/ui/src/app/core/ui/share/share.component.ts",
+     "line": 168,
+     "snippet": "this.share_url = defaults.share_url_base + this.fileid",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "share_url written in promise (.then)",
+     "file": "projects/ui/src/app/core/ui/share/share.component.ts",
+     "line": 177,
+     "snippet": "this.share_url = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "share_url written in after-await",
+     "file": "projects/ui/src/app/core/ui/share/share.component.ts",
+     "line": 313,
+     "snippet": "this.share_url = defaults.share_url_base + shared_id",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "has_uploaded_image written in promise (.then)",
+     "file": "projects/ui/src/app/core/ui/share/share.component.ts",
+     "line": 241,
+     "snippet": "this.has_uploaded_image = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "workspaceImg written in promise (.then)",
+     "file": "projects/ui/src/app/core/ui/share/share.component.ts",
+     "line": 243,
+     "snippet": "this.workspaceImg = url",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "workspaceImg written in promise (.then)",
+     "file": "projects/ui/src/app/core/ui/share/share.component.ts",
+     "line": 359,
+     "snippet": "this.workspaceImg = url",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "replace_img written in promise (.then)",
+     "file": "projects/ui/src/app/core/ui/share/share.component.ts",
+     "line": 242,
+     "snippet": "this.replace_img = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "UploadFormComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "license (method); the template only binds license",
+     "line": 232
+    },
+    {
+     "note": "form-status-signal",
+     "detail": "filename (method); the template reads only the form's status, a signal since Angular 19, next to a form directive that subscribes to it",
+     "line": 233
+    },
+    {
+     "note": "form-status-signal",
+     "detail": "desc (method); the template reads only the form's status, a signal since Angular 19, next to a form directive that subscribes to it",
+     "line": 234
+    },
+    {
+     "note": "form-status-signal",
+     "detail": "owner_creditline (method); the template reads only the form's status, a signal since Angular 19, next to a form directive that subscribes to it",
+     "line": 235
+    },
+    {
+     "note": "form-status-signal",
+     "detail": "owner_url (method); the template reads only the form's status, a signal since Angular 19, next to a form directive that subscribes to it",
+     "line": 236
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "public (method); the template only binds public",
+     "line": 237
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "UploadFormComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 20,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "share_in_history",
+     "shared_id",
+     "share_obj",
+     "share_url",
+     "license",
+     "licenses",
+     "filename",
+     "desc",
+     "owner_creditline",
+     "owner_url",
+     "public",
+     "has_uploaded_image",
+     "workspaceImg",
+     "replace_img"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TextparamComponent",
+   "file": "projects/ui/src/app/core/ui/textparam/textparam.component.ts",
+   "line": 11,
+   "selector": "app-textparam",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "fc written in a valueChanges/statusChanges subscription",
+     "file": "projects/ui/src/app/core/ui/textparam/textparam.component.ts",
+     "line": 39,
+     "snippet": "this.fc.setValue(this.value, { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "fc written in listener (reader.onload)",
+     "file": "projects/ui/src/app/core/ui/textparam/textparam.component.ts",
+     "line": 112,
+     "snippet": "this.fc.setValue(processedContent)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 7,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "stringparam",
+     "fc"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UploadFormComponent",
+   "file": "projects/ui/src/app/core/ui/uploads/upload-form/upload-form.component.ts",
+   "line": 12,
+   "selector": "upload-form",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "uploading written in promise (.then)",
+     "file": "projects/ui/src/app/core/ui/uploads/upload-form/upload-form.component.ts",
+     "line": 60,
+     "snippet": "this.uploading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "uploading written in promise (.then)",
+     "file": "projects/ui/src/app/core/ui/uploads/upload-form/upload-form.component.ts",
+     "line": 94,
+     "snippet": "this.uploading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "uploading written in promise (.catch)",
+     "file": "projects/ui/src/app/core/ui/uploads/upload-form/upload-form.component.ts",
+     "line": 100,
+     "snippet": "this.uploading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "uploading written in promise (.then)",
+     "file": "projects/ui/src/app/core/ui/uploads/upload-form/upload-form.component.ts",
+     "line": 165,
+     "snippet": "this.uploading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "uploading written in promise (.catch)",
+     "file": "projects/ui/src/app/core/ui/uploads/upload-form/upload-form.component.ts",
+     "line": 169,
+     "snippet": "this.uploading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "uploading written in promise (.then)",
+     "file": "projects/ui/src/app/core/ui/uploads/upload-form/upload-form.component.ts",
+     "line": 178,
+     "snippet": "this.uploading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "uploading written in promise (.catch)",
+     "file": "projects/ui/src/app/core/ui/uploads/upload-form/upload-form.component.ts",
+     "line": 182,
+     "snippet": "this.uploading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedFiles written in promise (.then)",
+     "file": "projects/ui/src/app/core/ui/uploads/upload-form/upload-form.component.ts",
+     "line": 61,
+     "snippet": "this.selectedFiles = undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedFiles written in promise (.then)",
+     "file": "projects/ui/src/app/core/ui/uploads/upload-form/upload-form.component.ts",
+     "line": 95,
+     "snippet": "this.selectedFiles = undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedFiles written in promise (.catch)",
+     "file": "projects/ui/src/app/core/ui/uploads/upload-form/upload-form.component.ts",
+     "line": 101,
+     "snippet": "this.selectedFiles = undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedFiles written in promise (.then)",
+     "file": "projects/ui/src/app/core/ui/uploads/upload-form/upload-form.component.ts",
+     "line": 166,
+     "snippet": "this.selectedFiles = undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedFiles written in promise (.catch)",
+     "file": "projects/ui/src/app/core/ui/uploads/upload-form/upload-form.component.ts",
+     "line": 170,
+     "snippet": "this.selectedFiles = undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedFiles written in promise (.then)",
+     "file": "projects/ui/src/app/core/ui/uploads/upload-form/upload-form.component.ts",
+     "line": 179,
+     "snippet": "this.selectedFiles = undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedFiles written in promise (.catch)",
+     "file": "projects/ui/src/app/core/ui/uploads/upload-form/upload-form.component.ts",
+     "line": 183,
+     "snippet": "this.selectedFiles = undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "upSvc.progress"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "upSvc": "UploadService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "source",
+     "multiple",
+     "accepts",
+     "uploading",
+     "selectedFiles"
+    ],
+    "service": [
+     "upSvc"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "WelcomeComponent",
+   "file": "projects/ui/src/app/core/ui/welcome/welcome.component.ts",
+   "line": 6,
+   "selector": "app-welcome",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "WorkspaceComponent",
+   "file": "projects/ui/src/app/core/ui/workspace/workspace.component.ts",
+   "line": 15,
+   "selector": "app-workspace",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 38,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "originOptionForm",
+     "originOptions",
+     "loomTypeForm",
+     "loomOptions",
+     "unitsForm",
+     "unitOptions",
+     "epiForm",
+     "hideMixerDraftsForm",
+     "showAdvancedOperationsForm",
+     "maxAreaForm",
+     "oversizeDimForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ViewadjustComponent",
+   "file": "projects/ui/src/app/core/viewadjust/viewadjust.component.ts",
+   "line": 7,
+   "selector": "app-viewadjust",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "pos written in subscribe (.subscribe)",
+     "file": "projects/ui/src/app/core/viewadjust/viewadjust.component.ts",
+     "line": 25,
+     "snippet": "this.pos = { x: Math.floor(x), y: 0 }",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "pos.x (after-view-hook); the template only binds pos",
+     "line": 34
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "pos"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EditorComponent",
+   "file": "projects/ui/src/app/editor/editor.component.ts",
+   "line": 30,
+   "selector": "app-editor",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "pencilForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "projects/ui/src/app/editor/editor.component.ts",
+     "line": 664,
+     "snippet": "this.pencilForm.setValue('select', { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "pencilForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "projects/ui/src/app/editor/editor.component.ts",
+     "line": 673,
+     "snippet": "this.pencilForm.setValue(pencil, { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "pencilForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "projects/ui/src/app/editor/editor.component.ts",
+     "line": 681,
+     "snippet": "this.pencilForm.setValue('material_' + material_id, { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "draw_modes written in method via after-view-hook:call",
+     "file": "projects/ui/src/app/editor/editor.component.ts",
+     "line": 229,
+     "snippet": "this.draw_modes = draft_pencil .filter(mode => mode.value !== 'material') .map(mode => ({ value: mode.value, viewValue: ",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "draw_modes written in method via after-view-hook:call",
+     "file": "projects/ui/src/app/editor/editor.component.ts",
+     "line": 235,
+     "snippet": "this.draw_modes.push({ value: 'material_' + material.id, viewValue: material.name, icon: \"fa-solid fa-circle\", id: mater",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "hasSelection written in method via subscribe:call",
+     "file": "projects/ui/src/app/editor/editor.component.ts",
+     "line": 314,
+     "snippet": "this.hasSelection = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "hasSelection written in method via subscribe:call",
+     "file": "projects/ui/src/app/editor/editor.component.ts",
+     "line": 317,
+     "snippet": "this.hasSelection = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "pencilModeForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "projects/ui/src/app/editor/editor.component.ts",
+     "line": 639,
+     "snippet": "this.pencilModeForm.setValue('select', { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "pencilModeForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "projects/ui/src/app/editor/editor.component.ts",
+     "line": 645,
+     "snippet": "this.pencilModeForm.setValue('draw', { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "pencilModeForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "projects/ui/src/app/editor/editor.component.ts",
+     "line": 665,
+     "snippet": "this.pencilModeForm.setValue('select', { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "pencilModeForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "projects/ui/src/app/editor/editor.component.ts",
+     "line": 674,
+     "snippet": "this.pencilModeForm.setValue('draw', { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "pencilModeForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "projects/ui/src/app/editor/editor.component.ts",
+     "line": 682,
+     "snippet": "this.pencilModeForm.setValue('draw', { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "designActions written in method via subscribe:call",
+     "file": "projects/ui/src/app/editor/editor.component.ts",
+     "line": 251,
+     "snippet": "action.enabled = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "designActions written in method via subscribe:call",
+     "file": "projects/ui/src/app/editor/editor.component.ts",
+     "line": 257,
+     "snippet": "action.enabled = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "designActions written in method via subscribe:call",
+     "file": "projects/ui/src/app/editor/editor.component.ts",
+     "line": 258,
+     "snippet": "action.enabled = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "designActions written in method via subscribe:call",
+     "file": "projects/ui/src/app/editor/editor.component.ts",
+     "line": 264,
+     "snippet": "action.enabled = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "designActions written in method via subscribe:call",
+     "file": "projects/ui/src/app/editor/editor.component.ts",
+     "line": 272,
+     "snippet": "action.enabled = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "designActions written in method via subscribe:call",
+     "file": "projects/ui/src/app/editor/editor.component.ts",
+     "line": 277,
+     "snippet": "action.enabled = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "designActions written in method via subscribe:call",
+     "file": "projects/ui/src/app/editor/editor.component.ts",
+     "line": 278,
+     "snippet": "action.enabled = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "designActions written in method via subscribe:call",
+     "file": "projects/ui/src/app/editor/editor.component.ts",
+     "line": 286,
+     "snippet": "action.enabled = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "designActions written in method via subscribe:call",
+     "file": "projects/ui/src/app/editor/editor.component.ts",
+     "line": 287,
+     "snippet": "action.enabled = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "designActions written in method via subscribe:call",
+     "file": "projects/ui/src/app/editor/editor.component.ts",
+     "line": 293,
+     "snippet": "action.enabled = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "designActions written in method via subscribe:call",
+     "file": "projects/ui/src/app/editor/editor.component.ts",
+     "line": 294,
+     "snippet": "action.enabled = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dressing_info written in method via subscribe:call",
+     "file": "projects/ui/src/app/editor/editor.component.ts",
+     "line": 371,
+     "snippet": "this.dressing_info = utils.getDressingInfo(draft.drawdown, loom, loom_settings)",
+     "inherited": null
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "AppComponent calls editor.loadDraft() through a view/content query of EditorComponent; loadDraft writes id",
+     "file": "projects/ui/src/app/app.component.ts",
+     "line": 211,
+     "snippet": "this.editor.loadDraft((<DraftStateAction>action).id)"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "AppComponent calls editor.onFocus() through a view/content query of EditorComponent; onFocus writes id",
+     "file": "projects/ui/src/app/app.component.ts",
+     "line": 594,
+     "snippet": "this.editor.onFocus(id)"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "AppComponent calls editor.onFocus() through a view/content query of EditorComponent; onFocus writes id",
+     "file": "projects/ui/src/app/app.component.ts",
+     "line": 601,
+     "snippet": "this.editor.onFocus(this.vs.getViewerId())"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "AppComponent calls editor.loadDraft() through a view/content query of EditorComponent; loadDraft writes id",
+     "file": "projects/ui/src/app/app.component.ts",
+     "line": 652,
+     "snippet": "this.editor.loadDraft(draft_id)"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "AppComponent calls editor.onFocus() through a view/content query of EditorComponent; onFocus writes id",
+     "file": "projects/ui/src/app/app.component.ts",
+     "line": 675,
+     "snippet": "this.editor.onFocus(id)"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "AppComponent calls editor.onFocus() through a view/content query of EditorComponent; onFocus writes id",
+     "file": "projects/ui/src/app/app.component.ts",
+     "line": 716,
+     "snippet": "this.editor.onFocus(id)"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "AppComponent calls editor.onFocus() through a view/content query of EditorComponent; onFocus writes id",
+     "file": "projects/ui/src/app/app.component.ts",
+     "line": 730,
+     "snippet": "this.editor.onFocus(id)"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "AppComponent calls editor.selectPencilMode() through a view/content query of EditorComponent; selectPencilMode writes pencilModeForm",
+     "file": "projects/ui/src/app/app.component.ts",
+     "line": 2013,
+     "snippet": "this.editor.selectPencilMode(mode, 'rendering')"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "LoomComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DraftRenderingComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "editingModeForm (method); the template only binds editingModeForm",
+     "line": 349
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "editingModeForm.get.() (method); the template only binds editingModeForm",
+     "line": 350
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "editingModeForm.get.() (method); the template only binds editingModeForm",
+     "line": 353
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LoomComponent",
+     "DraftRenderingComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 26,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "editingModeForm",
+     "pencilForm",
+     "draw_modes",
+     "hasSelection",
+     "pencilModeForm",
+     "designActions",
+     "dressing_info",
+     "parentOp",
+     "id",
+     "current_view"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LoomComponent",
+   "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+   "line": 19,
+   "selector": "app-loom",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "loomForm written in method via subscribe:call",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 142,
+     "snippet": "this.loomForm.patchValue({ loomtype: (loom_settings !== null) ? loom_settings.type : defaults.loom_settings.type, warps:",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loomForm written in method via subscribe:call",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 165,
+     "snippet": "this.loomForm.get('frames')?.disable({ emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loomForm written in method via subscribe:call",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 166,
+     "snippet": "this.loomForm.get('treadles')?.disable({ emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loomForm written in method via subscribe:call",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 168,
+     "snippet": "this.loomForm.get('frames')?.enable({ emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loomForm written in method via subscribe:call",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 169,
+     "snippet": "this.loomForm.get('treadles')?.enable({ emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loomForm written in method via subscribe:call",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 173,
+     "snippet": "this.loomForm.get('warps')?.disable({ emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loomForm written in method via subscribe:call",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 174,
+     "snippet": "this.loomForm.get('wefts')?.disable({ emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loomForm written in method via subscribe:call",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 175,
+     "snippet": "this.loomForm.get('width')?.disable({ emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loomForm written in method via subscribe:call",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 176,
+     "snippet": "this.loomForm.get('length')?.disable({ emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loomForm written in method via subscribe:call",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 179,
+     "snippet": "this.loomForm.get('warps')?.enable({ emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loomForm written in method via subscribe:call",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 180,
+     "snippet": "this.loomForm.get('wefts')?.enable({ emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loomForm written in method via subscribe:call",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 181,
+     "snippet": "this.loomForm.get('width')?.enable({ emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loomForm written in method via subscribe:call",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 182,
+     "snippet": "this.loomForm.get('length')?.enable({ emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "loomForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 258,
+     "snippet": "this.loomForm?.get('warps')?.setValue(value, { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loomForm written in promise (.then)",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 269,
+     "snippet": "this.loomForm?.get('width')?.setValue(w, { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "loomForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 285,
+     "snippet": "this.loomForm?.get('wefts')?.setValue(value, { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loomForm written in promise (.then)",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 296,
+     "snippet": "this.loomForm?.get('length')?.setValue(length, { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "loomForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 417,
+     "snippet": "this.loomForm?.get('treadles')?.setValue(value, { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "loomForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 432,
+     "snippet": "this.loomForm?.get('frames')?.setValue(loom_settings.frames, { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "loomForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 433,
+     "snippet": "this.loomForm?.get('treadles')?.setValue(loom_settings.treadles, { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "loomForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 452,
+     "snippet": "this.loomForm?.get('frames')?.setValue(value, { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "loomForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 466,
+     "snippet": "this.loomForm?.get('frames')?.setValue(loom_settings.frames, { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "loomForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 467,
+     "snippet": "this.loomForm?.get('treadles')?.setValue(loom_settings.treadles, { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "loomForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 488,
+     "snippet": "this.loomForm?.get('width')?.setValue(calcWidth(draft.drawdown, loom_settings), { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "loomForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 489,
+     "snippet": "this.loomForm?.get('length')?.setValue(calcLength(draft.drawdown, loom_settings), { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "loomForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 503,
+     "snippet": "this.loomForm?.get('width')?.setValue(value, { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loomForm written in promise (.then)",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 514,
+     "snippet": "this.loomForm?.get('warps')?.setValue(new_warps, { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "loomForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 530,
+     "snippet": "this.loomForm?.get('length')?.setValue(value, { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loomForm written in promise (.then)",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 541,
+     "snippet": "this.loomForm?.get('wefts')?.setValue(new_wefts, { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "loomForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 559,
+     "snippet": "this.loomForm?.get('ppi')?.setValue(value, { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "loomForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 564,
+     "snippet": "this.loomForm?.get('length')?.setValue(calcLength(draft.drawdown, loom_settings), { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "loomForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 577,
+     "snippet": "this.loomForm?.get('epi')?.setValue(value, { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "loomForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 583,
+     "snippet": "this.loomForm?.get('width')?.setValue(calcWidth(draft.drawdown, loom_settings), { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "required_frames written in method via subscribe:call",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 157,
+     "snippet": "this.required_frames = numFrames(loom)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "required_frames written in method via subscribe:call",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 160,
+     "snippet": "this.required_frames = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "required_treadles written in method via subscribe:call",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 158,
+     "snippet": "this.required_treadles = numTreadles(loom)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "required_treadles written in method via subscribe:call",
+     "file": "projects/ui/src/app/editor/loom/loom.component.ts",
+     "line": 161,
+     "snippet": "this.required_treadles = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "EditorComponent calls loom.loadLoom() through a view/content query of LoomComponent; loadLoom writes view_only",
+     "file": "projects/ui/src/app/editor/editor.component.ts",
+     "line": 535,
+     "snippet": "this.loom.loadLoom(id, this.weaveRef.view_only)"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "EditorComponent mutates weaveRef.view_only bound to [draftRendering]; this template does not look at that inside draftRendering"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 40,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "loomForm",
+     "loomtypes",
+     "required_frames",
+     "enabled",
+     "required_treadles",
+     "view_only",
+     "density_units"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DraftinfocardComponent",
+   "file": "projects/ui/src/app/library/draftinfocard/draftinfocard.component.ts",
+   "line": 20,
+   "selector": "app-draftinfocard",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedInViewer written in subscribe (.subscribe)",
+     "file": "projects/ui/src/app/library/draftinfocard/draftinfocard.component.ts",
+     "line": 82,
+     "snippet": "this.selectedInViewer = data === this.id",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedInViewer written in method via subscribe:call",
+     "file": "projects/ui/src/app/library/draftinfocard/draftinfocard.component.ts",
+     "line": 122,
+     "snippet": "this.selectedInViewer = this.vs.getViewerId() === this.id",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "parent written in method via subscribe:call",
+     "file": "projects/ui/src/app/library/draftinfocard/draftinfocard.component.ts",
+     "line": 121,
+     "snippet": "this.parent = this.getParentForDraft(this.id)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "inputList written in method via subscribe:call",
+     "file": "projects/ui/src/app/library/draftinfocard/draftinfocard.component.ts",
+     "line": 120,
+     "snippet": "this.inputList = this.getInputListForDraft(this.id)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "inputList written in method via subscribe:call",
+     "file": "projects/ui/src/app/library/draftinfocard/draftinfocard.component.ts",
+     "line": 162,
+     "snippet": "this.inputList = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "inputList written in method via subscribe:call",
+     "file": "projects/ui/src/app/library/draftinfocard/draftinfocard.component.ts",
+     "line": 177,
+     "snippet": "this.inputList.push( { uid: Math.random().toString(36).substring(2, 15), op_name: op_obj?.meta.displayname || op_node.na",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "localZoomForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "projects/ui/src/app/library/draftinfocard/draftinfocard.component.ts",
+     "line": 134,
+     "snippet": "this.localZoomForm.setValue(dn.scale, { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "oversize written in method via subscribe:call",
+     "file": "projects/ui/src/app/library/draftinfocard/draftinfocard.component.ts",
+     "line": 119,
+     "snippet": "this.oversize = (this.warpnum > appDefaults.oversize_dim_threshold || this.weftnum > appDefaults.oversize_dim_threshold)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "notesForm written in method via subscribe:call",
+     "file": "projects/ui/src/app/library/draftinfocard/draftinfocard.component.ts",
+     "line": 109,
+     "snippet": "this.notesForm.setValue(draft.notes || '', { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "notesForm written in subscribe (.subscribe)",
+     "file": "projects/ui/src/app/library/draftinfocard/draftinfocard.component.ts",
+     "line": 234,
+     "snippet": "this.notesForm.setValue(this.tree.getDraftNotes(this.id), { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "warpnum written in method via subscribe:call",
+     "file": "projects/ui/src/app/library/draftinfocard/draftinfocard.component.ts",
+     "line": 117,
+     "snippet": "this.warpnum = warps(draft.drawdown) || -1",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "weftnum written in method via subscribe:call",
+     "file": "projects/ui/src/app/library/draftinfocard/draftinfocard.component.ts",
+     "line": 118,
+     "snippet": "this.weftnum = wefts(draft.drawdown) || -1",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "densityUnits written in method via subscribe:call",
+     "file": "projects/ui/src/app/library/draftinfocard/draftinfocard.component.ts",
+     "line": 115,
+     "snippet": "this.densityUnits = this.loomUnits === 'in' ? 'ends / inch' : 'ends / 10cm'",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DraftRenderingComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "form-status-signal",
+     "detail": "nameForm (method); the template reads only the form's status, a signal since Angular 19, next to a form directive that subscribes to it",
+     "line": 108
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "selectBoxForm (method); the template only binds selectBoxForm",
+     "line": 113
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "localZoomForm (method); the template only binds localZoomForm",
+     "line": 112
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "epiForm (method); the template only binds epiForm",
+     "line": 110
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "ppiForm (method); the template only binds ppiForm",
+     "line": 111
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "DraftRenderingComponent",
+     "DownloadComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "selectedInViewer",
+     "nameForm",
+     "selectBoxForm",
+     "id",
+     "parent",
+     "inputList",
+     "localZoomForm",
+     "oversize",
+     "notesForm",
+     "warpnum",
+     "weftnum",
+     "epiForm",
+     "ppiForm",
+     "densityUnits"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LibraryComponent",
+   "file": "projects/ui/src/app/library/library.component.ts",
+   "line": 30,
+   "selector": "app-library",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "time written in subscribe (.subscribe)",
+     "file": "projects/ui/src/app/library/library.component.ts",
+     "line": 116,
+     "snippet": "this.time = time",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "connection_state written in subscribe (.subscribe)",
+     "file": "projects/ui/src/app/library/library.component.ts",
+     "line": 95,
+     "snippet": "this.connection_state = data",
+     "inherited": null
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "AppComponent calls library.updateWorkspaceName() through a view/content query of LibraryComponent; updateWorkspaceName writes filename",
+     "file": "projects/ui/src/app/app.component.ts",
+     "line": 252,
+     "snippet": "this.library.updateWorkspaceName((<FileMetaStateAction>action).before.name)"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "AppComponent calls library.updateWorkspaceDescriptionFromUndo() through a view/content query of LibraryComponent; updateWorkspaceDescriptionFromUndo writes fileDescription",
+     "file": "projects/ui/src/app/app.component.ts",
+     "line": 253,
+     "snippet": "this.library.updateWorkspaceDescriptionFromUndo((<FileMetaStateAction>action).before.desc)"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "AppComponent calls library.updateWorkspaceName() through a view/content query of LibraryComponent; updateWorkspaceName writes filename",
+     "file": "projects/ui/src/app/app.component.ts",
+     "line": 261,
+     "snippet": "this.library.updateWorkspaceName(name)"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "AppComponent calls library.onFocus() through a view/content query of LibraryComponent; onFocus writes media",
+     "file": "projects/ui/src/app/app.component.ts",
+     "line": 564,
+     "snippet": "this.library.onFocus(-1)"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "AppComponent calls library.onFocus() through a view/content query of LibraryComponent; onFocus writes media",
+     "file": "projects/ui/src/app/app.component.ts",
+     "line": 610,
+     "snippet": "this.library.onFocus(-1)"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "AppComponent calls library.refreshDrafts() through a view/content query of LibraryComponent; refreshDrafts writes draftsData",
+     "file": "projects/ui/src/app/app.component.ts",
+     "line": 647,
+     "snippet": "this.library.refreshDrafts()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "AppComponent calls library.updateWorkspaceName() through a view/content query of LibraryComponent; updateWorkspaceName writes filename",
+     "file": "projects/ui/src/app/app.component.ts",
+     "line": 2193,
+     "snippet": "this.library.updateWorkspaceName(name)"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DraftinfocardComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "MaterialComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "DraftinfocardComponent",
+     "MaterialComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "filename",
+     "fileDescription",
+     "time",
+     "id",
+     "from_share",
+     "projectOwner",
+     "media",
+     "draftsData",
+     "selectedDraftIds",
+     "hiddenDrafts",
+     "connection_state"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MixerSidebarComponent",
+   "file": "projects/ui/src/app/mixer/mixer-sidebar/mixer-sidebar.component.ts",
+   "line": 9,
+   "selector": "app-mixer-sidebar",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "OperationSearchComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "OperationSearchComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "is_fullscreen",
+     "isCollapsed"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MixerComponent",
+   "file": "projects/ui/src/app/mixer/mixer.component.ts",
+   "line": 41,
+   "selector": "app-mixer",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MixerSidebarComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PaletteComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "MixerSidebarComponent",
+     "PaletteComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "is_fullscreen"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "OperationSearchComponent",
+   "file": "projects/ui/src/app/mixer/operation-search/operation-search.component.ts",
+   "line": 15,
+   "selector": "app-operation-search",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "search_error written in method via rxjs-operator:call",
+     "file": "projects/ui/src/app/mixer/operation-search/operation-search.component.ts",
+     "line": 132,
+     "snippet": "this.search_error = \"no operations match this search\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "search_error written in method via rxjs-operator:call",
+     "file": "projects/ui/src/app/mixer/operation-search/operation-search.component.ts",
+     "line": 134,
+     "snippet": "this.search_error = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "ws.show_advanced_operations"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "ops.getOpDescription()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "MixerSidebarComponent calls operationSearch.refreshOperations() through a view/content query of OperationSearchComponent; refreshOperations writes filteredOptions",
+     "file": "projects/ui/src/app/mixer/mixer-sidebar/mixer-sidebar.component.ts",
+     "line": 65,
+     "snippet": "this.operationSearch.refreshOperations()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "ws": "WorkspaceService",
+    "ops": "OperationService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "searchForm",
+     "search_error"
+    ],
+    "service": [
+     "ws",
+     "ops"
+    ],
+    "unknown": [],
+    "safe": [
+     "filteredOptions"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "OperationSearchModal",
+   "file": "projects/ui/src/app/mixer/operation-search/operation-search.modal.ts",
+   "line": 7,
+   "selector": "app-operation-search-modal",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "OperationSearchComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "OperationSearchComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConnectionComponent",
+   "file": "projects/ui/src/app/mixer/palette/connection/connection.component.ts",
+   "line": 10,
+   "selector": "app-connection",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "tree.getNode()"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.name (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 960,
+     "snippet": "op.instance.name = name"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.name (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 960,
+     "snippet": "op.instance.name = name"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.opnode (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 961,
+     "snippet": "op.instance.opnode = <OpNode>this.tree.getNode(id)"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.opnode (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 961,
+     "snippet": "op.instance.opnode = <OpNode>this.tree.getNode(id)"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.id (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 962,
+     "snippet": "op.instance.id = id"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.id (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 962,
+     "snippet": "op.instance.id = id"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.zndx (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 963,
+     "snippet": "op.instance.zndx = this.layers.createLayer()"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.zndx (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 963,
+     "snippet": "op.instance.zndx = this.layers.createLayer()"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.default_cell (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 964,
+     "snippet": "op.instance.default_cell = this.default_cell_size"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.default_cell (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 964,
+     "snippet": "op.instance.default_cell = this.default_cell_size"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "tree": "TreeService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "id",
+     "no_draw",
+     "disable_drag",
+     "show_disconnect"
+    ],
+    "service": [
+     "tree"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DraftContainerComponent",
+   "file": "projects/ui/src/app/mixer/palette/draftcontainer/draftcontainer.component.ts",
+   "line": 29,
+   "selector": "app-draftcontainer",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "globalZoomUndo written in after-view-hook",
+     "file": "projects/ui/src/app/mixer/palette/draftcontainer/draftcontainer.component.ts",
+     "line": 152,
+     "snippet": "this.globalZoomUndo = 1 / this.zs.getMixerZoom()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "draft_visible written in after-view-hook",
+     "file": "projects/ui/src/app/mixer/palette/draftcontainer/draftcontainer.component.ts",
+     "line": 126,
+     "snippet": "this.draft_visible = this.tree.getDraftVisible(this.id)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "localZoomForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "projects/ui/src/app/mixer/palette/draftcontainer/draftcontainer.component.ts",
+     "line": 463,
+     "snippet": "this.localZoomForm.setValue(this.local_zoom, { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "local_zoom written in after-view-hook",
+     "file": "projects/ui/src/app/mixer/palette/draftcontainer/draftcontainer.component.ts",
+     "line": 125,
+     "snippet": "this.local_zoom = this.tree.getDraftScale(this.id)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "local_zoom written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "projects/ui/src/app/mixer/palette/draftcontainer/draftcontainer.component.ts",
+     "line": 455,
+     "snippet": "this.local_zoom = event",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "draft_name written in method via subscribe:call",
+     "file": "projects/ui/src/app/mixer/palette/draftcontainer/draftcontainer.component.ts",
+     "line": 162,
+     "snippet": "this.draft_name = getDraftName(draft)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "draft_name written in subscribe (.subscribe)",
+     "file": "projects/ui/src/app/mixer/palette/draftcontainer/draftcontainer.component.ts",
+     "line": 176,
+     "snippet": "this.draft_name = this.tree.getDraftName(this.id)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "warps written in method via subscribe:call",
+     "file": "projects/ui/src/app/mixer/palette/draftcontainer/draftcontainer.component.ts",
+     "line": 160,
+     "snippet": "this.warps = warps(draft.drawdown)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "wefts written in method via subscribe:call",
+     "file": "projects/ui/src/app/mixer/palette/draftcontainer/draftcontainer.component.ts",
+     "line": 161,
+     "snippet": "this.wefts = wefts(draft.drawdown)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "outlet_connected written in after-view-hook",
+     "file": "projects/ui/src/app/mixer/palette/draftcontainer/draftcontainer.component.ts",
+     "line": 124,
+     "snippet": "this.outlet_connected = (this.tree.getNonCxnOutputs(this.id).length > 0)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "vs.hasPin, getViewerId()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "ws.hide_mixer_drafts"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DraftRenderingComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "vs": "ViewerService",
+    "ws": "WorkspaceService"
+   },
+   "children": {
+    "resolved": [
+     "DraftRenderingComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "id",
+     "globalZoomUndo",
+     "draft_visible",
+     "hasParent",
+     "localZoomForm",
+     "exceeds_size",
+     "current_view",
+     "local_zoom",
+     "draft_name",
+     "warps",
+     "wefts",
+     "selecting_connection",
+     "outlet_connected"
+    ],
+    "service": [
+     "vs",
+     "ws"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ImageComponent",
+   "file": "projects/ui/src/app/mixer/palette/image/image.component.ts",
+   "line": 3,
+   "selector": "app-image",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NoteComponent",
+   "file": "projects/ui/src/app/mixer/palette/note/note.component.ts",
+   "line": 15,
+   "selector": "app-note",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "note written in a valueChanges/statusChanges subscription",
+     "file": "projects/ui/src/app/mixer/palette/note/note.component.ts",
+     "line": 76,
+     "snippet": "this.note.title = this.noteForm.get('title')?.value || ''",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "note written in a valueChanges/statusChanges subscription",
+     "file": "projects/ui/src/app/mixer/palette/note/note.component.ts",
+     "line": 77,
+     "snippet": "this.note.text = this.noteForm.get('text')?.value || ''",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "note written in a valueChanges/statusChanges subscription",
+     "file": "projects/ui/src/app/mixer/palette/note/note.component.ts",
+     "line": 78,
+     "snippet": "this.note.imageurl = this.noteForm.get('imageurl')?.value || ''",
+     "inherited": null
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.name (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 960,
+     "snippet": "op.instance.name = name"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.opnode (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 961,
+     "snippet": "op.instance.opnode = <OpNode>this.tree.getNode(id)"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.id (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 962,
+     "snippet": "op.instance.id = id"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.zndx (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 963,
+     "snippet": "op.instance.zndx = this.layers.createLayer()"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.default_cell (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 964,
+     "snippet": "op.instance.default_cell = this.default_cell_size"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "disable_drag",
+     "note",
+     "show_url",
+     "noteForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "delete"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InletComponent",
+   "file": "projects/ui/src/app/mixer/palette/operation/inlet/inlet.component.ts",
+   "line": 13,
+   "selector": "app-inlet",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "tree.getOpComponentInputs(), getInputsAtNdx()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "viewchild-write-not-rendered",
+     "detail": "OperationComponent writes inletComps.[].show_connection_name; this template does not show []"
+    }
+   ],
+   "injected_types": {
+    "tree": "TreeService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "inlet",
+     "opid",
+     "inletid",
+     "inlet_name",
+     "opnode",
+     "fc"
+    ],
+    "service": [
+     "tree"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "OperationComponent",
+   "file": "projects/ui/src/app/mixer/palette/operation/operation.component.ts",
+   "line": 25,
+   "selector": "app-operation",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "hasError written in method via subscribe:call",
+     "file": "projects/ui/src/app/mixer/palette/operation/operation.component.ts",
+     "line": 564,
+     "snippet": "this.hasError = this.errorBroadcaster.hasError(this.id) || this.errorBroadcaster.isErrorAffected(this.id)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorStatement written in method via subscribe:call",
+     "file": "projects/ui/src/app/mixer/palette/operation/operation.component.ts",
+     "line": 570,
+     "snippet": "this.errorStatement = \"This operation is trying to create a draft that is larger than allowed\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorStatement written in method via subscribe:call",
+     "file": "projects/ui/src/app/mixer/palette/operation/operation.component.ts",
+     "line": 572,
+     "snippet": "this.errorStatement = \"There is an error upstream in the dataflow that is preventing this from computing\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "children written in subscribe (.subscribe)",
+     "file": "projects/ui/src/app/mixer/palette/operation/operation.component.ts",
+     "line": 224,
+     "snippet": "this.children = this.tree.getNonCxnOutputs(this.id)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "vs.hasPin, getViewerId()"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.name (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 960,
+     "snippet": "op.instance.name = name"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.name (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 960,
+     "snippet": "op.instance.name = name"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.opnode (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 961,
+     "snippet": "op.instance.opnode = <OpNode>this.tree.getNode(id)"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.opnode (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 961,
+     "snippet": "op.instance.opnode = <OpNode>this.tree.getNode(id)"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.id (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 962,
+     "snippet": "op.instance.id = id"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.id (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 962,
+     "snippet": "op.instance.id = id"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.zndx (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 963,
+     "snippet": "op.instance.zndx = this.layers.createLayer()"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.zndx (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 963,
+     "snippet": "op.instance.zndx = this.layers.createLayer()"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.default_cell (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 964,
+     "snippet": "op.instance.default_cell = this.default_cell_size"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.default_cell (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 964,
+     "snippet": "op.instance.default_cell = this.default_cell_size"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "InletComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ParameterComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DraftContainerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "ss": "StateService",
+    "vs": "ViewerService"
+   },
+   "children": {
+    "resolved": [
+     "InletComponent",
+     "ParameterComponent",
+     "DraftContainerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "id",
+     "disable_drag",
+     "zndx",
+     "hasError",
+     "errorStatement",
+     "color",
+     "opnode",
+     "is_dynamic_op",
+     "displayname",
+     "children",
+     "op"
+    ],
+    "service": [
+     "ss",
+     "vs"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ParameterComponent",
+   "file": "projects/ui/src/app/mixer/palette/operation/parameter/parameter.component.ts",
+   "line": 34,
+   "selector": "app-parameter",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "param written in stored-callback (updateCallbackFn)",
+     "file": "projects/ui/src/app/mixer/palette/operation/parameter/parameter.component.ts",
+     "line": 490,
+     "snippet": "this.param.value = newCanvasState",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "UploadFormComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "UploadFormComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 14,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "param",
+     "fc",
+     "param_min",
+     "param_max",
+     "param_selectlist",
+     "true_state_langauge",
+     "false_state_langauge",
+     "opnode",
+     "paramid",
+     "has_image_uploaded",
+     "filewarning",
+     "opid"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PaletteComponent",
+   "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+   "line": 28,
+   "selector": "app-palette",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "multi_select_bounds written in method via subscribe:call",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 2206,
+     "snippet": "this.multi_select_bounds.topleft.x = Math.min(this.multi_select_origin.x, mouse.x)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "multi_select_bounds written in method via subscribe:call",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 2207,
+     "snippet": "this.multi_select_bounds.topleft.y = Math.min(this.multi_select_origin.y, mouse.y)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "multi_select_bounds written in method via subscribe:call",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 2208,
+     "snippet": "this.multi_select_bounds.width = Math.abs(this.multi_select_origin.x - mouse.x)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "multi_select_bounds written in method via subscribe:call",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 2209,
+     "snippet": "this.multi_select_bounds.height = Math.abs(mouse.y - this.multi_select_origin.y)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "notecomp.instance.id = id",
+     "line": 766
+    },
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "subdraft.instance.id = id",
+     "line": 876
+    },
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "subdraft.instance.dn = <DraftNode>this.tree.getNode(id)",
+     "line": 877
+    },
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "subdraft.instance.draft = draft",
+     "line": 878
+    },
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "subdraft.instance.scale = this.zs.getMixerZoom()",
+     "line": 879
+    },
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "cxn.instance.id = id",
+     "line": 1034
+    },
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "cxn.instance.scale = this.zs.getMixerZoom()",
+     "line": 1035
+    },
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "cxn.instance.id = id",
+     "line": 1051
+    },
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "cxn.instance.scale = this.zs.getMixerZoom()",
+     "line": 1052
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "hasMultiSelectBounds",
+     "multi_select_bounds"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SnackbarComponent",
+   "file": "projects/ui/src/app/mixer/palette/snackbar/snackbar.component.ts",
+   "line": 6,
+   "selector": "app-snackbar",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "message"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SubdraftComponent",
+   "file": "projects/ui/src/app/mixer/palette/subdraft/subdraft.component.ts",
+   "line": 18,
+   "selector": "app-subdraft",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "tree.getDraft()"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.name (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 960,
+     "snippet": "op.instance.name = name"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.name (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 960,
+     "snippet": "op.instance.name = name"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.name (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 960,
+     "snippet": "op.instance.name = name"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.opnode (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 961,
+     "snippet": "op.instance.opnode = <OpNode>this.tree.getNode(id)"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.opnode (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 961,
+     "snippet": "op.instance.opnode = <OpNode>this.tree.getNode(id)"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.opnode (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 961,
+     "snippet": "op.instance.opnode = <OpNode>this.tree.getNode(id)"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.id (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 962,
+     "snippet": "op.instance.id = id"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.id (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 962,
+     "snippet": "op.instance.id = id"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.id (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 962,
+     "snippet": "op.instance.id = id"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.zndx (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 963,
+     "snippet": "op.instance.zndx = this.layers.createLayer()"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.zndx (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 963,
+     "snippet": "op.instance.zndx = this.layers.createLayer()"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.zndx (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 963,
+     "snippet": "op.instance.zndx = this.layers.createLayer()"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.default_cell (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 964,
+     "snippet": "op.instance.default_cell = this.default_cell_size"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.default_cell (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 964,
+     "snippet": "op.instance.default_cell = this.default_cell_size"
+    },
+    {
+     "rule": "R5-instance-assignment",
+     "detail": "PaletteComponent assigns op.instance.default_cell (method)",
+     "file": "projects/ui/src/app/mixer/palette/palette.component.ts",
+     "line": 964,
+     "snippet": "op.instance.default_cell = this.default_cell_size"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DraftContainerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "tree": "TreeService",
+    "ss": "StateService"
+   },
+   "children": {
+    "resolved": [
+     "DraftContainerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "id",
+     "disable_drag",
+     "zndx",
+     "isNew"
+    ],
+    "service": [
+     "tree",
+     "ss"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SimulationComponent",
+   "file": "projects/ui/src/app/viewer/simulation/simulation.component.ts",
+   "line": 19,
+   "selector": "app-simulation",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "webgl_unavailable written in after-view-hook",
+     "file": "projects/ui/src/app/viewer/simulation/simulation.component.ts",
+     "line": 193,
+     "snippet": "this.webgl_unavailable = true",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "webgl_unavailable"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ViewerComponent",
+   "file": "projects/ui/src/app/viewer/viewer.component.ts",
+   "line": 30,
+   "selector": "app-viewer",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "draft_name written in method via subscribe:call",
+     "file": "projects/ui/src/app/viewer/viewer.component.ts",
+     "line": 233,
+     "snippet": "this.draft_name = this.before_name",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "draft_name written in subscribe (.subscribe)",
+     "file": "projects/ui/src/app/viewer/viewer.component.ts",
+     "line": 439,
+     "snippet": "this.draft_name = this.tree.getDraftName(this.vs.getViewerId())",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "warps written in method via subscribe:call",
+     "file": "projects/ui/src/app/viewer/viewer.component.ts",
+     "line": 235,
+     "snippet": "this.warps = warps(draft.drawdown)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "warps written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "projects/ui/src/app/viewer/viewer.component.ts",
+     "line": 454,
+     "snippet": "this.warps = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "wefts written in method via subscribe:call",
+     "file": "projects/ui/src/app/viewer/viewer.component.ts",
+     "line": 236,
+     "snippet": "this.wefts = wefts(draft.drawdown)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "wefts written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "projects/ui/src/app/viewer/viewer.component.ts",
+     "line": 455,
+     "snippet": "this.wefts = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "draft_notes written in method via subscribe:call",
+     "file": "projects/ui/src/app/viewer/viewer.component.ts",
+     "line": 234,
+     "snippet": "this.draft_notes = this.before_notes",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "epiUnits written in method via subscribe:call",
+     "file": "projects/ui/src/app/viewer/viewer.component.ts",
+     "line": 238,
+     "snippet": "this.epiUnits = defaults.loom_settings.units",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "epiUnits written in method via subscribe:call",
+     "file": "projects/ui/src/app/viewer/viewer.component.ts",
+     "line": 239,
+     "snippet": "this.epiUnits = loom_settings.units === 'in' ? 'ends / inch' : 'ends / 10cm'",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "scale written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "projects/ui/src/app/viewer/viewer.component.ts",
+     "line": 468,
+     "snippet": "this.scale = this.zs.getViewerZoom()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "vs.getViewerId(), hasPin"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "AppComponent calls viewer.updateDraftNameFromMixerEvent() through a view/content query of ViewerComponent; updateDraftNameFromMixerEvent writes draft_name",
+     "file": "projects/ui/src/app/app.component.ts",
+     "line": 225,
+     "snippet": "this.viewer.updateDraftNameFromMixerEvent((<RenameAction>action).before.name)"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "AppComponent calls viewer.updateDraftNotesFromMixerEvent() through a view/content query of ViewerComponent; updateDraftNotesFromMixerEvent writes draft_notes",
+     "file": "projects/ui/src/app/app.component.ts",
+     "line": 226,
+     "snippet": "this.viewer.updateDraftNotesFromMixerEvent((<RenameAction>action).before.notes)"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "AppComponent calls viewer.clearView() through a view/content query of ViewerComponent; clearView writes warps",
+     "file": "projects/ui/src/app/app.component.ts",
+     "line": 507,
+     "snippet": "this.viewer.clearView()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "AppComponent calls viewer.updateDraftNameFromMixerEvent() through a view/content query of ViewerComponent; updateDraftNameFromMixerEvent writes draft_name",
+     "file": "projects/ui/src/app/app.component.ts",
+     "line": 2164,
+     "snippet": "this.viewer.updateDraftNameFromMixerEvent(this.tree.getDraftName(id))"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DraftRenderingComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SimulationComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "zoomLevel (method); the template only binds zoomLevel",
+     "line": 371
+    }
+   ],
+   "injected_types": {
+    "vs": "ViewerService",
+    "zs": "ZoomService"
+   },
+   "children": {
+    "resolved": [
+     "DraftRenderingComponent",
+     "SimulationComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 25,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "view_controls_visible",
+     "draft_name",
+     "warps",
+     "wefts",
+     "draft_notes",
+     "simControlsVisible",
+     "epiUnits",
+     "zoomLevel",
+     "visMode",
+     "viewFace",
+     "useSizes",
+     "scale"
+    ],
+    "service": [
+     "vs",
+     "zs"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

@@ -1,0 +1,5231 @@
+{
+ "full_name": "frankframework/frankframework",
+ "angular_major": 22,
+ "eager_only": true,
+ "main": true,
+ "results": [
+  {
+   "class": "AppComponent",
+   "file": "console/frontend/src/main/frontend/src/app/app.component.ts",
+   "line": 60,
+   "selector": "app-root",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoginView written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/app.component.ts",
+     "line": 155,
+     "snippet": "this.isLoginView = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoginView written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/app.component.ts",
+     "line": 158,
+     "snippet": "this.isLoginView = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "routeQueryParams written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/app.component.ts",
+     "line": 140,
+     "snippet": "this.routeQueryParams = childRoute.snapshot.queryParamMap",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "routeQueryParams written in method via subscribe:call",
+     "file": "console/frontend/src/main/frontend/src/app/app.component.ts",
+     "line": 187,
+     "snippet": "this.routeQueryParams = parameters",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dtapSide written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/app.component.ts",
+     "line": 209,
+     "snippet": "this.dtapSide = data['dtap.side']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dtapStage written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/app.component.ts",
+     "line": 207,
+     "snippet": "this.dtapStage = data['dtap.stage']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "clusterMembers written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/app.component.ts",
+     "line": 449,
+     "snippet": "this.clusterMembers = data",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "clusterMembers written in method via subscribe:call",
+     "file": "console/frontend/src/main/frontend/src/app/app.component.ts",
+     "line": 568,
+     "snippet": "this.clusterMembers = [...this.clusterMembers, member]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "clusterMembers written in method via subscribe:call",
+     "file": "console/frontend/src/main/frontend/src/app/app.component.ts",
+     "line": 570,
+     "snippet": "this.clusterMembers = this.clusterMembers.filter((m) => m.id !== member.id)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "clusterMembers written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/app.component.ts",
+     "line": 598,
+     "snippet": "this.clusterMembers = data",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedClusterMember written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/app.component.ts",
+     "line": 471,
+     "snippet": "this.selectedClusterMember = selectedMember",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedClusterMember written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/app.component.ts",
+     "line": 599,
+     "snippet": "this.selectedClusterMember = data.find((member) => member.selectedMember) ?? null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "userName written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/app.component.ts",
+     "line": 210,
+     "snippet": "this.userName = data['userName']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "routeData written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/app.component.ts",
+     "line": 141,
+     "snippet": "this.routeData = childRoute.snapshot.data",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "routeData written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/app.component.ts",
+     "line": 153,
+     "snippet": "this.routeData = childRoute.snapshot.data",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "ToastsContainerComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PagesNavigationComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "PagesTopnavbarComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PagesTopinfobarComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ToastsContainerComponent",
+     "PagesNavigationComponent",
+     "PagesTopnavbarComponent",
+     "PagesTopinfobarComponent",
+     "PagesFooterComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isLoginView",
+     "routeQueryParams",
+     "dtapSide",
+     "dtapStage",
+     "clusterMembers",
+     "selectedClusterMember",
+     "userName",
+     "routeData"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "startupError"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ComboboxComponent",
+   "file": "console/frontend/src/main/frontend/src/app/components/combobox/combobox.component.ts",
+   "line": 21,
+   "selector": "app-combobox",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "name",
+     "id",
+     "disabled",
+     "showError",
+     "input",
+     "listShown",
+     "filteredOptions",
+     "selectedIndex"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CustomViewsComponent",
+   "file": "console/frontend/src/main/frontend/src/app/components/custom-views/custom-views.component.ts",
+   "line": 10,
+   "selector": "app-custom-views",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "customViews written in method via subscribe:call",
+     "file": "console/frontend/src/main/frontend/src/app/components/custom-views/custom-views.component.ts",
+     "line": 52,
+     "snippet": "this.customViews.push({ view: viewId, name: name, url: url, ...(target && { target }), })",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "customViews",
+     "faDesktop"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DatatableComponent",
+   "file": "console/frontend/src/main/frontend/src/app/components/datatable/datatable.component.ts",
+   "line": 64,
+   "selector": "app-datatable",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "minPageEntry written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/components/datatable/datatable.component.ts",
+     "line": 103,
+     "snippet": "this.minPageEntry = entriesInfo.minPageEntry",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "maxPageEntry written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/components/datatable/datatable.component.ts",
+     "line": 104,
+     "snippet": "this.maxPageEntry = entriesInfo.maxPageEntry",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "totalFilteredEntries written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/components/datatable/datatable.component.ts",
+     "line": 102,
+     "snippet": "this.totalFilteredEntries = entriesInfo.totalFilteredEntries",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "totalEntries written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/components/datatable/datatable.component.ts",
+     "line": 101,
+     "snippet": "this.totalEntries = entriesInfo.totalEntries",
+     "inherited": null
+    },
+    {
+     "rule": "R4-query-state",
+     "detail": "content.templateReference (DtContentDirective)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "StorageListComponent mutates datasource.options bound to [datasource]=\"datasource\"",
+     "file": "console/frontend/src/main/frontend/src/app/views/storage/storage-list/storage-list.component.ts",
+     "line": 167,
+     "snippet": "this.datasource.options = { filter: false, serverSide: true, serverSort: 'DESC', }"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "StorageListComponent mutates datasource.options.serverSort bound to [datasource]=\"datasource\"",
+     "file": "console/frontend/src/main/frontend/src/app/views/storage/storage-list/storage-list.component.ts",
+     "line": 259,
+     "snippet": "this.datasource.options.serverSort = this.sortDirection"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "StorageListComponent mutates displayedColumns.[].hidden bound to [displayColumns]=\"displayedColumns\"",
+     "file": "console/frontend/src/main/frontend/src/app/views/storage/storage-list/storage-list.component.ts",
+     "line": 293,
+     "snippet": "displayedColumn.hidden = !searchColumn.display"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "StorageListComponent mutates displayedColumns.[].hidden bound to [displayColumns]=\"displayedColumns\"",
+     "file": "console/frontend/src/main/frontend/src/app/views/storage/storage-list/storage-list.component.ts",
+     "line": 446,
+     "snippet": "displayedColumn.hidden = !column.display"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "ConnectionsComponent mutates datasource.data bound to [datasource]; this template does not look at that inside datasource"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "datasource",
+     "displayColumns",
+     "truncate",
+     "truncateLength",
+     "minPageEntry",
+     "maxPageEntry",
+     "totalFilteredEntries",
+     "totalEntries",
+     "showjumpToPage",
+     "jumpToPageIndex"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": [
+     "content"
+    ]
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FileViewerComponent",
+   "file": "console/frontend/src/main/frontend/src/app/components/file-viewer/file-viewer.component.ts",
+   "line": 14,
+   "selector": "app-file-viewer",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "fileContents written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/components/file-viewer/file-viewer.component.ts",
+     "line": 56,
+     "snippet": "this.fileContents = partialDownloadedText ?? ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "fileContents written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/components/file-viewer/file-viewer.component.ts",
+     "line": 60,
+     "snippet": "this.fileContents = response.body ?? '<EOF>'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "fileContents written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/components/file-viewer/file-viewer.component.ts",
+     "line": 71,
+     "snippet": "this.fileContents = `Error requesting file data: ${serverError.status}\\n${serverError.error}`",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/components/file-viewer/file-viewer.component.ts",
+     "line": 73,
+     "snippet": "this.error = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/components/file-viewer/file-viewer.component.ts",
+     "line": 61,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/components/file-viewer/file-viewer.component.ts",
+     "line": 72,
+     "snippet": "this.loading = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "fileContents",
+     "error",
+     "loading"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FlowDiagramComponent",
+   "file": "console/frontend/src/main/frontend/src/app/components/flow-diagram/flow-diagram.component.ts",
+   "line": 15,
+   "selector": "app-flow-diagram",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InputFileUploadComponent",
+   "file": "console/frontend/src/main/frontend/src/app/components/input-file-upload/input-file-upload.component.ts",
+   "line": 3,
+   "selector": "app-input-file-upload",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "accept",
+     "title"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LogoutComponent",
+   "file": "console/frontend/src/main/frontend/src/app/components/logout/logout.component.ts",
+   "line": 6,
+   "selector": "app-logout",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MonacoEditorComponent",
+   "file": "console/frontend/src/main/frontend/src/app/components/monaco-editor/monaco-editor.component.ts",
+   "line": 22,
+   "selector": "app-monaco-editor",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InformationModalComponent",
+   "file": "console/frontend/src/main/frontend/src/app/components/pages/information-modal/information-modal.component.ts",
+   "line": 18,
+   "selector": "app-information-modal",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "initialized written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/components/pages/information-modal/information-modal.component.ts",
+     "line": 93,
+     "snippet": "this.initialized = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "framework written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/components/pages/information-modal/information-modal.component.ts",
+     "line": 87,
+     "snippet": "this.framework = data.framework",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "instance written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/components/pages/information-modal/information-modal.component.ts",
+     "line": 88,
+     "snippet": "this.instance = data.instance",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "machineName written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/components/pages/information-modal/information-modal.component.ts",
+     "line": 90,
+     "snippet": "this.machineName = data.machineName",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "applicationServer written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/components/pages/information-modal/information-modal.component.ts",
+     "line": 85,
+     "snippet": "this.applicationServer = data.applicationServer",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "javaVersion written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/components/pages/information-modal/information-modal.component.ts",
+     "line": 89,
+     "snippet": "this.javaVersion = data.javaVersion",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processMetrics written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/components/pages/information-modal/information-modal.component.ts",
+     "line": 91,
+     "snippet": "this.processMetrics = data.processMetrics",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "fileSystem written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/components/pages/information-modal/information-modal.component.ts",
+     "line": 86,
+     "snippet": "this.fileSystem = data.fileSystem",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "uptime written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/components/pages/information-modal/information-modal.component.ts",
+     "line": 92,
+     "snippet": "this.uptime = data.uptime",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "serverTimeService.timezone"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "serverTimeService": "ServerTimeService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 5
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "faInfoCircle",
+     "initialized",
+     "framework",
+     "instance",
+     "machineName",
+     "applicationServer",
+     "javaVersion",
+     "processMetrics",
+     "fileSystem",
+     "uptime",
+     "faGlobe",
+     "faGithub",
+     "faClipboard",
+     "faRefresh"
+    ],
+    "service": [
+     "serverTimeService"
+    ],
+    "unknown": [],
+    "safe": [
+     "consoleVersion"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PagesFooterComponent",
+   "file": "console/frontend/src/main/frontend/src/app/components/pages/pages-footer/pages-footer.component.ts",
+   "line": 7,
+   "selector": "app-pages-footer",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "faGlobe",
+     "faGithub"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "consoleVersion"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MinimalizaSidebarComponent",
+   "file": "console/frontend/src/main/frontend/src/app/components/pages/pages-navigation/minimaliza-sidebar.component.ts",
+   "line": 6,
+   "selector": "app-minimaliza-sidebar",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "faAngleDoubleLeft",
+     "faAngleDoubleRight"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PagesNavigationComponent",
+   "file": "console/frontend/src/main/frontend/src/app/components/pages/pages-navigation/pages-navigation.component.ts",
+   "line": 46,
+   "selector": "app-pages-navigation",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "initializing written in timer (setTimeout)",
+     "file": "console/frontend/src/main/frontend/src/app/components/pages/pages-navigation/pages-navigation.component.ts",
+     "line": 114,
+     "snippet": "this.initializing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "router.url"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "CustomViewsComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "router": "Router"
+   },
+   "children": {
+    "resolved": [
+     "CustomViewsComponent",
+     "ScrollToTopComponent",
+     "MinimalizaSidebarComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 22
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "frankframeworkLogoPath",
+     "frankExclamationPath",
+     "faDashboard",
+     "initializing",
+     "faCogs",
+     "faAngleDown",
+     "faLifeRing",
+     "faBug",
+     "faCubes",
+     "faThLarge",
+     "faPaperPlane",
+     "faCalendar",
+     "faClone",
+     "faLanguage",
+     "faSitemap",
+     "faLock",
+     "faInfoCircle",
+     "faBook",
+     "faFlag"
+    ],
+    "service": [
+     "router"
+    ],
+    "unknown": [],
+    "safe": [
+     "showOldLadybug",
+     "githubIssueUrl"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ScrollToTopComponent",
+   "file": "console/frontend/src/main/frontend/src/app/components/pages/pages-navigation/scroll-to-top.component.ts",
+   "line": 5,
+   "selector": "app-scroll-to-top",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "faArrowUp"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PagesTopinfobarComponent",
+   "file": "console/frontend/src/main/frontend/src/app/components/pages/pages-topinfobar/pages-topinfobar.component.ts",
+   "line": 8,
+   "selector": "app-pages-topinfobar",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "breadcrumbs written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/components/pages/pages-topinfobar/pages-topinfobar.component.ts",
+     "line": 42,
+     "snippet": "this.breadcrumbs = childRoute.snapshot.data['breadcrumbs'] ?? 'Error'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "breadcrumbs written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/components/pages/pages-topinfobar/pages-topinfobar.component.ts",
+     "line": 46,
+     "snippet": "this.breadcrumbs = breadcrumbs",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "breadcrumbs",
+     "faArrowCircleRight"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "popoutUrl",
+     "loading"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HamburgerComponent",
+   "file": "console/frontend/src/main/frontend/src/app/components/pages/pages-topnavbar/hamburger.component.ts",
+   "line": 6,
+   "selector": "app-hamburger",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "faBars"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PagesTopnavbarComponent",
+   "file": "console/frontend/src/main/frontend/src/app/components/pages/pages-topnavbar/pages-topnavbar.component.ts",
+   "line": 15,
+   "selector": "app-pages-topnavbar",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "serverTimeService.timezone, getCurrentTimeFormatted()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "serverTimeService": "ServerTimeService"
+   },
+   "children": {
+    "resolved": [
+     "HamburgerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 3
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "faGithub",
+     "dtapStage",
+     "dtapSide",
+     "faBell",
+     "clusterMembers",
+     "selectedClusterMember",
+     "userName"
+    ],
+    "service": [
+     "serverTimeService"
+    ],
+    "unknown": [],
+    "safe": [
+     "notificationCount",
+     "notificationList"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfigurationTabListComponent",
+   "file": "console/frontend/src/main/frontend/src/app/components/tab-list/configuration-tab-list.component.ts",
+   "line": 9,
+   "selector": "app-configuration-tab-list",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedTab written in method via subscribe:call",
+     "file": "console/frontend/src/main/frontend/src/app/components/tab-list/configuration-tab-list.component.ts",
+     "line": 84,
+     "snippet": "this.selectedTab = tab",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "tabsList",
+     "selectedTab"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "TabListComponent"
+   ],
+   "base_files": [
+    "console/frontend/src/main/frontend/src/app/components/tab-list/tab-list.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "TabListComponent",
+   "file": "console/frontend/src/main/frontend/src/app/components/tab-list/tab-list.component.ts",
+   "line": 4,
+   "selector": "app-tab-list",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "tabsList",
+     "selectedTab"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ToastsContainerComponent",
+   "file": "console/frontend/src/main/frontend/src/app/components/toasts-container/toasts-container.component.ts",
+   "line": 7,
+   "selector": "app-toasts-container",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "toastService.toasts"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "toastService": "ToastService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "faTimes"
+    ],
+    "service": [
+     "toastService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AdapterstatisticsChartsComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/adapterstatistics/adapterstatistics-charts/adapterstatistics-charts.component.ts",
+   "line": 9,
+   "selector": "app-adapterstatistics-charts",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "hourlyStatisticsOptions",
+     "sloStatisticsOptions",
+     "countPerReceiverStatisticsOptions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "hourlyStatistics",
+     "sloStatistics",
+     "countPerReceiverStatistics"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AdapterstatisticsComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/adapterstatistics/adapterstatistics.component.ts",
+   "line": 25,
+   "selector": "app-adapterstatistics",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "refreshing written in method via timer:call",
+     "file": "console/frontend/src/main/frontend/src/app/views/adapterstatistics/adapterstatistics.component.ts",
+     "line": 153,
+     "snippet": "this.refreshing = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "refreshing written in timer (globalThis.setTimeout)",
+     "file": "console/frontend/src/main/frontend/src/app/views/adapterstatistics/adapterstatistics.component.ts",
+     "line": 163,
+     "snippet": "this.refreshing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "hourlyStatistics written in method via subscribe:call",
+     "file": "console/frontend/src/main/frontend/src/app/views/adapterstatistics/adapterstatistics.component.ts",
+     "line": 186,
+     "snippet": "this.hourlyStatistics = { labels, datasets: [ { data: chartData, ...this.hourlyStatisticsDataset, }, ], }",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "sloStatistics written in method via subscribe:call",
+     "file": "console/frontend/src/main/frontend/src/app/views/adapterstatistics/adapterstatistics.component.ts",
+     "line": 205,
+     "snippet": "this.sloStatistics = { labels: Object.values(this.statisticsTimeSLOLabels), datasets: [ { label: 'Duration', data: chart",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "countPerReceiverStatistics written in method via subscribe:call",
+     "file": "console/frontend/src/main/frontend/src/app/views/adapterstatistics/adapterstatistics.component.ts",
+     "line": 224,
+     "snippet": "this.countPerReceiverStatistics = { labels: names, datasets: [ { data: counts, backgroundColor: this.defaultDoughnutColo",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "stats written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/adapterstatistics/adapterstatistics.component.ts",
+     "line": 155,
+     "snippet": "this.stats = data",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "statisticsTimeBoundaries written in method via subscribe:call",
+     "file": "console/frontend/src/main/frontend/src/app/views/adapterstatistics/adapterstatistics.component.ts",
+     "line": 275,
+     "snippet": "this.statisticsTimeBoundaries = { ...this.defaults, ...statisticsTimeBoundariesAdditive, }",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "statisticsSizeBoundaries written in method via subscribe:call",
+     "file": "console/frontend/src/main/frontend/src/app/views/adapterstatistics/adapterstatistics.component.ts",
+     "line": 279,
+     "snippet": "this.statisticsSizeBoundaries = { ...this.defaults, ...statisticsSizeBoundariesAdditive, }",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "AdapterstatisticsChartsComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 5
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "configuration",
+     "adapterName",
+     "faArrowAltCircleLeft",
+     "refreshing",
+     "faRefresh",
+     "hourlyStatistics",
+     "sloStatistics",
+     "countPerReceiverStatistics",
+     "stats",
+     "statisticsTimeBoundaries",
+     "iboxExpanded",
+     "faChevronUp",
+     "faChevronDown",
+     "statisticsSizeBoundaries"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfigurationsManageDetailsComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/configurations/configurations-manage/configurations-manage-details/configurations-manage-details.component.ts",
+   "line": 25,
+   "selector": "app-configurations-manage-details",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "versionsSorted written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/configurations/configurations-manage/configurations-manage-details/configurations-manage-details.component.ts",
+     "line": 98,
+     "snippet": "this.versionsSorted = basicAnyValueTableSort(this.versions, this.headers, this.lastSortEvent)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 6
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "faArrowAltCircleLeft",
+     "configuration",
+     "search",
+     "faTimes",
+     "faSearch",
+     "versionsSorted",
+     "faCheck",
+     "faCloudDownload"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfigurationsManageComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/configurations/configurations-manage/configurations-manage.component.ts",
+   "line": 10,
+   "selector": "app-configurations-manage",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "faDownload",
+     "faUpload"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "configurations"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfigurationsShowComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/configurations/configurations-show/configurations-show.component.ts",
+   "line": 14,
+   "selector": "app-configurations-show",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "loadedConfiguration written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/configurations/configurations-show/configurations-show.component.ts",
+     "line": 56,
+     "snippet": "this.loadedConfiguration = parameters.get('loaded') !== 'false'",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ConfigurationTabListComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ConfigurationTabListComponent",
+     "MonacoEditorComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "loadedConfiguration",
+     "faClipboard"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "configurations"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfigurationsUploadComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/configurations/configurations-upload/configurations-upload.component.ts",
+   "line": 26,
+   "selector": "app-configurations-upload",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/configurations/configurations-upload/configurations-upload.component.ts",
+     "line": 101,
+     "snippet": "this.error = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/configurations/configurations-upload/configurations-upload.component.ts",
+     "line": 108,
+     "snippet": "this.error += `Could not upload configuration from the file [${pair}]: ${data[pair]}<br/>`",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/configurations/configurations-upload/configurations-upload.component.ts",
+     "line": 127,
+     "snippet": "this.error = errorData.error ? errorData.error.error : errorData.message",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "result written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/configurations/configurations-upload/configurations-upload.component.ts",
+     "line": 102,
+     "snippet": "this.result = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "result written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/configurations/configurations-upload/configurations-upload.component.ts",
+     "line": 106,
+     "snippet": "this.result += `Successfully uploaded configuration [${pair}]<br/>`",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "result written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/configurations/configurations-upload/configurations-upload.component.ts",
+     "line": 128,
+     "snippet": "this.result = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/configurations/configurations-upload/configurations-upload.component.ts",
+     "line": 59,
+     "snippet": "this.form.datasource = appConstants['jdbc.datasource.default'] as string",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/configurations/configurations-upload/configurations-upload.component.ts",
+     "line": 66,
+     "snippet": "this.form.datasource = appConstants['jdbc.datasource.default'] === undefined ? data.datasources[0] : (appConstants['jdbc",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/configurations/configurations-upload/configurations-upload.component.ts",
+     "line": 112,
+     "snippet": "this.form = { name: '', datasource: this.datasources[0], encoding: '', version: '', multiple_configs: false, activate_co",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InputFileUploadComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "error",
+     "result",
+     "faArrowAltCircleLeft",
+     "form",
+     "datasources"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConnectionsComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/connections/connections.component.ts",
+   "line": 22,
+   "selector": "app-connections",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DatatableComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "datasource-write",
+     "detail": "datasource.data (subscribe); the template only binds datasource",
+     "line": 45
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "DatatableComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "datasource",
+     "displayedColumns",
+     "minimalTruncateLength"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EnvironmentVariablesTableComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/environment-variables/environment-variables-table/environment-variables-table.component.ts",
+   "line": 6,
+   "selector": "app-environment-variables-table",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "name",
+     "properties",
+     "searchFilter"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EnvironmentVariablesComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/environment-variables/environment-variables.component.ts",
+   "line": 13,
+   "selector": "app-environment-variables",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "configProperties written in method via subscribe:call",
+     "file": "console/frontend/src/main/frontend/src/app/views/environment-variables/environment-variables.component.ts",
+     "line": 54,
+     "snippet": "this.configProperties = this.appConstants[name]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "environmentProperties written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/environment-variables/environment-variables.component.ts",
+     "line": 47,
+     "snippet": "this.environmentProperties = this.convertPropertiesToArray(data['Environment Variables'])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "systemProperties written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/environment-variables/environment-variables.component.ts",
+     "line": 48,
+     "snippet": "this.systemProperties = this.convertPropertiesToArray(data['System Properties'])",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TabListComponent",
+     "EnvironmentVariablesTableComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "searchFilter",
+     "faTimes",
+     "faSearch",
+     "configProperties",
+     "environmentProperties",
+     "systemProperties"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "GLOBAL_TAB_NAME",
+     "configurationNames"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ErrorComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/error/error.component.ts",
+   "line": 20,
+   "selector": "app-error",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "stackTrace written in method via subscribe:call",
+     "file": "console/frontend/src/main/frontend/src/app/views/error/error.component.ts",
+     "line": 54,
+     "snippet": "this.stackTrace = stackTrace",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cooldownCounter written in method via subscribe:call",
+     "file": "console/frontend/src/main/frontend/src/app/views/error/error.component.ts",
+     "line": 52,
+     "snippet": "this.cooldownCounter = this.cooldownTime",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cooldownCounter written in timer (globalThis.setInterval)",
+     "file": "console/frontend/src/main/frontend/src/app/views/error/error.component.ts",
+     "line": 57,
+     "snippet": "this.cooldownCounter--",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "faLifeRing",
+     "stackTrace",
+     "faBug",
+     "viewStackTrace",
+     "cooldownCounter"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IafUpdateComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/iaf-update/iaf-update.component.ts",
+   "line": 10,
+   "selector": "app-iaf-update",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "release",
+     "faGithub"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IbisstoreSummaryComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/ibisstore-summary/ibisstore-summary.component.ts",
+   "line": 15,
+   "selector": "app-ibisstore-summary",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/ibisstore-summary/ibisstore-summary.component.ts",
+     "line": 64,
+     "snippet": "this.error = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/ibisstore-summary/ibisstore-summary.component.ts",
+     "line": 70,
+     "snippet": "this.error = errorResponse ? errorResponse.error : errorData.message",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/ibisstore-summary/ibisstore-summary.component.ts",
+     "line": 72,
+     "snippet": "this.error = errorData.message",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/ibisstore-summary/ibisstore-summary.component.ts",
+     "line": 41,
+     "snippet": "this.form.datasource = appConstants['jdbc.datasource.default'] as string",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/ibisstore-summary/ibisstore-summary.component.ts",
+     "line": 47,
+     "snippet": "this.form.datasource = appConstants['jdbc.datasource.default'] === undefined ? data.datasources[0] : (appConstants['jdbc",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "datasources written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/ibisstore-summary/ibisstore-summary.component.ts",
+     "line": 46,
+     "snippet": "this.datasources = data.datasources",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "result written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/ibisstore-summary/ibisstore-summary.component.ts",
+     "line": 65,
+     "snippet": "this.result = data.result",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "result written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/ibisstore-summary/ibisstore-summary.component.ts",
+     "line": 74,
+     "snippet": "this.result = []",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 3
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "error",
+     "form",
+     "datasources",
+     "result",
+     "faSignIn",
+     "faTimesCircle",
+     "faSignOut",
+     "faDatabase"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IframeCustomViewComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/iframe/iframe-custom-view/iframe-custom-view.component.ts",
+   "line": 7,
+   "selector": "app-iframe-custom-view",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "iframeState written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/iframe/iframe.base.ts",
+     "line": 57,
+     "snippet": "this.iframeState = 'show'",
+     "inherited": "BaseIframeComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "iframeState written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/iframe/iframe.base.ts",
+     "line": 58,
+     "snippet": "this.iframeState = 'error'",
+     "inherited": "BaseIframeComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "iframeSrc written in method via subscribe:call",
+     "file": "console/frontend/src/main/frontend/src/app/views/iframe/iframe-custom-view/iframe-custom-view.component.ts",
+     "line": 46,
+     "snippet": "this.iframeSrc = this.sanitizer.bypassSecurityTrustResourceUrl(url)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "iframeState",
+     "topBarHeightPx",
+     "iframeSrc",
+     "iframeName"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "url"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "BaseIframeComponent"
+   ],
+   "base_files": [
+    "console/frontend/src/main/frontend/src/app/views/iframe/iframe.base.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "IframeLadybugComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/iframe/iframe-ladybug/iframe-ladybug.component.ts",
+   "line": 5,
+   "selector": "app-iframe-ladybug",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "iframeState written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/iframe/iframe.base.ts",
+     "line": 57,
+     "snippet": "this.iframeState = 'show'",
+     "inherited": "BaseIframeComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "iframeState written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/iframe/iframe.base.ts",
+     "line": 58,
+     "snippet": "this.iframeState = 'error'",
+     "inherited": "BaseIframeComponent"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "iframeState",
+     "topBarHeightPx",
+     "iframeSrc",
+     "iframeName"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "url"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "BaseIframeComponent"
+   ],
+   "base_files": [
+    "console/frontend/src/main/frontend/src/app/views/iframe/iframe.base.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "IframeLadybugLegacyComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/iframe/iframe-ladybug-legacy/iframe-ladybug-legacy.component.ts",
+   "line": 5,
+   "selector": "app-iframe-ladybug-legacy",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "iframeState written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/iframe/iframe.base.ts",
+     "line": 57,
+     "snippet": "this.iframeState = 'show'",
+     "inherited": "BaseIframeComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "iframeState written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/iframe/iframe.base.ts",
+     "line": 58,
+     "snippet": "this.iframeState = 'error'",
+     "inherited": "BaseIframeComponent"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "iframeState",
+     "topBarHeightPx",
+     "iframeSrc",
+     "iframeName"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "url"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "BaseIframeComponent"
+   ],
+   "base_files": [
+    "console/frontend/src/main/frontend/src/app/views/iframe/iframe.base.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "IframeLarvaComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/iframe/iframe-larva/iframe-larva.component.ts",
+   "line": 5,
+   "selector": "app-iframe-larva",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "iframeState written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/iframe/iframe.base.ts",
+     "line": 57,
+     "snippet": "this.iframeState = 'show'",
+     "inherited": "BaseIframeComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "iframeState written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/iframe/iframe.base.ts",
+     "line": 58,
+     "snippet": "this.iframeState = 'error'",
+     "inherited": "BaseIframeComponent"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "iframeState",
+     "topBarHeightPx",
+     "iframeSrc",
+     "iframeName"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "url"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "BaseIframeComponent"
+   ],
+   "base_files": [
+    "console/frontend/src/main/frontend/src/app/views/iframe/iframe.base.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "BaseIframeComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/iframe/iframe.base.ts",
+   "line": 6,
+   "selector": null,
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InlinestoreComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/inlinestore/inlinestore.component.ts",
+   "line": 18,
+   "selector": "app-inlinestore",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "result written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/inlinestore/inlinestore.component.ts",
+     "line": 35,
+     "snippet": "this.result = data",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "result",
+     "getProcessStateIconColorFn",
+     "getProcessStateIconFn"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "JdbcBrowseTablesComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/jdbc/jdbc-browse-tables/jdbc-browse-tables.component.ts",
+   "line": 20,
+   "selector": "app-jdbc-browse-tables",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jdbc/jdbc-browse-tables/jdbc-browse-tables.component.ts",
+     "line": 92,
+     "snippet": "this.error = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jdbc/jdbc-browse-tables/jdbc-browse-tables.component.ts",
+     "line": 115,
+     "snippet": "this.error = errorResponse ? errorResponse.error : errorData.message",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jdbc/jdbc-browse-tables/jdbc-browse-tables.component.ts",
+     "line": 117,
+     "snippet": "this.error = errorData.message",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jdbc/jdbc-browse-tables/jdbc-browse-tables.component.ts",
+     "line": 53,
+     "snippet": "this.form.datasource = appConstants['jdbc.datasource.default'] as string",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jdbc/jdbc-browse-tables/jdbc-browse-tables.component.ts",
+     "line": 63,
+     "snippet": "this.form = browseTablesSession",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "datasources written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jdbc/jdbc-browse-tables/jdbc-browse-tables.component.ts",
+     "line": 60,
+     "snippet": "this.datasources = data.datasources",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processingMessage written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jdbc/jdbc-browse-tables/jdbc-browse-tables.component.ts",
+     "line": 110,
+     "snippet": "this.processingMessage = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processingMessage written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jdbc/jdbc-browse-tables/jdbc-browse-tables.component.ts",
+     "line": 120,
+     "snippet": "this.processingMessage = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "query written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jdbc/jdbc-browse-tables/jdbc-browse-tables.component.ts",
+     "line": 93,
+     "snippet": "this.query = returnData.query",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "query written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jdbc/jdbc-browse-tables/jdbc-browse-tables.component.ts",
+     "line": 119,
+     "snippet": "this.query = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "columnNames written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jdbc/jdbc-browse-tables/jdbc-browse-tables.component.ts",
+     "line": 97,
+     "snippet": "this.columnNames.push({ id: index++, name: x, desc: returnData.fielddefinition[x], })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "result written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jdbc/jdbc-browse-tables/jdbc-browse-tables.component.ts",
+     "line": 107,
+     "snippet": "this.result.push(orderedRow)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "form.datasource (subscribe); the same function just assigned form",
+     "line": 65
+    },
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "form.datasource (subscribe); the same function just assigned form",
+     "line": 66
+    },
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "form.resultType (subscribe); the same function just assigned form",
+     "line": 67
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "error",
+     "form",
+     "datasources",
+     "processingMessage",
+     "query",
+     "columnNames",
+     "result"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "JdbcExecuteQueryComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/jdbc/jdbc-execute-query/jdbc-execute-query.component.ts",
+   "line": 17,
+   "selector": "app-jdbc-execute-query",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jdbc/jdbc-execute-query/jdbc-execute-query.component.ts",
+     "line": 94,
+     "snippet": "this.error = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jdbc/jdbc-execute-query/jdbc-execute-query.component.ts",
+     "line": 106,
+     "snippet": "this.error = errorResponse ? errorResponse.error : errorData.message",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jdbc/jdbc-execute-query/jdbc-execute-query.component.ts",
+     "line": 108,
+     "snippet": "this.error = errorData.message",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jdbc/jdbc-execute-query/jdbc-execute-query.component.ts",
+     "line": 56,
+     "snippet": "this.form.datasource = appConstants['jdbc.datasource.default'] as string",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jdbc/jdbc-execute-query/jdbc-execute-query.component.ts",
+     "line": 68,
+     "snippet": "this.form = executeQueryCookie",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "datasources written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jdbc/jdbc-execute-query/jdbc-execute-query.component.ts",
+     "line": 63,
+     "snippet": "this.datasources = data.datasources",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queryTypes written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jdbc/jdbc-execute-query/jdbc-execute-query.component.ts",
+     "line": 64,
+     "snippet": "this.queryTypes = data.queryTypes",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "resultTypes written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jdbc/jdbc-execute-query/jdbc-execute-query.component.ts",
+     "line": 65,
+     "snippet": "this.resultTypes = data.resultTypes",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processingMessage written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jdbc/jdbc-execute-query/jdbc-execute-query.component.ts",
+     "line": 101,
+     "snippet": "this.processingMessage = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processingMessage written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jdbc/jdbc-execute-query/jdbc-execute-query.component.ts",
+     "line": 111,
+     "snippet": "this.processingMessage = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "result written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jdbc/jdbc-execute-query/jdbc-execute-query.component.ts",
+     "line": 100,
+     "snippet": "this.result = returnData",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "result written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jdbc/jdbc-execute-query/jdbc-execute-query.component.ts",
+     "line": 110,
+     "snippet": "this.result = ''",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "form.datasource (subscribe); the same function just assigned form",
+     "line": 70
+    },
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "form.queryType (subscribe); the same function just assigned form",
+     "line": 71
+    },
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "form.resultType (subscribe); the same function just assigned form",
+     "line": 72
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "MonacoEditorComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "error",
+     "form",
+     "datasources",
+     "queryTypes",
+     "resultTypes",
+     "editorActions",
+     "processingMessage",
+     "result"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "JmsBrowseQueueComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/jms/jms-browse-queue/jms-browse-queue.component.ts",
+   "line": 12,
+   "selector": "app-jms-browse-queue",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jms/jms-browse-queue/jms-browse-queue.component.ts",
+     "line": 61,
+     "snippet": "this.error = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jms/jms-browse-queue/jms-browse-queue.component.ts",
+     "line": 67,
+     "snippet": "this.error = errorResponse ? errorResponse.error : errorData.message",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jms/jms-browse-queue/jms-browse-queue.component.ts",
+     "line": 69,
+     "snippet": "this.error = errorData.message",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jms/jms-browse-queue/jms-browse-queue.component.ts",
+     "line": 44,
+     "snippet": "this.form.connectionFactory = this.connectionFactories[0] ?? ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "connectionFactories written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jms/jms-browse-queue/jms-browse-queue.component.ts",
+     "line": 43,
+     "snippet": "this.connectionFactories = data['connectionFactories']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jms/jms-browse-queue/jms-browse-queue.component.ts",
+     "line": 62,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jms/jms-browse-queue/jms-browse-queue.component.ts",
+     "line": 71,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "numberOfMessages written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jms/jms-browse-queue/jms-browse-queue.component.ts",
+     "line": 60,
+     "snippet": "this.numberOfMessages = data.numberOfMessages",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "messages written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jms/jms-browse-queue/jms-browse-queue.component.ts",
+     "line": 59,
+     "snippet": "this.messages = data.messages ?? []",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "error",
+     "form",
+     "connectionFactories",
+     "destinationTypes",
+     "processing",
+     "numberOfMessages",
+     "messages"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "JmsSendMessageComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/jms/jms-send-message/jms-send-message.component.ts",
+   "line": 25,
+   "selector": "app-jms-send-message",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jms/jms-send-message/jms-send-message.component.ts",
+     "line": 107,
+     "snippet": "this.error = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jms/jms-send-message/jms-send-message.component.ts",
+     "line": 115,
+     "snippet": "this.error = errorResponse ? errorResponse.error : 'An unknown error occured, check the logs for more info.'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jms/jms-send-message/jms-send-message.component.ts",
+     "line": 117,
+     "snippet": "this.error = errorData.message",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jms/jms-send-message/jms-send-message.component.ts",
+     "line": 68,
+     "snippet": "this.form = browseJmsMessage",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "connectionFactories written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jms/jms-send-message/jms-send-message.component.ts",
+     "line": 65,
+     "snippet": "this.connectionFactories = data['connectionFactories']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jms/jms-send-message/jms-send-message.component.ts",
+     "line": 108,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jms/jms-send-message/jms-send-message.component.ts",
+     "line": 112,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "successMessage written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/jms/jms-send-message/jms-send-message.component.ts",
+     "line": 109,
+     "snippet": "this.successMessage = 'JMS Message sent successfully'",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "MonacoEditorComponent",
+     "InputFileUploadComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "error",
+     "form",
+     "connectionFactories",
+     "destinationTypes",
+     "editorActions",
+     "processing",
+     "successMessage"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LiquibaseComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/liquibase/liquibase.component.ts",
+   "line": 17,
+   "selector": "app-liquibase",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/liquibase/liquibase.component.ts",
+     "line": 57,
+     "snippet": "this.error = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/liquibase/liquibase.component.ts",
+     "line": 65,
+     "snippet": "this.error = errorResponse ? errorResponse.error : errorData.message",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/liquibase/liquibase.component.ts",
+     "line": 67,
+     "snippet": "this.error = errorData.message",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "generateSql written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/liquibase/liquibase.component.ts",
+     "line": 58,
+     "snippet": "this.generateSql = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "generateSql written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/liquibase/liquibase.component.ts",
+     "line": 62,
+     "snippet": "this.generateSql = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "result written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/liquibase/liquibase.component.ts",
+     "line": 59,
+     "snippet": "this.result = returnData.result",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "result written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/liquibase/liquibase.component.ts",
+     "line": 69,
+     "snippet": "this.result = null",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InputFileUploadComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "error",
+     "faArrowAltCircleLeft",
+     "form",
+     "generateSql",
+     "result"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "filteredConfigurations"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LoadingComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/loading/loading.component.ts",
+   "line": 6,
+   "selector": "app-loading",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LoggingAddComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/logging/logging-add/logging-add.component.ts",
+   "line": 15,
+   "selector": "app-logging-add",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/logging/logging-add/logging-add.component.ts",
+     "line": 49,
+     "snippet": "this.error = errorResponse ? errorResponse.error : errorData.message",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/logging/logging-add/logging-add.component.ts",
+     "line": 51,
+     "snippet": "this.error = errorData.message",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/logging/logging-add/logging-add.component.ts",
+     "line": 46,
+     "snippet": "this.processing = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "error",
+     "form",
+     "levels",
+     "processing"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LoggingManageComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/logging/logging-manage/logging-manage.component.ts",
+   "line": 14,
+   "selector": "app-logging-manage",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/logging/logging-manage/logging-manage.component.ts",
+     "line": 61,
+     "snippet": "this.form = data",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/logging/logging-manage/logging-manage.component.ts",
+     "line": 96,
+     "snippet": "this.form = data",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "updateDynamicParams written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/logging/logging-manage/logging-manage.component.ts",
+     "line": 97,
+     "snippet": "this.updateDynamicParams = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "updateDynamicParams written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/logging/logging-manage/logging-manage.component.ts",
+     "line": 103,
+     "snippet": "this.updateDynamicParams = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loggers written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/logging/logging-manage/logging-manage.component.ts",
+     "line": 111,
+     "snippet": "this.loggers = data.loggers",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "definitions written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/logging/logging-manage/logging-manage.component.ts",
+     "line": 113,
+     "snippet": "this.definitions = data.definitions",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorLevels written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/logging/logging-manage/logging-manage.component.ts",
+     "line": 62,
+     "snippet": "this.errorLevels = data.errorLevels",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loggersLength written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/logging/logging-manage/logging-manage.component.ts",
+     "line": 112,
+     "snippet": "this.loggersLength = Object.keys(data.loggers).length",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "alert",
+     "form",
+     "updateDynamicParams",
+     "faWarning",
+     "loggers",
+     "definitions",
+     "errorLevels",
+     "loggersLength"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LoggingComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/logging/logging.component.ts",
+   "line": 26,
+   "selector": "app-logging",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "alert written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/logging/logging.component.ts",
+     "line": 147,
+     "snippet": "this.alert = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "alert written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/logging/logging.component.ts",
+     "line": 154,
+     "snippet": "this.alert = `Total number of items [${data.count}] exceeded maximum number, only showing first [${data.list.length - 1}",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "alert written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/logging/logging.component.ts",
+     "line": 167,
+     "snippet": "this.alert = errorResponse ? errorResponse.error : 'An unknown error occurred!'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "viewFile written in method via subscribe:call",
+     "file": "console/frontend/src/main/frontend/src/app/views/logging/logging.component.ts",
+     "line": 94,
+     "snippet": "this.viewFile = this.path",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "path written in method via subscribe:call",
+     "file": "console/frontend/src/main/frontend/src/app/views/logging/logging.component.ts",
+     "line": 93,
+     "snippet": "this.path = `${directory}/${fileParameter}`",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "path written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/logging/logging.component.ts",
+     "line": 151,
+     "snippet": "this.path = data.directory",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "sortedlist written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/logging/logging.component.ts",
+     "line": 149,
+     "snippet": "this.sortedlist = data.list",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FileViewerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "FileViewerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 9
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "alert",
+     "viewFile",
+     "faArrowAltCircleRight",
+     "faArrowAltCircleLeft",
+     "path",
+     "faClipboard",
+     "fileName",
+     "faTimes",
+     "faSearch",
+     "sortedlist",
+     "faArrowAltCircleDown",
+     "faArrowCircleRight",
+     "faFolderOpen"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LoginComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/login/login.component.ts",
+   "line": 21,
+   "selector": "app-login",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 3
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isUwu",
+     "credentials",
+     "notifications",
+     "faCopyright",
+     "faGlobe",
+     "faGithub"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MonitorsAddEditComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/monitors/monitors-add-edit/monitors-add-edit.component.ts",
+   "line": 17,
+   "selector": "app-monitors-add-edit",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedConfiguration written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/monitors/monitors-add-edit/monitors-add-edit.component.ts",
+     "line": 59,
+     "snippet": "this.selectedConfiguration = queryParameters.get('configuration')!",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "pageTitle written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/monitors/monitors-add-edit/monitors-add-edit.component.ts",
+     "line": 68,
+     "snippet": "this.pageTitle = title ?? ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "componentLoading written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/monitors/monitors-add-edit/monitors-add-edit.component.ts",
+     "line": 94,
+     "snippet": "this.componentLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "monitor written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/monitors/monitors-add-edit/monitors-add-edit.component.ts",
+     "line": 60,
+     "snippet": "this.monitor = parameters.get('monitor')!",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "trigger written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/monitors/monitors-add-edit/monitors-add-edit.component.ts",
+     "line": 76,
+     "snippet": "this.trigger = data.trigger",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "eventsOptions written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/monitors/monitors-add-edit/monitors-add-edit.component.ts",
+     "line": 73,
+     "snippet": "this.eventsOptions = Object.keys(data.events).toSorted((a, b) => a.localeCompare(b))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "events written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/monitors/monitors-add-edit/monitors-add-edit.component.ts",
+     "line": 74,
+     "snippet": "this.events = data.events",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "eventSources written in method via subscribe:call",
+     "file": "console/frontend/src/main/frontend/src/app/views/monitors/monitors-add-edit/monitors-add-edit.component.ts",
+     "line": 130,
+     "snippet": "this.eventSources[eventCode] = returnValue",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "severities written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/monitors/monitors-add-edit/monitors-add-edit.component.ts",
+     "line": 75,
+     "snippet": "this.severities = data.severities",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "trigger.changedSources (subscribe); the same function just assigned trigger",
+     "line": 81
+    },
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "trigger.adapters (subscribe); the same function just assigned trigger",
+     "line": 82
+    },
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "trigger.changedSources (subscribe); the same function just assigned trigger",
+     "line": 87
+    },
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "trigger.adapters (subscribe); the same function just assigned trigger",
+     "line": 90
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "state",
+     "selectedConfiguration",
+     "faArrowAltCircleLeft",
+     "pageTitle",
+     "componentLoading",
+     "disabled",
+     "monitor",
+     "trigger",
+     "eventsOptions",
+     "events",
+     "eventSources",
+     "severities"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MonitorsNewComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/monitors/monitors-new/monitors-new.component.ts",
+   "line": 13,
+   "selector": "app-monitors-new",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedConfiguration written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/monitors/monitors-new/monitors-new.component.ts",
+     "line": 40,
+     "snippet": "this.selectedConfiguration = queryParameters.get('configuration')!",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ComboboxComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "faArrowAltCircleLeft",
+     "selectedConfiguration",
+     "monitorName",
+     "ladda"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "configurations"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MonitorsComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/monitors/monitors.component.ts",
+   "line": 26,
+   "selector": "app-monitors",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "configurations written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/monitors/monitors.component.ts",
+     "line": 74,
+     "snippet": "this.configurations = configurations",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "monitors written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/monitors/monitors.component.ts",
+     "line": 100,
+     "snippet": "this.monitors = data.monitors",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedConfiguration written in method via subscribe:call",
+     "file": "console/frontend/src/main/frontend/src/app/views/monitors/monitors.component.ts",
+     "line": 92,
+     "snippet": "this.selectedConfiguration = name",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "totalRaised written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/monitors/monitors.component.ts",
+     "line": 102,
+     "snippet": "this.totalRaised = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "totalRaised written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/monitors/monitors.component.ts",
+     "line": 105,
+     "snippet": "this.totalRaised++",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "eventTypes written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/monitors/monitors.component.ts",
+     "line": 99,
+     "snippet": "this.eventTypes = data.eventTypes",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "destinations written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/monitors/monitors.component.ts",
+     "line": 98,
+     "snippet": "this.destinations = data.destinations",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ConfigurationTabListComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "monitors.[].displayName (subscribe); the same function just assigned monitors",
+     "line": 104
+    },
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "monitors.[].activeDestinations (subscribe); the same function just assigned monitors",
+     "line": 106
+    },
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "monitors.[].activeDestinations.[] (subscribe); the same function just assigned monitors",
+     "line": 109
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ConfigurationTabListComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 12
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "configurations",
+     "monitors",
+     "selectedConfiguration",
+     "faPlus",
+     "faFileCode",
+     "totalRaised",
+     "faArrowAltCircleRight",
+     "faClose",
+     "faPencil",
+     "faSave",
+     "eventTypes",
+     "destinations",
+     "faWarning",
+     "faEraser"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NotificationsComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/notifications/notifications.component.ts",
+   "line": 5,
+   "selector": "app-notifications",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "notification written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/notifications/notifications.component.ts",
+     "line": 22,
+     "snippet": "this.notification = this.notificationService.get(+id)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "notification"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SchedulerAddComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/scheduler/scheduler-add/scheduler-add.component.ts",
+   "line": 18,
+   "selector": "app-scheduler-add",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "state written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/scheduler/scheduler-add/scheduler-add.component.ts",
+     "line": 57,
+     "snippet": "this.state = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/scheduler/scheduler-add/scheduler-add.component.ts",
+     "line": 60,
+     "snippet": "this.form = { name: '', group: '', adapter: null, listener: '', cron: '', interval: '', message: '', description: '', lo",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedConfiguration written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/scheduler/scheduler-add/scheduler-add.component.ts",
+     "line": 59,
+     "snippet": "this.selectedConfiguration = ''",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "MonacoEditorComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "state",
+     "faArrowAltCircleLeft",
+     "editMode",
+     "form",
+     "selectedConfiguration"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "configurations",
+     "adapters"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "SchedulerAddEditParent"
+   ],
+   "base_files": [
+    "console/frontend/src/main/frontend/src/app/views/scheduler/scheduler-add-edit-parent.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "SchedulerEditComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/scheduler/scheduler-edit/scheduler-edit.component.ts",
+   "line": 17,
+   "selector": "app-scheduler-edit",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/scheduler/scheduler-edit/scheduler-edit.component.ts",
+     "line": 53,
+     "snippet": "this.form = { name: data.name, group: data.group, adapter: Object.values(this.adapters()).find((adapter) => adapter.name",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedConfiguration written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/scheduler/scheduler-edit/scheduler-edit.component.ts",
+     "line": 52,
+     "snippet": "this.selectedConfiguration = data.configuration",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "MonacoEditorComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "state",
+     "faArrowAltCircleLeft",
+     "editMode",
+     "form",
+     "selectedConfiguration"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "configurations",
+     "adapters"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "SchedulerAddEditParent"
+   ],
+   "base_files": [
+    "console/frontend/src/main/frontend/src/app/views/scheduler/scheduler-add-edit-parent.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "SchedulerComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/scheduler/scheduler.component.ts",
+   "line": 65,
+   "selector": "app-scheduler",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "scheduler written in unknown-callback (.add)",
+     "file": "console/frontend/src/main/frontend/src/app/views/scheduler/scheduler.component.ts",
+     "line": 137,
+     "snippet": "this.scheduler = result.scheduler",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "refreshing written in unknown-callback (.add)",
+     "file": "console/frontend/src/main/frontend/src/app/views/scheduler/scheduler.component.ts",
+     "line": 142,
+     "snippet": "this.refreshing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "jobGroupNames written in unknown-callback (.add)",
+     "file": "console/frontend/src/main/frontend/src/app/views/scheduler/scheduler.component.ts",
+     "line": 139,
+     "snippet": "this.jobGroupNames = Object.keys(this.jobGroups)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "jobGroups written in unknown-callback (.add)",
+     "file": "console/frontend/src/main/frontend/src/app/views/scheduler/scheduler.component.ts",
+     "line": 138,
+     "snippet": "this.jobGroups = result.jobs",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "jobShowContent written in unknown-callback (.add)",
+     "file": "console/frontend/src/main/frontend/src/app/views/scheduler/scheduler.component.ts",
+     "line": 145,
+     "snippet": "this.jobShowContent[job] = true",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TabListComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 18
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "scheduler",
+     "faPlus",
+     "faPlay",
+     "refreshing",
+     "faPause",
+     "faStop",
+     "jobGroupNames",
+     "searchFilter",
+     "faTimes",
+     "faSearch",
+     "jobGroups",
+     "selectedJobGroup",
+     "jobShowContent",
+     "faChevronUp",
+     "faChevronDown",
+     "faPencil",
+     "faArrowAltCircleRight",
+     "faInfo",
+     "faWarning"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "databaseSchedulesEnabled"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": true,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SecurityItemsComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/security-items/security-items.component.ts",
+   "line": 20,
+   "selector": "app-security-items",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "securityRoles written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/security-items/security-items.component.ts",
+     "line": 76,
+     "snippet": "this.securityRoles = data.securityRoles",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "securityRoles written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/security-items/security-items.component.ts",
+     "line": 83,
+     "snippet": "this.securityRoles = error.error.securityRoles",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "authEntries written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/security-items/security-items.component.ts",
+     "line": 72,
+     "snippet": "this.authEntries = data.authEntries",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "expiringCertificates written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/security-items/security-items.component.ts",
+     "line": 79,
+     "snippet": "this.expiringCertificates = data.expiringCertificates",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "sapSystems written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/security-items/security-items.component.ts",
+     "line": 75,
+     "snippet": "this.sapSystems = data.sapSystems",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "jmsRealms written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/security-items/security-items.component.ts",
+     "line": 74,
+     "snippet": "this.jmsRealms = data.jmsRealms",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "resourceFactories written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/security-items/security-items.component.ts",
+     "line": 73,
+     "snippet": "this.resourceFactories = data.resourceFactories",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "links written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/security-items/security-items.component.ts",
+     "line": 89,
+     "snippet": "this.links = links",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "xmlComponents written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/security-items/security-items.component.ts",
+     "line": 77,
+     "snippet": "this.xmlComponents = data.xmlComponents",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "supportedConnectionOptions written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/security-items/security-items.component.ts",
+     "line": 78,
+     "snippet": "this.supportedConnectionOptions = data.supportedConnectionOptions",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "securityRoles",
+     "faCheckSquare",
+     "faTimesCircle",
+     "authEntries",
+     "expiringCertificates",
+     "sapSystems",
+     "certificates",
+     "Object",
+     "jmsRealms",
+     "resourceFactories",
+     "links",
+     "faCheck",
+     "xmlComponents",
+     "supportedConnectionOptions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "transactionManager"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AdapterStatusComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/status/adapter-status/adapter-status.component.ts",
+   "line": 35,
+   "selector": "app-adapter-status",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "StatusComponent mutates adapterShowContent.[] bound to [adapterShowContent]=\"adapterShowContent\"",
+     "file": "console/frontend/src/main/frontend/src/app/views/status/status.component.ts",
+     "line": 215,
+     "snippet": "this.adapterShowContent[adapter] = false"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "StatusComponent mutates adapterShowContent.[] bound to [adapterShowContent]=\"adapterShowContent\"",
+     "file": "console/frontend/src/main/frontend/src/app/views/status/status.component.ts",
+     "line": 222,
+     "snippet": "this.adapterShowContent[adapter] = true"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "StatusComponent mutates adapterShowContent.[] bound to [adapterShowContent]=\"adapterShowContent\"",
+     "file": "console/frontend/src/main/frontend/src/app/views/status/status.component.ts",
+     "line": 308,
+     "snippet": "this.adapterShowContent[adapter] = this.determineShowContent(adapters[adapter])"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FlowComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "FlowComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 29
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "adapter",
+     "adapterShowContent",
+     "faChevronUp",
+     "faChevronDown",
+     "faCog",
+     "faExclamationTriangle",
+     "faSignIn",
+     "faTimesCircle",
+     "faDatabase",
+     "faSignOut",
+     "faBarChart",
+     "faCheckSquareO",
+     "faCheckSquare",
+     "faStop",
+     "faStopCircleO",
+     "faStopCircle",
+     "faPlay",
+     "faWarning",
+     "faPlus",
+     "faMinus",
+     "getProcessStateIconColorFn",
+     "getProcessStateIconFn",
+     "faInfo",
+     "faTimes",
+     "loadFlowInline"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfigurationMessagesComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/status/configuration-messages/configuration-messages.component.ts",
+   "line": 8,
+   "selector": "app-configuration-messages",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "messageLog",
+     "selectedConfiguration",
+     "msgBoxExpanded",
+     "faChevronUp",
+     "faChevronDown",
+     "title"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfigurationSummaryComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/status/configuration-summary/configuration-summary.component.ts",
+   "line": 9,
+   "selector": "app-configuration-summary",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "StatusComponent mutates isConfigStubbed.[] bound to [isConfigStubbed]=\"isConfigStubbed\"",
+     "file": "console/frontend/src/main/frontend/src/app/views/status/status.component.ts",
+     "line": 261,
+     "snippet": "this.isConfigStubbed[config.name] = config.stubbed"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "StatusComponent mutates isConfigReloading.[] bound to [isConfigReloading]=\"isConfigReloading\"",
+     "file": "console/frontend/src/main/frontend/src/app/views/status/status.component.ts",
+     "line": 237,
+     "snippet": "this.isConfigReloading[this.selectedConfiguration] = true"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "StatusComponent mutates isConfigReloading.[] bound to [isConfigReloading]=\"isConfigReloading\"",
+     "file": "console/frontend/src/main/frontend/src/app/views/status/status.component.ts",
+     "line": 239,
+     "snippet": "this.isConfigReloading[this.selectedConfiguration] = false"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "StatusComponent mutates isConfigReloading.[] bound to [isConfigReloading]=\"isConfigReloading\"",
+     "file": "console/frontend/src/main/frontend/src/app/views/status/status.component.ts",
+     "line": 263,
+     "snippet": "this.isConfigReloading[config.name] = config.state == 'STARTING' || config.state == 'STOPPING'"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "StatusComponent mutates isConfigAutoReloadable.[] bound to [isConfigAutoReloadable]=\"isConfigAutoReloadable\"",
+     "file": "console/frontend/src/main/frontend/src/app/views/status/status.component.ts",
+     "line": 262,
+     "snippet": "this.isConfigAutoReloadable[config.name] = config.autoreload ?? false"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FlowComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "FlowComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 5
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "title",
+     "isConfigStubbed",
+     "selectedConfiguration",
+     "isConfigAutoReloadable",
+     "isConfigReloading",
+     "faCheckSquare",
+     "faCheckSquareO",
+     "faStopCircle",
+     "faStopCircleO",
+     "faWarning",
+     "configurationFlowDiagram",
+     "reloading"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "adapterSummarySignal",
+     "receiverSummarySignal",
+     "messageSummarySignal"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FlowModalComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/status/flow/flow-modal/flow-modal.component.ts",
+   "line": 6,
+   "selector": "app-flow-modal",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "errorActionMessage written in promise (.catch)",
+     "file": "console/frontend/src/main/frontend/src/app/views/status/flow/flow-modal/flow-modal.component.ts",
+     "line": 48,
+     "snippet": "this.errorActionMessage = error",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorActionMessage written in promise (.catch)",
+     "file": "console/frontend/src/main/frontend/src/app/views/status/flow/flow-modal/flow-modal.component.ts",
+     "line": 69,
+     "snippet": "this.errorActionMessage = error",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "FlowDiagramComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "flowName",
+     "zoom",
+     "flowSvg",
+     "flow",
+     "showActionButtons",
+     "errorActionMessage",
+     "isFirefox"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FlowComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/status/flow/flow.component.ts",
+   "line": 20,
+   "selector": "app-flow",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "flow written in method via subscribe:call",
+     "file": "console/frontend/src/main/frontend/src/app/views/status/flow/flow.component.ts",
+     "line": 90,
+     "snippet": "this.flow.isImage = contentType.includes('image') || contentType.includes('svg')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "flow written in method via subscribe:call",
+     "file": "console/frontend/src/main/frontend/src/app/views/status/flow/flow.component.ts",
+     "line": 93,
+     "snippet": "this.flow.data = data.body",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "flow written in method via subscribe:call",
+     "file": "console/frontend/src/main/frontend/src/app/views/status/flow/flow.component.ts",
+     "line": 98,
+     "snippet": "this.flow.isImage = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "flow written in method via subscribe:call",
+     "file": "console/frontend/src/main/frontend/src/app/views/status/flow/flow.component.ts",
+     "line": 99,
+     "snippet": "this.flow.url = 'assets/images/no_image_available.svg'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadInline written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/status/flow/flow.component.ts",
+     "line": 79,
+     "snippet": "this.loadInline = length < 20_000",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "modalReference.componentInstance.flow = this.flow.data ?? ''",
+     "line": 110
+    },
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "modalReference.componentInstance.flowName = this.adapter?.name ?? 'Configuration'",
+     "line": 111
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "FlowDiagramComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "flow",
+     "height",
+     "loadInline",
+     "flowName",
+     "faShareAltSquare"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ServerWarningsComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/status/server-warnings/server-warnings.component.ts",
+   "line": 11,
+   "selector": "app-server-warnings",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "securityItemsService": "SecurityItemsService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 5
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "freeDiskSpacePercentage",
+     "serverInfo",
+     "faInfoCircle",
+     "messageLog",
+     "selectedConfiguration",
+     "alerts",
+     "faWarning",
+     "faTimes"
+    ],
+    "service": [
+     "securityItemsService"
+    ],
+    "unknown": [],
+    "safe": [
+     "FREE_DISK_SPACE_ALERT_THRESHOLD"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "StatusComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/status/status.component.ts",
+   "line": 42,
+   "selector": "app-status",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedConfiguration written in method via subscribe:call",
+     "file": "console/frontend/src/main/frontend/src/app/views/status/status.component.ts",
+     "line": 275,
+     "snippet": "this.selectedConfiguration = name",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isConfigReloading written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/status/status.component.ts",
+     "line": 239,
+     "snippet": "this.isConfigReloading[this.selectedConfiguration] = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "configurationFlowDiagram written in method via subscribe:call",
+     "file": "console/frontend/src/main/frontend/src/app/views/status/status.component.ts",
+     "line": 256,
+     "snippet": "this.configurationFlowDiagram = this.statusService.getConfigurationFlowDiagramUrl(flowUrl)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "reloading written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/status/status.component.ts",
+     "line": 246,
+     "snippet": "this.reloading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filter written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/status/status.component.ts",
+     "line": 156,
+     "snippet": "this.filter = filters",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "searchText written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/status/status.component.ts",
+     "line": 160,
+     "snippet": "this.searchText = searchParameter",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ConfigurationTabListComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ConfigurationSummaryComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "AdapterStatusComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ServerWarningsComponent",
+     "ConfigurationTabListComponent",
+     "ConfigurationSummaryComponent",
+     "ConfigurationMessagesComponent",
+     "AdapterStatusComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 11
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "selectedConfiguration",
+     "isConfigStubbed",
+     "isConfigReloading",
+     "isConfigAutoReloadable",
+     "configurationFlowDiagram",
+     "reloading",
+     "faStop",
+     "faPlay",
+     "faAngleDoubleDown",
+     "faAngleDoubleUp",
+     "faUndo",
+     "faRefresh",
+     "faFileImage",
+     "filter",
+     "searchText",
+     "faTimes",
+     "faSearch",
+     "adapterShowContent",
+     "loadFlowInline"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "alerts",
+     "messageLog",
+     "freeDiskSpacePercentage",
+     "serverInfo",
+     "configurations",
+     "adapters"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "StorageListDtComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/storage/storage-list/storage-list-dt/storage-list-dt.component.ts",
+   "line": 13,
+   "selector": "app-storage-list-dt",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "storageService.selectedMessages, storageParams"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "storageService": "StorageService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 5
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "faFileText",
+     "faArrowAltCircleDown",
+     "faExclamationTriangle",
+     "resendAction",
+     "faRepeat",
+     "faTimes"
+    ],
+    "service": [
+     "storageService"
+    ],
+    "unknown": [],
+    "safe": [
+     "message"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "StorageListComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/storage/storage-list/storage-list.component.ts",
+   "line": 87,
+   "selector": "app-storage-list",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "filterBoxExpanded written in method via subscribe:call",
+     "file": "console/frontend/src/main/frontend/src/app/views/storage/storage-list/storage-list.component.ts",
+     "line": 436,
+     "snippet": "this.filterBoxExpanded = searchSession.length > 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "messageFields written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/storage/storage-list/storage-list.component.ts",
+     "line": 205,
+     "snippet": "this.messageFields = response.fields.map((field) => ({ ...field, display: true, filter: '' }))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "messageFields written in method via subscribe:call",
+     "file": "console/frontend/src/main/frontend/src/app/views/storage/storage-list/storage-list.component.ts",
+     "line": 444,
+     "snippet": "searchColumn.filter = column.filter",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "messageFields written in method via subscribe:call",
+     "file": "console/frontend/src/main/frontend/src/app/views/storage/storage-list/storage-list.component.ts",
+     "line": 445,
+     "snippet": "searchColumn.display = column.display",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "searching written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/storage/storage-list/storage-list.component.ts",
+     "line": 230,
+     "snippet": "this.searching = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "searching written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/storage/storage-list/storage-list.component.ts",
+     "line": 245,
+     "snippet": "this.searching = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "clearSearchLadda written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/storage/storage-list/storage-list.component.ts",
+     "line": 231,
+     "snippet": "this.clearSearchLadda = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "clearSearchLadda written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/storage/storage-list/storage-list.component.ts",
+     "line": 246,
+     "snippet": "this.clearSearchLadda = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "targetStates written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/storage/storage-list/storage-list.component.ts",
+     "line": 222,
+     "snippet": "this.targetStates = response.targetStates ?? {}",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "messagesProcessing written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/storage/storage-list/storage-list.component.ts",
+     "line": 316,
+     "snippet": "this.messagesProcessing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "messagesProcessing written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/storage/storage-list/storage-list.component.ts",
+     "line": 321,
+     "snippet": "this.messagesProcessing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "messagesProcessing written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/storage/storage-list/storage-list.component.ts",
+     "line": 335,
+     "snippet": "this.messagesProcessing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "messagesProcessing written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/storage/storage-list/storage-list.component.ts",
+     "line": 340,
+     "snippet": "this.messagesProcessing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "messagesProcessing written in promise (.then)",
+     "file": "console/frontend/src/main/frontend/src/app/views/storage/storage-list/storage-list.component.ts",
+     "line": 360,
+     "snippet": "this.messagesProcessing = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "messagesProcessing written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/storage/storage-list/storage-list.component.ts",
+     "line": 363,
+     "snippet": "this.messagesProcessing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "messagesProcessing written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/storage/storage-list/storage-list.component.ts",
+     "line": 368,
+     "snippet": "this.messagesProcessing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "changingProcessState written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/storage/storage-list/storage-list.component.ts",
+     "line": 409,
+     "snippet": "this.changingProcessState = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "changingProcessState written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/storage/storage-list/storage-list.component.ts",
+     "line": 414,
+     "snippet": "this.changingProcessState = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "messagesDownloading written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/storage/storage-list/storage-list.component.ts",
+     "line": 393,
+     "snippet": "this.messagesDownloading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "messagesDownloading written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/storage/storage-list/storage-list.component.ts",
+     "line": 396,
+     "snippet": "this.messagesDownloading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "displayedColumns written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/storage/storage-list/storage-list.component.ts",
+     "line": 195,
+     "snippet": "this.displayedColumns = [ ...this.initialDisplayedColumns, ...response.fields.map<DataTableColumn<MessageData>>((field) ",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "storageService.notes"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DatatableComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "StorageListDtComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "displayedColumns.[].hidden (method); the template only binds displayedColumns",
+     "line": 446
+    }
+   ],
+   "injected_types": {
+    "storageService": "StorageService"
+   },
+   "children": {
+    "resolved": [
+     "DatatableComponent",
+     "StorageListDtComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 10
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "filterBoxExpanded",
+     "faChevronUp",
+     "faChevronDown",
+     "messageFields",
+     "staticMessageFields",
+     "sortDirection",
+     "sortOptions",
+     "searching",
+     "faSearch",
+     "clearSearchLadda",
+     "faTimes",
+     "storageParams",
+     "faArrowAltCircleLeft",
+     "truncateButtonText",
+     "truncated",
+     "targetStates",
+     "messagesProcessing",
+     "faExclamationTriangle",
+     "changingProcessState",
+     "getProcessStateIconFn",
+     "messagesDownloading",
+     "faArrowAltCircleDown",
+     "faRepeat",
+     "datasource",
+     "displayedColumns"
+    ],
+    "service": [
+     "storageService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "StorageViewComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/storage/storage-view/storage-view.component.ts",
+   "line": 18,
+   "selector": "app-storage-view",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "data written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/storage/storage-view/storage-view.component.ts",
+     "line": 73,
+     "snippet": "this.data = data",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "extraProperties written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/storage/storage-view/storage-view.component.ts",
+     "line": 74,
+     "snippet": "this.extraProperties = Object.keys(data).filter((key) => !this.skipProperties.includes(key))",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "storageService.notes"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "storageService": "StorageService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 5
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "faArrowAltCircleLeft",
+     "message",
+     "data",
+     "storageParams",
+     "faRepeat",
+     "faTimes",
+     "faArrowAltCircleDown",
+     "extraProperties"
+    ],
+    "service": [
+     "storageService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "StorageComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/storage/storage.component.ts",
+   "line": 7,
+   "selector": "app-storage",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TestPipelineComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/test-pipeline/test-pipeline.component.ts",
+   "line": 50,
+   "selector": "app-test-pipeline",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "state written in method via subscribe:call",
+     "file": "console/frontend/src/main/frontend/src/app/views/test-pipeline/test-pipeline.component.ts",
+     "line": 259,
+     "snippet": "this.state.push({ type: type, message: message })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/test-pipeline/test-pipeline.component.ts",
+     "line": 208,
+     "snippet": "this.form.message = returnData.message",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processingMessage written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/test-pipeline/test-pipeline.component.ts",
+     "line": 203,
+     "snippet": "this.processingMessage = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processingMessage written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/test-pipeline/test-pipeline.component.ts",
+     "line": 214,
+     "snippet": "this.processingMessage = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "result written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/test-pipeline/test-pipeline.component.ts",
+     "line": 202,
+     "snippet": "this.result = returnData.result",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "result written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/test-pipeline/test-pipeline.component.ts",
+     "line": 212,
+     "snippet": "this.result = ''",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ComboboxComponent",
+     "InputFileUploadComponent",
+     "MonacoEditorComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "state",
+     "selectedConfiguration",
+     "adapterOptions",
+     "form",
+     "formSessionKeys",
+     "newSessionKey",
+     "editorActions",
+     "processingMessage",
+     "result"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "configurationsLoaded",
+     "configurationOptions"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TestServiceListenerComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/test-service-listener/test-service-listener.component.ts",
+   "line": 30,
+   "selector": "app-test-service-listener",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "state written in method via subscribe:call",
+     "file": "console/frontend/src/main/frontend/src/app/views/test-service-listener/test-service-listener.component.ts",
+     "line": 85,
+     "snippet": "this.state.push({ type: type, message: message })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "services written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/test-service-listener/test-service-listener.component.ts",
+     "line": 77,
+     "snippet": "this.services = data.services.map((service) => ({ label: service }))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/test-service-listener/test-service-listener.component.ts",
+     "line": 80,
+     "snippet": "this.form = testServiceListenerSession",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processingMessage written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/test-service-listener/test-service-listener.component.ts",
+     "line": 122,
+     "snippet": "this.processingMessage = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processingMessage written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/test-service-listener/test-service-listener.component.ts",
+     "line": 126,
+     "snippet": "this.processingMessage = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "result written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/test-service-listener/test-service-listener.component.ts",
+     "line": 121,
+     "snippet": "this.result = returnData.result",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "result written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/test-service-listener/test-service-listener.component.ts",
+     "line": 125,
+     "snippet": "this.result = returnData.result",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ComboboxComponent",
+     "InputFileUploadComponent",
+     "MonacoEditorComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "state",
+     "services",
+     "form",
+     "editorActions",
+     "processingMessage",
+     "result"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "WebservicesComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/webservices/webservices.component.ts",
+   "line": 9,
+   "selector": "app-webservices",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "services written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/webservices/webservices.component.ts",
+     "line": 36,
+     "snippet": "this.services = data.services",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "apiListeners written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/webservices/webservices.component.ts",
+     "line": 35,
+     "snippet": "this.apiListeners = data.apiListeners",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "wsdls written in subscribe (.subscribe)",
+     "file": "console/frontend/src/main/frontend/src/app/views/webservices/webservices.component.ts",
+     "line": 37,
+     "snippet": "this.wsdls = data.wsdls",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 5
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "services",
+     "rootURL",
+     "apiListeners",
+     "faExternalLink",
+     "faArrowAltCircleDown",
+     "wsdls",
+     "faFileArchive",
+     "faFileCode"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "WebsocketTestComponent",
+   "file": "console/frontend/src/main/frontend/src/app/views/websocket-test/websocket-test.component.ts",
+   "line": 18,
+   "selector": "app-websocket-test",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "message"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

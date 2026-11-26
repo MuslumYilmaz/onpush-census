@@ -1,0 +1,5479 @@
+{
+ "full_name": "Alfresco/alfresco-content-app",
+ "angular_major": 21,
+ "eager_only": false,
+ "main": true,
+ "results": [
+  {
+   "class": "AppComponent",
+   "file": "app/src/app/app.components.ts",
+   "line": 30,
+   "selector": "app-root",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AppLoginComponent",
+   "file": "app/src/app/components/login/app-login.component.ts",
+   "line": 30,
+   "selector": null,
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "settings": "AppSettingsService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "settings"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AboutComponent",
+   "file": "projects/aca-content/about/src/about.component.ts",
+   "line": 37,
+   "selector": "app-about-page",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "repository written in subscribe (.subscribe)",
+     "file": "projects/aca-content/about/src/about.component.ts",
+     "line": 64,
+     "snippet": "this.repository = repository as RepositoryInfo",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "PageLayoutComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 9
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "landingPage",
+     "dev",
+     "repository",
+     "packageJson",
+     "extensions$"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ManageRulesSmartComponent",
+   "file": "projects/aca-content/folder-rules/src/manage-rules/manage-rules.smart-component.ts",
+   "line": 54,
+   "selector": "aca-manage-rules",
+   "strategy": "Default",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isInheritanceEnabled written in promise (.then)",
+     "file": "projects/aca-content/folder-rules/src/manage-rules/manage-rules.smart-component.ts",
+     "line": 130,
+     "snippet": "this.isInheritanceEnabled = ruleSettings.value",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isInheritanceEnabled written in after-await",
+     "file": "projects/aca-content/folder-rules/src/manage-rules/manage-rules.smart-component.ts",
+     "line": 216,
+     "snippet": "this.isInheritanceEnabled = ruleSettings.value",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isInheritanceToggleDisabled written in after-await",
+     "file": "projects/aca-content/folder-rules/src/manage-rules/manage-rules.smart-component.ts",
+     "line": 218,
+     "snippet": "this.isInheritanceToggleDisabled = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "canEditMainRule written in subscribe (.subscribe)",
+     "file": "projects/aca-content/folder-rules/src/manage-rules/manage-rules.smart-component.ts",
+     "line": 142,
+     "snippet": "this.canEditMainRule = this.canEditRule(ruleSet)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isMainRuleSetNotEmpty written in subscribe (.subscribe)",
+     "file": "projects/aca-content/folder-rules/src/manage-rules/manage-rules.smart-component.ts",
+     "line": 143,
+     "snippet": "this.isMainRuleSetNotEmpty = !!ruleSet",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isInheritedRuleSetsNotEmpty written in subscribe (.subscribe)",
+     "file": "projects/aca-content/folder-rules/src/manage-rules/manage-rules.smart-component.ts",
+     "line": 147,
+     "snippet": "this.isInheritedRuleSetsNotEmpty = inheritedRuleSet.some((ruleSet) => ruleSet.rules.some((rule: Rule) => rule.isEnabled)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nodeId written in subscribe (.subscribe)",
+     "file": "projects/aca-content/folder-rules/src/manage-rules/manage-rules.smart-component.ts",
+     "line": 127,
+     "snippet": "this.nodeId = params.nodeId",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "canEditSelectedRule written in subscribe (.subscribe)",
+     "file": "projects/aca-content/folder-rules/src/manage-rules/manage-rules.smart-component.ts",
+     "line": 151,
+     "snippet": "this.canEditSelectedRule = this.canEditRule(ruleSet)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "RuleListUiComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "RuleDetailsUiComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "PageLayoutComponent",
+     "RuleListUiComponent",
+     "RuleDetailsUiComponent",
+     "GenericErrorComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 8,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isInheritanceEnabled",
+     "isInheritanceToggleDisabled",
+     "canEditMainRule",
+     "isMainRuleSetNotEmpty",
+     "isInheritedRuleSetsNotEmpty",
+     "nodeId",
+     "canEditSelectedRule"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "ruleSetsLoading$",
+     "inheritedRuleSets$",
+     "actionsLoading$",
+     "folderInfo$",
+     "mainRuleSet$",
+     "hasMoreRuleSets$",
+     "selectedRule$",
+     "selectedRuleSet$",
+     "actionDefinitions$",
+     "parameterConstraints$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RuleActionListUiComponent",
+   "file": "projects/aca-content/folder-rules/src/rule-details/actions/rule-action-list.ui-component.ts",
+   "line": 37,
+   "selector": "aca-rule-action-list",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "formControls written in cva-callback",
+     "file": "projects/aca-content/folder-rules/src/rule-details/actions/rule-action-list.ui-component.ts",
+     "line": 80,
+     "snippet": "this.formControls = this.formArray.controls as FormControl[]",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "RuleActionUiComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "RuleActionUiComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "formControls",
+     "actionDefinitions",
+     "parameterConstraints",
+     "readOnly",
+     "nodeId"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RuleActionUiComponent",
+   "file": "projects/aca-content/folder-rules/src/rule-details/actions/rule-action.ui-component.ts",
+   "line": 58,
+   "selector": "aca-rule-action",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "cardViewItems written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "projects/aca-content/folder-rules/src/rule-details/actions/rule-action.ui-component.ts",
+     "line": 206,
+     "snippet": "this.cardViewItems = (this.selectedActionDefinition?.parameterDefinitions ?? []).map((paramDef) => { const constraintsFo",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "form (cva-callback); the template only binds form",
+     "line": 131
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "form",
+     "actionDefinitions",
+     "cardViewItems",
+     "readOnly"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RuleCompositeConditionUiComponent",
+   "file": "projects/aca-content/folder-rules/src/rule-details/conditions/rule-composite-condition.ui-component.ts",
+   "line": 53,
+   "selector": "aca-rule-composite-condition",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "RuleSimpleConditionUiComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "form.get.() (cva-callback); the template only binds form",
+     "line": 140
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "form.get.() (cva-callback); the template only binds form",
+     "line": 141
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "form (cva-callback); the template only binds form",
+     "line": 142
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "form (cva-callback); the template only binds form",
+     "line": 143
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "RuleSimpleConditionUiComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 14,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form",
+     "childCondition",
+     "invertedControl",
+     "readOnly",
+     "booleanModeControl",
+     "secondaryBackground"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RuleSimpleConditionUiComponent",
+   "file": "projects/aca-content/folder-rules/src/rule-details/conditions/rule-simple-condition.ui-component.ts",
+   "line": 51,
+   "selector": "aca-rule-simple-condition",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in cva-callback",
+     "file": "projects/aca-content/folder-rules/src/rule-details/conditions/rule-simple-condition.ui-component.ts",
+     "line": 141,
+     "snippet": "this.form.setValue(value)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showLoadingSpinner written in cva-callback",
+     "file": "projects/aca-content/folder-rules/src/rule-details/conditions/rule-simple-condition.ui-component.ts",
+     "line": 143,
+     "snippet": "this.showLoadingSpinner = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showLoadingSpinner written in subscribe (.subscribe)",
+     "file": "projects/aca-content/folder-rules/src/rule-details/conditions/rule-simple-condition.ui-component.ts",
+     "line": 148,
+     "snippet": "this.showLoadingSpinner = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "showLoadingSpinner written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "projects/aca-content/folder-rules/src/rule-details/conditions/rule-simple-condition.ui-component.ts",
+     "line": 214,
+     "snippet": "this.showLoadingSpinner = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showLoadingSpinner written in subscribe (.subscribe)",
+     "file": "projects/aca-content/folder-rules/src/rule-details/conditions/rule-simple-condition.ui-component.ts",
+     "line": 219,
+     "snippet": "this.showLoadingSpinner = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "autoCompleteOptions written in subscribe (.subscribe)",
+     "file": "projects/aca-content/folder-rules/src/rule-details/conditions/rule-simple-condition.ui-component.ts",
+     "line": 150,
+     "snippet": "this.autoCompleteOptions.push(option)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "autoCompleteOptions written in subscribe (.subscribe)",
+     "file": "projects/aca-content/folder-rules/src/rule-details/conditions/rule-simple-condition.ui-component.ts",
+     "line": 224,
+     "snippet": "this.autoCompleteOptions = this.sortAutoCompleteOptions(options)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 18,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "form",
+     "fields",
+     "mimeTypes",
+     "showLoadingSpinner",
+     "autoCompleteOptions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "autoCompleteDisplayFunction"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EditRuleDialogUiComponent",
+   "file": "projects/aca-content/folder-rules/src/rule-details/edit-rule-dialog.ui-component.ts",
+   "line": 44,
+   "selector": "aca-edit-rule-dialog",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "formValid written in timer (setTimeout)",
+     "file": "projects/aca-content/folder-rules/src/rule-details/edit-rule-dialog.ui-component.ts",
+     "line": 85,
+     "snippet": "this.formValid = isValid",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "RuleDetailsUiComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "RuleDetailsUiComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "title",
+     "actionDefinitions$",
+     "parameterConstraints$",
+     "model",
+     "nodeId",
+     "formValid",
+     "submitLabel"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RuleOptionsUiComponent",
+   "file": "projects/aca-content/folder-rules/src/rule-details/options/rule-options.ui-component.ts",
+   "line": 35,
+   "selector": "aca-rule-options",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "readOnly written in cva-callback",
+     "file": "projects/aca-content/folder-rules/src/rule-details/options/rule-options.ui-component.ts",
+     "line": 115,
+     "snippet": "this.readOnly = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "readOnly written in cva-callback",
+     "file": "projects/aca-content/folder-rules/src/rule-details/options/rule-options.ui-component.ts",
+     "line": 118,
+     "snippet": "this.readOnly = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "isAsynchronousChecked written in a valueChanges/statusChanges subscription",
+     "file": "projects/aca-content/folder-rules/src/rule-details/options/rule-options.ui-component.ts",
+     "line": 60,
+     "snippet": "this.isAsynchronousChecked = value.isAsynchronous",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isAsynchronousChecked written in cva-callback",
+     "file": "projects/aca-content/folder-rules/src/rule-details/options/rule-options.ui-component.ts",
+     "line": 99,
+     "snippet": "this.isAsynchronousChecked = options.isAsynchronous",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "hideErrorScriptDropdown written in cva-callback",
+     "file": "projects/aca-content/folder-rules/src/rule-details/options/rule-options.ui-component.ts",
+     "line": 101,
+     "snippet": "this.hideErrorScriptDropdown = !this.isAsynchronousChecked",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "isInheritableChecked written in a valueChanges/statusChanges subscription",
+     "file": "projects/aca-content/folder-rules/src/rule-details/options/rule-options.ui-component.ts",
+     "line": 61,
+     "snippet": "this.isInheritableChecked = value.isInheritable",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isInheritableChecked written in cva-callback",
+     "file": "projects/aca-content/folder-rules/src/rule-details/options/rule-options.ui-component.ts",
+     "line": 100,
+     "snippet": "this.isInheritableChecked = options.isInheritable",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "form (cva-callback); the template only binds form",
+     "line": 90
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "form (cva-callback); the template only binds form",
+     "line": 114
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "form (cva-callback); the template only binds form",
+     "line": 117
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 8,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "form",
+     "ariaLabelledBy",
+     "readOnly",
+     "isAsynchronousChecked",
+     "hideErrorScriptDropdown",
+     "errorScriptOptions",
+     "isInheritableChecked"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RuleDetailsUiComponent",
+   "file": "projects/aca-content/folder-rules/src/rule-details/rule-details.ui-component.ts",
+   "line": 45,
+   "selector": "aca-rule-details",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "RuleTriggersUiComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "RuleCompositeConditionUiComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "RuleActionListUiComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "RuleOptionsUiComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "RuleTriggersUiComponent",
+     "RuleCompositeConditionUiComponent",
+     "RuleActionListUiComponent",
+     "RuleOptionsUiComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 5,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "readOnly",
+     "form",
+     "preview",
+     "descriptionPlaceHolder",
+     "actionDefinitions",
+     "parameterConstraints",
+     "nodeId",
+     "_initialValue",
+     "errorScriptConstraint"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RuleTriggersUiComponent",
+   "file": "projects/aca-content/folder-rules/src/rule-details/triggers/rule-triggers.ui-component.ts",
+   "line": 32,
+   "selector": "aca-rule-triggers",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "readOnly written in cva-callback",
+     "file": "projects/aca-content/folder-rules/src/rule-details/triggers/rule-triggers.ui-component.ts",
+     "line": 77,
+     "snippet": "this.readOnly = isDisabled",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedTriggers written in cva-callback",
+     "file": "projects/aca-content/folder-rules/src/rule-details/triggers/rule-triggers.ui-component.ts",
+     "line": 64,
+     "snippet": "this.selectedTriggers = {}",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedTriggers written in cva-callback",
+     "file": "projects/aca-content/folder-rules/src/rule-details/triggers/rule-triggers.ui-component.ts",
+     "line": 65,
+     "snippet": "this.selectedTriggers[trigger] = true",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "ariaLabelledBy",
+     "triggerOptions",
+     "readOnly",
+     "selectedTriggers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RuleListUiComponent",
+   "file": "projects/aca-content/folder-rules/src/rule-list/rule-list/rule-list.ui-component.ts",
+   "line": 41,
+   "selector": "aca-rule-list",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "mainRuleSetGroupingItems written in subscribe (.subscribe)",
+     "file": "projects/aca-content/folder-rules/src/rule-list/rule-list/rule-list.ui-component.ts",
+     "line": 105,
+     "snippet": "this.mainRuleSetGroupingItems = ruleSet ? this.getRuleSetGroupingItems(ruleSet, !this.isMainRuleSetOwned) : []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isMainRuleSetLinked written in subscribe (.subscribe)",
+     "file": "projects/aca-content/folder-rules/src/rule-list/rule-list/rule-list.ui-component.ts",
+     "line": 102,
+     "snippet": "this.isMainRuleSetLinked = FolderRuleSetsService.isLinkedRuleSet(ruleSet, this.folderId)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isMainRuleSetOwned written in subscribe (.subscribe)",
+     "file": "projects/aca-content/folder-rules/src/rule-list/rule-list/rule-list.ui-component.ts",
+     "line": 101,
+     "snippet": "this.isMainRuleSetOwned = FolderRuleSetsService.isOwnedRuleSet(ruleSet, this.folderId)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "mainRuleSet written in subscribe (.subscribe)",
+     "file": "projects/aca-content/folder-rules/src/rule-list/rule-list/rule-list.ui-component.ts",
+     "line": 100,
+     "snippet": "this.mainRuleSet = ruleSet",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "RuleListGroupingUiComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 10,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "inheritedRuleSetGroupingItems",
+     "selectedRule",
+     "mainRuleSetGroupingItems",
+     "isMainRuleSetLinked",
+     "isMainRuleSetOwned",
+     "mainRuleSet"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RuleListGroupingUiComponent",
+   "file": "projects/aca-content/folder-rules/src/rule-list/rule-list-grouping/rule-list-grouping.ui-component.ts",
+   "line": 34,
+   "selector": "aca-rule-list-grouping",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "RuleListItemUiComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "items",
+     "selectedRule",
+     "showEnabledToggles"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RuleListItemUiComponent",
+   "file": "projects/aca-content/folder-rules/src/rule-list/rule-list-item/rule-list-item.ui-component.ts",
+   "line": 30,
+   "selector": "aca-rule-list-item",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "rule",
+     "showEnabledToggle"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RuleSetPickerSmartComponent",
+   "file": "projects/aca-content/folder-rules/src/rule-set-picker/rule-set-picker.smart-component.ts",
+   "line": 48,
+   "selector": "aca-rule-set-picker",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "hasOwnedRules written in subscribe (.subscribe)",
+     "file": "projects/aca-content/folder-rules/src/rule-set-picker/rule-set-picker.smart-component.ts",
+     "line": 96,
+     "snippet": "this.hasOwnedRules = mainRuleSet?.rules.length > 0 && FolderRuleSetsService.isOwnedRuleSet(mainRuleSet, this.selectedNod",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isBusy written in rxjs-operator (finalize)",
+     "file": "projects/aca-content/folder-rules/src/rule-set-picker/rule-set-picker.smart-component.ts",
+     "line": 121,
+     "snippet": "this.isBusy = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "RuleListItemUiComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "defaultNodeId",
+     "rulesLoading$",
+     "hasOwnedRules",
+     "mainRuleSet$",
+     "isBusy"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "rowFilter"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BulkActionsDropdownComponent",
+   "file": "projects/aca-content/src/lib/components/bulk-actions-dropdown/bulk-actions-dropdown.component.ts",
+   "line": 38,
+   "selector": "aca-bulk-actions-dropdown",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "bulkSelectControl written in rxjs-operator (switchMap)",
+     "file": "projects/aca-content/src/lib/components/bulk-actions-dropdown/bulk-actions-dropdown.component.ts",
+     "line": 63,
+     "snippet": "this.bulkSelectControl.enable()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "bulkSelectControl written in rxjs-operator (switchMap)",
+     "file": "projects/aca-content/src/lib/components/bulk-actions-dropdown/bulk-actions-dropdown.component.ts",
+     "line": 70,
+     "snippet": "this.bulkSelectControl.disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "bulkSelectControl written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/bulk-actions-dropdown/bulk-actions-dropdown.component.ts",
+     "line": 86,
+     "snippet": "this.bulkSelectControl.setValue(null)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "placeholder written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/bulk-actions-dropdown/bulk-actions-dropdown.component.ts",
+     "line": 82,
+     "snippet": "this.placeholder = placeholder",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 5,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "items",
+     "bulkSelectControl",
+     "placeholder"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LanguagePickerComponent",
+   "file": "projects/aca-content/src/lib/components/common/language-picker/language-picker.component.ts",
+   "line": 31,
+   "selector": "aca-language-picker",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LocationLinkComponent",
+   "file": "projects/aca-content/src/lib/components/common/location-link/location-link.component.ts",
+   "line": 39,
+   "selector": "aca-location-link",
+   "strategy": "OnPush",
+   "angular_major": 21,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LogoutComponent",
+   "file": "projects/aca-content/src/lib/components/common/logout/logout.component.ts",
+   "line": 33,
+   "selector": "aca-logout",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ToggleSharedComponent",
+   "file": "projects/aca-content/src/lib/components/common/toggle-shared/toggle-shared.component.ts",
+   "line": 36,
+   "selector": "app-toggle-shared",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "selectionState written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/common/toggle-shared/toggle-shared.component.ts",
+     "line": 63,
+     "snippet": "this.selectionState = selectionState",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isShared written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/common/toggle-shared/toggle-shared.component.ts",
+     "line": 65,
+     "snippet": "this.isShared = (this.selectionState?.first?.entry && (this.selectionState.first.entry as any).sharedByUser) || !!this.s",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectionLabel written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/common/toggle-shared/toggle-shared.component.ts",
+     "line": 69,
+     "snippet": "this.selectionLabel = this.isShared ? 'APP.ACTIONS.SHARE_EDIT' : 'APP.ACTIONS.SHARE'",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "selectionState",
+     "data",
+     "isShared",
+     "selectionLabel"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UserInfoComponent",
+   "file": "projects/aca-content/src/lib/components/common/user-info/user-info.component.ts",
+   "line": 32,
+   "selector": "app-user-info",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "user$"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ContextMenuItemComponent",
+   "file": "projects/aca-content/src/lib/components/context-menu/context-menu-item.component.ts",
+   "line": 33,
+   "selector": "app-context-menu-item",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 4
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "actionRef"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ContextMenuComponent",
+   "file": "projects/aca-content/src/lib/components/context-menu/context-menu.component.ts",
+   "line": 36,
+   "selector": "aca-context-menu",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "actions written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/context-menu/context-menu.component.ts",
+     "line": 71,
+     "snippet": "this.actions = actions",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ContextMenuItemComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 3
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "direction",
+     "actions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "BaseContextMenuDirective"
+   ],
+   "base_files": [
+    "projects/aca-content/src/lib/components/context-menu/base-context-menu.directive.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "CustomContextMenuComponent",
+   "file": "projects/aca-content/src/lib/components/context-menu/custom-context-menu.component.ts",
+   "line": 37,
+   "selector": "aca-custom-context-menu",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ContextMenuItemComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 3
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "direction",
+     "actions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "BaseContextMenuDirective"
+   ],
+   "base_files": [
+    "projects/aca-content/src/lib/components/context-menu/base-context-menu.directive.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "DetailsComponent",
+   "file": "projects/aca-content/src/lib/components/details/details.component.ts",
+   "line": 44,
+   "selector": "app-details-manager",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "node written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/details/details.component.ts",
+     "line": 87,
+     "snippet": "this.node = { ...node }",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "node written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/details/details.component.ts",
+     "line": 99,
+     "snippet": "this.node = node.entry",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "actions written in subscribe (.subscribe)",
+     "file": "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts",
+     "line": 125,
+     "snippet": "this.actions = actions",
+     "inherited": "PageComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nodeIcon written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/details/details.component.ts",
+     "line": 104,
+     "snippet": "this.nodeIcon = this.contentService.getNodeIcon(this.node)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aspectActions written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/details/details.component.ts",
+     "line": 111,
+     "snippet": "this.aspectActions = aspectActions",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "activeTab written in method via subscribe:call",
+     "file": "projects/aca-content/src/lib/components/details/details.component.ts",
+     "line": 118,
+     "snippet": "this.activeTab = 1",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "activeTab written in method via subscribe:call",
+     "file": "projects/aca-content/src/lib/components/details/details.component.ts",
+     "line": 122,
+     "snippet": "this.activeTab = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "activeTab written in method via subscribe:call",
+     "file": "projects/aca-content/src/lib/components/details/details.component.ts",
+     "line": 125,
+     "snippet": "this.activeTab = 2",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "activeTab written in method via subscribe:call",
+     "file": "projects/aca-content/src/lib/components/details/details.component.ts",
+     "line": 129,
+     "snippet": "this.activeTab = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/details/details.component.ts",
+     "line": 95,
+     "snippet": "this.isLoading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/details/details.component.ts",
+     "line": 100,
+     "snippet": "this.isLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "canManagePermissions written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/details/details.component.ts",
+     "line": 101,
+     "snippet": "this.canManagePermissions = !this.isSmartFolder()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MetadataTabComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "PageLayoutComponent",
+     "ToolbarComponent",
+     "MetadataTabComponent",
+     "CommentsTabComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 8,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "title",
+     "node",
+     "actions",
+     "nodeIcon",
+     "aspectActions",
+     "activeTab",
+     "isLoading",
+     "canManagePermissions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "PageComponent"
+   ],
+   "base_files": [
+    "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "DatatableCellBadgesComponent",
+   "file": "projects/aca-content/src/lib/components/dl-custom-components/datatable-cell-badges/datatable-cell-badges.component.ts",
+   "line": 33,
+   "selector": "aca-datatable-cell-badges",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "badges written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/dl-custom-components/datatable-cell-badges/datatable-cell-badges.component.ts",
+     "line": 55,
+     "snippet": "this.badges = badges",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "badges",
+     "node"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LockIconComponent",
+   "file": "projects/aca-content/src/lib/components/dl-custom-components/lock-icon/lock-icon.component.ts",
+   "line": 30,
+   "selector": "aca-lock-icon",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "tooltip"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CustomNameColumnComponent",
+   "file": "projects/aca-content/src/lib/components/dl-custom-components/name-column/name-column.component.ts",
+   "line": 36,
+   "selector": "aca-custom-name-column",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "projects/aca-content/src/lib/components/dl-custom-components/name-column/name-column.component.ts",
+     "line": 90,
+     "snippet": "this.cd.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isFile written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/dl-custom-components/name-column/name-column.component.ts",
+     "line": 75,
+     "snippet": "this.isFile = this.node?.entry && !this.node.entry.isFolder",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isFileWriteLocked written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/dl-custom-components/name-column/name-column.component.ts",
+     "line": 76,
+     "snippet": "this.isFileWriteLocked = isLocked(this.node)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isWorkingCopy written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/dl-custom-components/name-column/name-column.component.ts",
+     "line": 77,
+     "snippet": "this.isWorkingCopy = isWorkingCopy(this.node)",
+     "inherited": null
+    },
+    {
+     "rule": "unknown-member",
+     "detail": "displayText$, tooltip, context, node (base NameColumnComponent not found)"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DatatableCellBadgesComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LockedByComponent",
+     "DatatableCellBadgesComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isFile",
+     "isFileWriteLocked",
+     "isWorkingCopy"
+    ],
+    "service": [],
+    "unknown": [
+     "displayText$",
+     "tooltip",
+     "context",
+     "node"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": "NameColumnComponent"
+  },
+  {
+   "class": "TagsColumnComponent",
+   "file": "projects/aca-content/src/lib/components/dl-custom-components/tags-column/tags-column.component.ts",
+   "line": 28,
+   "selector": "aca-tags-column",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "projects/aca-content/src/lib/components/dl-custom-components/tags-column/tags-column.component.ts",
+     "line": 51,
+     "snippet": "this.cd.detectChanges()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "nodeId"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FavoriteLibrariesComponent",
+   "file": "projects/aca-content/src/lib/components/favorite-libraries/favorite-libraries.component.ts",
+   "line": 32,
+   "selector": "aca-favorite-libraries",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "projects/aca-content/src/lib/components/libraries-base/libraries-base.component.ts",
+     "line": 117,
+     "snippet": "this.changeDetectorRef.detectChanges()",
+     "inherited": "LibrariesBaseComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "list written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/libraries-base/libraries-base.component.ts",
+     "line": 120,
+     "snippet": "this.list = null",
+     "inherited": "LibrariesBaseComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/libraries-base/libraries-base.component.ts",
+     "line": 122,
+     "snippet": "this.isLoading = false",
+     "inherited": "LibrariesBaseComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "pagination written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/libraries-base/libraries-base.component.ts",
+     "line": 121,
+     "snippet": "this.pagination = null",
+     "inherited": "LibrariesBaseComponent"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "LibrariesBaseComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LibrariesBaseComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "list",
+     "isLoading",
+     "pagination",
+     "columns"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "LibrariesBaseComponent",
+    "PageComponent"
+   ],
+   "base_files": [
+    "projects/aca-content/src/lib/components/libraries-base/libraries-base.component.ts",
+    "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "FavoritesComponent",
+   "file": "projects/aca-content/src/lib/components/favorites/favorites.component.ts",
+   "line": 51,
+   "selector": "aca-favorites",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "actions written in subscribe (.subscribe)",
+     "file": "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts",
+     "line": 125,
+     "snippet": "this.actions = actions",
+     "inherited": "PageComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isSmallScreen written in subscribe (.subscribe)",
+     "file": "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts",
+     "line": 153,
+     "snippet": "this.isSmallScreen = result.matches",
+     "inherited": "PageComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selection written in subscribe (.subscribe)",
+     "file": "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts",
+     "line": 117,
+     "snippet": "this.selection = selection",
+     "inherited": "PageComponent"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoDrawerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "PageLayoutComponent",
+     "ToolbarComponent",
+     "InfoDrawerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 8
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "selectedRowItemsCount",
+     "actions",
+     "selectedNodesState",
+     "columns",
+     "isSmallScreen",
+     "selection"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "imageResolver",
+     "infoDrawerOpened$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "PageComponent"
+   ],
+   "base_files": [
+    "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "FilesComponent",
+   "file": "projects/aca-content/src/lib/components/files/files.component.ts",
+   "line": 73,
+   "selector": "aca-files",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "_movingFile written in rxjs-operator (switchMap)",
+     "file": "projects/aca-content/src/lib/components/files/files.component.ts",
+     "line": 479,
+     "snippet": "this._movingFile = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "_movingFile written in rxjs-operator (switchMap)",
+     "file": "projects/aca-content/src/lib/components/files/files.component.ts",
+     "line": 485,
+     "snippet": "this._movingFile = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "_movingFile written in rxjs-operator (catchError)",
+     "file": "projects/aca-content/src/lib/components/files/files.component.ts",
+     "line": 488,
+     "snippet": "this._movingFile = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "_movingFile written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/files/files.component.ts",
+     "line": 500,
+     "snippet": "this._movingFile = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "_movingFile written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/files/files.component.ts",
+     "line": 515,
+     "snippet": "this._movingFile = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isValidPath written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/files/files.component.ts",
+     "line": 156,
+     "snippet": "this.isValidPath = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isValidPath written in method via subscribe:call",
+     "file": "projects/aca-content/src/lib/components/files/files.component.ts",
+     "line": 439,
+     "snippet": "this.isValidPath = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "node written in after-await",
+     "file": "projects/aca-content/src/lib/components/files/files.component.ts",
+     "line": 367,
+     "snippet": "this.node = node",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "actions written in subscribe (.subscribe)",
+     "file": "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts",
+     "line": 125,
+     "snippet": "this.actions = actions",
+     "inherited": "PageComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "_errorTranslationKey written in method via subscribe:call",
+     "file": "projects/aca-content/src/lib/components/files/files.component.ts",
+     "line": 443,
+     "snippet": "this._errorTranslationKey = 'APP.BROWSE.LIBRARIES.LIBRARY_NO_PERMISSIONS_WARNING'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "_errorTranslationKey written in method via subscribe:call",
+     "file": "projects/aca-content/src/lib/components/files/files.component.ts",
+     "line": 446,
+     "snippet": "this._errorTranslationKey = 'APP.BROWSE.LIBRARIES.ERRORS.LIBRARY_NOT_FOUND'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "_errorTranslationKey written in method via subscribe:call",
+     "file": "projects/aca-content/src/lib/components/files/files.component.ts",
+     "line": 449,
+     "snippet": "this._errorTranslationKey = 'APP.BROWSE.LIBRARIES.ERRORS.LIBRARY_LOADING_ERROR'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "canUpload written in subscribe (.subscribe)",
+     "file": "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts",
+     "line": 146,
+     "snippet": "this.canUpload = node && this.content.canUploadContent(node)",
+     "inherited": "PageComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queryParams written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/files/files.component.ts",
+     "line": 142,
+     "snippet": "this.queryParams = extractFiltersFromEncodedQuery(queryMap?.get('q'))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "columns written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/files/files.component.ts",
+     "line": 185,
+     "snippet": "this.columns = preset",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isSmallScreen written in subscribe (.subscribe)",
+     "file": "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts",
+     "line": 153,
+     "snippet": "this.isSmallScreen = result.matches",
+     "inherited": "PageComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selection written in subscribe (.subscribe)",
+     "file": "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts",
+     "line": 117,
+     "snippet": "this.selection = selection",
+     "inherited": "PageComponent"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoDrawerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "PageLayoutComponent",
+     "ToolbarComponent",
+     "GenericErrorComponent",
+     "InfoDrawerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 10
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "_movingFile",
+     "isValidPath",
+     "title",
+     "node",
+     "selectedRowItemsCount",
+     "actions",
+     "_errorTranslationKey",
+     "showLoader$",
+     "canUpload",
+     "showHeader",
+     "nodeResult",
+     "selectedNodesState",
+     "queryParams",
+     "breadcrumbPathNames",
+     "columns",
+     "isSmallScreen",
+     "isFilterHeaderActive",
+     "selection"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "imageResolver",
+     "infoDrawerOpened$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "PageComponent"
+   ],
+   "base_files": [
+    "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "HomeComponent",
+   "file": "projects/aca-content/src/lib/components/home/home.component.ts",
+   "line": 29,
+   "selector": null,
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AssociationsTabComponent",
+   "file": "projects/aca-content/src/lib/components/info-drawer/associations-tab/associations-tab.component.ts",
+   "line": 44,
+   "selector": "app-associations-tab",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in method via subscribe:call",
+     "file": "projects/aca-content/src/lib/components/info-drawer/associations-tab/associations-tab.component.ts",
+     "line": 151,
+     "snippet": "this.loading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/info-drawer/associations-tab/associations-tab.component.ts",
+     "line": 159,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/info-drawer/associations-tab/associations-tab.component.ts",
+     "line": 163,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "associations written in method via subscribe:call",
+     "file": "projects/aca-content/src/lib/components/info-drawer/associations-tab/associations-tab.component.ts",
+     "line": 147,
+     "snippet": "this.associations = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "associations written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/info-drawer/associations-tab/associations-tab.component.ts",
+     "line": 158,
+     "snippet": "this.associations = paging?.list?.entries ?? []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "associations written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/info-drawer/associations-tab/associations-tab.component.ts",
+     "line": 162,
+     "snippet": "this.associations = []",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 7,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "loading",
+     "associations",
+     "node"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CreateAssociationDialogComponent",
+   "file": "projects/aca-content/src/lib/components/info-drawer/associations-tab/create-association-dialog/create-association-dialog.component.ts",
+   "line": 49,
+   "selector": "app-create-association-dialog",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 5,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "form",
+     "selectedTarget"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "validateSelection"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CommentsTabComponent",
+   "file": "projects/aca-content/src/lib/components/info-drawer/comments-tab/comments-tab.component.ts",
+   "line": 32,
+   "selector": "app-comments-tab",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "canUpdateNode",
+     "destination",
+     "node"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LibraryMetadataFormComponent",
+   "file": "projects/aca-content/src/lib/components/info-drawer/library-metadata-tab/library-metadata-form.component.ts",
+   "line": 60,
+   "selector": "app-library-metadata-form",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "libraryTitleExists written in a valueChanges/statusChanges subscription",
+     "file": "projects/aca-content/src/lib/components/info-drawer/library-metadata-tab/library-metadata-form.component.ts",
+     "line": 159,
+     "snippet": "this.libraryTitleExists = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "libraryTitleExists written in a valueChanges/statusChanges subscription",
+     "file": "projects/aca-content/src/lib/components/info-drawer/library-metadata-tab/library-metadata-form.component.ts",
+     "line": 161,
+     "snippet": "this.libraryTitleExists = this.form.controls.title.value === entries[0].entry.title",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "libraryTitleExists written in a valueChanges/statusChanges subscription",
+     "file": "projects/aca-content/src/lib/components/info-drawer/library-metadata-tab/library-metadata-form.component.ts",
+     "line": 164,
+     "snippet": "this.libraryTitleExists = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "_titleErrorTranslationKey written in a valueChanges/statusChanges subscription",
+     "file": "projects/aca-content/src/lib/components/info-drawer/library-metadata-tab/library-metadata-form.component.ts",
+     "line": 144,
+     "snippet": "this._titleErrorTranslationKey = this.form.controls.title.errors?.empty ? 'LIBRARY.ERRORS.ONLY_SPACES' : 'LIBRARY.ERRORS",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "node.entry (subscribe); the template only binds node",
+     "line": 175
+    },
+    {
+     "note": "form-status-signal",
+     "detail": "form (subscribe); the template reads only the form's status, a signal since Angular 19, next to a form directive that subscribes to it",
+     "line": 178
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 16,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "node",
+     "form",
+     "matcher",
+     "libraryTitleExists",
+     "_titleErrorTranslationKey",
+     "libraryType",
+     "canUpdateLibrary"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LibraryMetadataTabComponent",
+   "file": "projects/aca-content/src/lib/components/info-drawer/library-metadata-tab/library-metadata-tab.component.ts",
+   "line": 29,
+   "selector": "app-library-metadata-tab",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "probable",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "LibraryMetadataFormComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LibraryMetadataFormComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "node"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MetadataTabComponent",
+   "file": "projects/aca-content/src/lib/components/info-drawer/metadata-tab/metadata-tab.component.ts",
+   "line": 45,
+   "selector": "app-metadata-tab",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "readOnly written in method via subscribe:call",
+     "file": "projects/aca-content/src/lib/components/info-drawer/metadata-tab/metadata-tab.component.ts",
+     "line": 132,
+     "snippet": "this.readOnly = !(node && !isLocked({ entry: node }) && (this.extensionService.getFeature('sidebar')?.['rules']?.enabled",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "metadataAspect written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/info-drawer/metadata-tab/metadata-tab.component.ts",
+     "line": 128,
+     "snippet": "this.metadataAspect = metadataAspect",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "readOnly",
+     "node",
+     "_displayCategories",
+     "_displayTags",
+     "metadataAspect"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "customPanels"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "VersionsTabComponent",
+   "file": "projects/aca-content/src/lib/components/info-drawer/versions-tab/versions-tab.component.ts",
+   "line": 32,
+   "selector": "app-versions-tab",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "settings": "AppSettingsService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isFileSelected",
+     "node"
+    ],
+    "service": [
+     "settings"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "KnowledgeDiscoverySidenavComponent",
+   "file": "projects/aca-content/src/lib/components/knowledge-discovery/knowledge-discovery-sidenav.component.ts",
+   "line": 30,
+   "selector": "aca-knowledge-discovery-sidenav",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ExpandMenuComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ExpandMenuComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "item"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LibrariesComponent",
+   "file": "projects/aca-content/src/lib/components/libraries/libraries.component.ts",
+   "line": 31,
+   "selector": "aca-libraries",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "projects/aca-content/src/lib/components/libraries-base/libraries-base.component.ts",
+     "line": 117,
+     "snippet": "this.changeDetectorRef.detectChanges()",
+     "inherited": "LibrariesBaseComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "list written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/libraries-base/libraries-base.component.ts",
+     "line": 120,
+     "snippet": "this.list = null",
+     "inherited": "LibrariesBaseComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/libraries-base/libraries-base.component.ts",
+     "line": 122,
+     "snippet": "this.isLoading = false",
+     "inherited": "LibrariesBaseComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "pagination written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/libraries-base/libraries-base.component.ts",
+     "line": 121,
+     "snippet": "this.pagination = null",
+     "inherited": "LibrariesBaseComponent"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "LibrariesBaseComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LibrariesBaseComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "list",
+     "isLoading",
+     "pagination",
+     "columns"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "LibrariesBaseComponent",
+    "PageComponent"
+   ],
+   "base_files": [
+    "projects/aca-content/src/lib/components/libraries-base/libraries-base.component.ts",
+    "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "LibrariesBaseComponent",
+   "file": "projects/aca-content/src/lib/components/libraries-base/libraries-base.component.ts",
+   "line": 52,
+   "selector": "aca-libraries-base",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "projects/aca-content/src/lib/components/libraries-base/libraries-base.component.ts",
+     "line": 117,
+     "snippet": "this.changeDetectorRef.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "actions written in subscribe (.subscribe)",
+     "file": "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts",
+     "line": 125,
+     "snippet": "this.actions = actions",
+     "inherited": "PageComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "list written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/libraries-base/libraries-base.component.ts",
+     "line": 120,
+     "snippet": "this.list = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/libraries-base/libraries-base.component.ts",
+     "line": 122,
+     "snippet": "this.isLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isSmallScreen written in subscribe (.subscribe)",
+     "file": "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts",
+     "line": 153,
+     "snippet": "this.isSmallScreen = result.matches",
+     "inherited": "PageComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "pagination written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/libraries-base/libraries-base.component.ts",
+     "line": 121,
+     "snippet": "this.pagination = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selection written in subscribe (.subscribe)",
+     "file": "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts",
+     "line": 117,
+     "snippet": "this.selection = selection",
+     "inherited": "PageComponent"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoDrawerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "PageLayoutComponent",
+     "ToolbarComponent",
+     "InfoDrawerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 8
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "selectedRowItemsCount",
+     "titleKey",
+     "actions",
+     "currentFolderId",
+     "list",
+     "isLoading",
+     "selectedNodesState",
+     "emptyTitleKey",
+     "emptySubtitleKey",
+     "columns",
+     "isSmallScreen",
+     "pagination",
+     "selection"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "imageResolver",
+     "infoDrawerOpened$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "PageComponent"
+   ],
+   "base_files": [
+    "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "LibraryListComponent",
+   "file": "projects/aca-content/src/lib/components/library-list/library-list.component.ts",
+   "line": 31,
+   "selector": "aca-library-list",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "projects/aca-content/src/lib/components/libraries-base/libraries-base.component.ts",
+     "line": 117,
+     "snippet": "this.changeDetectorRef.detectChanges()",
+     "inherited": "LibrariesBaseComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "list written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/libraries-base/libraries-base.component.ts",
+     "line": 120,
+     "snippet": "this.list = null",
+     "inherited": "LibrariesBaseComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/libraries-base/libraries-base.component.ts",
+     "line": 122,
+     "snippet": "this.isLoading = false",
+     "inherited": "LibrariesBaseComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "pagination written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/libraries-base/libraries-base.component.ts",
+     "line": 121,
+     "snippet": "this.pagination = null",
+     "inherited": "LibrariesBaseComponent"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "LibrariesBaseComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LibrariesBaseComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "list",
+     "isLoading",
+     "pagination",
+     "columns"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "LibrariesBaseComponent",
+    "PageComponent"
+   ],
+   "base_files": [
+    "projects/aca-content/src/lib/components/libraries-base/libraries-base.component.ts",
+    "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "RecentFilesComponent",
+   "file": "projects/aca-content/src/lib/components/recent-files/recent-files.component.ts",
+   "line": 49,
+   "selector": "aca-recent-files",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "actions written in subscribe (.subscribe)",
+     "file": "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts",
+     "line": 125,
+     "snippet": "this.actions = actions",
+     "inherited": "PageComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isSmallScreen written in subscribe (.subscribe)",
+     "file": "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts",
+     "line": 153,
+     "snippet": "this.isSmallScreen = result.matches",
+     "inherited": "PageComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selection written in subscribe (.subscribe)",
+     "file": "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts",
+     "line": 117,
+     "snippet": "this.selection = selection",
+     "inherited": "PageComponent"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoDrawerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "PageLayoutComponent",
+     "ToolbarComponent",
+     "InfoDrawerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 8
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "selectedRowItemsCount",
+     "actions",
+     "selectedNodesState",
+     "columns",
+     "isSmallScreen",
+     "selection"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "imageResolver",
+     "infoDrawerOpened$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "PageComponent"
+   ],
+   "base_files": [
+    "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "RepositoryViewComponent",
+   "file": "projects/aca-content/src/lib/components/repository-view/repository-view.component.ts",
+   "line": 28,
+   "selector": "aca-repository-view",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FilesComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "FilesComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SearchActionMenuComponent",
+   "file": "projects/aca-content/src/lib/components/search/search-action-menu/search-action-menu.component.ts",
+   "line": 32,
+   "selector": "aca-search-action-menu",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "options"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SearchInMenuComponent",
+   "file": "projects/aca-content/src/lib/components/search/search-in-menu/search-in-menu.component.ts",
+   "line": 38,
+   "selector": "aca-search-in-menu",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "filterService.getSearchInLabel()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "filterService": "SearchFilterService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 8,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isOpen",
+     "searchInMode",
+     "SearchOptionIds",
+     "filesChecked",
+     "foldersChecked"
+    ],
+    "service": [
+     "filterService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SearchInputComponent",
+   "file": "projects/aca-content/src/lib/components/search/search-input/search-input.component.ts",
+   "line": 45,
+   "selector": "aca-search-input",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "searchedWord written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/search/search-input/search-input.component.ts",
+     "line": 155,
+     "snippet": "this.searchedWord = extractUserQueryFromEncodedQuery(encodedQuery)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "queryBuilder.searchMode"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "SearchInMenuComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "queryBuilder": "SearchQueryBuilderService"
+   },
+   "children": {
+    "resolved": [
+     "SearchInMenuComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 9,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "searchedWord",
+     "error"
+    ],
+    "service": [
+     "queryBuilder"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SearchLibrariesResultsComponent",
+   "file": "projects/aca-content/src/lib/components/search/search-libraries-results/search-libraries-results.component.ts",
+   "line": 50,
+   "selector": "aca-search-results",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "actions written in subscribe (.subscribe)",
+     "file": "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts",
+     "line": 125,
+     "snippet": "this.actions = actions",
+     "inherited": "PageComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/search/search-libraries-results/search-libraries-results.component.ts",
+     "line": 107,
+     "snippet": "this.isLoading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/search/search-libraries-results/search-libraries-results.component.ts",
+     "line": 114,
+     "snippet": "this.isLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "data written in method via subscribe:call",
+     "file": "projects/aca-content/src/lib/components/search/search-libraries-results/search-libraries-results.component.ts",
+     "line": 148,
+     "snippet": "this.data = nodePaging",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "totalResults written in method via subscribe:call",
+     "file": "projects/aca-content/src/lib/components/search/search-libraries-results/search-libraries-results.component.ts",
+     "line": 149,
+     "snippet": "this.totalResults = this.getNumberOfResults()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isSmallScreen written in subscribe (.subscribe)",
+     "file": "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts",
+     "line": 153,
+     "snippet": "this.isSmallScreen = result.matches",
+     "inherited": "PageComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selection written in subscribe (.subscribe)",
+     "file": "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts",
+     "line": 117,
+     "snippet": "this.selection = selection",
+     "inherited": "PageComponent"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SearchInputComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoDrawerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "PageLayoutComponent",
+     "SearchInputComponent",
+     "ToolbarComponent",
+     "InfoDrawerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 7
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "actions",
+     "isLoading",
+     "data",
+     "totalResults",
+     "showHeader",
+     "columns",
+     "isSmallScreen",
+     "selection"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "imageResolver",
+     "infoDrawerOpened$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "PageComponent"
+   ],
+   "base_files": [
+    "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "SearchResultsComponent",
+   "file": "projects/aca-content/src/lib/components/search/search-results/search-results.component.ts",
+   "line": 86,
+   "selector": "aca-search-results",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "projects/aca-content/src/lib/components/search/search-results/search-results.component.ts",
+     "line": 197,
+     "snippet": "this.changeDetectorRef.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "bulkActions written in subscribe (.subscribe)",
+     "file": "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts",
+     "line": 132,
+     "snippet": "this.bulkActions = actions",
+     "inherited": "PageComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "actions written in subscribe (.subscribe)",
+     "file": "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts",
+     "line": 125,
+     "snippet": "this.actions = actions",
+     "inherited": "PageComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/search/search-results/search-results.component.ts",
+     "line": 205,
+     "snippet": "this.isLoading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/search/search-results/search-results.component.ts",
+     "line": 250,
+     "snippet": "this.isLoading = !!this.encodedQuery",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isSmallScreen written in method via listener:ref",
+     "file": "projects/aca-content/src/lib/components/search/search-results/search-results.component.ts",
+     "line": 158,
+     "snippet": "this.isSmallScreen = window.innerWidth < 320",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isSmallScreen written in subscribe (.subscribe)",
+     "file": "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts",
+     "line": 153,
+     "snippet": "this.isSmallScreen = result.matches",
+     "inherited": "PageComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "initialSavedSearch written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/search/search-results/search-results.component.ts",
+     "line": 213,
+     "snippet": "this.initialSavedSearch = savedSearches",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "initialSavedSearch written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/search/search-results/search-results.component.ts",
+     "line": 362,
+     "snippet": "this.initialSavedSearch = savedSearch",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "encodedQuery written in rxjs-operator (tap)",
+     "file": "projects/aca-content/src/lib/components/search/search-results/search-results.component.ts",
+     "line": 226,
+     "snippet": "this.encodedQuery = params[this.queryParamName]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selection written in subscribe (.subscribe)",
+     "file": "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts",
+     "line": 117,
+     "snippet": "this.selection = selection",
+     "inherited": "PageComponent"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "queryBuilder.filterRawParams"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SearchInputComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "BulkActionsDropdownComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoDrawerComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "queryBuilder.buildQuery()"
+    }
+   ],
+   "injected_types": {
+    "queryBuilder": "SearchQueryBuilderService"
+   },
+   "children": {
+    "resolved": [
+     "PageLayoutComponent",
+     "SearchInputComponent",
+     "BulkActionsDropdownComponent",
+     "ToolbarComponent",
+     "SearchActionMenuComponent",
+     "InfoDrawerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 13
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "bulkActions",
+     "actions",
+     "isLoading",
+     "totalResults",
+     "isSmallScreen",
+     "initialSavedSearch",
+     "encodedQuery",
+     "sorting",
+     "selectedNodesState",
+     "data",
+     "columns",
+     "infoDrawerPreview$",
+     "selection"
+    ],
+    "service": [
+     "queryBuilder"
+    ],
+    "unknown": [],
+    "safe": [
+     "areFiltersActive$",
+     "imageResolver",
+     "infoDrawerOpened$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "PageComponent"
+   ],
+   "base_files": [
+    "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "SearchResultsRowComponent",
+   "file": "projects/aca-content/src/lib/components/search/search-results-row/search-results-row.component.ts",
+   "line": 39,
+   "selector": "aca-search-results-row",
+   "strategy": "OnPush",
+   "angular_major": 21,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SavedSearchDeleteDialogComponent",
+   "file": "projects/aca-content/src/lib/components/search/search-save/dialog/delete/saved-search-delete-dialog.component.ts",
+   "line": 36,
+   "selector": "aca-saved-search-delete-dialog",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/search/search-save/dialog/delete/saved-search-delete-dialog.component.ts",
+     "line": 64,
+     "snippet": "this.isLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/search/search-save/dialog/delete/saved-search-delete-dialog.component.ts",
+     "line": 68,
+     "snippet": "this.isLoading = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isLoading"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SavedSearchEditDialogComponent",
+   "file": "projects/aca-content/src/lib/components/search/search-save/dialog/edit/saved-search-edit-dialog.component.ts",
+   "line": 41,
+   "selector": "aca-saved-search-edit-dialog",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/search/search-save/dialog/edit/saved-search-edit-dialog.component.ts",
+     "line": 107,
+     "snippet": "this.isLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/search/search-save/dialog/edit/saved-search-edit-dialog.component.ts",
+     "line": 111,
+     "snippet": "this.isLoading = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 8,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "form",
+     "isLoading"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SaveSearchDialogComponent",
+   "file": "projects/aca-content/src/lib/components/search/search-save/dialog/save-search-dialog.component.ts",
+   "line": 45,
+   "selector": "aca-save-search-dialog",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "disableSubmitButton written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/search/search-save/dialog/save-search-dialog.component.ts",
+     "line": 106,
+     "snippet": "this.disableSubmitButton = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "disableSubmitButton written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/search/search-save/dialog/save-search-dialog.component.ts",
+     "line": 110,
+     "snippet": "this.disableSubmitButton = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 8,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "form",
+     "disableSubmitButton"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SavedSearchesSmartListComponent",
+   "file": "projects/aca-content/src/lib/components/search/search-save/list/smart-list/saved-searches-smart-list.component.ts",
+   "line": 34,
+   "selector": "aca-saved-searches-smart-list",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "unknown",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-unknown",
+     "detail": "SavedSearchesListUiComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "PageLayoutComponent",
+     "SavedSearchesListUiComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "savedSearches$"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "PageComponent"
+   ],
+   "base_files": [
+    "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "SavedSearchesListUiComponent",
+   "file": "projects/aca-content/src/lib/components/search/search-save/list/ui-list/saved-searches-list.ui-component.ts",
+   "line": 54,
+   "selector": "aca-saved-searches-ui-list",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "unknown",
+   "own_verdict": "unknown",
+   "reasons": [
+    {
+     "rule": "unknown-member",
+     "detail": "columns (base DataTableSchema not found)"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "savedSearches",
+     "ShowHeaderMode"
+    ],
+    "service": [],
+    "unknown": [
+     "columns"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": "DataTableSchema"
+  },
+  {
+   "class": "SaveSearchSidenavComponent",
+   "file": "projects/aca-content/src/lib/components/search/search-save/sidenav/save-search-sidenav.component.ts",
+   "line": 33,
+   "selector": "aca-save-search-sidenav",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "item written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/search/search-save/sidenav/save-search-sidenav.component.ts",
+     "line": 53,
+     "snippet": "this.item = this.createNavBarLinkRef(savedSearches)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ExpandMenuComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "item.title (subscribe); the template only binds item",
+     "line": 59
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ExpandMenuComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "item"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SharedFilesComponent",
+   "file": "projects/aca-content/src/lib/components/shared-files/shared-files.component.ts",
+   "line": 50,
+   "selector": "aca-shared-files",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "actions written in subscribe (.subscribe)",
+     "file": "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts",
+     "line": 125,
+     "snippet": "this.actions = actions",
+     "inherited": "PageComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isSmallScreen written in subscribe (.subscribe)",
+     "file": "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts",
+     "line": 153,
+     "snippet": "this.isSmallScreen = result.matches",
+     "inherited": "PageComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selection written in subscribe (.subscribe)",
+     "file": "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts",
+     "line": 117,
+     "snippet": "this.selection = selection",
+     "inherited": "PageComponent"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoDrawerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "PageLayoutComponent",
+     "ToolbarComponent",
+     "InfoDrawerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 8
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "selectedRowItemsCount",
+     "actions",
+     "selectedNodesState",
+     "columns",
+     "isSmallScreen",
+     "selection"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "imageResolver",
+     "infoDrawerOpened$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "PageComponent"
+   ],
+   "base_files": [
+    "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "SharedLinkViewComponent",
+   "file": "projects/aca-content/src/lib/components/shared-link-view/shared-link-view.component.ts",
+   "line": 38,
+   "selector": "app-shared-link-view",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "sharedLinkId written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/shared-link-view/shared-link-view.component.ts",
+     "line": 73,
+     "snippet": "this.sharedLinkId = sharedId",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "viewerToolbarActions written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/shared-link-view/shared-link-view.component.ts",
+     "line": 80,
+     "snippet": "this.viewerToolbarActions = actions",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ToolbarComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "sharedLinkId",
+     "viewerToolbarActions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ButtonMenuComponent",
+   "file": "projects/aca-content/src/lib/components/sidenav/components/button-menu.component.ts",
+   "line": 37,
+   "selector": "app-button-menu",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "projects/aca-content/src/lib/components/sidenav/components/button-menu.component.ts",
+     "line": 56,
+     "snippet": "this.cd.detectChanges()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 3
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "item"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ExpandMenuComponent",
+   "file": "projects/aca-content/src/lib/components/sidenav/components/expand-menu.component.ts",
+   "line": 34,
+   "selector": "app-expand-menu",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "projects/aca-content/src/lib/components/sidenav/components/expand-menu.component.ts",
+     "line": 52,
+     "snippet": "this.cd.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "SaveSearchSidenavComponent mutates item.title bound to [item]=\"item\"",
+     "file": "projects/aca-content/src/lib/components/search/search-save/sidenav/save-search-sidenav.component.ts",
+     "line": 59,
+     "snippet": "this.item.title = this.translationService.instant('APP.BROWSE.SEARCH.SAVE_SEARCH.NAVBAR.TITLE', { number: this.savedSear"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 3
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "item"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SidenavHeaderComponent",
+   "file": "projects/aca-content/src/lib/components/sidenav/components/sidenav-header.component.ts",
+   "line": 32,
+   "selector": "app-sidenav-header",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "actions written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/sidenav/components/sidenav-header.component.ts",
+     "line": 62,
+     "snippet": "this.actions = actions",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ToolbarComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "logoUrl",
+     "landingPage",
+     "appName",
+     "actions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SidenavComponent",
+   "file": "projects/aca-content/src/lib/components/sidenav/sidenav.component.ts",
+   "line": 39,
+   "selector": "app-sidenav",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "groups written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/sidenav/sidenav.component.ts",
+     "line": 68,
+     "snippet": "this.groups = this.extensions.getApplicationNavigation(this.extensions.navbar)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SidenavHeaderComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ExpandMenuComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SidenavHeaderComponent",
+     "ExpandMenuComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "groups"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UserMenuComponent",
+   "file": "projects/aca-content/src/lib/components/sidenav/user-menu/user-menu.component.ts",
+   "line": 33,
+   "selector": "aca-user-menu",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ToolbarMenuItemComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "user$",
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ToggleEditOfflineComponent",
+   "file": "projects/aca-content/src/lib/components/toolbar/toggle-edit-offline/toggle-edit-offline.component.ts",
+   "line": 34,
+   "selector": "app-toggle-edit-offline",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "nodeTitle written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/toolbar/toggle-edit-offline/toggle-edit-offline.component.ts",
+     "line": 61,
+     "snippet": "this.nodeTitle = this.isNodeLocked ? 'APP.ACTIONS.EDIT_OFFLINE_CANCEL' : 'APP.ACTIONS.EDIT_OFFLINE'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isNodeLocked written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/toolbar/toggle-edit-offline/toggle-edit-offline.component.ts",
+     "line": 60,
+     "snippet": "this.isNodeLocked = this.selection && this.isCancelable(this.selection)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "nodeTitle",
+     "isNodeLocked"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ToggleFavoriteComponent",
+   "file": "projects/aca-content/src/lib/components/toolbar/toggle-favorite/toggle-favorite.component.ts",
+   "line": 37,
+   "selector": "app-toggle-favorite",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "selection$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ToggleFavoriteLibraryComponent",
+   "file": "projects/aca-content/src/lib/components/toolbar/toggle-favorite-library/toggle-favorite-library.component.ts",
+   "line": 38,
+   "selector": "app-toggle-favorite-library",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "library written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/toolbar/toggle-favorite-library/toggle-favorite-library.component.ts",
+     "line": 76,
+     "snippet": "this.library = { ...selection.library }",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "library.isFavorite (subscribe); the same function just assigned library",
+     "line": 80
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "library"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ToggleInfoDrawerComponent",
+   "file": "projects/aca-content/src/lib/components/toolbar/toggle-info-drawer/toggle-info-drawer.component.ts",
+   "line": 34,
+   "selector": "app-toggle-info-drawer",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "infoDrawerOpened$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ToggleJoinLibraryButtonComponent",
+   "file": "projects/aca-content/src/lib/components/toolbar/toggle-join-library/toggle-join-library-button.component.ts",
+   "line": 39,
+   "selector": "app-toggle-join-library-button",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "profile$"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "selection$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ToggleJoinLibraryMenuComponent",
+   "file": "projects/aca-content/src/lib/components/toolbar/toggle-join-library/toggle-join-library-menu.component.ts",
+   "line": 33,
+   "selector": "app-toggle-join-library-menu",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "profile$"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "selection$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "ToggleJoinLibraryButtonComponent"
+   ],
+   "base_files": [
+    "projects/aca-content/src/lib/components/toolbar/toggle-join-library/toggle-join-library-button.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "ViewNodeComponent",
+   "file": "projects/aca-content/src/lib/components/toolbar/view-node/view-node.component.ts",
+   "line": 38,
+   "selector": "app-view-node",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TrashcanComponent",
+   "file": "projects/aca-content/src/lib/components/trashcan/trashcan.component.ts",
+   "line": 47,
+   "selector": null,
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "actions written in subscribe (.subscribe)",
+     "file": "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts",
+     "line": 125,
+     "snippet": "this.actions = actions",
+     "inherited": "PageComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isSmallScreen written in subscribe (.subscribe)",
+     "file": "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts",
+     "line": 153,
+     "snippet": "this.isSmallScreen = result.matches",
+     "inherited": "PageComponent"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "PageLayoutComponent",
+     "ToolbarComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 9
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "selectedRowItemsCount",
+     "actions",
+     "selectedNodesState",
+     "columns",
+     "isSmallScreen",
+     "user$"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "imageResolver"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "PageComponent"
+   ],
+   "base_files": [
+    "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "UploadFilesDialogComponent",
+   "file": "projects/aca-content/src/lib/components/upload-files-dialog/upload-files-dialog.component.ts",
+   "line": 34,
+   "selector": "aca-upload-files-dialog",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "showFileUploadingDialog$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ViewProfileComponent",
+   "file": "projects/aca-content/src/lib/components/view-profile/view-profile.component.ts",
+   "line": 42,
+   "selector": "app-view-profile",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "sections written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/components/view-profile/view-profile.component.ts",
+     "line": 122,
+     "snippet": "this.sections = sections",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "form-status-signal",
+     "detail": "profileForm (method); the template reads only the form's status, a signal since Angular 19, next to a form directive that subscribes to it",
+     "line": 130
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 41,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "profileForm",
+     "generalSectionExpanded",
+     "generalSectionEditMode",
+     "contactSectionExpanded",
+     "contactSectionEditMode",
+     "sections"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "appNavNarMode$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NodeInformationComponent",
+   "file": "projects/aca-content/src/lib/dialogs/node-details/node-information.component.ts",
+   "line": 47,
+   "selector": "app-node-info",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "nodeDetails written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/dialogs/node-details/node-information.component.ts",
+     "line": 80,
+     "snippet": "this.nodeDetails.secondaryParentsPaths = parents != null ? parents.list.entries.map((entry) => entry.entry.path.name) : ",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nodeDetails written in rxjs-operator (catchError)",
+     "file": "projects/aca-content/src/lib/dialogs/node-details/node-information.component.ts",
+     "line": 105,
+     "snippet": "this.nodeDetails.size = this.translateService.instant('APP.NODE_INFO.ERROR')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nodeDetails written in rxjs-operator (catchError)",
+     "file": "projects/aca-content/src/lib/dialogs/node-details/node-information.component.ts",
+     "line": 112,
+     "snippet": "this.nodeDetails.numberOfFiles = this.translateService.instant('APP.NODE_INFO.ERROR')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nodeDetails written in rxjs-operator (catchError)",
+     "file": "projects/aca-content/src/lib/dialogs/node-details/node-information.component.ts",
+     "line": 113,
+     "snippet": "this.nodeDetails.size = this.translateService.instant('APP.NODE_INFO.ERROR')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nodeDetails written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/dialogs/node-details/node-information.component.ts",
+     "line": 119,
+     "snippet": "this.nodeDetails.size = this.fileSizePipe.transform(folderInfo.entry.sizeInBytes)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nodeDetails written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/dialogs/node-details/node-information.component.ts",
+     "line": 120,
+     "snippet": "this.nodeDetails.numberOfFiles = folderInfo.entry.numberOfFiles",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nodeDetails written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/dialogs/node-details/node-information.component.ts",
+     "line": 122,
+     "snippet": "this.nodeDetails.size = this.translateService.instant('APP.NODE_INFO.ERROR')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nodeDetails written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/dialogs/node-details/node-information.component.ts",
+     "line": 123,
+     "snippet": "this.nodeDetails.numberOfFiles = this.translateService.instant('APP.NODE_INFO.ERROR')",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 5,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "nodeDetails",
+     "node"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NodeLocationReferencesComponent",
+   "file": "projects/aca-content/src/lib/dialogs/node-location-references/node-location-references.component.ts",
+   "line": 33,
+   "selector": "app-node-location-references",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "additionalReferenceLocations written in subscribe (.subscribe)",
+     "file": "projects/aca-content/src/lib/dialogs/node-location-references/node-location-references.component.ts",
+     "line": 55,
+     "snippet": "this.additionalReferenceLocations = response.list.entries.map((entry) => entry.entry)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "additionalReferenceLocations",
+     "node"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CreateFromTemplateDialogComponent",
+   "file": "projects/aca-content/src/lib/dialogs/node-template/create-from-template.dialog.ts",
+   "line": 37,
+   "selector": "app-create-from-template-dialog",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 9,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "title",
+     "form"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PreviewComponent",
+   "file": "projects/aca-content/viewer/src/lib/components/preview/preview.component.ts",
+   "line": 46,
+   "selector": "app-preview",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "nodeId written in after-await",
+     "file": "projects/aca-content/viewer/src/lib/components/preview/preview.component.ts",
+     "line": 148,
+     "snippet": "this.nodeId = this.node.id",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showRightSide written in subscribe (.subscribe)",
+     "file": "projects/aca-content/viewer/src/lib/components/preview/preview.component.ts",
+     "line": 85,
+     "snippet": "this.showRightSide = val",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "previousNodeId written in after-await",
+     "file": "projects/aca-content/viewer/src/lib/components/preview/preview.component.ts",
+     "line": 151,
+     "snippet": "this.previousNodeId = nearest.left",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nextNodeId written in after-await",
+     "file": "projects/aca-content/viewer/src/lib/components/preview/preview.component.ts",
+     "line": 152,
+     "snippet": "this.nextNodeId = nearest.right",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selection written in subscribe (.subscribe)",
+     "file": "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts",
+     "line": 117,
+     "snippet": "this.selection = selection",
+     "inherited": "PageComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "openWith written in subscribe (.subscribe)",
+     "file": "projects/aca-content/viewer/src/lib/components/preview/preview.component.ts",
+     "line": 132,
+     "snippet": "this.openWith = actions",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "viewerToolbarActions written in subscribe (.subscribe)",
+     "file": "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts",
+     "line": 139,
+     "snippet": "this.viewerToolbarActions = actions",
+     "inherited": "PageComponent"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoDrawerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoDrawerComponent",
+     "ToolbarMenuItemComponent",
+     "ToolbarComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 4
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "nodeId",
+     "showRightSide",
+     "navigateMultiple",
+     "previousNodeId",
+     "nextNodeId",
+     "selection",
+     "openWith",
+     "simplestMode",
+     "viewerToolbarActions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "infoDrawerOpened$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "PageComponent"
+   ],
+   "base_files": [
+    "projects/aca-shared/src/lib/components/document-base-page/document-base-page.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "AcaViewerComponent",
+   "file": "projects/aca-content/viewer/src/lib/components/viewer/viewer.component.ts",
+   "line": 59,
+   "selector": "aca-viewer",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "nodeId written in after-await",
+     "file": "projects/aca-content/viewer/src/lib/components/viewer/viewer.component.ts",
+     "line": 233,
+     "snippet": "this.nodeId = this.node.id",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showRightSide written in subscribe (.subscribe)",
+     "file": "projects/aca-content/viewer/src/lib/components/viewer/viewer.component.ts",
+     "line": 129,
+     "snippet": "this.showRightSide = val",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "node written in after-await",
+     "file": "projects/aca-content/viewer/src/lib/components/viewer/viewer.component.ts",
+     "line": 227,
+     "snippet": "this.node = await this.contentApi.getNodeInfo(nodeId).toPromise()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "versionId written in subscribe (.subscribe)",
+     "file": "projects/aca-content/viewer/src/lib/components/viewer/viewer.component.ts",
+     "line": 156,
+     "snippet": "this.versionId = params.versionId",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "navigateMultiple written in after-await",
+     "file": "projects/aca-content/viewer/src/lib/components/viewer/viewer.component.ts",
+     "line": 230,
+     "snippet": "this.navigateMultiple = this.extensions.canShowViewerNavigation({ entry: this.node })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "previousNodeId written in after-await",
+     "file": "projects/aca-content/viewer/src/lib/components/viewer/viewer.component.ts",
+     "line": 237,
+     "snippet": "this.previousNodeId = nearest.left",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nextNodeId written in after-await",
+     "file": "projects/aca-content/viewer/src/lib/components/viewer/viewer.component.ts",
+     "line": 238,
+     "snippet": "this.nextNodeId = nearest.right",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "_breadcrumbsRoot written in method via subscribe:call",
+     "file": "projects/aca-content/viewer/src/lib/components/viewer/viewer.component.ts",
+     "line": 360,
+     "snippet": "this._breadcrumbsRoot = 'APP.BROWSE.PERSONAL.TITLE'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "_breadcrumbsRoot written in method via subscribe:call",
+     "file": "projects/aca-content/viewer/src/lib/components/viewer/viewer.component.ts",
+     "line": 362,
+     "snippet": "this._breadcrumbsRoot = 'APP.BROWSE.REPOSITORY_VIEW.TITLE'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "_breadcrumbsRoot written in method via subscribe:call",
+     "file": "projects/aca-content/viewer/src/lib/components/viewer/viewer.component.ts",
+     "line": 364,
+     "snippet": "this._breadcrumbsRoot = this.navigationPath?.startsWith('/favorite/') ? 'APP.BROWSE.LIBRARIES.MENU.FAVORITE_LIBRARIES.TI",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selection written in subscribe (.subscribe)",
+     "file": "projects/aca-content/viewer/src/lib/components/viewer/viewer.component.ts",
+     "line": 136,
+     "snippet": "this.selection = selection",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "openWith written in subscribe (.subscribe)",
+     "file": "projects/aca-content/viewer/src/lib/components/viewer/viewer.component.ts",
+     "line": 150,
+     "snippet": "this.openWith = actions",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "toolbarActions written in subscribe (.subscribe)",
+     "file": "projects/aca-content/viewer/src/lib/components/viewer/viewer.component.ts",
+     "line": 143,
+     "snippet": "this.toolbarActions = actions",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoDrawerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "settings": "AppSettingsService"
+   },
+   "children": {
+    "resolved": [
+     "InfoDrawerComponent",
+     "ToolbarMenuItemComponent",
+     "ToolbarComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 4
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "nodeId",
+     "showRightSide",
+     "node",
+     "versionId",
+     "navigateMultiple",
+     "previousNodeId",
+     "nextNodeId",
+     "_breadcrumbsRoot",
+     "selection",
+     "openWith",
+     "toolbarActions"
+    ],
+    "service": [
+     "settings"
+    ],
+    "unknown": [],
+    "safe": [
+     "infoDrawerOpened$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GenericErrorComponent",
+   "file": "projects/aca-shared/src/lib/components/generic-error/generic-error.component.ts",
+   "line": 29,
+   "selector": "aca-generic-error",
+   "strategy": "OnPush",
+   "angular_major": 21,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InfoDrawerComponent",
+   "file": "projects/aca-shared/src/lib/components/info-drawer/info-drawer.component.ts",
+   "line": 43,
+   "selector": "aca-info-drawer",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in subscribe (.subscribe)",
+     "file": "projects/aca-shared/src/lib/components/info-drawer/info-drawer.component.ts",
+     "line": 131,
+     "snippet": "this.isLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in subscribe (.subscribe)",
+     "file": "projects/aca-shared/src/lib/components/info-drawer/info-drawer.component.ts",
+     "line": 133,
+     "snippet": "this.isLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "displayNode written in method via subscribe:call",
+     "file": "projects/aca-shared/src/lib/components/info-drawer/info-drawer.component.ts",
+     "line": 139,
+     "snippet": "this.displayNode = node",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "icon written in method via subscribe:call",
+     "file": "projects/aca-shared/src/lib/components/info-drawer/info-drawer.component.ts",
+     "line": 140,
+     "snippet": "this.icon = isLibrary({ entry: node }) ? LIBRARY_ICON : this.contentService.getNodeIcon(node)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "node written in subscribe (.subscribe)",
+     "file": "projects/aca-shared/src/lib/components/info-drawer/info-drawer.component.ts",
+     "line": 94,
+     "snippet": "this.node.entry = node",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "node written in subscribe (.subscribe)",
+     "file": "projects/aca-shared/src/lib/components/info-drawer/info-drawer.component.ts",
+     "line": 130,
+     "snippet": "this.node.entry = entity",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "actions written in subscribe (.subscribe)",
+     "file": "projects/aca-shared/src/lib/components/info-drawer/info-drawer.component.ts",
+     "line": 83,
+     "snippet": "this.actions = actions",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ToolbarComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 3
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isLoading",
+     "displayNode",
+     "icon",
+     "node",
+     "actions",
+     "tabs"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LockedByComponent",
+   "file": "projects/aca-shared/src/lib/components/locked-by/locked-by.component.ts",
+   "line": 31,
+   "selector": "aca-locked-by",
+   "strategy": "OnPush",
+   "angular_major": 21,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "OpenInAppComponent",
+   "file": "projects/aca-shared/src/lib/components/open-in-app/open-in-app.component.ts",
+   "line": 36,
+   "selector": "aca-open-in-app",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "appStoreUrl"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PageLayoutContentComponent",
+   "file": "projects/aca-shared/src/lib/components/page-layout/page-layout-content.component.ts",
+   "line": 28,
+   "selector": "aca-page-layout-content",
+   "strategy": "OnPush",
+   "angular_major": 21,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PageLayoutErrorComponent",
+   "file": "projects/aca-shared/src/lib/components/page-layout/page-layout-error.component.ts",
+   "line": 28,
+   "selector": "aca-page-layout-error",
+   "strategy": "OnPush",
+   "angular_major": 21,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PageLayoutHeaderComponent",
+   "file": "projects/aca-shared/src/lib/components/page-layout/page-layout-header.component.ts",
+   "line": 28,
+   "selector": "aca-page-layout-header",
+   "strategy": "OnPush",
+   "angular_major": 21,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PageLayoutComponent",
+   "file": "projects/aca-shared/src/lib/components/page-layout/page-layout.component.ts",
+   "line": 35,
+   "selector": "aca-page-layout",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "hasError"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "appNavNarMode$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ToolbarActionComponent",
+   "file": "projects/aca-shared/src/lib/components/toolbar/toolbar-action/toolbar-action.component.ts",
+   "line": 31,
+   "selector": "aca-toolbar-action",
+   "strategy": "OnPush",
+   "angular_major": 21,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ToolbarButtonComponent",
+   "file": "projects/aca-shared/src/lib/components/toolbar/toolbar-button/toolbar-button.component.ts",
+   "line": 41,
+   "selector": "app-toolbar-button",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ToolbarMenuItemComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "data",
+     "type",
+     "actionRef",
+     "color"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ToolbarMenuComponent",
+   "file": "projects/aca-shared/src/lib/components/toolbar/toolbar-menu/toolbar-menu.component.ts",
+   "line": 34,
+   "selector": "app-toolbar-menu",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ToolbarMenuItemComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "type",
+     "actionRef",
+     "data",
+     "color"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ToolbarMenuItemComponent",
+   "file": "projects/aca-shared/src/lib/components/toolbar/toolbar-menu-item/toolbar-menu-item.component.ts",
+   "line": 33,
+   "selector": "app-toolbar-menu-item",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 4
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "actionRef"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ToolbarComponent",
+   "file": "projects/aca-shared/src/lib/components/toolbar/toolbar.component.ts",
+   "line": 30,
+   "selector": "aca-toolbar",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ToolbarActionComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "items"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

@@ -1,0 +1,3459 @@
+{
+ "full_name": "zeroxm/pokemon-roulette",
+ "angular_major": 22,
+ "eager_only": true,
+ "main": true,
+ "results": [
+  {
+   "class": "AccountStatusComponent",
+   "file": "src/app/account/account-status/account-status.component.ts",
+   "line": 20,
+   "selector": "app-account-status",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "checked written in subscribe (.subscribe)",
+     "file": "src/app/account/account-status/account-status.component.ts",
+     "line": 38,
+     "snippet": "this.checked = checked",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "user written in subscribe (.subscribe)",
+     "file": "src/app/account/account-status/account-status.component.ts",
+     "line": 37,
+     "snippet": "this.user = user",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "checked",
+     "user"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AccountComponent",
+   "file": "src/app/account/account.component.ts",
+   "line": 34,
+   "selector": "app-account",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "checked written in subscribe (.subscribe)",
+     "file": "src/app/account/account.component.ts",
+     "line": 80,
+     "snippet": "this.checked = checked",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "user written in subscribe (.subscribe)",
+     "file": "src/app/account/account.component.ts",
+     "line": 79,
+     "snippet": "this.user = user",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "syncStatus written in subscribe (.subscribe)",
+     "file": "src/app/account/account.component.ts",
+     "line": 81,
+     "snippet": "this.syncStatus = status",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "busy written in subscribe (request.subscribe)",
+     "file": "src/app/account/account.component.ts",
+     "line": 209,
+     "snippet": "this.busy = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "busy written in subscribe (request.subscribe)",
+     "file": "src/app/account/account.component.ts",
+     "line": 213,
+     "snippet": "this.busy = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (request.subscribe)",
+     "file": "src/app/account/account.component.ts",
+     "line": 216,
+     "snippet": "this.error = key ? (this.translate.instant(key) as string) : AuthService.messageFor(failure, this.translate.instant(fall",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "emailTaken written in subscribe (request.subscribe)",
+     "file": "src/app/account/account.component.ts",
+     "line": 222,
+     "snippet": "this.emailTaken = failure instanceof HttpErrorResponse && failure.status === 409",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "MainGameButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "checked",
+     "user",
+     "syncStatus",
+     "confirmingSignOut",
+     "busy",
+     "confirmingDelete",
+     "deletePassword",
+     "mode",
+     "touched",
+     "email",
+     "password",
+     "minPasswordLength",
+     "passwordConfirmation",
+     "error",
+     "emailTaken"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AchievementToastComponent",
+   "file": "src/app/achievements/achievement-toast/achievement-toast.component.ts",
+   "line": 32,
+   "selector": "app-achievement-toast",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "current written in method via subscribe:call",
+     "file": "src/app/achievements/achievement-toast/achievement-toast.component.ts",
+     "line": 87,
+     "snippet": "this.current = this.pending.shift() ?? null",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "current"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AppComponent",
+   "file": "src/app/app.component.ts",
+   "line": 15,
+   "selector": "app-root",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "AchievementToastComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "AchievementToastComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "transferred"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CoffeeComponent",
+   "file": "src/app/coffee/coffee.component.ts",
+   "line": 9,
+   "selector": "app-coffee",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "pixCodeCopied written in promise (.then)",
+     "file": "src/app/coffee/coffee.component.ts",
+     "line": 31,
+     "snippet": "this.pixCodeCopied = true",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "MainGameButtonComponent",
+     "CreditsButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "pixCodeCopied"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CreditsComponent",
+   "file": "src/app/credits/credits.component.ts",
+   "line": 7,
+   "selector": "app-credits",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "MainGameButtonComponent",
+     "CoffeeButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ItemsComponent",
+   "file": "src/app/items/items.component.ts",
+   "line": 13,
+   "selector": "app-items",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "trainerItems written in subscribe (.subscribe)",
+     "file": "src/app/items/items.component.ts",
+     "line": 44,
+     "snippet": "this.trainerItems = items",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "translateService.instant()"
+    }
+   ],
+   "injected_types": {
+    "translateService": "TranslateService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "slots",
+     "trainerItems"
+    ],
+    "service": [
+     "translateService"
+    ],
+    "unknown": [],
+    "safe": [
+     "darkMode"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CoffeeButtonComponent",
+   "file": "src/app/main-game/coffee-button/coffee-button.component.ts",
+   "line": 8,
+   "selector": "app-coffee-button",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CreditsButtonComponent",
+   "file": "src/app/main-game/credits-button/credits-button.component.ts",
+   "line": 8,
+   "selector": "app-credits-button",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EndGameComponent",
+   "file": "src/app/main-game/end-game/end-game.component.ts",
+   "line": 15,
+   "selector": "app-end-game",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "darkMode written in subscribe (.subscribe)",
+     "file": "src/app/main-game/end-game/end-game.component.ts",
+     "line": 63,
+     "snippet": "this.darkMode = dark",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "generation written in subscribe (.subscribe)",
+     "file": "src/app/main-game/end-game/end-game.component.ts",
+     "line": 54,
+     "snippet": "this.generation = gen",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "trainerTeam written in subscribe (.subscribe)",
+     "file": "src/app/main-game/end-game/end-game.component.ts",
+     "line": 60,
+     "snippet": "this.trainerTeam = team",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "trainer written in subscribe (.subscribe)",
+     "file": "src/app/main-game/end-game/end-game.component.ts",
+     "line": 57,
+     "snippet": "this.trainer = trainer",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "darkMode",
+     "generation",
+     "trainerTeam",
+     "trainer"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GameOverComponent",
+   "file": "src/app/main-game/game-over/game-over.component.ts",
+   "line": 19,
+   "selector": "app-game-over",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "darkMode written in subscribe (.subscribe)",
+     "file": "src/app/main-game/game-over/game-over.component.ts",
+     "line": 72,
+     "snippet": "this.darkMode = dark",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "trainerTeam written in subscribe (.subscribe)",
+     "file": "src/app/main-game/game-over/game-over.component.ts",
+     "line": 69,
+     "snippet": "this.trainerTeam = team",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "trainer written in subscribe (.subscribe)",
+     "file": "src/app/main-game/game-over/game-over.component.ts",
+     "line": 66,
+     "snippet": "this.trainer = trainer",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "RestartGameButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "darkMode",
+     "currentRound",
+     "currentLeader",
+     "trainerTeam",
+     "trainer"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GenerationMapComponent",
+   "file": "src/app/main-game/generation-map/generation-map.component.ts",
+   "line": 5,
+   "selector": "app-generation-map",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "progressPath written in after-view-hook",
+     "file": "src/app/main-game/generation-map/generation-map.component.ts",
+     "line": 31,
+     "snippet": "this.progressPath = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "currentWidth written in method via after-view-hook:call",
+     "file": "src/app/main-game/generation-map/generation-map.component.ts",
+     "line": 40,
+     "snippet": "this.currentWidth = container.clientWidth",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "currentHeight written in method via after-view-hook:call",
+     "file": "src/app/main-game/generation-map/generation-map.component.ts",
+     "line": 41,
+     "snippet": "this.currentHeight = container.clientHeight",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "progressPath",
+     "originalWidth",
+     "currentWidth",
+     "originalHeight",
+     "currentHeight"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LanguageSelectorComponent",
+   "file": "src/app/main-game/language-selector/language-selector.component.ts",
+   "line": 9,
+   "selector": "app-language-selector",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "currentLanguage written in method via subscribe:call",
+     "file": "src/app/main-game/language-selector/language-selector.component.ts",
+     "line": 55,
+     "snippet": "this.currentLanguage = language",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "currentLanguage",
+     "languages"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MainGameComponent",
+   "file": "src/app/main-game/main-game.component.ts",
+   "line": 23,
+   "selector": "app-main-game",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "LanguageSelectorComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "RouletteContainerComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "TrainerTeamComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ItemsComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SettingsButtonComponent",
+     "CoffeeButtonComponent",
+     "RestartGameButtonComponent",
+     "LanguageSelectorComponent",
+     "RouletteContainerComponent",
+     "TrainerTeamComponent",
+     "ItemsComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InfoModalComponent",
+   "file": "src/app/main-game/roulette-container/modals/info-modal/info-modal.component.ts",
+   "line": 10,
+   "selector": "app-info-modal",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "title",
+     "message"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ItemModalComponent",
+   "file": "src/app/main-game/roulette-container/modals/item-modal/item-modal.component.ts",
+   "line": 12,
+   "selector": "app-item-modal",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "titleKey",
+     "titleSuffixKey",
+     "sprite",
+     "descriptionKey"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PokemonSwitchModalComponent",
+   "file": "src/app/main-game/roulette-container/modals/pokemon-switch-modal/pokemon-switch-modal.component.ts",
+   "line": 13,
+   "selector": "app-pokemon-switch-modal",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "titleKey",
+     "from",
+     "leadKey",
+     "joinKey",
+     "to"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TeamRocketFailsModalComponent",
+   "file": "src/app/main-game/roulette-container/modals/team-rocket-fails-modal/team-rocket-fails-modal.component.ts",
+   "line": 7,
+   "selector": "app-team-rocket-fails-modal",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "enteiArtwork"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RouletteContainerComponent",
+   "file": "src/app/main-game/roulette-container/roulette-container.component.ts",
+   "line": 72,
+   "selector": "app-roulette-container",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "currentGameState written in subscribe (.subscribe)",
+     "file": "src/app/main-game/roulette-container/roulette-container.component.ts",
+     "line": 143,
+     "snippet": "this.currentGameState = state",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "leadersDefeatedAmount written in subscribe (.subscribe)",
+     "file": "src/app/main-game/roulette-container/roulette-container.component.ts",
+     "line": 159,
+     "snippet": "this.leadersDefeatedAmount = round",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "customWheelTitle written in method via subscribe:call",
+     "file": "src/app/main-game/roulette-container/roulette-container.component.ts",
+     "line": 244,
+     "snippet": "this.customWheelTitle = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "customWheelTitle written in method via unknown-callback:call",
+     "file": "src/app/main-game/roulette-container/roulette-container.component.ts",
+     "line": 436,
+     "snippet": "this.customWheelTitle = request.title",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "customWheelTitle written in method via unknown-callback:call",
+     "file": "src/app/main-game/roulette-container/roulette-container.component.ts",
+     "line": 444,
+     "snippet": "this.customWheelTitle = request.title",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "auxPokemonList written in method via subscribe:call",
+     "file": "src/app/main-game/roulette-container/roulette-container.component.ts",
+     "line": 242,
+     "snippet": "this.auxPokemonList = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "auxPokemonList written in method via subscribe:call",
+     "file": "src/app/main-game/roulette-container/roulette-container.component.ts",
+     "line": 369,
+     "snippet": "this.auxPokemonList = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "auxPokemonList written in method via subscribe:call",
+     "file": "src/app/main-game/roulette-container/roulette-container.component.ts",
+     "line": 371,
+     "snippet": "this.auxPokemonList = this.trainerService.getPokemonThatCanEvolve()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "auxPokemonList written in method via unknown-callback:call",
+     "file": "src/app/main-game/roulette-container/roulette-container.component.ts",
+     "line": 437,
+     "snippet": "this.auxPokemonList = request.options",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "auxPokemonList written in method via unknown-callback:call",
+     "file": "src/app/main-game/roulette-container/roulette-container.component.ts",
+     "line": 483,
+     "snippet": "this.auxPokemonList = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "auxPokemonList written in method via unknown-callback:call",
+     "file": "src/app/main-game/roulette-container/roulette-container.component.ts",
+     "line": 485,
+     "snippet": "this.auxPokemonList = this.trainerService.getPokemonThatCanEvolve()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "auxPokemonList written in method via unknown-callback:call",
+     "file": "src/app/main-game/roulette-container/roulette-container.component.ts",
+     "line": 775,
+     "snippet": "this.auxPokemonList = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "auxPokemonList written in method via unknown-callback:call",
+     "file": "src/app/main-game/roulette-container/roulette-container.component.ts",
+     "line": 1298,
+     "snippet": "this.auxPokemonList = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "auxItemList written in method via subscribe:call",
+     "file": "src/app/main-game/roulette-container/roulette-container.component.ts",
+     "line": 243,
+     "snippet": "this.auxItemList = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "auxItemList written in method via unknown-callback:call",
+     "file": "src/app/main-game/roulette-container/roulette-container.component.ts",
+     "line": 445,
+     "snippet": "this.auxItemList = request.options",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "pokemonForms written in method via unknown-callback:call",
+     "file": "src/app/main-game/roulette-container/roulette-container.component.ts",
+     "line": 1183,
+     "snippet": "this.pokemonForms = pokemonForms",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "fromLeader written in method via subscribe:call",
+     "file": "src/app/main-game/roulette-container/roulette-container.component.ts",
+     "line": 245,
+     "snippet": "this.fromLeader = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "respinReason written in method via subscribe:call",
+     "file": "src/app/main-game/roulette-container/roulette-container.component.ts",
+     "line": 251,
+     "snippet": "this.respinReason = key",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "respinReasonParams written in method via subscribe:call",
+     "file": "src/app/main-game/roulette-container/roulette-container.component.ts",
+     "line": 252,
+     "snippet": "this.respinReasonParams = params",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "gameStateService.runModifiers"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "GenerationRouletteComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "CharacterSelectComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PokemonPoolRouletteComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "ShinyRouletteComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "StartAdventureRouletteComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PokemonFromGenerationRouletteComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "PokemonFromAuxListRouletteComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "SelectFromItemListRouletteComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "SelectFormRouletteComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "GymBattleRouletteComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "CheckEvolutionRouletteComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MainAdventureRouletteComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "TeamRocketRouletteComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "MysteriousEggRouletteComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "CatchLegendaryRouletteComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "TradePokemonRouletteComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FindItemRouletteComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "FriendSafariRouletteComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "UltraWormholeRouletteComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "AreaZeroRoulette"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "CatchChanceRouletteComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "ExploreCaveRouletteComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "SnorlaxRouletteComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "RivalBattleRouletteComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "EliteFourPrepRouletteComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "EliteFourBattleRouletteComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ChampionBattleRouletteComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "EndGameComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "GameOverComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "auxPokemonList (method); the same function just assigned auxPokemonList",
+     "line": 490
+    },
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "animation.componentInstance.pokemonId = fromPokemonId",
+     "line": 1052
+    },
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "animation.componentInstance.gmaxPokemonId = maxPokemonId",
+     "line": 1053
+    },
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "animRef.componentInstance.pokemonId = basePokemonId",
+     "line": 1115
+    },
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "animRef.componentInstance.megaPokemonId = megaPokemonId",
+     "line": 1116
+    }
+   ],
+   "injected_types": {
+    "gameStateService": "GameStateService"
+   },
+   "children": {
+    "resolved": [
+     "GenerationRouletteComponent",
+     "CharacterSelectComponent",
+     "PokemonPoolRouletteComponent",
+     "ShinyRouletteComponent",
+     "StartAdventureRouletteComponent",
+     "PokemonFromGenerationRouletteComponent",
+     "PokemonFromAuxListRouletteComponent",
+     "SelectFromItemListRouletteComponent",
+     "SelectFormRouletteComponent",
+     "GymBattleRouletteComponent",
+     "CheckEvolutionRouletteComponent",
+     "MainAdventureRouletteComponent",
+     "TeamRocketRouletteComponent",
+     "MysteriousEggRouletteComponent",
+     "CatchLegendaryRouletteComponent",
+     "TradePokemonRouletteComponent",
+     "FindItemRouletteComponent",
+     "FriendSafariRouletteComponent",
+     "UltraWormholeRouletteComponent",
+     "AreaZeroRoulette",
+     "CatchChanceRouletteComponent",
+     "ExploreCaveRouletteComponent",
+     "SnorlaxRouletteComponent",
+     "RivalBattleRouletteComponent",
+     "EliteFourPrepRouletteComponent",
+     "EliteFourBattleRouletteComponent",
+     "ChampionBattleRouletteComponent",
+     "EndGameComponent",
+     "GameOverComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "currentGameState",
+     "leadersDefeatedAmount",
+     "customWheelTitle",
+     "auxPokemonList",
+     "auxItemList",
+     "pokemonForms",
+     "fromLeader",
+     "checkEvolutionSource",
+     "respinReason",
+     "respinReasonParams"
+    ],
+    "service": [
+     "gameStateService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": true,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AreaZeroRoulette",
+   "file": "src/app/main-game/roulette-container/roulettes/area-zero-roulette/area-zero-roulette.ts",
+   "line": 8,
+   "selector": "app-area-zero-roulette",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "WheelComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "WheelComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "paradoxPokemon"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CatchChanceRouletteComponent",
+   "file": "src/app/main-game/roulette-container/roulettes/catch-chance-roulette/catch-chance-roulette.component.ts",
+   "line": 12,
+   "selector": "app-catch-chance-roulette",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "WheelComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "WheelComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "catchRate"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CatchLegendaryRouletteComponent",
+   "file": "src/app/main-game/roulette-container/roulettes/catch-legendary-roulette/catch-legendary-roulette.component.ts",
+   "line": 5,
+   "selector": "app-catch-legendary-roulette",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "WheelComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "WheelComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "catchRate"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChampionBattleRouletteComponent",
+   "file": "src/app/main-game/roulette-container/roulettes/champion-battle-roulette/champion-battle-roulette.component.ts",
+   "line": 18,
+   "selector": "app-champion-battle-roulette",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "currentChampion written in subscribe (.subscribe)",
+     "file": "src/app/main-game/roulette-container/roulettes/champion-battle-roulette/champion-battle-roulette.component.ts",
+     "line": 96,
+     "snippet": "this.currentChampion = resolveSplitTrainer(this.currentChampion, translated, randomIndex)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "WheelComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "WheelComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "retries",
+     "respinReasonKey",
+     "victoryOdds",
+     "currentChampion",
+     "currentItem"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "BaseBattleRouletteComponent"
+   ],
+   "base_files": [
+    "src/app/main-game/roulette-container/roulettes/base-battle-roulette/base-battle-roulette.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "CharacterSelectComponent",
+   "file": "src/app/main-game/roulette-container/roulettes/character-select/character-select.component.ts",
+   "line": 12,
+   "selector": "app-character-select",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "genderAutoSelected written in subscribe (.subscribe)",
+     "file": "src/app/main-game/roulette-container/roulettes/character-select/character-select.component.ts",
+     "line": 48,
+     "snippet": "this.genderAutoSelected = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "generation written in subscribe (.subscribe)",
+     "file": "src/app/main-game/roulette-container/roulettes/character-select/character-select.component.ts",
+     "line": 41,
+     "snippet": "this.generation = gen",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "boySprite written in subscribe (.subscribe)",
+     "file": "src/app/main-game/roulette-container/roulettes/character-select/character-select.component.ts",
+     "line": 42,
+     "snippet": "this.boySprite = this.trainerService.getTrainerSprite(this.generation.id, 'male')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "girlSprite written in subscribe (.subscribe)",
+     "file": "src/app/main-game/roulette-container/roulettes/character-select/character-select.component.ts",
+     "line": 43,
+     "snippet": "this.girlSprite = this.trainerService.getTrainerSprite(this.generation.id, 'female')",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "genderAutoSelected",
+     "generation",
+     "boySprite",
+     "girlSprite"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "darkMode"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CheckEvolutionRouletteComponent",
+   "file": "src/app/main-game/roulette-container/roulettes/check-evolution-roulette/check-evolution-roulette.component.ts",
+   "line": 7,
+   "selector": "app-check-evolution-roulette",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "WheelComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "WheelComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "evolveOdds"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EliteFourBattleRouletteComponent",
+   "file": "src/app/main-game/roulette-container/roulettes/elite-four-battle-roulette/elite-four-battle-roulette.component.ts",
+   "line": 18,
+   "selector": "app-elite-four-battle-roulette",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "currentElite written in subscribe (.subscribe)",
+     "file": "src/app/main-game/roulette-container/roulettes/elite-four-battle-roulette/elite-four-battle-roulette.component.ts",
+     "line": 98,
+     "snippet": "this.currentElite = resolveSplitTrainer(this.currentElite, translated, randomIndex)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "victoryOdds written in method via subscribe:call",
+     "file": "src/app/main-game/roulette-container/roulettes/elite-four-battle-roulette/elite-four-battle-roulette.component.ts",
+     "line": 87,
+     "snippet": "this.victoryOdds = this.buildVictoryOdds(this.currentElite?.types)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "WheelComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "WheelComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "retries",
+     "respinReasonKey",
+     "currentElite",
+     "advantageLabel",
+     "advantageLabelKey",
+     "matchupDisadvantageTypes",
+     "matchupAdvantageTypes",
+     "victoryOdds",
+     "currentItem"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "typeIconBaseUrl"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "BaseBattleRouletteComponent"
+   ],
+   "base_files": [
+    "src/app/main-game/roulette-container/roulettes/base-battle-roulette/base-battle-roulette.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "EliteFourPrepRouletteComponent",
+   "file": "src/app/main-game/roulette-container/roulettes/elite-four-prep-roulette/elite-four-prep-roulette.component.ts",
+   "line": 10,
+   "selector": "app-elite-four-prep-roulette",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "WheelComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "WheelComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "respinReason",
+     "respinReasonParams",
+     "actions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ExploreCaveRouletteComponent",
+   "file": "src/app/main-game/roulette-container/roulettes/explore-cave-roulette/explore-cave-roulette.component.ts",
+   "line": 7,
+   "selector": "app-explore-cave-roulette",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "WheelComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "WheelComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "actions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FindItemRouletteComponent",
+   "file": "src/app/main-game/roulette-container/roulettes/find-item-roulette/find-item-roulette.component.ts",
+   "line": 14,
+   "selector": "app-find-item-roulette",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedItem written in subscribe (.subscribe)",
+     "file": "src/app/main-game/roulette-container/roulettes/find-item-roulette/find-item-roulette.component.ts",
+     "line": 46,
+     "snippet": "this.selectedItem.sprite = response.sprite",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "WheelComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "WheelComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "items",
+     "selectedItem"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FriendSafariRouletteComponent",
+   "file": "src/app/main-game/roulette-container/roulettes/friend-safari-roulette/friend-safari-roulette.component.ts",
+   "line": 13,
+   "selector": "app-friend-safari-roulette",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "WheelComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "WheelComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "types"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GenerationRouletteComponent",
+   "file": "src/app/main-game/roulette-container/roulettes/generation-roulette/generation-roulette.component.ts",
+   "line": 10,
+   "selector": "app-generation-roulette",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "WheelComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "WheelComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "showChoiceButtons",
+     "generations"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "darkMode"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GigantamaxAnimationModalComponent",
+   "file": "src/app/main-game/roulette-container/roulettes/gigantamax-animation-modal/gigantamax-animation-modal.component.ts",
+   "line": 27,
+   "selector": "app-gigantamax-animation-modal",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "currentPhase written in unknown-callback (.schedule)",
+     "file": "src/app/main-game/roulette-container/roulettes/gigantamax-animation-modal/gigantamax-animation-modal.component.ts",
+     "line": 103,
+     "snippet": "this.currentPhase = step.phase",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "currentPhase",
+     "motes",
+     "pokemonId",
+     "gmaxPokemonId"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "artworkBaseUrl",
+     "pokeballUrl"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": true,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GymBattleRouletteComponent",
+   "file": "src/app/main-game/roulette-container/roulettes/gym-battle-roulette/gym-battle-roulette.component.ts",
+   "line": 18,
+   "selector": "app-gym-battle-roulette",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "currentLeader written in subscribe (.subscribe)",
+     "file": "src/app/main-game/roulette-container/roulettes/gym-battle-roulette/gym-battle-roulette.component.ts",
+     "line": 102,
+     "snippet": "this.currentLeader = resolveSplitTrainer(this.currentLeader, translated, randomIndex)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "victoryOdds written in method via subscribe:call",
+     "file": "src/app/main-game/roulette-container/roulettes/gym-battle-roulette/gym-battle-roulette.component.ts",
+     "line": 88,
+     "snippet": "this.victoryOdds = this.buildVictoryOdds(this.currentLeader?.types)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "WheelComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "WheelComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "currentLeader",
+     "retries",
+     "respinReasonKey",
+     "advantageLabel",
+     "advantageLabelKey",
+     "matchupDisadvantageTypes",
+     "matchupAdvantageTypes",
+     "victoryOdds",
+     "currentItem"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "typeIconBaseUrl"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "BaseBattleRouletteComponent"
+   ],
+   "base_files": [
+    "src/app/main-game/roulette-container/roulettes/base-battle-roulette/base-battle-roulette.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "MainAdventureRouletteComponent",
+   "file": "src/app/main-game/roulette-container/roulettes/main-adventure-roulette/main-adventure-roulette.component.ts",
+   "line": 9,
+   "selector": "app-main-adventure-roulette",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "actions written in subscribe (.subscribe)",
+     "file": "src/app/main-game/roulette-container/roulettes/main-adventure-roulette/main-adventure-roulette.component.ts",
+     "line": 90,
+     "snippet": "this.actions = adventureActionsFor(generation.id)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "WheelComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "WheelComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "respinReason",
+     "respinReasonParams",
+     "actions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MegaEvolutionAnimationModalComponent",
+   "file": "src/app/main-game/roulette-container/roulettes/mega-evolution-animation-modal/mega-evolution-animation-modal.component.ts",
+   "line": 19,
+   "selector": "app-mega-evolution-animation-modal",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "currentPhase written in unknown-callback (.schedule)",
+     "file": "src/app/main-game/roulette-container/roulettes/mega-evolution-animation-modal/mega-evolution-animation-modal.component.ts",
+     "line": 79,
+     "snippet": "this.currentPhase = step.phase",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "currentPhase",
+     "pokemonId",
+     "megaPokemonId",
+     "particles",
+     "megaSymbolUrl"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "artworkBaseUrl",
+     "trackParticle"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": true,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MysteriousEggRouletteComponent",
+   "file": "src/app/main-game/roulette-container/roulettes/mysterious-egg-roulette/mysterious-egg-roulette.component.ts",
+   "line": 8,
+   "selector": "app-mysterious-egg-roulette",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "WheelComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "WheelComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "nationalDexPokemon"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PokemonFromAuxListRouletteComponent",
+   "file": "src/app/main-game/roulette-container/roulettes/pokemon-from-aux-list-roulette/pokemon-from-aux-list-roulette.component.ts",
+   "line": 6,
+   "selector": "app-pokemon-from-aux-list-roulette",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "WheelComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "WheelComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "wheelTitle",
+     "trainerTeam"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PokemonFromGenerationRouletteComponent",
+   "file": "src/app/main-game/roulette-container/roulettes/pokemon-from-generation-roulette/pokemon-from-generation-roulette.component.ts",
+   "line": 11,
+   "selector": "app-pokemon-from-generation-roulette",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "generation written in subscribe (.subscribe)",
+     "file": "src/app/main-game/roulette-container/roulettes/pokemon-from-generation-roulette/pokemon-from-generation-roulette.component.ts",
+     "line": 34,
+     "snippet": "this.generation = gen",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "pokemon written in subscribe (.subscribe)",
+     "file": "src/app/main-game/roulette-container/roulettes/pokemon-from-generation-roulette/pokemon-from-generation-roulette.component.ts",
+     "line": 37,
+     "snippet": "this.pokemon = this.filterByPower(allPokemon)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "WheelComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "WheelComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "generation",
+     "pokemon"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PokemonPoolRouletteComponent",
+   "file": "src/app/main-game/roulette-container/roulettes/pokemon-pool-roulette/pokemon-pool-roulette.component.ts",
+   "line": 14,
+   "selector": "app-pokemon-pool-roulette",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "generation written in subscribe (.subscribe)",
+     "file": "src/app/main-game/roulette-container/roulettes/pokemon-pool-roulette/pokemon-pool-roulette.component.ts",
+     "line": 55,
+     "snippet": "this.generation = generation",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "pokemon written in subscribe (.subscribe)",
+     "file": "src/app/main-game/roulette-container/roulettes/pokemon-pool-roulette/pokemon-pool-roulette.component.ts",
+     "line": 57,
+     "snippet": "this.pokemon = this.applyRareBoost(this.pokemonService.getPokemonByIdArray(ids))",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "WheelComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "WheelComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "pool",
+     "generation",
+     "pokemon"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RivalBattleRouletteComponent",
+   "file": "src/app/main-game/roulette-container/roulettes/rival-battle-roulette/rival-battle-roulette.component.ts",
+   "line": 18,
+   "selector": "app-rival-battle-roulette",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "currentRival written in subscribe (.subscribe)",
+     "file": "src/app/main-game/roulette-container/roulettes/rival-battle-roulette/rival-battle-roulette.component.ts",
+     "line": 86,
+     "snippet": "this.currentRival = resolveSplitTrainer(this.currentRival, translated, selectedIndex)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "WheelComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "WheelComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "victoryOdds",
+     "currentRival"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "BaseBattleRouletteComponent"
+   ],
+   "base_files": [
+    "src/app/main-game/roulette-container/roulettes/base-battle-roulette/base-battle-roulette.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "SelectFormRouletteComponent",
+   "file": "src/app/main-game/roulette-container/roulettes/select-form-roulette/select-form-roulette.component.ts",
+   "line": 6,
+   "selector": "app-select-form-roulette",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "WheelComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "WheelComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "forms"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SelectFromItemListRouletteComponent",
+   "file": "src/app/main-game/roulette-container/roulettes/select-from-item-list-roulette/select-from-item-list-roulette.component.ts",
+   "line": 6,
+   "selector": "app-select-from-item-list-roulette",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "WheelComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "WheelComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "wheelTitle",
+     "items"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ShinyRouletteComponent",
+   "file": "src/app/main-game/roulette-container/roulettes/shiny-roulette/shiny-roulette.component.ts",
+   "line": 7,
+   "selector": "app-shiny-roulette",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "WheelComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "WheelComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "shinyOdds"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SnorlaxRouletteComponent",
+   "file": "src/app/main-game/roulette-container/roulettes/snorlax-roulette/snorlax-roulette.component.ts",
+   "line": 8,
+   "selector": "app-snorlax-roulette",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "WheelComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "WheelComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "outcomes"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "StartAdventureRouletteComponent",
+   "file": "src/app/main-game/roulette-container/roulettes/start-adventure-roulette/start-adventure-roulette.component.ts",
+   "line": 7,
+   "selector": "app-start-adventure-roulette",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "WheelComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "WheelComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "actions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TeamRocketRouletteComponent",
+   "file": "src/app/main-game/roulette-container/roulettes/team-rocket-roulette/team-rocket-roulette.component.ts",
+   "line": 9,
+   "selector": "app-team-rocket-roulette",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "WheelComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "WheelComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "outcomes",
+     "james",
+     "jessie"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TradePokemonRouletteComponent",
+   "file": "src/app/main-game/roulette-container/roulettes/trade-pokemon-roulette/trade-pokemon-roulette.component.ts",
+   "line": 7,
+   "selector": "app-trade-pokemon-roulette",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "WheelComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "WheelComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "nationalDexPokemon"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UltraWormholeRouletteComponent",
+   "file": "src/app/main-game/roulette-container/roulettes/ultra-wormhole-roulette/ultra-wormhole-roulette.component.ts",
+   "line": 13,
+   "selector": "app-ultra-wormhole-roulette",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "WheelComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "WheelComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "colours"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MainGameButtonComponent",
+   "file": "src/app/main-game-button/main-game-button.component.ts",
+   "line": 6,
+   "selector": "app-main-game-button",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NotFoundComponent",
+   "file": "src/app/not-found/not-found.component.ts",
+   "line": 5,
+   "selector": "app-not-found",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "MainGameButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PokedexDetailModalComponent",
+   "file": "src/app/pokedex/pokedex-detail-modal/pokedex-detail-modal.component.ts",
+   "line": 17,
+   "selector": "app-pokedex-detail-modal",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "pokemonService": "PokemonService",
+    "pokemonFormsService": "PokemonFormsService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "pokemonId",
+     "hasError",
+     "showShiny",
+     "selectedFormId",
+     "entry"
+    ],
+    "service": [
+     "pokemonService",
+     "pokemonFormsService"
+    ],
+    "unknown": [],
+    "safe": [
+     "darkMode",
+     "fallbackUrl",
+     "typeIconBaseUrl"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PokedexEntryComponent",
+   "file": "src/app/pokedex/pokedex-entry/pokedex-entry.component.ts",
+   "line": 16,
+   "selector": "app-pokedex-entry",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "pokemonService": "PokemonService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "entry",
+     "pokemonId"
+    ],
+    "service": [
+     "pokemonService"
+    ],
+    "unknown": [],
+    "safe": [
+     "darkMode",
+     "unknownPngUrl"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RestartGameButtonComponent",
+   "file": "src/app/restart-game-button/restart-game-button.component.ts",
+   "line": 9,
+   "selector": "app-restart-game-button",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SettingsComponent",
+   "file": "src/app/settings/settings.component.ts",
+   "line": 12,
+   "selector": "app-settings",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "ThemeSelectorComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "LanguageSelectorComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "AccountStatusComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "MainGameButtonComponent",
+     "ThemeSelectorComponent",
+     "LanguageSelectorComponent",
+     "AccountStatusComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "settings$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ThemeSelectorComponent",
+   "file": "src/app/settings/theme-selector/theme-selector.component.ts",
+   "line": 6,
+   "selector": "app-theme-selector",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "themeService.currentTheme"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "themeService": "ThemeService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "themeService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SettingsButtonComponent",
+   "file": "src/app/settings-button/settings-button.component.ts",
+   "line": 11,
+   "selector": "app-settings-button",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "darkMode"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AchievementsComponent",
+   "file": "src/app/trainer-team/achievements/achievements.component.ts",
+   "line": 37,
+   "selector": "app-achievements",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "totals written in subscribe (.subscribe)",
+     "file": "src/app/trainer-team/achievements/achievements.component.ts",
+     "line": 84,
+     "snippet": "this.totals = this.buildTotals()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "unlocks written in subscribe (.subscribe)",
+     "file": "src/app/trainer-team/achievements/achievements.component.ts",
+     "line": 74,
+     "snippet": "this.unlocks = unlocks",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "progress written in subscribe (.subscribe)",
+     "file": "src/app/trainer-team/achievements/achievements.component.ts",
+     "line": 71,
+     "snippet": "this.progress = progress",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "totals",
+     "groups",
+     "unlocks",
+     "progress"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BadgeDexComponent",
+   "file": "src/app/trainer-team/badge-dex/badge-dex.component.ts",
+   "line": 32,
+   "selector": "app-badge-dex",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "currentGenerationId written in subscribe (.subscribe)",
+     "file": "src/app/trainer-team/badge-dex/badge-dex.component.ts",
+     "line": 71,
+     "snippet": "this.currentGenerationId = generation.id",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "earned written in subscribe (.subscribe)",
+     "file": "src/app/trainer-team/badge-dex/badge-dex.component.ts",
+     "line": 67,
+     "snippet": "this.earned = earned",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "cases",
+     "currentGenerationId",
+     "earned"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BadgesComponent",
+   "file": "src/app/trainer-team/badges/badges.component.ts",
+   "line": 10,
+   "selector": "app-badges",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "trainerBadges"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "darkMode"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PokedexComponent",
+   "file": "src/app/trainer-team/pokedex/pokedex.component.ts",
+   "line": 16,
+   "selector": "app-pokedex",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "currentRegion written in subscribe (.subscribe)",
+     "file": "src/app/trainer-team/pokedex/pokedex.component.ts",
+     "line": 52,
+     "snippet": "this.currentRegion = gen.region",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "pokedexData written in subscribe (.subscribe)",
+     "file": "src/app/trainer-team/pokedex/pokedex.component.ts",
+     "line": 46,
+     "snippet": "this.pokedexData = data",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "currentGenerationId written in subscribe (.subscribe)",
+     "file": "src/app/trainer-team/pokedex/pokedex.component.ts",
+     "line": 51,
+     "snippet": "this.currentGenerationId = gen.id",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "modalRef.componentInstance.pokemonId = event.pokemonId",
+     "line": 68
+    },
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "modalRef.componentInstance.entry = event.entry",
+     "line": 69
+    }
+   ],
+   "injected_types": {
+    "pokemonService": "PokemonService"
+   },
+   "children": {
+    "resolved": [
+     "PokedexEntryComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "activeTab",
+     "currentRegion",
+     "pokedexData",
+     "currentGenerationId"
+    ],
+    "service": [
+     "pokemonService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RotomPhoneComponent",
+   "file": "src/app/trainer-team/rotom-phone/rotom-phone.component.ts",
+   "line": 35,
+   "selector": "app-rotom-phone",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PokedexComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "BadgeDexComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "AchievementsComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "PokedexComponent",
+     "BadgeDexComponent",
+     "AchievementsComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 3
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "apps",
+     "open"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "darkMode"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "StoragePcComponent",
+   "file": "src/app/trainer-team/storage-pc/storage-pc.component.ts",
+   "line": 17,
+   "selector": "app-storage-pc",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "trainerTeam",
+     "storedPokemon",
+     "infoModalTitle",
+     "infoModalMessage"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "darkMode",
+     "teamIsFullPredicate",
+     "lastPokemonPredicate"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TrainerTeamComponent",
+   "file": "src/app/trainer-team/trainer-team.component.ts",
+   "line": 17,
+   "selector": "app-trainer-team",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "trainer written in subscribe (.subscribe)",
+     "file": "src/app/trainer-team/trainer-team.component.ts",
+     "line": 51,
+     "snippet": "this.trainer = trainer",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "trainerBadges written in subscribe (.subscribe)",
+     "file": "src/app/trainer-team/trainer-team.component.ts",
+     "line": 57,
+     "snippet": "this.trainerBadges = badges",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "trainerTeam written in subscribe (.subscribe)",
+     "file": "src/app/trainer-team/trainer-team.component.ts",
+     "line": 54,
+     "snippet": "this.trainerTeam = team",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "trainerService.getMaxState(), canActivateMax(), getHeldMegaStoneNamesForPokemon(), getItem()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "AccountStatusComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "RotomPhoneComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "trainerService": "TrainerService"
+   },
+   "children": {
+    "resolved": [
+     "AccountStatusComponent",
+     "BadgesComponent",
+     "StoragePcComponent",
+     "RotomPhoneComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "trainer",
+     "trainerBadges",
+     "trainerTeam"
+    ],
+    "service": [
+     "trainerService"
+    ],
+    "unknown": [],
+    "safe": [
+     "darkMode"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "WheelComponent",
+   "file": "src/app/wheel/wheel.component.ts",
+   "line": 14,
+   "selector": "app-wheel",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/wheel/wheel.component.ts",
+     "line": 91,
+     "snippet": "this.changeDetectorRef.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/wheel/wheel.component.ts",
+     "line": 131,
+     "snippet": "this.changeDetectorRef.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/wheel/wheel.component.ts",
+     "line": 399,
+     "snippet": "this.changeDetectorRef.detectChanges()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "currentSegment",
+     "wheelWidth",
+     "canvasHeight",
+     "cursorWidth",
+     "translatedItems",
+     "items"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "darkMode"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

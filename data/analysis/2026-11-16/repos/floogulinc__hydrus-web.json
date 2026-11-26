@@ -1,0 +1,1510 @@
+{
+ "full_name": "floogulinc/hydrus-web",
+ "angular_major": 18,
+ "eager_only": false,
+ "main": true,
+ "results": [
+  {
+   "class": "AboutComponent",
+   "file": "src/app/about/about.component.ts",
+   "line": 15,
+   "selector": "app-about",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "storagePersisted written in promise (.then)",
+     "file": "src/app/about/about.component.ts",
+     "line": 47,
+     "snippet": "this.storagePersisted = persisted",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "storageQuota written in promise (.then)",
+     "file": "src/app/about/about.component.ts",
+     "line": 46,
+     "snippet": "this.storageQuota = quota",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "updates.isEnabled"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "filesService.getFilesCacheSize()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "platform.ANDROID, IOS, BLINK, EDGE, FIREFOX, TRIDENT, WEBKIT, SAFARI"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "updates": "SwUpdate",
+    "hydrusVersion": "HydrusVersionService",
+    "filesService": "HydrusFilesService",
+    "platform": "Platform"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 9,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "repoURL",
+     "env",
+     "doc",
+     "window",
+     "navigator",
+     "storagePersisted",
+     "storageQuota"
+    ],
+    "service": [
+     "updates",
+     "hydrusVersion",
+     "filesService",
+     "platform"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ApiSettingsComponent",
+   "file": "src/app/api-settings/api-settings.component.ts",
+   "line": 9,
+   "selector": "app-api-settings",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "apiSettingsService": "HydrusApiSettingsService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "apiSettingsForm"
+    ],
+    "service": [
+     "apiSettingsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AppSettingsComponent",
+   "file": "src/app/app-settings/app-settings.component.ts",
+   "line": 13,
+   "selector": "app-app-settings",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "TagInputComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "apiSettings": "HydrusApiSettingsService"
+   },
+   "children": {
+    "resolved": [
+     "TagInputComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 33,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "appSettingsForm",
+     "settingsThemeVariants",
+     "tagServices$"
+    ],
+    "service": [
+     "apiSettings"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AppComponent",
+   "file": "src/app/app.component.ts",
+   "line": 17,
+   "selector": "app-root",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 14,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "env"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BrowseComponent",
+   "file": "src/app/browse/browse.component.ts",
+   "line": 17,
+   "selector": "app-browse",
+   "strategy": "OnPush",
+   "angular_major": 18,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfirmDialogComponent",
+   "file": "src/app/confirm-dialog/confirm-dialog.component.ts",
+   "line": 17,
+   "selector": "app-confirm-dialog",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FileContextMenuActionsComponent",
+   "file": "src/app/file-context-menu-actions/file-context-menu-actions.component.ts",
+   "line": 10,
+   "selector": "app-file-context-menu-actions",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "downloadService.canShare"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "downloadService": "HydrusFileDownloadService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 10,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "fullFile$"
+    ],
+    "service": [
+     "downloadService"
+    ],
+    "unknown": [],
+    "safe": [
+     "file"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FileInfoSheetComponent",
+   "file": "src/app/file-info-sheet/file-info-sheet.component.ts",
+   "line": 66,
+   "selector": "app-file-info-sheet",
+   "strategy": "OnPush",
+   "angular_major": 18,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FileMetadataDialogComponent",
+   "file": "src/app/file-metadata-dialog/file-metadata-dialog.component.ts",
+   "line": 14,
+   "selector": "app-file-metadata-dialog",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 7,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "showRaw",
+     "fileMetadata$"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FilesPageComponent",
+   "file": "src/app/files-page/files-page.component.ts",
+   "line": 12,
+   "selector": "app-files-page",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "pageInfo written in method via subscribe:call",
+     "file": "src/app/files-page/files-page.component.ts",
+     "line": 40,
+     "snippet": "this.pageInfo = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "pageInfo written in subscribe (.subscribe)",
+     "file": "src/app/files-page/files-page.component.ts",
+     "line": 43,
+     "snippet": "this.pageInfo = result",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ImageListLoaderComponent",
+     "ToolbarActionsComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "pageInfo",
+     "canRefreshInHydrus$"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HydrusVersionDialogComponent",
+   "file": "src/app/hydrus-version-dialog/hydrus-version-dialog.component.ts",
+   "line": 10,
+   "selector": "app-hydrus-version-dialog",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data",
+     "requiredVersion",
+     "secureVersion",
+     "pastVersion"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ImageListComponent",
+   "file": "src/app/image-list/image-list.component.ts",
+   "line": 26,
+   "selector": "app-image-list",
+   "strategy": "OnPush",
+   "angular_major": 18,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ImageListItemComponent",
+   "file": "src/app/image-list-item/image-list-item.component.ts",
+   "line": 7,
+   "selector": "app-image-list-item",
+   "strategy": "OnPush",
+   "angular_major": 18,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ImageListLoaderComponent",
+   "file": "src/app/image-list-loader/image-list-loader.component.ts",
+   "line": 17,
+   "selector": "app-image-list-loader",
+   "strategy": "OnPush",
+   "angular_major": 18,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "JsonViewDialogComponent",
+   "file": "src/app/json-view-dialog/json-view-dialog.component.ts",
+   "line": 10,
+   "selector": "app-json-view-dialog",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MrBonesDialogComponent",
+   "file": "src/app/mr-bones-dialog/mr-bones-dialog.component.ts",
+   "line": 17,
+   "selector": "app-mr-bones-dialog",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 6
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "bones$",
+     "displayedColumns"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NoteEditDialogComponent",
+   "file": "src/app/note-edit-dialog/note-edit-dialog.component.ts",
+   "line": 10,
+   "selector": "app-note-edit-dialog",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "addMode",
+     "noteForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PagesComponent",
+   "file": "src/app/pages/pages.component.ts",
+   "line": 5,
+   "selector": "app-pages",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "pages written in subscribe (.subscribe)",
+     "file": "src/app/pages/pages.component.ts",
+     "line": 21,
+     "snippet": "this.pages = result",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FilesPageComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "FilesPageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "HydrusPageType",
+     "pages"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RatingIncDecComponent",
+   "file": "src/app/rating-inc-dec/rating-inc-dec.component.ts",
+   "line": 4,
+   "selector": "app-rating-inc-dec",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "rating"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RatingLikeComponent",
+   "file": "src/app/rating-like/rating-like.component.ts",
+   "line": 4,
+   "selector": "app-rating-like",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "SystemPredicateRatingsDialogComponent mutates rating.value bound to [rating]=\"rating\"",
+     "file": "src/app/system-predicate-ratings-dialog/system-predicate-ratings-dialog.component.ts",
+     "line": 54,
+     "snippet": "this.rating.value = value"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "rating",
+     "ratingIconsOutline",
+     "ratingIcons"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RatingNumericalComponent",
+   "file": "src/app/rating-numerical/rating-numerical.component.ts",
+   "line": 4,
+   "selector": "app-rating-numerical",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "SystemPredicateRatingsDialogComponent mutates rating.value bound to [rating]=\"rating\"",
+     "file": "src/app/system-predicate-ratings-dialog/system-predicate-ratings-dialog.component.ts",
+     "line": 54,
+     "snippet": "this.rating.value = value"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "rating",
+     "ratingIcons",
+     "ratingIconsOutline"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SaucenaoDialogComponent",
+   "file": "src/app/saucenao-dialog/saucenao-dialog.component.ts",
+   "line": 14,
+   "selector": "app-saucenao-dialog",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 14,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "saucenaoResults$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SendComponent",
+   "file": "src/app/send/send.component.ts",
+   "line": 20,
+   "selector": "app-send",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "saucenaoLoading written in subscribe (.subscribe)",
+     "file": "src/app/send/send.component.ts",
+     "line": 143,
+     "snippet": "this.saucenaoLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "saucenaoLoading written in subscribe (.subscribe)",
+     "file": "src/app/send/send.component.ts",
+     "line": 147,
+     "snippet": "this.saucenaoLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "saucenaoResults written in method via subscribe:call",
+     "file": "src/app/send/send.component.ts",
+     "line": 112,
+     "snippet": "this.saucenaoResults = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "saucenaoResults written in subscribe (.subscribe)",
+     "file": "src/app/send/send.component.ts",
+     "line": 144,
+     "snippet": "this.saucenaoResults = results",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "saucenaoService": "SaucenaoService"
+   },
+   "children": {
+    "resolved": [
+     "ImageListComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 31,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "sendForm",
+     "saucenaoLoading",
+     "currentUrlInfo$",
+     "currentUrlFiles$",
+     "currentUrlBasicFileInfo$",
+     "saucenaoResults"
+    ],
+    "service": [
+     "saucenaoService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ServiceSelectDialogComponent",
+   "file": "src/app/service-select-dialog/service-select-dialog.component.ts",
+   "line": 20,
+   "selector": "app-service-select-dialog",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "serviceForm written in subscribe (.subscribe)",
+     "file": "src/app/service-select-dialog/service-select-dialog.component.ts",
+     "line": 48,
+     "snippet": "this.serviceForm.get('service').setValue(services[0])",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data",
+     "serviceForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "serviceCompare",
+     "services$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ServicesInfoDialogComponent",
+   "file": "src/app/services-info-dialog/services-info-dialog.component.ts",
+   "line": 6,
+   "selector": "app-services-info-dialog",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "servicesArray$",
+     "isNumericalRatingService",
+     "isLikeRatingService"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SettingsComponent",
+   "file": "src/app/settings/settings.component.ts",
+   "line": 4,
+   "selector": "app-settings",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "AppSettingsComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ApiSettingsComponent",
+     "AppSettingsComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "initialSelect"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SystemPredicateDialogComponent",
+   "file": "src/app/system-predicate-dialog/system-predicate-dialog.component.ts",
+   "line": 14,
+   "selector": "app-system-predicate-dialog",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "predicateForm written in subscribe (.subscribe)",
+     "file": "src/app/system-predicate-dialog/system-predicate-dialog.component.ts",
+     "line": 34,
+     "snippet": "this.predicateForm.get(['value', Value.SERVICE_NAME]).setValue(services[0].name)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 66,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "predicate",
+     "predicateForm",
+     "Operators",
+     "operatorOptions",
+     "Value",
+     "hashAlgorithms",
+     "canUseFiletypeName$",
+     "searchFiletypeCategories",
+     "searchFiletypes",
+     "valueLabels",
+     "predicateEnum",
+     "SystemPredicate",
+     "services$",
+     "Units",
+     "unitsOptions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SystemPredicateRatingsDialogComponent",
+   "file": "src/app/system-predicate-ratings-dialog/system-predicate-ratings-dialog.component.ts",
+   "line": 29,
+   "selector": "app-system-predicate-ratings-dialog",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "RatingNumericalComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "RatingLikeComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "RatingNumericalComponent",
+     "RatingLikeComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "data",
+     "operatorForm",
+     "operators",
+     "isNumericalRatingService",
+     "rating",
+     "isLikeRatingService",
+     "isIncDecRatingService"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TagInputComponent",
+   "file": "src/app/tag-input/tag-input.component.ts",
+   "line": 47,
+   "selector": "app-tag-input",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "searchTags written in cva-callback",
+     "file": "src/app/tag-input/tag-input.component.ts",
+     "line": 120,
+     "snippet": "this.searchTags = [...obj]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "searchTags written in method via subscribe:call",
+     "file": "src/app/tag-input/tag-input.component.ts",
+     "line": 174,
+     "snippet": "this.searchTags.push(...tags)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "tagCtrl (cva-callback); the template only binds tagCtrl",
+     "line": 134
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "tagCtrl (cva-callback); the template only binds tagCtrl",
+     "line": 134
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 19,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "placeholder",
+     "searchTags",
+     "separatorKeysCodes",
+     "tagCtrl",
+     "enableSystemPredicates",
+     "enableOrSearch",
+     "enableFavorites",
+     "favoriteTags",
+     "predicateButtons",
+     "enableSiblingParentsDialog",
+     "canGetSiblingsParents$"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "filteredTags$",
+     "filteredTagsFromAPI$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TagInputDialogComponent",
+   "file": "src/app/tag-input-dialog/tag-input-dialog.component.ts",
+   "line": 23,
+   "selector": "app-tag-input-dialog",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "TagInputComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TagInputComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "data",
+     "tags"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TagSiblingsParentsDialogComponent",
+   "file": "src/app/tag-siblings-parents-dialog/tag-siblings-parents-dialog.component.ts",
+   "line": 17,
+   "selector": "app-tag-siblings-parents-dialog",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 25,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "siblingsAndParents$",
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ToolbarActionsComponent",
+   "file": "src/app/toolbar-actions/toolbar-actions.component.ts",
+   "line": 5,
+   "selector": "app-toolbar-actions",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UploadFileComponent",
+   "file": "src/app/upload-file/upload-file.component.ts",
+   "line": 21,
+   "selector": "app-upload-file",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "NgxFileDragDropComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "NgxFileDragDropComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "uploadForm",
+     "uploading$",
+     "uploadFilename$",
+     "percentUploaded$",
+     "totalBytes$",
+     "upBytes$"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UrlEditDialogComponent",
+   "file": "src/app/url-edit-dialog/url-edit-dialog.component.ts",
+   "line": 9,
+   "selector": "app-url-edit-dialog",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data",
+     "urlForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "WelcomeComponent",
+   "file": "src/app/welcome/welcome.component.ts",
+   "line": 3,
+   "selector": "app-welcome",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 5,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NgxFileDragDropComponent",
+   "file": "src/lib/ngx-file-drag-drop/ngx-file-drag-drop/ngx-file-drag-drop.component.ts",
+   "line": 6,
+   "selector": "ngx-file-drag-drop",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "_files written in cva-callback",
+     "file": "src/lib/ngx-file-drag-drop/ngx-file-drag-drop/ngx-file-drag-drop.component.ts",
+     "line": 109,
+     "snippet": "this._files = fileArray",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "_files",
+     "_displayFileSize",
+     "_disabled",
+     "emptyPlaceholder",
+     "_multiple",
+     "accept"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

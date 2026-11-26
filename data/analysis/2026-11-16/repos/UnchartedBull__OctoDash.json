@@ -1,0 +1,2351 @@
+{
+ "full_name": "UnchartedBull/OctoDash",
+ "angular_major": 22,
+ "eager_only": true,
+ "main": true,
+ "results": [
+  {
+   "class": "ActionCenterComponent",
+   "file": "src/components/action-center/action-center.component.ts",
+   "line": 17,
+   "selector": "app-action-center",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "visible written in subscribe (.subscribe)",
+     "file": "src/components/action-center/action-center.component.ts",
+     "line": 78,
+     "snippet": "this.visible = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "printerConnected written in subscribe (.subscribe)",
+     "file": "src/components/action-center/action-center.component.ts",
+     "line": 66,
+     "snippet": "this.printerConnected = [ PrinterState.operational, PrinterState.pausing, PrinterState.paused, PrinterState.printing, Pr",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "editing written in subscribe (.subscribe)",
+     "file": "src/components/action-center/action-center.component.ts",
+     "line": 79,
+     "snippet": "this.editing = -1",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 7
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "visible",
+     "customActions",
+     "printerConnected",
+     "iframeOpen",
+     "iframeURL",
+     "actionToConfirm",
+     "editing"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AppComponent",
+   "file": "src/components/app.component.ts",
+   "line": 10,
+   "selector": "app-root",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "initialized written in promise (.then)",
+     "file": "src/components/app.component.ts",
+     "line": 88,
+     "snippet": "this.initialized = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showConnectionHint written in timer (setTimeout)",
+     "file": "src/components/app.component.ts",
+     "line": 82,
+     "snippet": "this.showConnectionHint = true",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "configService.showActionCenterIcon()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "NotificationComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ActionCenterComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SettingsIconComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "configService": "ConfigService"
+   },
+   "children": {
+    "resolved": [
+     "NotificationComponent",
+     "ActionCenterComponent",
+     "SettingsIconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 4
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "initialized",
+     "hideActionCenterEvent",
+     "activated",
+     "status",
+     "showConnectionHint",
+     "loadingAnimationCached",
+     "loadingOptionsCache",
+     "checkmarkAnimationCached",
+     "checkmarkOptionsCache",
+     "toggleSwitchAnimationCached",
+     "toggleSwitchOptionsCache"
+    ],
+    "service": [
+     "configService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ControlComponent",
+   "file": "src/components/control/control.component.ts",
+   "line": 14,
+   "selector": "app-control",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "printerProfile written in subscribe (.subscribe)",
+     "file": "src/components/control/control.component.ts",
+     "line": 44,
+     "snippet": "this.printerProfile = printerProfile",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "printerStatus written in subscribe (.subscribe)",
+     "file": "src/components/control/control.component.ts",
+     "line": 58,
+     "snippet": "this.printerStatus = status",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "QuickControlModalComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TopBarComponent",
+     "HotendIconComponent",
+     "QuickControlModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 8
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "showExtruder",
+     "jogDistance",
+     "printerProfile",
+     "printerStatus",
+     "selectedTool"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChangeFilamentComponent",
+   "file": "src/components/filament/change-filament/change-filament.component.ts",
+   "line": 7,
+   "selector": "app-filament-change-filament",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "configService.useM600()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "configService": "ConfigService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "selectedTool",
+     "selectedSpool"
+    ],
+    "service": [
+     "configService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChooseFilamentComponent",
+   "file": "src/components/filament/choose-filament/choose-filament.component.ts",
+   "line": 31,
+   "selector": "app-filament-choose-spool",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChooseToolComponent",
+   "file": "src/components/filament/choose-tool/choose-tool.component.ts",
+   "line": 8,
+   "selector": "app-filament-choose-tool",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "toolCount written in subscribe (.subscribe)",
+     "file": "src/components/filament/choose-tool/choose-tool.component.ts",
+     "line": 28,
+     "snippet": "this.toolCount = printerStatus.tools.length",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "toolCount"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FilamentComponent",
+   "file": "src/components/filament/filament.component.ts",
+   "line": 13,
+   "selector": "app-filament",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "page written in method via subscribe:call",
+     "file": "src/components/filament/filament.component.ts",
+     "line": 114,
+     "snippet": "this.page = page",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showCheckmark written in promise (.then)",
+     "file": "src/components/filament/filament.component.ts",
+     "line": 136,
+     "snippet": "this.showCheckmark = true",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "filament.getCurrentSpool()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ChooseToolComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "HeatNozzleComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MoveFilamentComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "ChangeFilamentComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "filament": "FilamentService"
+   },
+   "children": {
+    "resolved": [
+     "TopBarComponent",
+     "ChooseToolComponent",
+     "ChooseFilamentComponent",
+     "HeatNozzleComponent",
+     "MoveFilamentComponent",
+     "ChangeFilamentComponent",
+     "PurgeFilamentComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "page",
+     "showCheckmark",
+     "selectedTool",
+     "selectedSpool",
+     "checkmarkOptions"
+    ],
+    "service": [
+     "filament"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HeatNozzleComponent",
+   "file": "src/components/filament/heat-nozzle/heat-nozzle.component.ts",
+   "line": 8,
+   "selector": "app-filament-heat-nozzle",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isHeating written in method via timer:ref",
+     "file": "src/components/filament/heat-nozzle/heat-nozzle.component.ts",
+     "line": 88,
+     "snippet": "this.isHeating = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "hotendTemperature written in subscribe (.subscribe)",
+     "file": "src/components/filament/heat-nozzle/heat-nozzle.component.ts",
+     "line": 49,
+     "snippet": "this.hotendTemperature = printerStatus.tools[this.selectedTool].current",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "automaticHeatingStartSeconds written in method via timer:ref",
+     "file": "src/components/filament/heat-nozzle/heat-nozzle.component.ts",
+     "line": 75,
+     "snippet": "this.automaticHeatingStartSeconds--",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "HotendQuickControlComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "selectedTool",
+     "isHeating",
+     "hotendTemperature",
+     "hotendTarget",
+     "tempOffset",
+     "selectedSpool",
+     "automaticHeatingStartSeconds"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MoveFilamentComponent",
+   "file": "src/components/filament/move-filament/move-filament.component.ts",
+   "line": 7,
+   "selector": "app-filament-move-filament",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "feedSpeed written in timer (setTimeout)",
+     "file": "src/components/filament/move-filament/move-filament.component.ts",
+     "line": 99,
+     "snippet": "this.feedSpeed = this.configService.getFeedSpeedSlow()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "action",
+     "loadingMessage",
+     "unloadingMessage",
+     "feedSpeed"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PurgeFilamentComponent",
+   "file": "src/components/filament/purge-filament/purge-filament.component.ts",
+   "line": 6,
+   "selector": "app-filament-purge-filament",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "purgeAmount"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FilesComponent",
+   "file": "src/components/files/files.component.ts",
+   "line": 12,
+   "selector": "app-files",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "currentFolder written in subscribe (.subscribe)",
+     "file": "src/components/files/files.component.ts",
+     "line": 65,
+     "snippet": "this.currentFolder = mergedDirectory[0]?.path.startsWith('/sdcard') ? '/sdcard' : '/local'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "currentFolder written in subscribe (.subscribe)",
+     "file": "src/components/files/files.component.ts",
+     "line": 68,
+     "snippet": "this.currentFolder = folderPath",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "currentFolder written in subscribe (.subscribe)",
+     "file": "src/components/files/files.component.ts",
+     "line": 74,
+     "snippet": "this.currentFolder = folderPath",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in method via timer:call",
+     "file": "src/components/files/files.component.ts",
+     "line": 169,
+     "snippet": "this.loading = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in method via timer:call",
+     "file": "src/components/files/files.component.ts",
+     "line": 176,
+     "snippet": "this.loading = Date.now()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "directory written in timer (setTimeout)",
+     "file": "src/components/files/files.component.ts",
+     "line": 54,
+     "snippet": "this.directory = { files: [], folders: [] }",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "directory written in subscribe (.subscribe)",
+     "file": "src/components/files/files.component.ts",
+     "line": 58,
+     "snippet": "this.directory = directory",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "directory written in method via timer:call",
+     "file": "src/components/files/files.component.ts",
+     "line": 94,
+     "snippet": "this.directory.folders.sort((a, b): number => ((order === 'asc' ? a.name > b.name : a.name < b.name) ? 1 : -1))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "directory written in method via timer:call",
+     "file": "src/components/files/files.component.ts",
+     "line": 95,
+     "snippet": "this.directory.files.sort((a, b): number => ((order === 'asc' ? a[by] > b[by] : a[by] < b[by]) ? 1 : -1))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "homeFolder written in subscribe (.subscribe)",
+     "file": "src/components/files/files.component.ts",
+     "line": 66,
+     "snippet": "this.homeFolder = this.currentFolder",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "fileDetail written in subscribe (.subscribe)",
+     "file": "src/components/files/files.component.ts",
+     "line": 100,
+     "snippet": "this.fileDetail = fileData",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "fileDetail written in subscribe (.subscribe)",
+     "file": "src/components/files/files.component.ts",
+     "line": 102,
+     "snippet": "this.fileDetail = { name: 'error' } as unknown as File",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "fileDetail written in timer (setTimeout)",
+     "file": "src/components/files/files.component.ts",
+     "line": 118,
+     "snippet": "this.fileDetail = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showSorting written in timer (setTimeout)",
+     "file": "src/components/files/files.component.ts",
+     "line": 140,
+     "snippet": "this.showSorting = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TopBarComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 4
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "currentFolder",
+     "loading",
+     "loadingOptions",
+     "directory",
+     "homeFolder",
+     "fileDetail",
+     "showSorting",
+     "sortingAttribute",
+     "sortingOrder"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BottomBarComponent",
+   "file": "src/components/main-screen/bottom-bar/bottom-bar.component.ts",
+   "line": 11,
+   "selector": "app-bottom-bar",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "enclosureTemperature written in subscribe (.subscribe)",
+     "file": "src/components/main-screen/bottom-bar/bottom-bar.component.ts",
+     "line": 35,
+     "snippet": "this.enclosureTemperature = temperatureReading",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "enclosureTemperature written in subscribe (.subscribe)",
+     "file": "src/components/main-screen/bottom-bar/bottom-bar.component.ts",
+     "line": 54,
+     "snippet": "this.enclosureTemperature = chamberReading",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "statusText written in method via subscribe:call",
+     "file": "src/components/main-screen/bottom-bar/bottom-bar.component.ts",
+     "line": 83,
+     "snippet": "this.statusText = statusText",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "configService.getPrinterName()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "configService": "ConfigService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "enclosureTemperature",
+     "statusText"
+    ],
+    "service": [
+     "configService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HeightProgressComponent",
+   "file": "src/components/main-screen/job-status/height-progress/height-progress.component.ts",
+   "line": 7,
+   "selector": "app-height-progress",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "height written in subscribe (.subscribe)",
+     "file": "src/components/main-screen/job-status/height-progress/height-progress.component.ts",
+     "line": 23,
+     "snippet": "this.height = jobStatus.zHeight",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "height"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "JobStatusComponent",
+   "file": "src/components/main-screen/job-status/job-status.component.ts",
+   "line": 11,
+   "selector": "app-job-status",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "jobStatus written in subscribe (.subscribe)",
+     "file": "src/components/main-screen/job-status/job-status.component.ts",
+     "line": 43,
+     "snippet": "this.jobStatus = jobStatus",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "thumbnail written in subscribe (.subscribe)",
+     "file": "src/components/main-screen/job-status/job-status.component.ts",
+     "line": 40,
+     "snippet": "this.thumbnail = thumbnail",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "eventService.isPrinting()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "configService.getPreviewProgressCircle(), isPreheatPluginEnabled()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "eventService": "EventService",
+    "configService": "ConfigService",
+    "fileService": "FilesService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 7
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "jobStatus",
+     "showPreviewWhilePrinting",
+     "thumbnail"
+    ],
+    "service": [
+     "eventService",
+     "configService",
+     "fileService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MainMenuComponent",
+   "file": "src/components/main-screen/main-menu/main-menu.component.ts",
+   "line": 3,
+   "selector": "app-main-menu",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "now written in timer (setInterval)",
+     "file": "src/components/main-screen/main-menu/main-menu.component.ts",
+     "line": 15,
+     "snippet": "this.now = Date.now()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SettingsIconComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TopBarComponent",
+     "SettingsIconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 4
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "now"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MainScreenComponent",
+   "file": "src/components/main-screen/main-screen.component.ts",
+   "line": 8,
+   "selector": "app-main-screen",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "eventService.isPrinting()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "configService.isTouchscreen()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PrintControlComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "JobStatusComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PrinterStatusComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "HeightProgressComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "BottomBarComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MainMenuComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "eventService": "EventService",
+    "fileService": "FilesService",
+    "configService": "ConfigService"
+   },
+   "children": {
+    "resolved": [
+     "PrintControlComponent",
+     "JobStatusComponent",
+     "PrinterStatusComponent",
+     "HeightProgressComponent",
+     "BottomBarComponent",
+     "MainMenuComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "eventService",
+     "fileService",
+     "configService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PrintControlComponent",
+   "file": "src/components/main-screen/print-control/print-control.component.ts",
+   "line": 12,
+   "selector": "app-print-control",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "showControls written in subscribe (.subscribe)",
+     "file": "src/components/main-screen/print-control/print-control.component.ts",
+     "line": 53,
+     "snippet": "this.showControls = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showControls written in subscribe (.subscribe)",
+     "file": "src/components/main-screen/print-control/print-control.component.ts",
+     "line": 58,
+     "snippet": "this.showControls = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "view written in subscribe (.subscribe)",
+     "file": "src/components/main-screen/print-control/print-control.component.ts",
+     "line": 52,
+     "snippet": "this.view = ControlView.PAUSE",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "temperatureHotends written in subscribe (.subscribe)",
+     "file": "src/components/main-screen/print-control/print-control.component.ts",
+     "line": 176,
+     "snippet": "this.temperatureHotends = status.tools.map(t => t.set)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "temperatureHeatbed written in subscribe (.subscribe)",
+     "file": "src/components/main-screen/print-control/print-control.component.ts",
+     "line": 177,
+     "snippet": "this.temperatureHeatbed = status.bed.set",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "fanSpeed written in subscribe (.subscribe)",
+     "file": "src/components/main-screen/print-control/print-control.component.ts",
+     "line": 178,
+     "snippet": "this.fanSpeed = status.fanSpeed",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TopBarComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 6
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "showControls",
+     "view",
+     "controlView",
+     "temperatureHotends",
+     "temperatureHeatbed",
+     "fanSpeed",
+     "feedrate",
+     "zOffset"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PrinterStatusComponent",
+   "file": "src/components/main-screen/printer-status/printer-status.component.ts",
+   "line": 9,
+   "selector": "app-printer-status",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "printerStatus written in subscribe (.subscribe)",
+     "file": "src/components/main-screen/printer-status/printer-status.component.ts",
+     "line": 46,
+     "snippet": "this.printerStatus = status",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "extruderInfo written in subscribe (.subscribe)",
+     "file": "src/components/main-screen/printer-status/printer-status.component.ts",
+     "line": 41,
+     "snippet": "this.extruderInfo = printerProfile.extruder",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "QuickControlModalComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "HotendIconComponent",
+     "QuickControlModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "printerStatus",
+     "extruderInfo"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NotificationComponent",
+   "file": "src/components/notification/notification.component.ts",
+   "line": 7,
+   "selector": "app-notification",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "notification written in method via subscribe:call",
+     "file": "src/components/notification/notification.component.ts",
+     "line": 51,
+     "snippet": "this.notification = notification",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "show written in method via timer:ref",
+     "file": "src/components/notification/notification.component.ts",
+     "line": 34,
+     "snippet": "this.show = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "show written in method via subscribe:call",
+     "file": "src/components/notification/notification.component.ts",
+     "line": 52,
+     "snippet": "this.show = true",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "notification",
+     "show"
+    ],
+    "service": [],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ResetComponent",
+   "file": "src/components/reset/reset.component.ts",
+   "line": 7,
+   "selector": "app-reset",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SettingsIconComponent",
+   "file": "src/components/settings/settings-icon/settings-icon.component.ts",
+   "line": 6,
+   "selector": "app-settings-icon",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "settingsVisible written in timer (setTimeout)",
+     "file": "src/components/settings/settings-icon/settings-icon.component.ts",
+     "line": 27,
+     "snippet": "this.settingsVisible = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "configService.isLoaded()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "service.updateAvailable"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SettingsComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "configService": "ConfigService",
+    "service": "AppService"
+   },
+   "children": {
+    "resolved": [
+     "SettingsComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "settingsVisible"
+    ],
+    "service": [
+     "configService",
+     "service"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SettingsComponent",
+   "file": "src/components/settings/settings.component.ts",
+   "line": 20,
+   "selector": "app-settings",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "fadeOutAnimation written in method via listener:ref",
+     "file": "src/components/settings/settings.component.ts",
+     "line": 87,
+     "snippet": "this.fadeOutAnimation = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "fadeOutAnimation written in timer (setTimeout)",
+     "file": "src/components/settings/settings.component.ts",
+     "line": 90,
+     "snippet": "this.fadeOutAnimation = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "service.updateAvailable, getVersion(), dev, latestVersion"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "UpdateComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "service": "AppService"
+   },
+   "children": {
+    "resolved": [
+     "ToggleSwitchComponent",
+     "UpdateComponent",
+     "ResetComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 10
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "fadeOutAnimation",
+     "octoprintURL",
+     "config",
+     "localIpAddress$",
+     "update",
+     "reset"
+    ],
+    "service": [
+     "service"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DiscoverOctoprintComponent",
+   "file": "src/components/setup/discover-octoprint/discover-octoprint.component.ts",
+   "line": 17,
+   "selector": "app-config-setup-discover-octoprint",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "octoprintNodes written in listener (.on)",
+     "file": "src/components/setup/discover-octoprint/discover-octoprint.component.ts",
+     "line": 46,
+     "snippet": "this.octoprintNodes = nodes.map(n => ({ ...n, disabled: !isOctoprintVersionGood(n.version), }))",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "manualURL",
+     "octoprintNodes",
+     "urlSplit"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ExtruderInformationComponent",
+   "file": "src/components/setup/extruder-information/extruder-information.component.ts",
+   "line": 3,
+   "selector": "app-config-setup-extruder-information",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "feedLength",
+     "feedSpeed"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfigInvalidComponent",
+   "file": "src/components/setup/invalid-config/invalid-config.component.ts",
+   "line": 6,
+   "selector": "app-config-invalid",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "errors"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "OctoprintAuthenticationComponent",
+   "file": "src/components/setup/octoprint-authentication/octoprint-authentication.component.ts",
+   "line": 9,
+   "selector": "app-config-setup-octoprint-authentication",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "accessToken written in subscribe (.subscribe)",
+     "file": "src/components/setup/octoprint-authentication/octoprint-authentication.component.ts",
+     "line": 75,
+     "snippet": "this.accessToken = result.body.api_key",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "accessToken"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PersonalizationComponent",
+   "file": "src/components/setup/personalization/personalization.component.ts",
+   "line": 5,
+   "selector": "app-config-setup-personalization",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "printerName written in subscribe (.subscribe)",
+     "file": "src/components/setup/personalization/personalization.component.ts",
+     "line": 28,
+     "snippet": "this.printerName = printerName",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ToggleSwitchComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "printerName",
+     "useTouchscreen"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PluginsComponent",
+   "file": "src/components/setup/plugins/plugins.component.ts",
+   "line": 3,
+   "selector": "app-config-setup-plugins",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ToggleSwitchComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 15
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "companionPlugin",
+     "displayLayerProgressPlugin",
+     "enclosurePlugin",
+     "filamentManagerPlugin",
+     "spoolManagerPlugin",
+     "spoolmanPlugin",
+     "preheatButtonPlugin",
+     "printTimeGeniusPlugin",
+     "psuControlPlugin",
+     "ophomPlugin",
+     "tpLinkSmartPlugPlugin",
+     "tuyaPlugin",
+     "tasmotaPlugin",
+     "tasmotaMqttPlugin",
+     "wemoPlugin"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfigSetupComponent",
+   "file": "src/components/setup/setup.component.ts",
+   "line": 10,
+   "selector": "app-config-setup",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "octoprintConnection written in subscribe (.subscribe)",
+     "file": "src/components/setup/setup.component.ts",
+     "line": 76,
+     "snippet": "this.octoprintConnection = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "octoprintConnection written in subscribe (.subscribe)",
+     "file": "src/components/setup/setup.component.ts",
+     "line": 80,
+     "snippet": "this.octoprintConnection = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "configValid written in method via listener:ref",
+     "file": "src/components/setup/setup.component.ts",
+     "line": 98,
+     "snippet": "this.configValid = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "configValid written in method via listener:ref",
+     "file": "src/components/setup/setup.component.ts",
+     "line": 105,
+     "snippet": "this.configValid = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "configSaved written in method via listener:ref",
+     "file": "src/components/setup/setup.component.ts",
+     "line": 99,
+     "snippet": "this.configSaved = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "configErrors written in subscribe (.subscribe)",
+     "file": "src/components/setup/setup.component.ts",
+     "line": 82,
+     "snippet": "this.configErrors.push( $localize`:@@error-403:403 Forbidden - This most likely means that your API Key isn't working.`,",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "configErrors written in subscribe (.subscribe)",
+     "file": "src/components/setup/setup.component.ts",
+     "line": 86,
+     "snippet": "this.configErrors.push( $localize`:@@error-unknown:0 Unknown Error - This most likely means that your OctoPrint host and",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "configErrors written in subscribe (.subscribe)",
+     "file": "src/components/setup/setup.component.ts",
+     "line": 90,
+     "snippet": "this.configErrors.push(error.message)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "configErrors written in method via listener:ref",
+     "file": "src/components/setup/setup.component.ts",
+     "line": 107,
+     "snippet": "this.configErrors = errors",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DiscoverOctoprintComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "OctoprintAuthenticationComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PersonalizationComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TopBarComponent",
+     "WelcomeComponent",
+     "DiscoverOctoprintComponent",
+     "OctoprintAuthenticationComponent",
+     "PersonalizationComponent",
+     "ExtruderInformationComponent",
+     "PluginsComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 6
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "page",
+     "totalPages",
+     "manualURL",
+     "configUpdate",
+     "config",
+     "octoprintConnection",
+     "configValid",
+     "configSaved",
+     "configErrors"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "WelcomeComponent",
+   "file": "src/components/setup/welcome/welcome.component.ts",
+   "line": 3,
+   "selector": "app-config-setup-welcome",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 8
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "update"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HotendIconComponent",
+   "file": "src/components/shared/hotend-icon/hotend-icon.component.ts",
+   "line": 3,
+   "selector": "app-hotend-icon",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "tool"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "QuickControlComponent",
+   "file": "src/components/shared/quick-control/quick-control.component.ts",
+   "line": 8,
+   "selector": "app-quick-control",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "value",
+     "unit",
+     "hideSet",
+     "options"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "QuickControlModalComponent",
+   "file": "src/components/shared/quick-control-modal-component/quick-control-modal.component.ts",
+   "line": 4,
+   "selector": "app-quick-control-modal",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "quickControlService.isVisible(), view, selectedHotend"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "quickControlService": "QuickControlModalService"
+   },
+   "children": {
+    "resolved": [
+     "TopBarComponent",
+     "HotendQuickControlComponent",
+     "BedQuickControlComponent",
+     "FanQuickControlComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "icon$",
+     "QuickControlView"
+    ],
+    "service": [
+     "quickControlService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BaseQuickControlComponent",
+   "file": "src/components/shared/smart-quick-control-component/base-quick-control.component.ts",
+   "line": 6,
+   "selector": "app-base-quick-control",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BedQuickControlComponent",
+   "file": "src/components/shared/smart-quick-control-component/bed-quick-control-component/bed-quick-control.component.ts",
+   "line": 8,
+   "selector": "app-bed-quick-control",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "QuickControlComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "unit",
+     "defaultValue",
+     "tempOffset",
+     "hideSet"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "filteredOptions$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "BaseQuickControlComponent"
+   ],
+   "base_files": [
+    "src/components/shared/smart-quick-control-component/base-quick-control.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "FanQuickControlComponent",
+   "file": "src/components/shared/smart-quick-control-component/fan-quick-control-component/fan-quick-control.component.ts",
+   "line": 9,
+   "selector": "app-fan-quick-control",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "QuickControlComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "unit",
+     "defaultValue",
+     "tempOffset",
+     "hideSet"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "filteredOptions$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "BaseQuickControlComponent"
+   ],
+   "base_files": [
+    "src/components/shared/smart-quick-control-component/base-quick-control.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "HotendQuickControlComponent",
+   "file": "src/components/shared/smart-quick-control-component/hotend-quick-control/hotend-quick-control.component.ts",
+   "line": 8,
+   "selector": "app-hotend-quick-control",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "QuickControlComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "unit",
+     "defaultValue",
+     "tempOffset",
+     "hideSet"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "filteredOptions$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "BaseQuickControlComponent"
+   ],
+   "base_files": [
+    "src/components/shared/smart-quick-control-component/base-quick-control.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "ToggleSwitchComponent",
+   "file": "src/components/shared/toggle-switch/toggle-switch.component.ts",
+   "line": 5,
+   "selector": "app-toggle-switch",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "disabled",
+     "toggleSwitchOptions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TopBarComponent",
+   "file": "src/components/shared/top-bar/top-bar.component.ts",
+   "line": 9,
+   "selector": "app-top-bar",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "back",
+     "next"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "StandbyComponent",
+   "file": "src/components/standby/standby.component.ts",
+   "line": 9,
+   "selector": "app-standby",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "connecting written in timer (setTimeout)",
+     "file": "src/components/standby/standby.component.ts",
+     "line": 61,
+     "snippet": "this.connecting = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showConnectionError written in timer (setTimeout)",
+     "file": "src/components/standby/standby.component.ts",
+     "line": 58,
+     "snippet": "this.showConnectionError = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showConnectionError written in timer (setTimeout)",
+     "file": "src/components/standby/standby.component.ts",
+     "line": 60,
+     "snippet": "this.showConnectionError = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SettingsIconComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SettingsIconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "connecting",
+     "showConnectionError"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UpdateComponent",
+   "file": "src/components/update/update.component.ts",
+   "line": 9,
+   "selector": "app-update",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "page written in listener (.on)",
+     "file": "src/components/update/update.component.ts",
+     "line": 69,
+     "snippet": "this.page = 2",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "page written in listener (.on)",
+     "file": "src/components/update/update.component.ts",
+     "line": 75,
+     "snippet": "this.page = 3",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "page written in method via listener:call",
+     "file": "src/components/update/update.component.ts",
+     "line": 81,
+     "snippet": "this.page = 1",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "updateProgress written in listener (.on)",
+     "file": "src/components/update/update.component.ts",
+     "line": 63,
+     "snippet": "this.updateProgress = updateDownloadProgress",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "service.latestVersion"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "service": "AppService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 3
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "page",
+     "updateProgress"
+    ],
+    "service": [
+     "service"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

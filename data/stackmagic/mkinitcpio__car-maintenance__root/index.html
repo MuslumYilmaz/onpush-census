@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>OnPush migration report</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #f6f7f9;
+  --text: #1c2128;
+  --muted: #5f6b7a;
+  --border: #dde1e6;
+  --accent: #2457c5;
+  --row-hover: #f0f4fb;
+  --eager-bg: #fdf0d5;
+  --eager-text: #8a4b00;
+  --onpush-bg: #dcf3e3;
+  --onpush-text: #1a6b3a;
+  --ready-bg: #dde8fd;
+  --ready-text: #1f4fa8;
+  --ambiguous-bg: #f1e4fb;
+  --ambiguous-text: #6c2c96;
+  --bar: #4f7fd9;
+  --shadow: 0 6px 24px rgb(15 23 42 / 0.16);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171c;
+    --surface: #1c2027;
+    --text: #e3e7ec;
+    --muted: #97a1ad;
+    --border: #2f3540;
+    --accent: #8ab4ff;
+    --row-hover: #1f2631;
+    --eager-bg: #47320d;
+    --eager-text: #f7c96b;
+    --onpush-bg: #173a25;
+    --onpush-text: #7fdc9f;
+    --ready-bg: #1d3157;
+    --ready-text: #a9c6ff;
+    --ambiguous-bg: #3b2450;
+    --ambiguous-text: #d7b0f5;
+    --bar: #5d8ee8;
+    --shadow: 0 6px 24px rgb(0 0 0 / 0.5);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+code {
+  font: 12.5px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+h1 .muted {
+  font-weight: 400;
+}
+
+h2 {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+
+h3 {
+  font-size: 14px;
+  margin: 24px 0 8px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.page-header,
+main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.page-header {
+  padding-top: 20px;
+  padding-bottom: 12px;
+}
+
+main {
+  padding-bottom: 48px;
+}
+
+.page-header p {
+  margin: 4px 0 0;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+  align-content: start;
+}
+
+.stat,
+.waves {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+button.stat {
+  display: flex;
+  flex-direction: column;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+button.stat:hover {
+  border-color: var(--accent);
+}
+
+button.stat:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button.stat[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  background: var(--row-hover);
+}
+
+.stat-value,
+.stat-label {
+  display: block;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  color: var(--muted);
+}
+
+.meter,
+.wave-bar {
+  display: block;
+  height: 6px;
+  margin-top: 6px;
+  border-radius: 3px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.meter span,
+.wave-bar span {
+  display: block;
+  height: 100%;
+  background: var(--bar);
+}
+
+.meter span {
+  background: var(--onpush-text);
+}
+
+.wave-row {
+  display: grid;
+  grid-template-columns: 56px 1fr 40px;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wave-row .wave-bar {
+  height: 10px;
+  margin: 0;
+}
+
+.filters td {
+  background: var(--surface);
+  vertical-align: middle;
+}
+
+.filters input,
+.filters select {
+  font: inherit;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.name-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.name-filters input {
+  flex: 1 1 160px;
+}
+
+.name-filters select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+#match-count {
+  white-space: nowrap;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 6px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.components {
+  min-width: 860px;
+}
+
+.components thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.components thead th {
+  background: var(--surface);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+th.group {
+  text-align: center;
+  color: var(--muted);
+  font-weight: 500;
+  border-bottom: none;
+}
+
+th button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+th[aria-sort] button {
+  color: var(--accent);
+}
+
+th[aria-sort="ascending"] button::after {
+  content: " \25B2";
+  font-size: 10px;
+}
+
+th[aria-sort="descending"] button::after {
+  content: " \25BC";
+  font-size: 10px;
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.components tbody tr:hover {
+  background: var(--row-hover);
+}
+
+.name .sub,
+.edges .sub {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.badge,
+.tag {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.badge.eager {
+  background: var(--eager-bg);
+  color: var(--eager-text);
+}
+
+.badge.onpush {
+  background: var(--onpush-bg);
+  color: var(--onpush-text);
+}
+
+.badge.ready {
+  background: var(--ready-bg);
+  color: var(--ready-text);
+}
+
+.tag {
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.tag.ambiguous {
+  border-color: transparent;
+  background: var(--ambiguous-bg);
+  color: var(--ambiguous-text);
+}
+
+button.count {
+  font: inherit;
+  color: var(--accent);
+  background: none;
+  border: none;
+  border-bottom: 1px dotted var(--accent);
+  padding: 0;
+  cursor: pointer;
+}
+
+.popover {
+  position: fixed;
+  z-index: 10;
+  width: 400px;
+  max-width: calc(100vw - 16px);
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 8px 0;
+  text-align: left;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.popover-title {
+  padding: 0 12px 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.popover ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.popover li {
+  padding: 2px 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.popover .more {
+  display: block;
+  padding: 4px 12px 0;
+}
+
+.empty {
+  padding: 24px 0;
+  text-align: center;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.detail-title {
+  font-size: 20px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+  margin: 12px 0 0;
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 0 32px;
+}
+
+.edges {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.edges li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.warnings th {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+@media (max-width: 760px) {
+  .summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+<body>
+<header class="page-header">
+  <h1><span id="workspace"></span> <span class="muted">OnPush migration</span></h1>
+  <p id="meta" class="muted"></p>
+</header>
+<main>
+  <section id="list-view">
+    <div id="summary" class="summary"></div>
+    <table class="components">
+      <thead>
+        <tr>
+          <th rowspan="2"><button type="button" data-sort="name">Component</button></th>
+          <th rowspan="2"><button type="button" data-sort="state">State</button></th>
+          <th rowspan="2"><button type="button" data-sort="ready">Ready</button></th>
+          <th rowspan="2" class="num"><button type="button" data-sort="wave">Wave</button></th>
+          <th colspan="2" class="group">Dependents</th>
+          <th colspan="2" class="group">Dependencies</th>
+          <th rowspan="2" class="num"><button type="button" data-sort="warnings">Warnings</button></th>
+        </tr>
+        <tr>
+          <th class="num"><button type="button" data-sort="dependents">direct</button></th>
+          <th class="num"><button type="button" data-sort="transitiveDependents">transitive</button></th>
+          <th class="num"><button type="button" data-sort="dependencies">direct</button></th>
+          <th class="num"><button type="button" data-sort="transitiveDependencies">transitive</button></th>
+        </tr>
+        <tr id="filters" class="filters">
+          <td>
+            <div class="name-filters">
+              <input id="query" type="search" placeholder="Search name, selector or file" aria-label="Search name, selector or file">
+              <select id="project" aria-label="Project">
+                <option value="">All projects</option>
+              </select>
+            </div>
+          </td>
+          <td>
+            <select id="state" aria-label="Change detection">
+              <option value="">All states</option>
+              <option value="eager">Eager</option>
+              <option value="onpush">OnPush</option>
+            </select>
+          </td>
+          <td>
+            <select id="ready" aria-label="Ready to migrate">
+              <option value="">All</option>
+              <option value="ready">Ready</option>
+              <option value="not-ready">Not ready</option>
+            </select>
+          </td>
+          <td colspan="6" class="num"><output id="match-count" class="muted"></output></td>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="empty" class="empty muted" hidden>No components match the filters.</p>
+  </section>
+  <section id="detail-view" hidden></section>
+</main>
+<script id="report-data" type="application/json">{"meta":{"generatedAt":"2026-11-18T15:23:57.499Z","workspace":"mkinitcpio__car-maintenance","angularVersion":"18.1.3","gitCommit":"41c815503980dd3e78a97c2ead7f515b699225e3","counts":{"total":60,"eager":60,"onpush":0,"ready":24,"perWave":{"0":24,"1":13,"2":17,"3":3,"4":3},"cycles":0}},"components":[{"id":"src/app/app.component.ts#AppComponent","name":"AppComponent","file":"src/app/app.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-root","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/app.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["router-outlet"],"warnings":[]},{"id":"src/app/category-details/category-details.component.ts#CategoryDetailsComponent","name":"CategoryDetailsComponent","file":"src/app/category-details/category-details.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-category-details","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/category-details/category-details.component.html","line":1},"dependencies":[{"to":"src/app/shared/components/button/button.component.ts#ButtonComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/components/details/details.component.ts#DetailsComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/components/rich-widget/rich-widget.component.ts#RichWidgetComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/components/table/table.component.ts#TableComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/components/widget/widget.component.ts#WidgetComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":15,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":4,"unmatchedElements":["mat-icon"],"warnings":[{"kind":"async-assignment","message":"this.categoryDetails assigned inside subscribe() callback without markForCheck","line":97,"file":"src/app/category-details/category-details.component.ts"},{"kind":"async-assignment","message":"this.expandPanelToggles assigned inside subscribe() callback without markForCheck","line":98,"file":"src/app/category-details/category-details.component.ts"},{"kind":"async-assignment","message":"this.totalCost assigned inside subscribe() callback without markForCheck","line":100,"file":"src/app/category-details/category-details.component.ts"},{"kind":"async-assignment","message":"this.tableConfig assigned inside subscribe() callback without markForCheck","line":101,"file":"src/app/category-details/category-details.component.ts"}]},{"id":"src/app/dashboard/dashboard-item/changelog-illustration/changelog-illustration.component.ts#ChangelogIllustrationComponent","name":"ChangelogIllustrationComponent","file":"src/app/dashboard/dashboard-item/changelog-illustration/changelog-illustration.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-changelog-illustration","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/dashboard/dashboard-item/changelog-illustration/changelog-illustration.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/dashboard/dashboard-item/dashboard-item.component.ts#DashboardItemComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/dashboard/dashboard-item/dashboard-item.component.ts#DashboardItemComponent","name":"DashboardItemComponent","file":"src/app/dashboard/dashboard-item/dashboard-item.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-dashboard-item","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/dashboard/dashboard-item/dashboard-item.component.html","line":1},"dependencies":[{"to":"src/app/dashboard/dashboard-item/changelog-illustration/changelog-illustration.component.ts#ChangelogIllustrationComponent","kind":"template","ambiguous":false},{"to":"src/app/dashboard/dashboard-item/documentation-illustration/documentation-illustration.component.ts#DocumentationIllustrationComponent","kind":"template","ambiguous":false},{"to":"src/app/dashboard/dashboard-item/feedback-illustration/feedback-illustration.component.ts#FeedbackIllustrationComponent","kind":"template","ambiguous":false},{"to":"src/app/dashboard/dashboard-item/source-code-illustration/source-code-illustration.component.ts#SourceCodeIllustrationComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/dashboard/dashboard.component.ts#DashboardComponent","kind":"template","ambiguous":false}],"transitiveDependencies":4,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/dashboard/dashboard-item/documentation-illustration/documentation-illustration.component.ts#DocumentationIllustrationComponent","name":"DocumentationIllustrationComponent","file":"src/app/dashboard/dashboard-item/documentation-illustration/documentation-illustration.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-documentation-illustration","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/dashboard/dashboard-item/documentation-illustration/documentation-illustration.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/dashboard/dashboard-item/dashboard-item.component.ts#DashboardItemComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/dashboard/dashboard-item/feedback-illustration/feedback-illustration.component.ts#FeedbackIllustrationComponent","name":"FeedbackIllustrationComponent","file":"src/app/dashboard/dashboard-item/feedback-illustration/feedback-illustration.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-feedback-illustration","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/dashboard/dashboard-item/feedback-illustration/feedback-illustration.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/dashboard/dashboard-item/dashboard-item.component.ts#DashboardItemComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/dashboard/dashboard-item/source-code-illustration/source-code-illustration.component.ts#SourceCodeIllustrationComponent","name":"SourceCodeIllustrationComponent","file":"src/app/dashboard/dashboard-item/source-code-illustration/source-code-illustration.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-source-code-illustration","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/dashboard/dashboard-item/source-code-illustration/source-code-illustration.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/dashboard/dashboard-item/dashboard-item.component.ts#DashboardItemComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/dashboard/dashboard.component.ts#DashboardComponent","name":"DashboardComponent","file":"src/app/dashboard/dashboard.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-dashboard","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/dashboard/dashboard.component.html","line":1},"dependencies":[{"to":"src/app/dashboard/dashboard-item/dashboard-item.component.ts#DashboardItemComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/components/details/details.component.ts#DetailsComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":7,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":[],"warnings":[]},{"id":"src/app/database-select/database-select.component.ts#DatabaseSelectComponent","name":"DatabaseSelectComponent","file":"src/app/database-select/database-select.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-database-select","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/database-select/database-select.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/welcome-page/welcome-page.component.ts#WelcomePageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/detail/detail.component.ts#DetailComponent","name":"DetailComponent","file":"src/app/detail/detail.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-detail","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/detail/detail.component.html","line":1},"dependencies":[{"to":"src/app/shared/components/button/button.component.ts#ButtonComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/components/details/details.component.ts#DetailsComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/components/rich-widget/rich-widget.component.ts#RichWidgetComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/components/table/table.component.ts#TableComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":14,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":4,"unmatchedElements":["mat-icon"],"warnings":[{"kind":"async-assignment","message":"this.dataSourceTable assigned inside subscribe() callback without markForCheck","line":108,"file":"src/app/detail/detail.component.ts"},{"kind":"async-assignment","message":"this.costSum assigned inside subscribe() callback without markForCheck","line":109,"file":"src/app/detail/detail.component.ts"},{"kind":"async-assignment","message":"this.lastModifiedDate assigned inside subscribe() callback without markForCheck","line":110,"file":"src/app/detail/detail.component.ts"},{"kind":"async-assignment","message":"this.name assigned inside subscribe() callback without markForCheck","line":116,"file":"src/app/detail/detail.component.ts"}]},{"id":"src/app/empty/empty.component.ts#EmptyComponent","name":"EmptyComponent","file":"src/app/empty/empty.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-empty","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/empty/empty.component.html","line":1},"dependencies":[{"to":"src/app/shared/components/details/details.component.ts#DetailsComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/events/events.component.ts#EventsComponent","name":"EventsComponent","file":"src/app/events/events.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-events","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/events/events.component.html","line":1},"dependencies":[{"to":"src/app/shared/components/details/details.component.ts#DetailsComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/home/home.component.ts#HomeComponent","name":"HomeComponent","file":"src/app/home/home.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-home","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/home/home.component.html","line":1},"dependencies":[{"to":"src/app/home/navigation-bar/navigation-bar.component.ts#NavigationBarComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["router-outlet"],"warnings":[]},{"id":"src/app/home/navigation-bar/navigation-bar.component.ts#NavigationBarComponent","name":"NavigationBarComponent","file":"src/app/home/navigation-bar/navigation-bar.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-navigation-bar","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/home/navigation-bar/navigation-bar.component.html","line":1},"dependencies":[{"to":"src/app/shared/components/button/button.component.ts#ButtonComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/home/home.component.ts#HomeComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/maintenance/maintenance.component.ts#MaintenanceComponent","name":"MaintenanceComponent","file":"src/app/maintenance/maintenance.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-maintenance","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/maintenance/maintenance.component.html","line":1},"dependencies":[{"to":"src/app/navigation/navigation.component.ts#NavigationComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":6,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":4,"unmatchedElements":["mat-sidenav","mat-sidenav-container","mat-sidenav-content","router-outlet"],"warnings":[]},{"id":"src/app/navigation/categories-tree/categories-tree-node/categories-tree-node.component.ts#CategoriesTreeNodeComponent","name":"CategoriesTreeNodeComponent","file":"src/app/navigation/categories-tree/categories-tree-node/categories-tree-node.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-categories-tree-node","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/navigation/categories-tree/categories-tree-node/categories-tree-node.component.html","line":1},"dependencies":[{"to":"src/app/navigation/categories-tree/category-tree-displacer/category-tree-displacer.component.ts#CategoryTreeDisplacerComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/components/button/button.component.ts#ButtonComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/navigation/categories-tree/categories-tree.component.ts#CategoriesTreeComponent","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":3,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-icon","mat-menu"],"warnings":[]},{"id":"src/app/navigation/categories-tree/categories-tree.component.ts#CategoriesTreeComponent","name":"CategoriesTreeComponent","file":"src/app/navigation/categories-tree/categories-tree.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-categories-tree","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/navigation/categories-tree/categories-tree.component.html","line":1},"dependencies":[{"to":"src/app/navigation/categories-tree/categories-tree-node/categories-tree-node.component.ts#CategoriesTreeNodeComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/navigation/navigation.component.ts#NavigationComponent","kind":"template","ambiguous":false}],"transitiveDependencies":3,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":[],"warnings":[]},{"id":"src/app/navigation/categories-tree/category-tree-displacer/category-tree-displacer.component.ts#CategoryTreeDisplacerComponent","name":"CategoryTreeDisplacerComponent","file":"src/app/navigation/categories-tree/category-tree-displacer/category-tree-displacer.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-category-tree-displacer","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/navigation/categories-tree/category-tree-displacer/category-tree-displacer.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/navigation/categories-tree/categories-tree-node/categories-tree-node.component.ts#CategoriesTreeNodeComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":4,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/navigation/navigation.component.ts#NavigationComponent","name":"NavigationComponent","file":"src/app/navigation/navigation.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-navigation","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/navigation/navigation.component.html","line":1},"dependencies":[{"to":"src/app/navigation/categories-tree/categories-tree.component.ts#CategoriesTreeComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/components/button/button.component.ts#ButtonComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/components/tabs/tabs.component.ts#TabsComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/maintenance/maintenance.component.ts#MaintenanceComponent","kind":"template","ambiguous":false}],"transitiveDependencies":5,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":3,"unmatchedElements":["mat-icon"],"warnings":[{"kind":"async-assignment","message":"this.categories assigned inside subscribe() callback without markForCheck","line":102,"file":"src/app/navigation/navigation.component.ts"}]},{"id":"src/app/shared/components/account-dialog/account-dialog.component.ts#AccountDialogComponent","name":"AccountDialogComponent","file":"src/app/shared/components/account-dialog/account-dialog.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-account-dialog","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/account-dialog/account-dialog.component.html","line":1},"dependencies":[{"to":"src/app/shared/components/dialog/dialog.component.ts#DialogComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["mat-form-field","mat-icon","mat-label"],"warnings":[]},{"id":"src/app/shared/components/button/button.component.ts#ButtonComponent","name":"ButtonComponent","file":"src/app/shared/components/button/button.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-button","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/button/button.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/category-details/category-details.component.ts#CategoryDetailsComponent","kind":"template","ambiguous":false},{"from":"src/app/detail/detail.component.ts#DetailComponent","kind":"template","ambiguous":false},{"from":"src/app/home/navigation-bar/navigation-bar.component.ts#NavigationBarComponent","kind":"template","ambiguous":false},{"from":"src/app/navigation/categories-tree/categories-tree-node/categories-tree-node.component.ts#CategoriesTreeNodeComponent","kind":"template","ambiguous":false},{"from":"src/app/navigation/navigation.component.ts#NavigationComponent","kind":"template","ambiguous":false},{"from":"src/app/shared/components/create-car-dialog/create-car-dialog.component.ts#CreateCarDialogComponent","kind":"template","ambiguous":false},{"from":"src/app/shared/components/delete-dialog/delete-dialog.component.ts#DeleteDialogComponent","kind":"template","ambiguous":false},{"from":"src/app/shared/components/details/details.component.ts#DetailsComponent","kind":"template","ambiguous":false},{"from":"src/app/shared/components/dialog/dialog.component.ts#DialogComponent","kind":"template","ambiguous":false},{"from":"src/app/shared/components/settings/settings.component.ts#SettingsComponent","kind":"template","ambiguous":false},{"from":"src/app/shared/components/table/column-selector/column-selector.component.ts#ColumnSelectorComponent","kind":"template","ambiguous":false},{"from":"src/app/shared/components/table/table-panel/table-panel.component.ts#TablePanelComponent","kind":"template","ambiguous":false},{"from":"src/app/welcome-page/welcome-page.component.ts#WelcomePageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":28,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/shared/components/color-selector/color-selector.component.ts#ColorSelectorComponent","name":"ColorSelectorComponent","file":"src/app/shared/components/color-selector/color-selector.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-color-selector","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/color-selector/color-selector.component.html","line":1},"dependencies":[{"to":"src/app/shared/components/color-selector/colors/colors.component.ts#ColorsComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/components/switch/switch.component.ts#SwitchComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/shared/components/settings/settings.component.ts#SettingsComponent","kind":"template","ambiguous":false}],"transitiveDependencies":3,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":[],"warnings":[]},{"id":"src/app/shared/components/color-selector/colors/color/color.component.ts#ColorComponent","name":"ColorComponent","file":"src/app/shared/components/color-selector/colors/color/color.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-color","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/color-selector/colors/color/color.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/shared/components/color-selector/colors/colors.component.ts#ColorsComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":3,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/shared/components/color-selector/colors/colors.component.ts#ColorsComponent","name":"ColorsComponent","file":"src/app/shared/components/color-selector/colors/colors.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-colors","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/color-selector/colors/colors.component.html","line":1},"dependencies":[{"to":"src/app/shared/components/color-selector/colors/color/color.component.ts#ColorComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/shared/components/color-selector/color-selector.component.ts#ColorSelectorComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/shared/components/content-container/content-container.component.ts#ContentContainerComponent","name":"ContentContainerComponent","file":"src/app/shared/components/content-container/content-container.component.ts","project":"angular-electron","projectAssigned":true,"selector":"content-container","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/content-container/content-container.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/shared/components/print-dialog/print-dialog.component.ts#PrintDialogComponent","kind":"template","ambiguous":false},{"from":"src/app/shared/components/settings/settings.component.ts#SettingsComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/shared/components/create-car-dialog/create-car-dialog.component.ts#CreateCarDialogComponent","name":"CreateCarDialogComponent","file":"src/app/shared/components/create-car-dialog/create-car-dialog.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-create-car-dialog","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/create-car-dialog/create-car-dialog.component.html","line":1},"dependencies":[{"to":"src/app/shared/components/button/button.component.ts#ButtonComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/components/dialog/dialog.component.ts#DialogComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/components/tabs/tabs.component.ts#TabsComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ubuntu/ubuntu-container/ubuntu-container.component.ts#UbuntuContainerComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["mat-error","mat-form-field","mat-icon"],"warnings":[]},{"id":"src/app/shared/components/create-dialog/create-dialog.component.ts#CreateDialogComponent","name":"CreateDialogComponent","file":"src/app/shared/components/create-dialog/create-dialog.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-create-dialog","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/create-dialog/create-dialog.component.html","line":1},"dependencies":[{"to":"src/app/shared/components/dialog/dialog.component.ts#DialogComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["mat-error","mat-form-field","mat-icon"],"warnings":[]},{"id":"src/app/shared/components/create-record/create-record.component.ts#CreateRecordComponent","name":"CreateRecordComponent","file":"src/app/shared/components/create-record/create-record.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-create-dialog","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/create-record/create-record.component.html","line":1},"dependencies":[{"to":"src/app/shared/components/dialog/dialog.component.ts#DialogComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/components/mileage/mileage.component.ts#MileageComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/currency/currency.component.ts#CurrencyComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["mat-datepicker","mat-datepicker-toggle","mat-error","mat-form-field","mat-icon"],"warnings":[{"kind":"service-state-in-template","message":"template reads settingsService.settings from an injected service; OnPush will not see its changes","line":56,"file":"src/app/shared/components/create-record/create-record.component.html"}]},{"id":"src/app/shared/components/currency-dialog/currency-dialog.component.ts#CurrencyDialogComponent","name":"CurrencyDialogComponent","file":"src/app/shared/components/currency-dialog/currency-dialog.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-currency-dialog","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/currency-dialog/currency-dialog.component.html","line":1},"dependencies":[{"to":"src/app/shared/components/dialog/dialog.component.ts#DialogComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["mat-form-field","mat-icon","mat-option","mat-select","mat-select-trigger"],"warnings":[]},{"id":"src/app/shared/components/delete-dialog/delete-dialog.component.ts#DeleteDialogComponent","name":"DeleteDialogComponent","file":"src/app/shared/components/delete-dialog/delete-dialog.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-delete-dialog","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/delete-dialog/delete-dialog.component.html","line":1},"dependencies":[{"to":"src/app/shared/components/button/button.component.ts#ButtonComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/shared/components/details/details.component.ts#DetailsComponent","name":"DetailsComponent","file":"src/app/shared/components/details/details.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-details","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/details/details.component.html","line":1},"dependencies":[{"to":"src/app/shared/components/button/button.component.ts#ButtonComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/category-details/category-details.component.ts#CategoryDetailsComponent","kind":"template","ambiguous":false},{"from":"src/app/dashboard/dashboard.component.ts#DashboardComponent","kind":"template","ambiguous":false},{"from":"src/app/detail/detail.component.ts#DetailComponent","kind":"template","ambiguous":false},{"from":"src/app/empty/empty.component.ts#EmptyComponent","kind":"template","ambiguous":false},{"from":"src/app/events/events.component.ts#EventsComponent","kind":"template","ambiguous":false},{"from":"src/app/storage/storage.component.ts#StorageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":6,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/shared/components/dialog/dialog.component.ts#DialogComponent","name":"DialogComponent","file":"src/app/shared/components/dialog/dialog.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-dialog","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/dialog/dialog.component.html","line":1},"dependencies":[{"to":"src/app/shared/components/button/button.component.ts#ButtonComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/shared/components/account-dialog/account-dialog.component.ts#AccountDialogComponent","kind":"template","ambiguous":false},{"from":"src/app/shared/components/create-car-dialog/create-car-dialog.component.ts#CreateCarDialogComponent","kind":"template","ambiguous":false},{"from":"src/app/shared/components/create-dialog/create-dialog.component.ts#CreateDialogComponent","kind":"template","ambiguous":false},{"from":"src/app/shared/components/create-record/create-record.component.ts#CreateRecordComponent","kind":"template","ambiguous":false},{"from":"src/app/shared/components/currency-dialog/currency-dialog.component.ts#CurrencyDialogComponent","kind":"template","ambiguous":false},{"from":"src/app/shared/components/feedback-dialog/feedback-dialog.component.ts#FeedbackDialogComponent","kind":"template","ambiguous":false},{"from":"src/app/shared/components/move-dialog/move-dialog.component.ts#MoveDialogComponent","kind":"template","ambiguous":false},{"from":"src/app/shared/components/release-notes/release-notes.component.ts#ReleaseNotesComponent","kind":"template","ambiguous":false},{"from":"src/app/shared/components/settings/settings.component.ts#SettingsComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":9,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-icon"],"warnings":[{"kind":"async-assignment","message":"this.showNotification assigned inside subscribe() callback without markForCheck","line":63,"file":"src/app/shared/components/dialog/dialog.component.ts"}]},{"id":"src/app/shared/components/feedback-dialog/feedback-dialog.component.ts#FeedbackDialogComponent","name":"FeedbackDialogComponent","file":"src/app/shared/components/feedback-dialog/feedback-dialog.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-feedback-dialog","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/feedback-dialog/feedback-dialog.component.html","line":1},"dependencies":[{"to":"src/app/shared/components/dialog/dialog.component.ts#DialogComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["mat-error","mat-form-field","mat-icon","mat-option","mat-select"],"warnings":[]},{"id":"src/app/shared/components/input/input.component.ts#InputComponent","name":"InputComponent","file":"src/app/shared/components/input/input.component.ts","project":"angular-electron","projectAssigned":true,"selector":"cm-input","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/input/input.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/shared/components/menu/menu.component.ts#MenuComponent","name":"MenuComponent","file":"src/app/shared/components/menu/menu.component.ts","project":"angular-electron","projectAssigned":true,"selector":"cm-menu","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/menu/menu.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/shared/components/table/table.component.ts#TableComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":3,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/shared/components/mileage/mileage.component.ts#MileageComponent","name":"MileageComponent","file":"src/app/shared/components/mileage/mileage.component.ts","project":"angular-electron","projectAssigned":true,"selector":"cm-mileage","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/mileage/mileage.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/shared/components/create-record/create-record.component.ts#CreateRecordComponent","kind":"template","ambiguous":false},{"from":"src/app/shared/components/table/cell-mileage/cell-mileage.component.ts#CellMileageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":5,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[{"kind":"service-state-in-template","message":"template reads settingsService.settings from an injected service; OnPush will not see its changes","line":3,"file":"src/app/shared/components/mileage/mileage.component.html"}]},{"id":"src/app/shared/components/move-dialog/move-dialog.component.ts#MoveDialogComponent","name":"MoveDialogComponent","file":"src/app/shared/components/move-dialog/move-dialog.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-move-dialog","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/move-dialog/move-dialog.component.html","line":1},"dependencies":[{"to":"src/app/shared/components/dialog/dialog.component.ts#DialogComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["mat-form-field","mat-icon"],"warnings":[]},{"id":"src/app/shared/components/page-not-found/page-not-found.component.ts#PageNotFoundComponent","name":"PageNotFoundComponent","file":"src/app/shared/components/page-not-found/page-not-found.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-page-not-found","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/page-not-found/page-not-found.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/shared/components/print-dialog/preview-page/preview-page.component.ts#PreviewPageComponent","name":"PreviewPageComponent","file":"src/app/shared/components/print-dialog/preview-page/preview-page.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-preview-page","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/print-dialog/preview-page/preview-page.component.html","line":1},"dependencies":[{"to":"src/app/shared/currency/currency.component.ts#CurrencyComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/shared/components/print-dialog/print-dialog.component.ts#PrintDialogComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[{"kind":"service-state-in-template","message":"template reads settingsService.settings from an injected service; OnPush will not see its changes (also lines 20, 35, 37, 51, 54)","line":18,"file":"src/app/shared/components/print-dialog/preview-page/preview-page.component.html"}]},{"id":"src/app/shared/components/print-dialog/print-dialog.component.ts#PrintDialogComponent","name":"PrintDialogComponent","file":"src/app/shared/components/print-dialog/print-dialog.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-print-dialog","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/print-dialog/print-dialog.component.html","line":1},"dependencies":[{"to":"src/app/shared/components/content-container/content-container.component.ts#ContentContainerComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/components/print-dialog/preview-page/preview-page.component.ts#PreviewPageComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ubuntu/ubuntu-container/ubuntu-container.component.ts#UbuntuContainerComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["mat-checkbox","mat-divider","mat-icon","mat-slide-toggle"],"warnings":[]},{"id":"src/app/shared/components/release-notes/release-notes.component.ts#ReleaseNotesComponent","name":"ReleaseNotesComponent","file":"src/app/shared/components/release-notes/release-notes.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-release-notes","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/release-notes/release-notes.component.html","line":1},"dependencies":[{"to":"src/app/shared/components/dialog/dialog.component.ts#DialogComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":[],"warnings":[]},{"id":"src/app/shared/components/rich-widget/rich-widget.component.ts#RichWidgetComponent","name":"RichWidgetComponent","file":"src/app/shared/components/rich-widget/rich-widget.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-rich-widget","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/rich-widget/rich-widget.component.html","line":1},"dependencies":[{"to":"src/app/shared/currency/currency.component.ts#CurrencyComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/category-details/category-details.component.ts#CategoryDetailsComponent","kind":"template","ambiguous":false},{"from":"src/app/detail/detail.component.ts#DetailComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-icon"],"warnings":[{"kind":"service-state-in-template","message":"template reads settingsService.settings from an injected service; OnPush will not see its changes (also lines 9, 16, 17)","line":8,"file":"src/app/shared/components/rich-widget/rich-widget.component.html"}]},{"id":"src/app/shared/components/settings/setting/setting.component.ts#SettingComponent","name":"SettingComponent","file":"src/app/shared/components/settings/setting/setting.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-setting","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/settings/setting/setting.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/shared/components/settings/settings.component.ts#SettingsComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/shared/components/settings/settings.component.ts#SettingsComponent","name":"SettingsComponent","file":"src/app/shared/components/settings/settings.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-settings","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/settings/settings.component.html","line":1},"dependencies":[{"to":"src/app/shared/components/button/button.component.ts#ButtonComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/components/color-selector/color-selector.component.ts#ColorSelectorComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/components/content-container/content-container.component.ts#ContentContainerComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/components/dialog/dialog.component.ts#DialogComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/components/settings/setting/setting.component.ts#SettingComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/components/switch/switch.component.ts#SwitchComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":8,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":3,"unmatchedElements":["mat-button-toggle","mat-button-toggle-group","mat-divider","mat-form-field","mat-icon","mat-option","mat-select","mat-select-trigger"],"warnings":[{"kind":"service-state-in-template","message":"template reads settingsService.settings from an injected service; OnPush will not see its changes (also lines 13, 26, 38, 53, 66, 79, 94, 117, 129, 145)","line":12,"file":"src/app/shared/components/settings/settings.component.html"}]},{"id":"src/app/shared/components/stack-item-list/stack-item-list.component.ts#StackItemListComponent","name":"StackItemListComponent","file":"src/app/shared/components/stack-item-list/stack-item-list.component.ts","project":"angular-electron","projectAssigned":true,"selector":"stack-item-list","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/stack-item-list/stack-item-list.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/shared/components/switch/switch.component.ts#SwitchComponent","name":"SwitchComponent","file":"src/app/shared/components/switch/switch.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-switch","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/switch/switch.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/shared/components/color-selector/color-selector.component.ts#ColorSelectorComponent","kind":"template","ambiguous":false},{"from":"src/app/shared/components/settings/settings.component.ts#SettingsComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/shared/components/table/cell-cost/cell-cost.component.ts#CellCostComponent","name":"CellCostComponent","file":"src/app/shared/components/table/cell-cost/cell-cost.component.ts","project":"angular-electron","projectAssigned":true,"selector":"cm-cell-cost","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/table/cell-cost/cell-cost.component.html","line":1},"dependencies":[{"to":"src/app/shared/currency/currency.component.ts#CurrencyComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/shared/components/table/table.component.ts#TableComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":3,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[{"kind":"service-state-in-template","message":"template reads settingsService.settings from an injected service; OnPush will not see its changes (also lines 3, 4)","line":2,"file":"src/app/shared/components/table/cell-cost/cell-cost.component.html"}]},{"id":"src/app/shared/components/table/cell-date/cell-date.component.ts#CellDateComponent","name":"CellDateComponent","file":"src/app/shared/components/table/cell-date/cell-date.component.ts","project":"angular-electron","projectAssigned":true,"selector":"cm-cell-date","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/table/cell-date/cell-date.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/shared/components/table/table.component.ts#TableComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":3,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/shared/components/table/cell-mileage/cell-mileage.component.ts#CellMileageComponent","name":"CellMileageComponent","file":"src/app/shared/components/table/cell-mileage/cell-mileage.component.ts","project":"angular-electron","projectAssigned":true,"selector":"cm-cell-mileage","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/table/cell-mileage/cell-mileage.component.html","line":1},"dependencies":[{"to":"src/app/shared/components/mileage/mileage.component.ts#MileageComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/shared/components/table/table.component.ts#TableComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":3,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[{"kind":"service-state-in-template","message":"template reads settingsService.settings from an injected service; OnPush will not see its changes (also lines 2)","line":1,"file":"src/app/shared/components/table/cell-mileage/cell-mileage.component.html"}]},{"id":"src/app/shared/components/table/cell-note/cell-note.component.ts#CellNoteComponent","name":"CellNoteComponent","file":"src/app/shared/components/table/cell-note/cell-note.component.ts","project":"angular-electron","projectAssigned":true,"selector":"cm-cell-note","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/table/cell-note/cell-note.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/shared/components/table/table.component.ts#TableComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":3,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/shared/components/table/cell-text/cell-text.component.ts#CellTextComponent","name":"CellTextComponent","file":"src/app/shared/components/table/cell-text/cell-text.component.ts","project":"angular-electron","projectAssigned":true,"selector":"cm-cell-text","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/table/cell-text/cell-text.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/shared/components/table/table.component.ts#TableComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":3,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/shared/components/table/column-selector/column-selector.component.ts#ColumnSelectorComponent","name":"ColumnSelectorComponent","file":"src/app/shared/components/table/column-selector/column-selector.component.ts","project":"angular-electron","projectAssigned":true,"selector":"cm-column-selector","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/table/column-selector/column-selector.component.html","line":1},"dependencies":[{"to":"src/app/shared/components/button/button.component.ts#ButtonComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/shared/components/table/table-panel/table-panel.component.ts#TablePanelComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":4,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-checkbox","mat-icon","mat-menu"],"warnings":[]},{"id":"src/app/shared/components/table/table-panel/table-panel.component.ts#TablePanelComponent","name":"TablePanelComponent","file":"src/app/shared/components/table/table-panel/table-panel.component.ts","project":"angular-electron","projectAssigned":true,"selector":"cm-table-panel","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/table/table-panel/table-panel.component.html","line":1},"dependencies":[{"to":"src/app/shared/components/button/button.component.ts#ButtonComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/components/table/column-selector/column-selector.component.ts#ColumnSelectorComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/shared/components/table/table.component.ts#TableComponent","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":3,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["mat-divider","mat-icon","mat-menu"],"warnings":[]},{"id":"src/app/shared/components/table/table.component.ts#TableComponent","name":"TableComponent","file":"src/app/shared/components/table/table.component.ts","project":"angular-electron","projectAssigned":true,"selector":"cm-table","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/table/table.component.html","line":1},"dependencies":[{"to":"src/app/shared/components/menu/menu.component.ts#MenuComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/components/table/cell-cost/cell-cost.component.ts#CellCostComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/components/table/cell-date/cell-date.component.ts#CellDateComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/components/table/cell-mileage/cell-mileage.component.ts#CellMileageComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/components/table/cell-note/cell-note.component.ts#CellNoteComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/components/table/cell-text/cell-text.component.ts#CellTextComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/components/table/table-panel/table-panel.component.ts#TablePanelComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/category-details/category-details.component.ts#CategoryDetailsComponent","kind":"template","ambiguous":false},{"from":"src/app/detail/detail.component.ts#DetailComponent","kind":"template","ambiguous":false}],"transitiveDependencies":11,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":3,"unmatchedElements":["mat-checkbox","mat-icon"],"warnings":[{"kind":"input-mutation","message":"input config mutated in place; assign a new value instead","line":26,"file":"src/app/shared/components/table/table.component.ts"}]},{"id":"src/app/shared/components/tabs/tabs.component.ts#TabsComponent","name":"TabsComponent","file":"src/app/shared/components/tabs/tabs.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-tabs","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/tabs/tabs.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/navigation/navigation.component.ts#NavigationComponent","kind":"template","ambiguous":false},{"from":"src/app/shared/components/create-car-dialog/create-car-dialog.component.ts#CreateCarDialogComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":3,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/shared/components/widget/widget.component.ts#WidgetComponent","name":"WidgetComponent","file":"src/app/shared/components/widget/widget.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-widget","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/widget/widget.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/category-details/category-details.component.ts#CategoryDetailsComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/shared/currency/currency.component.ts#CurrencyComponent","name":"CurrencyComponent","file":"src/app/shared/currency/currency.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-currency","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/currency/currency.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/shared/components/create-record/create-record.component.ts#CreateRecordComponent","kind":"template","ambiguous":false},{"from":"src/app/shared/components/print-dialog/preview-page/preview-page.component.ts#PreviewPageComponent","kind":"template","ambiguous":false},{"from":"src/app/shared/components/rich-widget/rich-widget.component.ts#RichWidgetComponent","kind":"template","ambiguous":false},{"from":"src/app/shared/components/table/cell-cost/cell-cost.component.ts#CellCostComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":8,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-icon"],"warnings":[{"kind":"async-assignment","message":"this.currencyBase64SafeUrl assigned inside subscribe() callback without markForCheck","line":45,"file":"src/app/shared/currency/currency.component.ts"}]},{"id":"src/app/shared/ubuntu/ubuntu-container/ubuntu-container.component.ts#UbuntuContainerComponent","name":"UbuntuContainerComponent","file":"src/app/shared/ubuntu/ubuntu-container/ubuntu-container.component.ts","project":"angular-electron","projectAssigned":true,"selector":"ubuntu-container","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/ubuntu/ubuntu-container/ubuntu-container.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/shared/components/create-car-dialog/create-car-dialog.component.ts#CreateCarDialogComponent","kind":"template","ambiguous":false},{"from":"src/app/shared/components/print-dialog/print-dialog.component.ts#PrintDialogComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/storage/storage.component.ts#StorageComponent","name":"StorageComponent","file":"src/app/storage/storage.component.ts","project":"angular-electron","projectAssigned":true,"selector":"storage","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/storage/storage.component.html","line":1},"dependencies":[{"to":"src/app/shared/components/details/details.component.ts#DetailsComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/welcome-page/welcome-page.component.ts#WelcomePageComponent","name":"WelcomePageComponent","file":"src/app/welcome-page/welcome-page.component.ts","project":"angular-electron","projectAssigned":true,"selector":"app-welcome-page","standalone":false,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/welcome-page/welcome-page.component.html","line":1},"dependencies":[{"to":"src/app/database-select/database-select.component.ts#DatabaseSelectComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/components/button/button.component.ts#ButtonComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-icon"],"warnings":[]}],"cycles":[]}</script>
+<script type="module">
+const report = JSON.parse(document.getElementById("report-data").textContent);
+const { components } = report;
+const byId = new Map(components.map((component) => [component.id, component]));
+
+const POPOVER_LIMIT = 50;
+const STATE_LABELS = { eager: "Eager", onpush: "OnPush" };
+const STATE_ORDER = { eager: 0, onpush: 1 };
+
+const $ = (selector) => document.querySelector(selector);
+const listView = $("#list-view");
+const detailView = $("#detail-view");
+const tbody = $("#rows");
+const filters = {
+  query: $("#query"),
+  project: $("#project"),
+  state: $("#state"),
+  ready: $("#ready"),
+};
+
+/** Filter values set by the summary boxes; "all" resets every filter. */
+const PRESETS = {
+  all: { query: "", project: "", state: "", ready: "" },
+  onpush: { state: "onpush", ready: "" },
+  eager: { state: "eager", ready: "" },
+  ready: { state: "", ready: "ready" },
+};
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
+}
+
+function detailHref(id) {
+  return `#/c/${encodeURIComponent(id)}`;
+}
+
+function stateBadge(component) {
+  return `<span class="badge ${component.changeDetection}">${STATE_LABELS[component.changeDetection]}</span>`;
+}
+
+function componentLink(component) {
+  return `<a href="${detailHref(component.id)}" title="${escapeHtml(component.file)}">${escapeHtml(component.name)}</a>`;
+}
+
+function byStateThenName(a, b) {
+  return STATE_ORDER[a.changeDetection] - STATE_ORDER[b.changeDetection] || compareValues(a.name, b.name) || compareValues(a.id, b.id);
+}
+
+function compareValues(a, b) {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
+function distinctComponents(ids) {
+  return [...new Set(ids)].map((id) => byId.get(id)).sort(byStateThenName);
+}
+
+/** Neighbour components, eager first; edges to one component with several kinds count once. */
+const neighbours = new Map(
+  components.map((component) => [
+    component.id,
+    {
+      dependents: distinctComponents(component.dependents.map(({ from }) => from)),
+      dependencies: distinctComponents(component.dependencies.map(({ to }) => to)),
+    },
+  ]),
+);
+
+const searchText = new Map(
+  components.map((component) => [
+    component.id,
+    `${component.name}\n${component.selector ?? ""}\n${component.file}`.toLowerCase(),
+  ]),
+);
+
+function renderHeader() {
+  const { meta } = report;
+  document.title = `${meta.workspace} - OnPush migration`;
+  $("#workspace").textContent = meta.workspace;
+  const commit = meta.gitCommit === null
+    ? "not a git repository"
+    : `commit <code title="${escapeHtml(meta.gitCommit)}">${escapeHtml(meta.gitCommit.slice(0, 10))}</code>`;
+  $("#meta").innerHTML = [
+    `Angular ${escapeHtml(meta.angularVersion)}`,
+    commit,
+    `generated ${escapeHtml(new Date(meta.generatedAt).toLocaleString())}`,
+  ].join(" &middot; ");
+}
+
+function renderSummary() {
+  const { total, eager, onpush, ready, perWave, cycles } = report.meta.counts;
+  const percent = total === 0 ? 0 : Math.round((onpush / total) * 100);
+  const statContent = (label, value, note) =>
+    `<span class="stat-value">${value}</span><span class="stat-label">${label}</span>${note}`;
+  const stat = (label, value) => `<div class="stat">${statContent(label, value, "")}</div>`;
+  const presetStat = (preset, label, value, note = "") =>
+    `<button type="button" class="stat" data-preset="${preset}">${statContent(label, value, note)}</button>`;
+  const waves = Object.entries(perWave).sort(([a], [b]) => Number(a) - Number(b));
+  const largestWave = Math.max(1, ...waves.map(([, count]) => count));
+  const waveRows = waves
+    .map(
+      ([wave, count]) =>
+        `<div class="wave-row"><span>Wave ${wave}</span><span class="wave-bar"><span style="width:${(count / largestWave) * 100}%"></span></span><span class="num">${count}</span></div>`,
+    )
+    .join("");
+  $("#summary").innerHTML = `
+    <div class="stats">
+      ${presetStat("all", "components", total)}
+      ${presetStat("onpush", "OnPush", `${percent}%`, `<span class="meter" title="${onpush} of ${total} OnPush"><span style="width:${percent}%"></span></span>`)}
+      ${presetStat("eager", "eager", eager)}
+      ${presetStat("ready", "ready now", ready)}
+      ${stat("cycle groups", cycles)}
+    </div>
+    <div class="waves">
+      <h2>Eager components per migration wave</h2>
+      ${waveRows || '<p class="muted">No eager components left.</p>'}
+    </div>`;
+}
+
+function countCell(component, list) {
+  const count = neighbours.get(component.id)[list].length;
+  const content = count === 0
+    ? '<span class="muted">0</span>'
+    : `<button type="button" class="count" data-list="${list}" aria-haspopup="true">${count}</button>`;
+  return `<td class="num">${content}</td>`;
+}
+
+function rowHtml(component) {
+  return `<tr data-id="${escapeHtml(component.id)}">
+    <td class="name">${componentLink(component)}<span class="sub">${escapeHtml(component.project)}</span></td>
+    <td>${stateBadge(component)}</td>
+    <td>${component.ready ? '<span class="badge ready">ready</span>' : ""}</td>
+    <td class="num">${component.wave ?? ""}</td>
+    ${countCell(component, "dependents")}
+    <td class="num">${component.transitiveDependents}</td>
+    ${countCell(component, "dependencies")}
+    <td class="num">${component.transitiveDependencies}</td>
+    <td class="num">${component.warnings.length || ""}</td>
+  </tr>`;
+}
+
+const rows = (() => {
+  const template = document.createElement("template");
+  template.innerHTML = components.map(rowHtml).join("");
+  return new Map([...template.content.children].map((row) => [row.dataset.id, row]));
+})();
+
+/** `value` may return null for "not applicable", which sorts last in both directions. */
+const SORTS = {
+  name: { value: (c) => c.name, firstDirection: 1 },
+  state: { value: (c) => STATE_ORDER[c.changeDetection], firstDirection: 1 },
+  ready: { value: (c) => (c.ready ? 1 : 0), firstDirection: -1 },
+  wave: { value: (c) => c.wave, firstDirection: 1 },
+  dependents: { value: (c) => neighbours.get(c.id).dependents.length, firstDirection: -1 },
+  transitiveDependents: { value: (c) => c.transitiveDependents, firstDirection: -1 },
+  dependencies: { value: (c) => neighbours.get(c.id).dependencies.length, firstDirection: -1 },
+  transitiveDependencies: { value: (c) => c.transitiveDependencies, firstDirection: -1 },
+  warnings: { value: (c) => c.warnings.length, firstDirection: -1 },
+};
+
+const sort = { key: "ready", direction: -1 };
+
+function comparator({ key, direction }) {
+  const { value } = SORTS[key];
+  return (a, b) => {
+    const va = value(a);
+    const vb = value(b);
+    if (va !== vb) {
+      if (va === null) return 1;
+      if (vb === null) return -1;
+      return compareValues(va, vb) * direction;
+    }
+    // Among equals, the components that unblock the most others come first.
+    return b.transitiveDependents - a.transitiveDependents || compareValues(a.name, b.name) || compareValues(a.id, b.id);
+  };
+}
+
+// Already-migrated components are neither ready nor blocked, so "not ready" means eager and blocked.
+function matchesReadiness(component) {
+  switch (filters.ready.value) {
+    case "ready":
+      return component.ready;
+    case "not-ready":
+      return component.changeDetection === "eager" && !component.ready;
+    default:
+      return true;
+  }
+}
+
+function matchesFilters(component) {
+  const query = filters.query.value.trim().toLowerCase();
+  return (
+    (filters.state.value === "" || component.changeDetection === filters.state.value) &&
+    (filters.project.value === "" || component.project === filters.project.value) &&
+    matchesReadiness(component) &&
+    (query === "" || searchText.get(component.id).includes(query))
+  );
+}
+
+function renderRows() {
+  hidePopover();
+  const shown = components.filter(matchesFilters).sort(comparator(sort));
+  tbody.replaceChildren(...shown.map((component) => rows.get(component.id)));
+  $("#match-count").textContent = `${shown.length} of ${components.length} components`;
+  $("#empty").hidden = shown.length > 0;
+  for (const button of document.querySelectorAll("thead [data-sort]")) {
+    const th = button.parentElement;
+    if (button.dataset.sort === sort.key) {
+      th.setAttribute("aria-sort", sort.direction === 1 ? "ascending" : "descending");
+    } else {
+      th.removeAttribute("aria-sort");
+    }
+  }
+  for (const box of document.querySelectorAll("[data-preset]")) {
+    const preset = Object.entries(PRESETS[box.dataset.preset]);
+    box.setAttribute("aria-pressed", String(preset.every(([filter, value]) => filters[filter].value === value)));
+  }
+}
+
+function renderProjectOptions() {
+  const counts = new Map();
+  for (const { project } of components) {
+    counts.set(project, (counts.get(project) ?? 0) + 1);
+  }
+  const options = [...counts].sort(([a], [b]) => compareValues(a, b)).map(([project, count]) => {
+    const option = document.createElement("option");
+    option.value = project;
+    option.textContent = `${project} (${count})`;
+    return option;
+  });
+  filters.project.append(...options);
+}
+
+const popover = document.createElement("div");
+popover.className = "popover";
+popover.hidden = true;
+let popoverAnchor = null;
+let hideTimer;
+
+function showPopover(button) {
+  clearTimeout(hideTimer);
+  if (popoverAnchor === button && !popover.hidden) return;
+  const component = byId.get(button.closest("tr").dataset.id);
+  const list = button.dataset.list;
+  const related = neighbours.get(component.id)[list];
+  const items = related
+    .slice(0, POPOVER_LIMIT)
+    .map((other) => `<li>${stateBadge(other)} ${componentLink(other)} <span class="muted">${escapeHtml(other.project)}</span></li>`)
+    .join("");
+  const more = related.length > POPOVER_LIMIT
+    ? `<a class="more" href="${detailHref(component.id)}">+${related.length - POPOVER_LIMIT} more in the details</a>`
+    : "";
+  const title = `${list === "dependents" ? "Used by" : "Uses"} ${related.length} ${related.length === 1 ? "component" : "components"}`;
+  popover.innerHTML = `<div class="popover-title">${title}</div><ul>${items}</ul>${more}`;
+  popoverAnchor = button;
+  // Inside the cell so that Tab moves from the count into the list.
+  button.after(popover);
+  popover.hidden = false;
+  placePopover(button);
+}
+
+function placePopover(button) {
+  const anchor = button.getBoundingClientRect();
+  const margin = 8;
+  const { offsetWidth: width, offsetHeight: height } = popover;
+  const left = Math.max(margin, Math.min(anchor.right - width, window.innerWidth - width - margin));
+  const fitsBelow = anchor.bottom + height + margin <= window.innerHeight;
+  popover.style.left = `${left}px`;
+  popover.style.top = `${fitsBelow ? anchor.bottom + 4 : Math.max(margin, anchor.top - height - 4)}px`;
+}
+
+function hidePopover() {
+  clearTimeout(hideTimer);
+  popover.hidden = true;
+  popoverAnchor = null;
+}
+
+function scheduleHidePopover() {
+  clearTimeout(hideTimer);
+  hideTimer = setTimeout(hidePopover, 200);
+}
+
+function onPopoverTarget(event, handler) {
+  const button = event.target.closest(".count");
+  if (button !== null) {
+    handler(button);
+  } else if (event.target.closest(".popover") !== null) {
+    clearTimeout(hideTimer);
+  }
+}
+
+function attachListListeners() {
+  $("#filters").addEventListener("input", renderRows);
+  $("#summary").addEventListener("click", (event) => {
+    const preset = event.target.closest("[data-preset]")?.dataset.preset;
+    if (preset === undefined) return;
+    for (const [filter, value] of Object.entries(PRESETS[preset])) {
+      filters[filter].value = value;
+    }
+    renderRows();
+  });
+  $("thead").addEventListener("click", (event) => {
+    const key = event.target.closest("[data-sort]")?.dataset.sort;
+    if (key === undefined) return;
+    sort.direction = sort.key === key ? -sort.direction : SORTS[key].firstDirection;
+    sort.key = key;
+    renderRows();
+  });
+  tbody.addEventListener("mouseover", (event) => onPopoverTarget(event, showPopover));
+  tbody.addEventListener("focusin", (event) => onPopoverTarget(event, showPopover));
+  tbody.addEventListener("click", (event) => onPopoverTarget(event, showPopover));
+  tbody.addEventListener("mouseout", (event) => {
+    if (event.target.closest(".count, .popover") !== null) scheduleHidePopover();
+  });
+  tbody.addEventListener("focusout", scheduleHidePopover);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && popoverAnchor !== null) {
+      // Focus first: focusing the anchor while the popover is hidden would show it again.
+      popoverAnchor.focus();
+      hidePopover();
+    }
+  });
+  const followAnchor = () => {
+    if (popoverAnchor !== null) placePopover(popoverAnchor);
+  };
+  window.addEventListener("scroll", followAnchor, { passive: true });
+  window.addEventListener("resize", followAnchor);
+}
+
+function edgeList(edges, otherId, emptyText) {
+  if (edges.length === 0) return `<p class="muted">${emptyText}</p>`;
+  const items = edges
+    .map((edge) => ({ edge, other: byId.get(otherId(edge)) }))
+    .sort((a, b) => byStateThenName(a.other, b.other) || compareValues(a.edge.kind, b.edge.kind))
+    .map(({ edge, other }) => {
+      const ambiguous = edge.ambiguous
+        ? ' <span class="tag ambiguous" title="The template element also matches other components\' selectors">ambiguous</span>'
+        : "";
+      return `<li>${stateBadge(other)} ${componentLink(other)} <span class="tag">${edge.kind}</span>${ambiguous}<span class="sub">${escapeHtml(other.project)}</span></li>`;
+    })
+    .join("");
+  return `<ul class="edges">${items}</ul>`;
+}
+
+function readiness(component) {
+  if (component.changeDetection === "onpush") return "already OnPush";
+  if (component.ready) {
+    return component.cycleId === null
+      ? "yes, all dependencies are OnPush"
+      : "yes, together with its cycle group: all dependencies outside the group are OnPush";
+  }
+  const blockers = component.dependencies
+    .map(({ to }) => byId.get(to))
+    .filter((other) => other.changeDetection === "eager" && (component.cycleId === null || other.cycleId !== component.cycleId));
+  const count = new Set(blockers).size;
+  return count === 0 ? "no" : `no, waiting for ${count} eager ${count === 1 ? "dependency" : "dependencies"}`;
+}
+
+function detailHtml(component) {
+  const fact = (label, value) => `<dt>${label}</dt><dd>${value}</dd>`;
+  const code = (text) => `<code>${escapeHtml(text)}</code>`;
+  const { dependents, dependencies } = neighbours.get(component.id);
+  const cycle = component.cycleId === null
+    ? ""
+    : `<h3>Cycle group ${component.cycleId}</h3><p class="muted">Members migrate together.</p><ul class="edges">${report.cycles[component.cycleId]
+        .map((id) => byId.get(id))
+        .map((member) => `<li>${stateBadge(member)} ${componentLink(member)}</li>`)
+        .join("")}</ul>`;
+  const warnings = component.warnings.length === 0
+    ? '<p class="muted">None.</p>'
+    : `<table class="warnings"><thead><tr><th>Kind</th><th>Message</th><th>Location</th></tr></thead><tbody>${component.warnings
+        .map((w) => `<tr><td><span class="tag">${escapeHtml(w.kind)}</span></td><td>${escapeHtml(w.message)}</td><td>${code(`${w.file}:${w.line}`)}</td></tr>`)
+        .join("")}</tbody></table>`;
+  const unmatched = component.unmatchedElements.length === 0
+    ? ""
+    : `<h3>Unmatched elements</h3><p class="muted">Custom elements in the template that match no component selector.</p><p>${component.unmatchedElements.map(code).join(" ")}</p>`;
+  const explicit = component.changeDetectionExplicit ? "explicit" : "implicit default";
+  return `
+    <a class="back" href="#/">&larr; All components</a>
+    <h2 class="detail-title">${escapeHtml(component.name)} ${stateBadge(component)}${component.ready ? ' <span class="badge ready">ready</span>' : ""}</h2>
+    <dl class="facts">
+      ${fact("Change detection", `${STATE_LABELS[component.changeDetection]} (${explicit})`)}
+      ${fact("Ready to migrate", readiness(component))}
+      ${fact("Wave", component.wave ?? "-")}
+      ${fact("Project", `${escapeHtml(component.project)}${component.projectAssigned ? "" : ' <span class="muted">(not in angular.json)</span>'}`)}
+      ${fact("File", code(component.file))}
+      ${fact("Selector", component.selector === null ? '<span class="muted">none</span>' : code(component.selector))}
+      ${fact("Template", code(`${component.template.file}:${component.template.line}`))}
+      ${fact("Standalone", component.standalone ? "yes" : "no")}
+      ${fact("Dependents", `${dependents.length} direct, ${component.transitiveDependents} transitive`)}
+      ${fact("Dependencies", `${dependencies.length} direct, ${component.transitiveDependencies} transitive`)}
+    </dl>
+    ${cycle}
+    <h3>Warnings (${component.warnings.length})</h3>
+    ${warnings}
+    ${unmatched}
+    <div class="columns">
+      <div><h3>Dependencies (${dependencies.length})</h3>${edgeList(component.dependencies, (edge) => edge.to, "Uses no other components.")}</div>
+      <div><h3>Dependents (${dependents.length})</h3>${edgeList(component.dependents, (edge) => edge.from, "Not used by other components.")}</div>
+    </div>`;
+}
+
+let listScrollY = 0;
+
+function route() {
+  hidePopover();
+  const match = /^#\/c\/(.+)$/.exec(location.hash);
+  if (match === null) {
+    detailView.hidden = true;
+    listView.hidden = false;
+    window.scrollTo(0, listScrollY);
+    return;
+  }
+  if (!listView.hidden) listScrollY = window.scrollY;
+  const id = decodeURIComponent(match[1]);
+  const component = byId.get(id);
+  detailView.innerHTML = component === undefined
+    ? `<a class="back" href="#/">&larr; All components</a><p>No component with id ${escapeHtml(id)} in this report.</p>`
+    : detailHtml(component);
+  listView.hidden = true;
+  detailView.hidden = false;
+  window.scrollTo(0, 0);
+}
+
+history.scrollRestoration = "manual";
+renderHeader();
+renderSummary();
+renderProjectOptions();
+renderRows();
+attachListListeners();
+window.addEventListener("hashchange", route);
+route();
+
+</script>
+</body>
+</html>

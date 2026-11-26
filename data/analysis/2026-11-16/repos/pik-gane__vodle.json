@@ -1,0 +1,2088 @@
+{
+ "full_name": "pik-gane/vodle",
+ "angular_major": 22,
+ "eager_only": true,
+ "main": false,
+ "results": [
+  {
+   "class": "AboutPage",
+   "file": "src/app/about/about.page.ts",
+   "line": 25,
+   "selector": "app-about",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 9,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "environment"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AddoptionDialogPage",
+   "file": "src/app/addoption-dialog/addoption-dialog.page.ts",
+   "line": 39,
+   "selector": "app-addoption-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/addoption-dialog/addoption-dialog.page.ts",
+     "line": 163,
+     "snippet": "this.ref.detectChanges()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "G": "GlobalService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 21,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "ready",
+     "formGroup",
+     "p",
+     "E",
+     "validation_messages",
+     "validation_messages_amounts"
+    ],
+    "service": [
+     "G"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AiAssessmentPage",
+   "file": "src/app/ai-assessment/ai-assessment.page.ts",
+   "line": 68,
+   "selector": "app-ai-assessment",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "can_share written in after-await",
+     "file": "src/app/ai-assessment/ai-assessment.page.ts",
+     "line": 278,
+     "snippet": "this.can_share = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "message written in method via promise:call",
+     "file": "src/app/ai-assessment/ai-assessment.page.ts",
+     "line": 293,
+     "snippet": "this.message = this.translate.instant(key)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "message_is_error written in method via promise:call",
+     "file": "src/app/ai-assessment/ai-assessment.page.ts",
+     "line": 294,
+     "snippet": "this.message_is_error = is_error",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "manual_text written in promise (copying.then)",
+     "file": "src/app/ai-assessment/ai-assessment.page.ts",
+     "line": 250,
+     "snippet": "this.manual_text = text",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "busy written in after-await",
+     "file": "src/app/ai-assessment/ai-assessment.page.ts",
+     "line": 344,
+     "snippet": "this.busy = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "busy written in after-await",
+     "file": "src/app/ai-assessment/ai-assessment.page.ts",
+     "line": 359,
+     "snippet": "this.busy = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "busy written in after-await",
+     "file": "src/app/ai-assessment/ai-assessment.page.ts",
+     "line": 383,
+     "snippet": "this.busy = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "models written in after-await",
+     "file": "src/app/ai-assessment/ai-assessment.page.ts",
+     "line": 339,
+     "snippet": "this.models = await this.api.list_models(this.api_settings())",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "api_message written in method via promise:call",
+     "file": "src/app/ai-assessment/ai-assessment.page.ts",
+     "line": 397,
+     "snippet": "this.api_message = this.translate.instant(key)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "api_message_is_error written in method via promise:call",
+     "file": "src/app/ai-assessment/ai-assessment.page.ts",
+     "line": 398,
+     "snippet": "this.api_message_is_error = is_error",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "answer written in unknown-callback (.ask)",
+     "file": "src/app/ai-assessment/ai-assessment.page.ts",
+     "line": 373,
+     "snippet": "this.answer += delta",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "answer written in after-await",
+     "file": "src/app/ai-assessment/ai-assessment.page.ts",
+     "line": 378,
+     "snippet": "this.answer = error.partial",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "answer_html written in unknown-callback (.ask)",
+     "file": "src/app/ai-assessment/ai-assessment.page.ts",
+     "line": 374,
+     "snippet": "this.answer_html = render_answer(this.answer)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "answer_html written in after-await",
+     "file": "src/app/ai-assessment/ai-assessment.page.ts",
+     "line": 379,
+     "snippet": "this.answer_html = render_answer(this.answer)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 54,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "closed",
+     "texts",
+     "histograms",
+     "individual",
+     "show_data",
+     "json_size",
+     "json",
+     "prompt",
+     "chat_url",
+     "can_share",
+     "message",
+     "message_is_error",
+     "manual_text",
+     "E",
+     "api_open",
+     "api_url",
+     "api_format",
+     "api_key",
+     "api_model",
+     "busy",
+     "models",
+     "api_message",
+     "api_message_is_error",
+     "answer",
+     "answer_html"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": true,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AnalysisPage",
+   "file": "src/app/analysis/analysis.page.ts",
+   "line": 40,
+   "selector": "app-analysis",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 12,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "P"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AppComponent",
+   "file": "src/app/app.component.ts",
+   "line": 52,
+   "selector": "app-root",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 13,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "appPages"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AssistPage",
+   "file": "src/app/assist/assist.page.ts",
+   "line": 28,
+   "selector": "app-assist",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "show_up written in after-await",
+     "file": "src/app/assist/assist.page.ts",
+     "line": 322,
+     "snippet": "this.show_up = rel_scroll_position > 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "show_up written in after-await",
+     "file": "src/app/assist/assist.page.ts",
+     "line": 324,
+     "snippet": "this.show_up = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "show_down written in after-await",
+     "file": "src/app/assist/assist.page.ts",
+     "line": 321,
+     "snippet": "this.show_down = rel_scroll_position < 1",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "show_down written in after-await",
+     "file": "src/app/assist/assist.page.ts",
+     "line": 324,
+     "snippet": "this.show_down = this.show_up = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 102,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "P",
+     "window",
+     "step",
+     "Math",
+     "n_steps",
+     "steps_reached",
+     "changes",
+     "favourite",
+     "acceptable",
+     "estimates",
+     "current_index",
+     "thresholded_oids",
+     "threshold_answer",
+     "thresholds",
+     "acceptable_oids",
+     "ratings",
+     "show_up",
+     "show_down"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfigureServerPage",
+   "file": "src/app/configure-server/configure-server.page.ts",
+   "line": 30,
+   "selector": "app-configure-server",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DelegationDialogPage",
+   "file": "src/app/delegation-dialog/delegation-dialog.page.ts",
+   "line": 41,
+   "selector": "app-delegation-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "can_share written in promise (.catch)",
+     "file": "src/app/delegation-dialog/delegation-dialog.page.ts",
+     "line": 330,
+     "snippet": "this.can_share = Capacitor.isNativePlatform()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "G": "GlobalService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 37,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "ready",
+     "E",
+     "formGroup",
+     "validation_messages",
+     "parent",
+     "rank",
+     "rank_options",
+     "option_names",
+     "weight_left",
+     "can_share",
+     "mailto_url"
+    ],
+    "service": [
+     "G"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DelegationDialogDifferentPage",
+   "file": "src/app/delegation-dialog-different/delegation-dialog-different.page.ts",
+   "line": 47,
+   "selector": "app-delegation-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "delegation_list written in after-await",
+     "file": "src/app/delegation-dialog-different/delegation-dialog-different.page.ts",
+     "line": 165,
+     "snippet": "this.delegation_list = []",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "delegation_list (after-await); the same function just assigned delegation_list",
+     "line": 188
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 17,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "ready",
+     "delegation_list"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DelegationDialogRankedPage",
+   "file": "src/app/delegation-dialog-ranked/delegation-dialog-ranked.page.ts",
+   "line": 47,
+   "selector": "app-delegation-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "delegation_list written in after-await",
+     "file": "src/app/delegation-dialog-ranked/delegation-dialog-ranked.page.ts",
+     "line": 221,
+     "snippet": "this.delegation_list = [...new_del_list]",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "G": "GlobalService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 38,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "ready",
+     "parent",
+     "for_oid",
+     "reorder_disabled",
+     "delegation_list"
+    ],
+    "service": [
+     "G"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DeleteAllPage",
+   "file": "src/app/delete-all/delete-all.page.ts",
+   "line": 30,
+   "selector": "app-delete-all",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "deleting written in stored-callback ({ handler: fn })",
+     "file": "src/app/delete-all/delete-all.page.ts",
+     "line": 97,
+     "snippet": "this.deleting = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "deleting written in promise (.catch)",
+     "file": "src/app/delete-all/delete-all.page.ts",
+     "line": 111,
+     "snippet": "this.deleting = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "G": "GlobalService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 11,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "deleting"
+    ],
+    "service": [
+     "G"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DelrespondPage",
+   "file": "src/app/delrespond/delrespond.page.ts",
+   "line": 29,
+   "selector": "app-join",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "ready written in method via promise:call",
+     "file": "src/app/delrespond/delrespond.page.ts",
+     "line": 232,
+     "snippet": "this.ready = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "joining written in method via promise:call",
+     "file": "src/app/delrespond/delrespond.page.ts",
+     "line": 181,
+     "snippet": "this.joining = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "joining written in promise (.then)",
+     "file": "src/app/delrespond/delrespond.page.ts",
+     "line": 184,
+     "snippet": "this.joining = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "joining written in promise (.catch)",
+     "file": "src/app/delrespond/delrespond.page.ts",
+     "line": 191,
+     "snippet": "this.joining = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "status written in method via promise:call",
+     "file": "src/app/delrespond/delrespond.page.ts",
+     "line": 227,
+     "snippet": "this.status = status",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "from written in subscribe (.subscribe)",
+     "file": "src/app/delrespond/delrespond.page.ts",
+     "line": 81,
+     "snippet": "this.from = decodeURIComponent(params['from'])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "p written in method via promise:call",
+     "file": "src/app/delrespond/delrespond.page.ts",
+     "line": 224,
+     "snippet": "this.p = this.G.P.polls[this.pid]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "join_error written in promise (.catch)",
+     "file": "src/app/delrespond/delrespond.page.ts",
+     "line": 190,
+     "snippet": "this.join_error = String(err?.message || err)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "G": "GlobalService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 129,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "ready",
+     "joining",
+     "status",
+     "from",
+     "p",
+     "join_error",
+     "E"
+    ],
+    "service": [
+     "G"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DraftpollPage",
+   "file": "src/app/draftpoll/draftpoll.page.ts",
+   "line": 56,
+   "selector": "app-draftpoll",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/draftpoll/draftpoll.page.ts",
+     "line": 266,
+     "snippet": "this.ref.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "pd written in subscribe (.subscribe)",
+     "file": "src/app/draftpoll/draftpoll.page.ts",
+     "line": 126,
+     "snippet": "this.pd = parse_draft_spec(params['pd'], field => this.G.L.info(\"DraftpollPage ignores a field of the pre-filled draft l",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SelectServerComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "translate.getLangs()"
+    }
+   ],
+   "injected_types": {
+    "G": "GlobalService",
+    "translate": "TranslateService"
+   },
+   "children": {
+    "resolved": [
+     "SelectServerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 87,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "ready",
+     "formGroup",
+     "show_details",
+     "stage",
+     "validation_messages",
+     "E",
+     "pd",
+     "advanced_expanded",
+     "option_stage",
+     "expanded"
+    ],
+    "service": [
+     "G",
+     "translate"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DraftpollKebapPage",
+   "file": "src/app/draftpoll-kebap/draftpoll-kebap.page.ts",
+   "line": 24,
+   "selector": "app-draftpoll-kebap",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/draftpoll-kebap/draftpoll-kebap.page.ts",
+     "line": 79,
+     "snippet": "this.ref.detectChanges()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 13,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "examples",
+     "JSON"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ExplainApprovalPage",
+   "file": "src/app/explain-approval/explain-approval.page.ts",
+   "line": 28,
+   "selector": "app-explain-approval",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 27,
+    "library_unknown": 22
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "ready",
+     "tab",
+     "p",
+     "optionname",
+     "approval_font_size_normal",
+     "a",
+     "mypos",
+     "to1",
+     "to2",
+     "tab1",
+     "tab2",
+     "tr1",
+     "tr2",
+     "rs",
+     "poss",
+     "cs",
+     "ts",
+     "td1",
+     "td2",
+     "thresholdi",
+     "tt1",
+     "tt2",
+     "myv",
+     "has_my_rating",
+     "myi",
+     "myr",
+     "eff_unequal_proxy",
+     "approval_font_size_large",
+     "approval_font_size_small",
+     "tob1",
+     "tob2",
+     "share_font_size_normal",
+     "n",
+     "share_font_size_large",
+     "ps",
+     "os",
+     "dattrs",
+     "oids",
+     "ss",
+     "oid",
+     "playing"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HelpPage",
+   "file": "src/app/help/help.page.ts",
+   "line": 23,
+   "selector": "app-help",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 46,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "e_short",
+     "e_long",
+     "e_faq",
+     "faqs",
+     "e_q"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ImprintPage",
+   "file": "src/app/imprint/imprint.page.ts",
+   "line": 17,
+   "selector": "app-imprint",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 7,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "E"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InvitetoPage",
+   "file": "src/app/inviteto/inviteto.page.ts",
+   "line": 33,
+   "selector": "app-inviteto",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "ready written in method via promise:call",
+     "file": "src/app/inviteto/inviteto.page.ts",
+     "line": 142,
+     "snippet": "this.ready = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "can_share written in promise (.catch)",
+     "file": "src/app/inviteto/inviteto.page.ts",
+     "line": 169,
+     "snippet": "this.can_share = Capacitor.isNativePlatform()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "email_href written in method via promise:call",
+     "file": "src/app/inviteto/inviteto.page.ts",
+     "line": 141,
+     "snippet": "this.email_href = \"mailto:?subject=\" + encodeURIComponent(this.message_title) + \"&body=\" + encodeURIComponent(this.messa",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 25,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "ready",
+     "p",
+     "came_from_preview",
+     "can_share",
+     "email_href"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "JoinpollPage",
+   "file": "src/app/joinpoll/joinpoll.page.ts",
+   "line": 29,
+   "selector": "app-join",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "ready written in promise (.then)",
+     "file": "src/app/joinpoll/joinpoll.page.ts",
+     "line": 158,
+     "snippet": "this.ready = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "join_error written in promise (.catch)",
+     "file": "src/app/joinpoll/joinpoll.page.ts",
+     "line": 165,
+     "snippet": "this.join_error = String(err?.message || err)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "slow written in timer (window.setTimeout)",
+     "file": "src/app/joinpoll/joinpoll.page.ts",
+     "line": 95,
+     "snippet": "this.slow = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "slow written in method via promise:call",
+     "file": "src/app/joinpoll/joinpoll.page.ts",
+     "line": 133,
+     "snippet": "this.slow = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "p written in promise (.then)",
+     "file": "src/app/joinpoll/joinpoll.page.ts",
+     "line": 157,
+     "snippet": "this.p = p",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 39,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "window",
+     "ready",
+     "join_error",
+     "slow",
+     "p",
+     "help_link_start",
+     "help_link_end"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LoginPage",
+   "file": "src/app/login/login.page.ts",
+   "line": 48,
+   "selector": "app-login",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "ready written in subscribe (.subscribe)",
+     "file": "src/app/login/login.page.ts",
+     "line": 100,
+     "snippet": "this.ready = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "step written in subscribe (.subscribe)",
+     "file": "src/app/login/login.page.ts",
+     "line": 95,
+     "snippet": "this.step = params['step'] || 'start'",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "G.show_spinner"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "translate.getLangs()"
+    }
+   ],
+   "injected_types": {
+    "G": "GlobalService",
+    "translate": "TranslateService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 78,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "window",
+     "ready",
+     "step",
+     "languageFormGroup",
+     "emailFormGroup",
+     "E",
+     "accept_privacy",
+     "passwordFormGroup",
+     "showing_password",
+     "oldPasswordFormGroup",
+     "terms_expanded"
+    ],
+    "service": [
+     "G",
+     "translate"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LogoutPage",
+   "file": "src/app/logout/logout.page.ts",
+   "line": 32,
+   "selector": "app-logout",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 7,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MigrationPage",
+   "file": "src/app/migration/migration.page.ts",
+   "line": 40,
+   "selector": "app-migration",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isRunning written in after-await",
+     "file": "src/app/migration/migration.page.ts",
+     "line": 140,
+     "snippet": "this.isRunning = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isRunning written in after-await",
+     "file": "src/app/migration/migration.page.ts",
+     "line": 181,
+     "snippet": "this.isRunning = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isRunning written in after-await",
+     "file": "src/app/migration/migration.page.ts",
+     "line": 207,
+     "snippet": "this.isRunning = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isRunning written in after-await",
+     "file": "src/app/migration/migration.page.ts",
+     "line": 239,
+     "snippet": "this.isRunning = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isRunning written in after-await",
+     "file": "src/app/migration/migration.page.ts",
+     "line": 277,
+     "snippet": "this.isRunning = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isRunning written in after-await",
+     "file": "src/app/migration/migration.page.ts",
+     "line": 309,
+     "snippet": "this.isRunning = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 74,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "migrationStatus",
+     "migrationService",
+     "isRunning",
+     "pollIdInput",
+     "logMessages"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MypollsPage",
+   "file": "src/app/mypolls/mypolls.page.ts",
+   "line": 27,
+   "selector": "app-mypolls",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "G.show_spinner"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "G": "GlobalService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 85,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "window",
+     "ready",
+     "news",
+     "unanswered_requests",
+     "Object",
+     "closed_expanded",
+     "archived_expanded",
+     "drafts_expanded"
+    ],
+    "service": [
+     "G"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PollPage",
+   "file": "src/app/poll/poll.page.ts",
+   "line": 38,
+   "selector": "app-poll",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/poll/poll.page.ts",
+     "line": 175,
+     "snippet": "this.changeDetector.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/poll/poll.page.ts",
+     "line": 225,
+     "snippet": "this.changeDetector.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/poll/poll.page.ts",
+     "line": 308,
+     "snippet": "this.changeDetector.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/poll/poll.page.ts",
+     "line": 324,
+     "snippet": "this.changeDetector.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "p written in method via timer:call",
+     "file": "src/app/poll/poll.page.ts",
+     "line": 869,
+     "snippet": "this.p.have_acted = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "delegation_status written in method via promise:call",
+     "file": "src/app/poll/poll.page.ts",
+     "line": 417,
+     "snippet": "this.delegation_status = \"agreed\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "delegation_status written in method via promise:call",
+     "file": "src/app/poll/poll.page.ts",
+     "line": 508,
+     "snippet": "this.delegation_status = st == \"agreed\" ? \"agreed\" : agreement.status",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "delegation_status written in method via promise:call",
+     "file": "src/app/poll/poll.page.ts",
+     "line": 510,
+     "snippet": "this.delegation_status = \"pending\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "delegation_status written in method via promise:call",
+     "file": "src/app/poll/poll.page.ts",
+     "line": 513,
+     "snippet": "this.delegation_status = \"none\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "delegation_status written in method via promise:call",
+     "file": "src/app/poll/poll.page.ts",
+     "line": 1355,
+     "snippet": "this.delegation_status = this.delegate ? 'agreed' : 'none'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "pid written in subscribe (.subscribe)",
+     "file": "src/app/poll/poll.page.ts",
+     "line": 156,
+     "snippet": "this.pid = params['pid']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "option_delegated written in method via promise:call",
+     "file": "src/app/poll/poll.page.ts",
+     "line": 404,
+     "snippet": "this.option_delegated = new Map<string, string>()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "oidsorted written in after-await",
+     "file": "src/app/poll/poll.page.ts",
+     "line": 701,
+     "snippet": "this.oidsorted = [...this.p.T.oids_descending]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "n_indirect_clients written in method via promise:call",
+     "file": "src/app/poll/poll.page.ts",
+     "line": 458,
+     "snippet": "this.n_indirect_clients = this.p.get_n_indirect_clients(this.p.myvid)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "n_indirect_clients written in method via promise:call",
+     "file": "src/app/poll/poll.page.ts",
+     "line": 462,
+     "snippet": "this.n_indirect_clients = this.p.get_n_indirect_clients(this.p.myvid)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "declined_requests written in method via promise:call",
+     "file": "src/app/poll/poll.page.ts",
+     "line": 466,
+     "snippet": "this.declined_requests = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "accepted_requests written in method via promise:call",
+     "file": "src/app/poll/poll.page.ts",
+     "line": 465,
+     "snippet": "this.accepted_requests = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "delegate written in method via promise:call",
+     "file": "src/app/poll/poll.page.ts",
+     "line": 511,
+     "snippet": "this.delegate = this.G.Del.get_delegate_nickname(this.pid, pendingSet.values().next().value)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "delegate written in method via promise:call",
+     "file": "src/app/poll/poll.page.ts",
+     "line": 760,
+     "snippet": "this.delegate = d ? this.G.Del.get_delegate_nickname(this.pid, d) : null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "sortingcounter written in after-await",
+     "file": "src/app/poll/poll.page.ts",
+     "line": 702,
+     "snippet": "this.sortingcounter++",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "slidercolor written in method via timer:call",
+     "file": "src/app/poll/poll.page.ts",
+     "line": 740,
+     "snippet": "this.slidercolor[oid] = (value == 0) ? 'vodlered' : (this.votedfor == oid) ? 'vodledarkgreen' : (value + ((this.p.T.appr",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "rate_yourself_toggle written in method via promise:call",
+     "file": "src/app/poll/poll.page.ts",
+     "line": 524,
+     "snippet": "this.rate_yourself_toggle[oid] = !this.wap_is_shared(oid)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "rate_yourself_toggle written in method via promise:call",
+     "file": "src/app/poll/poll.page.ts",
+     "line": 543,
+     "snippet": "this.rate_yourself_toggle[oid] = !a.active_oids.has(oid)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "rate_yourself_toggle written in method via promise:call",
+     "file": "src/app/poll/poll.page.ts",
+     "line": 546,
+     "snippet": "this.rate_yourself_toggle[oid] = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "votedfor written in method via timer:call",
+     "file": "src/app/poll/poll.page.ts",
+     "line": 601,
+     "snippet": "this.votedfor = T.votes_map.get(this.p.myvid)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "approved written in method via timer:call",
+     "file": "src/app/poll/poll.page.ts",
+     "line": 612,
+     "snippet": "this.approved[oid] = approvals_map.get(oid).get(myvid)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "G.L"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "option_delegated (method); the same function just assigned option_delegated",
+     "line": 416
+    },
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "option_delegated (method); the same function just assigned option_delegated",
+     "line": 419
+    },
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "option_delegated (method); the same function just assigned option_delegated",
+     "line": 441
+    },
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "option_delegated (method); the same function just assigned option_delegated",
+     "line": 443
+    },
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "declined_requests (method); the same function just assigned declined_requests",
+     "line": 475
+    },
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "accepted_requests (method); the same function just assigned accepted_requests",
+     "line": 473
+    }
+   ],
+   "injected_types": {
+    "G": "GlobalService"
+   },
+   "children": {
+    "resolved": [
+     "ExpandableComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 182,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "scroll_position",
+     "p",
+     "window",
+     "E",
+     "delegation_status",
+     "weighted_delegation_allowed",
+     "pid",
+     "option_delegated",
+     "ranked_delegation_allowed",
+     "different_delegation_allowed",
+     "loading_contents",
+     "ready",
+     "news",
+     "details_expanded",
+     "show_live",
+     "oidsorted",
+     "final_expanded",
+     "n_indirect_clients",
+     "declined_requests",
+     "incoming_delegation_expanded",
+     "accepted_requests",
+     "delegate",
+     "n_delegated",
+     "option_expanded",
+     "sortingcounter",
+     "slidercolor",
+     "rate_yourself_toggle",
+     "Math",
+     "votedfor",
+     "approved",
+     "show_glossary",
+     "glossary_key"
+    ],
+    "service": [
+     "G"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PreviewpollPage",
+   "file": "src/app/previewpoll/previewpoll.page.ts",
+   "line": 27,
+   "selector": "app-previewpoll",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "p written in after-await",
+     "file": "src/app/previewpoll/previewpoll.page.ts",
+     "line": 131,
+     "snippet": "this.p.start_date = new Date()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "p written in promise (.finally)",
+     "file": "src/app/previewpoll/previewpoll.page.ts",
+     "line": 135,
+     "snippet": "this.p.state = 'running'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "p written in promise (.finally)",
+     "file": "src/app/previewpoll/previewpoll.page.ts",
+     "line": 154,
+     "snippet": "this.p.creator = this.G.S.email",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "publishing written in after-await",
+     "file": "src/app/previewpoll/previewpoll.page.ts",
+     "line": 122,
+     "snippet": "this.publishing = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "publishing written in promise (.catch)",
+     "file": "src/app/previewpoll/previewpoll.page.ts",
+     "line": 173,
+     "snippet": "this.publishing = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "G": "GlobalService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 44,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "ready",
+     "p",
+     "page",
+     "Object",
+     "publishing"
+    ],
+    "service": [
+     "G"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PrivacyPage",
+   "file": "src/app/privacy/privacy.page.ts",
+   "line": 18,
+   "selector": "app-privacy",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "translate.currentLang()"
+    }
+   ],
+   "injected_types": {
+    "translate": "TranslateService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 16,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "E"
+    ],
+    "service": [
+     "translate"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SettingsPage",
+   "file": "src/app/settings/settings.page.ts",
+   "line": 40,
+   "selector": "app-settings",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "email_busy written in after-await",
+     "file": "src/app/settings/settings.page.ts",
+     "line": 440,
+     "snippet": "this.email_busy = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "email_code_sent written in unknown-callback (.ask_bot)",
+     "file": "src/app/settings/settings.page.ts",
+     "line": 394,
+     "snippet": "this.email_code_sent = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "email_code_sent written in unknown-callback (.ask_bot)",
+     "file": "src/app/settings/settings.page.ts",
+     "line": 403,
+     "snippet": "this.email_code_sent = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "email_code written in unknown-callback (.ask_bot)",
+     "file": "src/app/settings/settings.page.ts",
+     "line": 395,
+     "snippet": "this.email_code = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "email_code written in unknown-callback (.ask_bot)",
+     "file": "src/app/settings/settings.page.ts",
+     "line": 404,
+     "snippet": "this.email_code = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "email_message written in method via unknown-callback:call",
+     "file": "src/app/settings/settings.page.ts",
+     "line": 445,
+     "snippet": "this.email_message = message",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "email_message_is_error written in method via unknown-callback:call",
+     "file": "src/app/settings/settings.page.ts",
+     "line": 446,
+     "snippet": "this.email_message_is_error = is_error",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SelectServerComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "translate.getLangs()"
+    }
+   ],
+   "injected_types": {
+    "G": "GlobalService",
+    "translate": "TranslateService"
+   },
+   "children": {
+    "resolved": [
+     "SelectServerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 79,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "ready",
+     "formGroup",
+     "E",
+     "editing_email",
+     "editing_password",
+     "showing_password",
+     "advanced_expanded",
+     "notify_of",
+     "email_busy",
+     "email_address",
+     "email_code_sent",
+     "email_code",
+     "email_message",
+     "email_message_is_error",
+     "email_types",
+     "email_notify_of",
+     "email_type_labels",
+     "email_titles"
+    ],
+    "service": [
+     "G",
+     "translate"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": true,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ExpandableComponent",
+   "file": "src/app/sharedcomponents/expandable/expandable.component.ts",
+   "line": 3,
+   "selector": "app-expandable",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "expanded"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SelectServerComponent",
+   "file": "src/app/sharedcomponents/select-server/select-server.component.ts",
+   "line": 26,
+   "selector": "app-select-server",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "DraftpollPage writes select_server.selectServerFormGroup through a view/content query of SelectServerComponent",
+     "file": "src/app/draftpoll/draftpoll.page.ts",
+     "line": 279,
+     "snippet": "this.select_server.selectServerFormGroup.setValue({ db: this.pd.db||'', db_from_pid: this.pd.db_from_pid||'', db_custom_"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "SettingsPage writes select_server.selectServerFormGroup through a view/content query of SelectServerComponent",
+     "file": "src/app/settings/settings.page.ts",
+     "line": 349,
+     "snippet": "this.select_server.selectServerFormGroup.setValue({ db: this.G.S.db||'', db_from_pid: this.G.S.db_from_pid||'', db_custo"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "G": "GlobalService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 16,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "selectServerFormGroup",
+     "page",
+     "Object",
+     "page_object",
+     "E",
+     "validation_messages",
+     "showing_db_custom_password"
+    ],
+    "service": [
+     "G"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

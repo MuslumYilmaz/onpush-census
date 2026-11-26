@@ -1,0 +1,4167 @@
+{
+ "full_name": "adessoSE/Seed-Test",
+ "angular_major": 19,
+ "eager_only": false,
+ "main": true,
+ "results": [
+  {
+   "class": "AccountManagementComponent",
+   "file": "frontend/src/app/account-management/account-management.component.ts",
+   "line": 26,
+   "selector": "app-account-management",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isDark written in subscribe (.subscribe)",
+     "file": "frontend/src/app/account-management/account-management.component.ts",
+     "line": 137,
+     "snippet": "this.isDark = this.themeService.isDarkMode()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "email written in subscribe (.subscribe)",
+     "file": "frontend/src/app/account-management/account-management.component.ts",
+     "line": 246,
+     "snippet": "this.email = user['email']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "repositories written in method via subscribe:call",
+     "file": "frontend/src/app/account-management/account-management.component.ts",
+     "line": 168,
+     "snippet": "this.repositories = repos",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "repositories written in subscribe (.subscribe)",
+     "file": "frontend/src/app/account-management/account-management.component.ts",
+     "line": 228,
+     "snippet": "this.repositories = JSON.parse(data)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "repositories written in method via subscribe:call",
+     "file": "frontend/src/app/account-management/account-management.component.ts",
+     "line": 233,
+     "snippet": "this.repositories = JSON.parse(seSto)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "searchInput written in method via subscribe:call",
+     "file": "frontend/src/app/account-management/account-management.component.ts",
+     "line": 316,
+     "snippet": "this.searchInput = this.searchInput ? this.searchInput : ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "searchList written in method via subscribe:call",
+     "file": "frontend/src/app/account-management/account-management.component.ts",
+     "line": 169,
+     "snippet": "this.searchList = (!this.searchList) ? repos : this.searchList",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "searchList written in method via subscribe:call",
+     "file": "frontend/src/app/account-management/account-management.component.ts",
+     "line": 317,
+     "snippet": "this.searchList = [].concat(this.repositories).filter(repo => { if (repo.value.toLowerCase().indexOf(this.searchInput.to",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "clientId written in subscribe (.subscribe)",
+     "file": "frontend/src/app/account-management/account-management.component.ts",
+     "line": 256,
+     "snippet": "this.clientId = localStorage.getItem('clientId')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "github written in subscribe (.subscribe)",
+     "file": "frontend/src/app/account-management/account-management.component.ts",
+     "line": 249,
+     "snippet": "this.github = user['github']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "jira written in subscribe (.subscribe)",
+     "file": "frontend/src/app/account-management/account-management.component.ts",
+     "line": 252,
+     "snippet": "this.jira = user['jira']",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "WorkgroupEditComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ImportModalComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "RepoSwichComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "apiService": "ApiService",
+    "loginService": "LoginService"
+   },
+   "children": {
+    "resolved": [
+     "ChangeJiraAccountComponent",
+     "DisconnectJiraAccountComponent",
+     "CreateCustomProjectComponent",
+     "DeleteAccountComponent",
+     "WorkgroupEditComponent",
+     "ImportModalComponent",
+     "RepoSwichComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 7,
+    "library_unknown": 4
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isDark",
+     "email",
+     "repositories",
+     "searchInput",
+     "versionInput",
+     "downloadRepoID",
+     "searchList",
+     "clientId",
+     "github",
+     "jira"
+    ],
+    "service": [
+     "apiService",
+     "loginService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AppComponent",
+   "file": "frontend/src/app/app.component.ts",
+   "line": 16,
+   "selector": "app-root",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "isDark written in a valueChanges/statusChanges subscription",
+     "file": "frontend/src/app/app.component.ts",
+     "line": 115,
+     "snippet": "this.isDark = val",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "repositories written in subscribe (.subscribe)",
+     "file": "frontend/src/app/app.component.ts",
+     "line": 181,
+     "snippet": "this.repositories = resp",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "repositories written in method via subscribe:call",
+     "file": "frontend/src/app/app.component.ts",
+     "line": 195,
+     "snippet": "this.repositories = repository",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "repositories written in method via subscribe:call",
+     "file": "frontend/src/app/app.component.ts",
+     "line": 219,
+     "snippet": "this.repositories = undefined",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "loginService": "LoginService",
+    "apiService": "ApiService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isDark",
+     "closed",
+     "repositories",
+     "version",
+     "toggleControl",
+     "showImpressum",
+     "showTerms"
+    ],
+    "service": [
+     "loginService",
+     "apiService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BaseEditorComponent",
+   "file": "frontend/src/app/base-editor/base-editor.component.ts",
+   "line": 29,
+   "selector": "app-base-editor",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "allChecked written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 1118,
+     "snippet": "this.allChecked = checkValue",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "allChecked written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 1120,
+     "snippet": "this.allChecked = !this.allChecked",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "allChecked written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 1262,
+     "snippet": "this.allChecked = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "allChecked written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 1264,
+     "snippet": "this.allChecked = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "allChecked written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 1267,
+     "snippet": "this.allChecked = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "allChecked written in method via timer:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 1390,
+     "snippet": "this.allChecked = checkCount >= stepCount",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "allChecked written in method via timer:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 1392,
+     "snippet": "this.allChecked = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "activeActionBar written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 1268,
+     "snippet": "this.activeActionBar = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "activeActionBar written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 1270,
+     "snippet": "this.activeActionBar = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "activeActionBar written in method via timer:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 1393,
+     "snippet": "this.activeActionBar = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "activeActionBar written in method via timer:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 1395,
+     "snippet": "this.activeActionBar = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isReferenceBlock written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 1308,
+     "snippet": "this.isReferenceBlock = onlyReferenceSteps === allSelectedSteps",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in subscribe (.subscribe)",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 236,
+     "snippet": "this.selectedScenario.multipleScenarios[0] = block[1].stepDefinitions['example'][0]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in subscribe (.subscribe)",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 237,
+     "snippet": "this.selectedScenario.multipleScenarios[1] = {values: [...Array(block[1].stepDefinitions['example'][0].values.length)].f",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 461,
+     "snippet": "this.selectedScenario.stepDefinitions.given[stepIndex].values[valueIndex] = \"<\" + input + \">\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 463,
+     "snippet": "this.selectedScenario.stepDefinitions.given[stepIndex].values[valueIndex] = input",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 468,
+     "snippet": "this.selectedScenario.stepDefinitions.when[stepIndex].values[valueIndex] = \"<\" + input + \">\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 470,
+     "snippet": "this.selectedScenario.stepDefinitions.when[stepIndex].values[valueIndex] = input",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 475,
+     "snippet": "this.selectedScenario.stepDefinitions.then[stepIndex].values[valueIndex] = \"<\" + input + \">\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 477,
+     "snippet": "this.selectedScenario.stepDefinitions.then[stepIndex].values[valueIndex] = input",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 481,
+     "snippet": "this.selectedScenario.multipleScenarios[stepIndex].values[valueIndex] = input",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 895,
+     "snippet": "this.selectedScenario.saved = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 898,
+     "snippet": "this.selectedScenario.saved = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 1930,
+     "snippet": "this.selectedScenario.stepDefinitions[key].push( JSON.parse(JSON.stringify(step)) )",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 1958,
+     "snippet": "this.selectedScenario.stepDefinitions[key].push( JSON.parse(JSON.stringify(stepCopy)) )",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 1979,
+     "snippet": "this.selectedScenario.multipleScenarios = blockExampleDefs",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 2154,
+     "snippet": "this.selectedScenario.multipleScenarios[0].values[index] = newName",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 2161,
+     "snippet": "this.selectedScenario.stepDefinitions.given[index].values[i] = \"<\" + newName + \">\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 2170,
+     "snippet": "this.selectedScenario.stepDefinitions.when[index].values[i] = \"<\" + newName + \">\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 2179,
+     "snippet": "this.selectedScenario.stepDefinitions.then[index].values[i] = \"<\" + newName + \">\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 2214,
+     "snippet": "this.selectedScenario.multipleScenarios[0].values.push(cutInput)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 2223,
+     "snippet": "this.selectedScenario.multipleScenarios.push(multipleScenarios)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 2226,
+     "snippet": "this.selectedScenario.multipleScenarios[this.selectedScenario.multipleScenarios.length - 1].values.push(\"value\")",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 2230,
+     "snippet": "this.selectedScenario.multipleScenarios[j].values.push(\"value\")",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 2257,
+     "snippet": "this.selectedScenario.multipleScenarios.push(...[multipleScenarios1, multipleScenarios2, multipleScenarios3])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 2264,
+     "snippet": "this.selectedScenario.stepDefinitions.given[index].isExample[i] = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 2268,
+     "snippet": "this.selectedScenario.stepDefinitions.when[index].isExample[i] = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 2271,
+     "snippet": "this.selectedScenario.stepDefinitions.then[index].isExample[i] = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedBlock written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 428,
+     "snippet": "this.selectedBlock.stepDefinitions.given[stepIndex].values[valueIndex] = input",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedBlock written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 431,
+     "snippet": "this.selectedBlock.stepDefinitions.when[stepIndex].values[valueIndex] = input",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedBlock written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 434,
+     "snippet": "this.selectedBlock.stepDefinitions.then[stepIndex].values[valueIndex] = input",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedStory written in subscribe (.subscribe)",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 221,
+     "snippet": "this.selectedStory.background.stepDefinitions[key].push(JSON.parse(JSON.stringify(step)))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedStory written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 413,
+     "snippet": "this.selectedStory.background.stepDefinitions.when[stepIndex].values[valueIndex] = input",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedStory written in method via subscribe:call",
+     "file": "frontend/src/app/base-editor/base-editor.component.ts",
+     "line": 891,
+     "snippet": "this.selectedStory.background.saved = false",
+     "inherited": null
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "EditBlockComponent mutates selectedBlock.stepDefinitions.[].[].checked bound to [selectedBlock]=\"selectedBlock\"",
+     "file": "frontend/src/app/modals/edit-block/edit-block.component.ts",
+     "line": 64,
+     "snippet": "step.checked = false"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ExampleTableComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "EditBlockComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "AddBlockFormComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SaveBlockFormComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FileExplorerModalComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "isReferenceBlock (method); the template only binds isReferenceBlock",
+     "line": 1122
+    },
+    {
+     "note": "unknown-member",
+     "detail": "i, j"
+    },
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "ScenarioEditorComponent mutates selectedScenario.name bound to [newlySelectedScenario]; this template does not look at that inside newlySelectedScenario"
+    },
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "StoryEditorComponent mutates selectedScenario.saved bound to [newlySelectedScenario]; this template does not look at that inside newlySelectedScenario"
+    },
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "StoryEditorComponent mutates selectedStory.background.saved bound to [newlySelectedStory]; this template does not look at that inside newlySelectedStory"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ExampleTableComponent",
+     "EditBlockComponent",
+     "NewExampleComponent",
+     "NewStepRequestComponent",
+     "AddBlockFormComponent",
+     "SaveBlockFormComponent",
+     "FileExplorerModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 22,
+    "library_unknown": 24
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "templateName",
+     "allChecked",
+     "activeActionBar",
+     "isReferenceBlock",
+     "selectedScenario",
+     "clipboardBlock",
+     "testRunning",
+     "activeHeader",
+     "originalStepTypes",
+     "newStepName",
+     "selectedBlock",
+     "dragging",
+     "selectedStory"
+    ],
+    "service": [],
+    "unknown": [
+     "i",
+     "j"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfirmResetPasswordComponent",
+   "file": "frontend/src/app/confirm-reset-password/confirm-reset-password.component.ts",
+   "line": 10,
+   "selector": "app-confirm-reset-password",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "frontend/src/app/confirm-reset-password/confirm-reset-password.component.ts",
+     "line": 84,
+     "snippet": "this.error = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "message written in subscribe (.subscribe)",
+     "file": "frontend/src/app/confirm-reset-password/confirm-reset-password.component.ts",
+     "line": 76,
+     "snippet": "this.message = this.defaultSuccessMessage",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "message written in subscribe (.subscribe)",
+     "file": "frontend/src/app/confirm-reset-password/confirm-reset-password.component.ts",
+     "line": 80,
+     "snippet": "this.message = this.defaultErrorMessage",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "message written in subscribe (.subscribe)",
+     "file": "frontend/src/app/confirm-reset-password/confirm-reset-password.component.ts",
+     "line": 82,
+     "snippet": "this.message = \"This Link Has Expired!\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "success written in subscribe (.subscribe)",
+     "file": "frontend/src/app/confirm-reset-password/confirm-reset-password.component.ts",
+     "line": 77,
+     "snippet": "this.success = true",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "themeService.isDarkMode()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "themeService": "ThemingService"
+   },
+   "children": {
+    "resolved": [
+     "ConfirmResetPasswordPopupComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isDark",
+     "error",
+     "message",
+     "success"
+    ],
+    "service": [
+     "themeService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfirmResetPasswordPopupComponent",
+   "file": "frontend/src/app/confirm-reset-password-popup/confirm-reset-password-popup.component.ts",
+   "line": 4,
+   "selector": "app-confirm-reset-password-popup",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "type",
+     "message"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "XrayToast",
+   "file": "frontend/src/app/delete-toast-xray.ts",
+   "line": 21,
+   "selector": "[pink-toast-component]",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "unknown",
+   "own_verdict": "unknown",
+   "reasons": [
+    {
+     "rule": "unknown-member",
+     "detail": "state, title, options, message, width (base Toast not found)"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "deleteString",
+     "cancelString"
+    ],
+    "service": [],
+    "unknown": [
+     "state",
+     "title",
+     "options",
+     "message",
+     "width"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": "Toast"
+  },
+  {
+   "class": "DeleteToast",
+   "file": "frontend/src/app/delete-toast.ts",
+   "line": 21,
+   "selector": "[pink-toast-component]",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "unknown",
+   "own_verdict": "unknown",
+   "reasons": [
+    {
+     "rule": "unknown-member",
+     "detail": "state, title, options, message, width (base Toast not found)"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "deleteString",
+     "cancelString"
+    ],
+    "service": [],
+    "unknown": [
+     "state",
+     "title",
+     "options",
+     "message",
+     "width"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": "Toast"
+  },
+  {
+   "class": "EditableComponent",
+   "file": "frontend/src/app/editable/editable.component.ts",
+   "line": 12,
+   "selector": "editable",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "mode written in method via subscribe:call",
+     "file": "frontend/src/app/editable/editable.component.ts",
+     "line": 52,
+     "snippet": "this.mode = 'view'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "mode written in subscribe (.subscribe)",
+     "file": "frontend/src/app/editable/editable.component.ts",
+     "line": 69,
+     "snippet": "this.mode = 'edit'",
+     "inherited": null
+    },
+    {
+     "rule": "R4-query-state",
+     "detail": "viewModeTpl.tpl (ViewModeDirective)"
+    },
+    {
+     "rule": "R4-query-state",
+     "detail": "editModeTpl.tpl (EditModeDirective)"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "mode"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": [
+     "viewModeTpl",
+     "editModeTpl"
+    ]
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ExampleComponent",
+   "file": "frontend/src/app/example-table/example-table.component.ts",
+   "line": 34,
+   "selector": "app-example",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "BaseEditorComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "ScenarioEditorComponent mutates selectedScenario.name bound to [newlySelectedScenario]; this template does not look at that inside newlySelectedScenario"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "BaseEditorComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "testRunning",
+     "selectedScenario",
+     "selectedStory",
+     "originalStepTypes"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "TEMPLATE_NAME"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ExampleTableComponent",
+   "file": "frontend/src/app/example-table/example-table.component.ts",
+   "line": 84,
+   "selector": "app-example-table",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "exampleThere written in method via subscribe:call",
+     "file": "frontend/src/app/example-table/example-table.component.ts",
+     "line": 348,
+     "snippet": "this.exampleThere = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "exampleThere written in method via subscribe:call",
+     "file": "frontend/src/app/example-table/example-table.component.ts",
+     "line": 354,
+     "snippet": "this.exampleThere = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "data written in method via subscribe:call",
+     "file": "frontend/src/app/example-table/example-table.component.ts",
+     "line": 292,
+     "snippet": "this.data = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "displayedColumns written in method via subscribe:call",
+     "file": "frontend/src/app/example-table/example-table.component.ts",
+     "line": 273,
+     "snippet": "this.displayedColumns = [\" \"].concat( this.selectedScenario.multipleScenarios[0].values )",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "editMode written in a valueChanges/statusChanges subscription",
+     "file": "frontend/src/app/example-table/example-table.component.ts",
+     "line": 196,
+     "snippet": "this.editMode = val",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isDark written in subscribe (.subscribe)",
+     "file": "frontend/src/app/example-table/example-table.component.ts",
+     "line": 203,
+     "snippet": "this.isDark = this.themeService.isDarkMode()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/example-table/example-table.component.ts",
+     "line": 403,
+     "snippet": "this.selectedScenario.multipleScenarios[index].values.splice(this.indexOfExampleToDelete, 1)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/example-table/example-table.component.ts",
+     "line": 407,
+     "snippet": "this.selectedScenario.multipleScenarios = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/example-table/example-table.component.ts",
+     "line": 413,
+     "snippet": "this.selectedScenario.stepDefinitions.given[index].values[i] = \"\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/example-table/example-table.component.ts",
+     "line": 414,
+     "snippet": "this.selectedScenario.stepDefinitions.given[index].isExample[i] = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/example-table/example-table.component.ts",
+     "line": 422,
+     "snippet": "this.selectedScenario.stepDefinitions.when[index].values[i] = \"\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/example-table/example-table.component.ts",
+     "line": 423,
+     "snippet": "this.selectedScenario.stepDefinitions.when[index].isExample[i] = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/example-table/example-table.component.ts",
+     "line": 431,
+     "snippet": "this.selectedScenario.stepDefinitions.then[index].values[i] = \"\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/example-table/example-table.component.ts",
+     "line": 432,
+     "snippet": "this.selectedScenario.stepDefinitions.then[index].isExample[i] = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/example-table/example-table.component.ts",
+     "line": 438,
+     "snippet": "this.selectedScenario.saved = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/example-table/example-table.component.ts",
+     "line": 487,
+     "snippet": "this.selectedScenario.multipleScenarios[rowIndex + 1].values[columnIndex - 1] = inputValue",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/example-table/example-table.component.ts",
+     "line": 488,
+     "snippet": "this.selectedScenario.saved = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "data (method); the same function just assigned data",
+     "line": 298
+    },
+    {
+     "note": "unknown-member",
+     "detail": "index"
+    },
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "BaseEditorComponent mutates selectedScenario.multipleScenarios.[] bound to [newSelectedScenario]; this template does not look at that inside newSelectedScenario"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "NewExampleComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "exampleThere",
+     "data",
+     "dragDisabled",
+     "displayedColumns",
+     "editMode",
+     "isDark",
+     "toggleControl",
+     "color",
+     "selectedScenario"
+    ],
+    "service": [],
+    "unknown": [
+     "index"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FileManagerComponent",
+   "file": "frontend/src/app/file-manager/file-manager.component.ts",
+   "line": 9,
+   "selector": "app-file-manager",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isDark written in subscribe (.subscribe)",
+     "file": "frontend/src/app/file-manager/file-manager.component.ts",
+     "line": 41,
+     "snippet": "this.isDark = this.themeService.isDarkMode()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "allFiles written in subscribe (.subscribe)",
+     "file": "frontend/src/app/file-manager/file-manager.component.ts",
+     "line": 46,
+     "snippet": "this.allFiles = files",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "searchedFiles written in method via subscribe:call",
+     "file": "frontend/src/app/file-manager/file-manager.component.ts",
+     "line": 68,
+     "snippet": "this.searchedFiles = this.allFiles",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "searchedFiles written in method via subscribe:call",
+     "file": "frontend/src/app/file-manager/file-manager.component.ts",
+     "line": 70,
+     "snippet": "this.searchedFiles = this.allFiles.filter(file => file.filename.toLowerCase().includes(this.searchText.toLowerCase()) )",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 3
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isDark",
+     "allFiles",
+     "searchText",
+     "searchedFiles",
+     "isAllSelected",
+     "selection"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InfoWarningToast",
+   "file": "frontend/src/app/info-warning-toast.ts",
+   "line": 17,
+   "selector": "[pink-toast-component]",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "unknown",
+   "own_verdict": "unknown",
+   "reasons": [
+    {
+     "rule": "unknown-member",
+     "detail": "state, title, options, message, width (base Toast not found)"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "firstOptionString",
+     "secondOptionString"
+    ],
+    "service": [],
+    "unknown": [
+     "state",
+     "title",
+     "options",
+     "message",
+     "width"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": "Toast"
+  },
+  {
+   "class": "LoginComponent",
+   "file": "frontend/src/app/login/login.component.ts",
+   "line": 15,
+   "selector": "app-login",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "frontend/src/app/login/login.component.ts",
+     "line": 139,
+     "snippet": "this.cdr.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isDark written in subscribe (.subscribe)",
+     "file": "frontend/src/app/login/login.component.ts",
+     "line": 148,
+     "snippet": "this.isDark = this.themeService.isDarkMode()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "frontend/src/app/login/login.component.ts",
+     "line": 108,
+     "snippet": "this.error = \"GitHub Integration has not been set up yet.\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "frontend/src/app/login/login.component.ts",
+     "line": 110,
+     "snippet": "this.error = this.defaultErrorMessage",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "frontend/src/app/login/login.component.ts",
+     "line": 126,
+     "snippet": "this.error = \"GitHub Integration has not been set up yet.\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "frontend/src/app/login/login.component.ts",
+     "line": 128,
+     "snippet": "this.error = this.defaultErrorMessage",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "frontend/src/app/login/login.component.ts",
+     "line": 177,
+     "snippet": "this.error = this.defaultErrorMessage",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "frontend/src/app/login/login.component.ts",
+     "line": 248,
+     "snippet": "this.error = this.defaultErrorMessage",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoadingRepositories written in subscribe (.subscribe)",
+     "file": "frontend/src/app/login/login.component.ts",
+     "line": 182,
+     "snippet": "this.isLoadingRepositories = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoadingRepositories written in method via subscribe:call",
+     "file": "frontend/src/app/login/login.component.ts",
+     "line": 225,
+     "snippet": "this.isLoadingRepositories = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoadingRepositories written in subscribe (.subscribe)",
+     "file": "frontend/src/app/login/login.component.ts",
+     "line": 245,
+     "snippet": "this.isLoadingRepositories = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoadingRepositories written in subscribe (.subscribe)",
+     "file": "frontend/src/app/login/login.component.ts",
+     "line": 249,
+     "snippet": "this.isLoadingRepositories = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isDark",
+     "customOptions",
+     "slides",
+     "error",
+     "isLoadingRepositories",
+     "clientId"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AddBlockFormComponent",
+   "file": "frontend/src/app/modals/add-block-form/add-block-form.component.ts",
+   "line": 12,
+   "selector": "app-add-block-form",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "blocks written in subscribe (.subscribe)",
+     "file": "frontend/src/app/modals/add-block-form/add-block-form.component.ts",
+     "line": 103,
+     "snippet": "this.blocks = resp",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "blocks written in subscribe (.subscribe)",
+     "file": "frontend/src/app/modals/add-block-form/add-block-form.component.ts",
+     "line": 142,
+     "snippet": "this.blocks = resp",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "blocks written in subscribe (.subscribe)",
+     "file": "frontend/src/app/modals/add-block-form/add-block-form.component.ts",
+     "line": 181,
+     "snippet": "this.blocks.splice(this.blocks.findIndex(x => x === this.selectedBlock), 1)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedBlock written in subscribe (.subscribe)",
+     "file": "frontend/src/app/modals/add-block-form/add-block-form.component.ts",
+     "line": 183,
+     "snippet": "this.selectedBlock = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "stepList written in subscribe (.subscribe)",
+     "file": "frontend/src/app/modals/add-block-form/add-block-form.component.ts",
+     "line": 182,
+     "snippet": "this.stepList = []",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LayoutModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 5,
+    "library_unknown": 7
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "selectedBlockList",
+     "blocks",
+     "selectedBlock",
+     "blockSaved",
+     "saveBlockButtonDisable",
+     "stepList",
+     "displayedColumns",
+     "selectedTemplate",
+     "addAsSingleSteps",
+     "currentStepType",
+     "addBlockToStepType"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChangeJiraAccountComponent",
+   "file": "frontend/src/app/modals/change-jira-account/change-jira-account.component.ts",
+   "line": 7,
+   "selector": "app-change-jira-account",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LayoutModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "jiraForm",
+     "type",
+     "jiraBearer",
+     "jiraBasic",
+     "activeForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CreateCustomProjectComponent",
+   "file": "frontend/src/app/modals/create-custom-project/create-custom-project.component.ts",
+   "line": 8,
+   "selector": "app-create-custom-project",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LayoutModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CreateNewGroupComponent",
+   "file": "frontend/src/app/modals/create-new-group/create-new-group.component.ts",
+   "line": 11,
+   "selector": "app-create-new-group",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredStories written in subscribe (.subscribe)",
+     "file": "frontend/src/app/modals/create-new-group/create-new-group.component.ts",
+     "line": 67,
+     "snippet": "this.filteredStories = new MatTableDataSource(res)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LayoutModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isSequential",
+     "filteredStories",
+     "selectedStories",
+     "displayedColumnsStories"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CreateNewStoryComponent",
+   "file": "frontend/src/app/modals/create-new-story/create-new-story.component.ts",
+   "line": 10,
+   "selector": "app-create-new-story",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LayoutModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "storyForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CreateScenarioComponent",
+   "file": "frontend/src/app/modals/create-scenario/create-scenario.component.ts",
+   "line": 6,
+   "selector": "app-create-scenario",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LayoutModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DeleteAccountComponent",
+   "file": "frontend/src/app/modals/delete-account/delete-account.component.ts",
+   "line": 8,
+   "selector": "app-delete-account",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LayoutModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DisconnectJiraAccountComponent",
+   "file": "frontend/src/app/modals/disconnect-jira-account/disconnect-jira-account.component.ts",
+   "line": 5,
+   "selector": "app-disconnect-jira-account",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LayoutModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EditBlockComponent",
+   "file": "frontend/src/app/modals/edit-block/edit-block.component.ts",
+   "line": 9,
+   "selector": "app-edit-block",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isDark written in subscribe (.subscribe)",
+     "file": "frontend/src/app/modals/edit-block/edit-block.component.ts",
+     "line": 50,
+     "snippet": "this.isDark = this.themeService.isDarkMode()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "BaseEditorComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "selectedScenario, selectedStory"
+    },
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "BaseEditorComponent mutates selectedBlock.stepDefinitions.given.[].values.[] bound to [selectedBlock]; this template does not look at that inside selectedBlock"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LayoutModalComponent",
+     "BaseEditorComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isDark",
+     "selectedBlock",
+     "testRunning",
+     "originalStepTypes"
+    ],
+    "service": [],
+    "unknown": [
+     "selectedScenario",
+     "selectedStory"
+    ],
+    "safe": [
+     "TEMPLATE_NAME"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ExecutionListComponent",
+   "file": "frontend/src/app/modals/execution-list/execution-list.component.ts",
+   "line": 11,
+   "selector": "app-execution-list",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isDark written in subscribe (.subscribe)",
+     "file": "frontend/src/app/modals/execution-list/execution-list.component.ts",
+     "line": 39,
+     "snippet": "this.isDark = this.themeService.isDarkMode()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "testExecutions written in after-await",
+     "file": "frontend/src/app/modals/execution-list/execution-list.component.ts",
+     "line": 121,
+     "snippet": "this.testExecutions = this.testExecutions.filter((execution, index, self) => index === self.findIndex(t => t.testExecKey",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LayoutModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isDark",
+     "testExecutions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FileExplorerModalComponent",
+   "file": "frontend/src/app/modals/file-explorer-modal/file-explorer-modal.component.ts",
+   "line": 8,
+   "selector": "app-file-explorer-modal",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isDark written in subscribe (.subscribe)",
+     "file": "frontend/src/app/modals/file-explorer-modal/file-explorer-modal.component.ts",
+     "line": 34,
+     "snippet": "this.isDark = this.themeService.isDarkMode()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "allFiles written in subscribe (.subscribe)",
+     "file": "frontend/src/app/modals/file-explorer-modal/file-explorer-modal.component.ts",
+     "line": 38,
+     "snippet": "this.allFiles = file",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "searchedFiles written in method via subscribe:call",
+     "file": "frontend/src/app/modals/file-explorer-modal/file-explorer-modal.component.ts",
+     "line": 77,
+     "snippet": "this.searchedFiles = this.allFiles",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "searchedFiles written in method via subscribe:call",
+     "file": "frontend/src/app/modals/file-explorer-modal/file-explorer-modal.component.ts",
+     "line": 79,
+     "snippet": "this.searchedFiles = this.allFiles.filter(file => file.filename.toLowerCase().includes(this.searchText.toLowerCase()) )",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedFile written in subscribe (.subscribe)",
+     "file": "frontend/src/app/modals/file-explorer-modal/file-explorer-modal.component.ts",
+     "line": 67,
+     "snippet": "delete this.selectedFile",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "hoveredFile"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LayoutModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isDark",
+     "allFiles",
+     "searchText",
+     "searchedFiles",
+     "selectedFile"
+    ],
+    "service": [],
+    "unknown": [
+     "hoveredFile"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ImportModalComponent",
+   "file": "frontend/src/app/modals/import-modal/import-modal.component.ts",
+   "line": 13,
+   "selector": "app-import-modal",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isNewProject written in after-view-hook",
+     "file": "frontend/src/app/modals/import-modal/import-modal.component.ts",
+     "line": 55,
+     "snippet": "this.isNewProject = this.toggleNewProject.value",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "importMode written in after-view-hook",
+     "file": "frontend/src/app/modals/import-modal/import-modal.component.ts",
+     "line": 56,
+     "snippet": "this.importMode = this.toggleImportMode.value",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "chooseFile, selectedProject"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LayoutModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 7,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "errorMessage",
+     "toggleNewProject",
+     "isNewProject",
+     "projectName",
+     "searchTerm",
+     "searchList",
+     "toggleImportMode",
+     "importMode"
+    ],
+    "service": [],
+    "unknown": [
+     "chooseFile",
+     "selectedProject"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LayoutModalComponent",
+   "file": "frontend/src/app/modals/layout-modal/layout-modal.component.ts",
+   "line": 3,
+   "selector": "app-layout-modal",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NewExampleComponent",
+   "file": "frontend/src/app/modals/new-example/new-example.component.ts",
+   "line": 8,
+   "selector": "app-new-example",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LayoutModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "modalName",
+     "newExampleForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NewStepRequestComponent",
+   "file": "frontend/src/app/modals/new-step-request/new-step-request.component.ts",
+   "line": 7,
+   "selector": "app-new-step-request",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LayoutModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "newStepReqForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RenameBackgroundComponent",
+   "file": "frontend/src/app/modals/rename-background/rename-background.component.ts",
+   "line": 12,
+   "selector": "app-rename-background",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LayoutModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "backgroundTitle",
+     "background"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RenameScenarioComponent",
+   "file": "frontend/src/app/modals/rename-scenario/rename-scenario.component.ts",
+   "line": 6,
+   "selector": "app-rename-scenario",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LayoutModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "scenarioName"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RenameStoryComponent",
+   "file": "frontend/src/app/modals/rename-story/rename-story.component.ts",
+   "line": 7,
+   "selector": "app-rename-story",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LayoutModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "storyForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RepoSwichComponent",
+   "file": "frontend/src/app/modals/repo-swich/repo-swich.component.ts",
+   "line": 8,
+   "selector": "app-repo-swich",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "repos written in method via subscribe:call",
+     "file": "frontend/src/app/modals/repo-swich/repo-swich.component.ts",
+     "line": 80,
+     "snippet": "this.repos = repositories.filter(repo => repo.value != this.currentRepo)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredRepos written in method via subscribe:call",
+     "file": "frontend/src/app/modals/repo-swich/repo-swich.component.ts",
+     "line": 81,
+     "snippet": "this.filteredRepos = new MatTableDataSource(this.repos)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LayoutModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "repos",
+     "filteredRepos",
+     "displayedColumnsRepos"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SaveBlockFormComponent",
+   "file": "frontend/src/app/modals/save-block-form/save-block-form.component.ts",
+   "line": 11,
+   "selector": "app-save-block-form",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "blocks written in subscribe (.subscribe)",
+     "file": "frontend/src/app/modals/save-block-form/save-block-form.component.ts",
+     "line": 91,
+     "snippet": "this.blocks = resp",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "blocks written in subscribe (.subscribe)",
+     "file": "frontend/src/app/modals/save-block-form/save-block-form.component.ts",
+     "line": 95,
+     "snippet": "this.blocks = resp",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "saveAsSingleSteps written in subscribe (.subscribe)",
+     "file": "frontend/src/app/modals/save-block-form/save-block-form.component.ts",
+     "line": 204,
+     "snippet": "this.saveAsSingleSteps = (!this.saveAsSingleSteps)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "saveAsSingleSteps (subscribe); the same function just assigned saveAsSingleSteps",
+     "line": 207
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LayoutModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 8
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isBackground",
+     "backgroundName",
+     "exampleChecked",
+     "stepListSaveBlock",
+     "displayedColumnsSaveBlock",
+     "stepListSaveBlockExample",
+     "displayedColumnsSaveBlockExample",
+     "exampleBlock",
+     "blocks",
+     "saveAsSingleSteps",
+     "selectedTemplate"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UpdateGroupComponent",
+   "file": "frontend/src/app/modals/update-group/update-group.component.ts",
+   "line": 11,
+   "selector": "app-update-group",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredStories written in subscribe (.subscribe)",
+     "file": "frontend/src/app/modals/update-group/update-group.component.ts",
+     "line": 72,
+     "snippet": "this.filteredStories = new MatTableDataSource(res)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LayoutModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "groupTitle",
+     "isSeq",
+     "filteredStories",
+     "selectedStories",
+     "displayedColumnsStories"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "WindowSizeComponent",
+   "file": "frontend/src/app/modals/window-size/window-size.component.ts",
+   "line": 4,
+   "selector": "app-window-size",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 17,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "selectedResolution",
+     "width",
+     "height",
+     "emulator"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "WorkgroupEditComponent",
+   "file": "frontend/src/app/modals/workgroup-edit/workgroup-edit.component.ts",
+   "line": 16,
+   "selector": "app-workgroup-edit",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "waitBetweenSteps written in subscribe (.subscribe)",
+     "file": "frontend/src/app/modals/workgroup-edit/workgroup-edit.component.ts",
+     "line": 172,
+     "snippet": "this.waitBetweenSteps = settings.stepWaitTime || 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "waitBetweenSteps written in method via subscribe:call",
+     "file": "frontend/src/app/modals/workgroup-edit/workgroup-edit.component.ts",
+     "line": 199,
+     "snippet": "this.waitBetweenSteps = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "testRunner written in subscribe (.subscribe)",
+     "file": "frontend/src/app/modals/workgroup-edit/workgroup-edit.component.ts",
+     "line": 178,
+     "snippet": "this.testRunner = settings.testRunner || \"seleniumWebdriver\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "testRunner written in method via subscribe:call",
+     "file": "frontend/src/app/modals/workgroup-edit/workgroup-edit.component.ts",
+     "line": 202,
+     "snippet": "this.testRunner = \"selenium-webdriver\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "browser written in subscribe (.subscribe)",
+     "file": "frontend/src/app/modals/workgroup-edit/workgroup-edit.component.ts",
+     "line": 177,
+     "snippet": "this.browser = settings.browser || \"chromium\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "browser written in method via subscribe:call",
+     "file": "frontend/src/app/modals/workgroup-edit/workgroup-edit.component.ts",
+     "line": 201,
+     "snippet": "this.browser = \"chromium\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "emulator written in subscribe (.subscribe)",
+     "file": "frontend/src/app/modals/workgroup-edit/workgroup-edit.component.ts",
+     "line": 170,
+     "snippet": "this.emulator = settings.emulator",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "emulator written in method via subscribe:call",
+     "file": "frontend/src/app/modals/workgroup-edit/workgroup-edit.component.ts",
+     "line": 204,
+     "snippet": "this.emulator = undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "repoWidth written in subscribe (.subscribe)",
+     "file": "frontend/src/app/modals/workgroup-edit/workgroup-edit.component.ts",
+     "line": 180,
+     "snippet": "this.repoWidth = settings.width || undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "repoWidth written in method via subscribe:call",
+     "file": "frontend/src/app/modals/workgroup-edit/workgroup-edit.component.ts",
+     "line": 206,
+     "snippet": "this.repoWidth = undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "repoHeight written in subscribe (.subscribe)",
+     "file": "frontend/src/app/modals/workgroup-edit/workgroup-edit.component.ts",
+     "line": 179,
+     "snippet": "this.repoHeight = settings.height || undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "repoHeight written in method via subscribe:call",
+     "file": "frontend/src/app/modals/workgroup-edit/workgroup-edit.component.ts",
+     "line": 205,
+     "snippet": "this.repoHeight = undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "emulator_enabled written in subscribe (.subscribe)",
+     "file": "frontend/src/app/modals/workgroup-edit/workgroup-edit.component.ts",
+     "line": 169,
+     "snippet": "this.emulator_enabled = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "emulator_enabled written in method via subscribe:call",
+     "file": "frontend/src/app/modals/workgroup-edit/workgroup-edit.component.ts",
+     "line": 203,
+     "snippet": "this.emulator_enabled = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "reportComment written in subscribe (.subscribe)",
+     "file": "frontend/src/app/modals/workgroup-edit/workgroup-edit.component.ts",
+     "line": 173,
+     "snippet": "this.reportComment = settings.reportComment !== undefined ? settings.reportComment : true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "reportComment written in method via subscribe:call",
+     "file": "frontend/src/app/modals/workgroup-edit/workgroup-edit.component.ts",
+     "line": 200,
+     "snippet": "this.reportComment = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "applyGlobalSettings written in subscribe (.subscribe)",
+     "file": "frontend/src/app/modals/workgroup-edit/workgroup-edit.component.ts",
+     "line": 166,
+     "snippet": "this.applyGlobalSettings = settings.activated !== undefined ? settings.activated : false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "applyGlobalSettings written in method via subscribe:call",
+     "file": "frontend/src/app/modals/workgroup-edit/workgroup-edit.component.ts",
+     "line": 198,
+     "snippet": "this.applyGlobalSettings = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "workgroupOwner written in subscribe (.subscribe)",
+     "file": "frontend/src/app/modals/workgroup-edit/workgroup-edit.component.ts",
+     "line": 232,
+     "snippet": "this.workgroupOwner = res.owner.email",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "workgroupList written in subscribe (.subscribe)",
+     "file": "frontend/src/app/modals/workgroup-edit/workgroup-edit.component.ts",
+     "line": 231,
+     "snippet": "this.workgroupList = res.member",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "workgroupList written in subscribe (.subscribe)",
+     "file": "frontend/src/app/modals/workgroup-edit/workgroup-edit.component.ts",
+     "line": 275,
+     "snippet": "this.workgroupList = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "workgroupList written in subscribe (.subscribe)",
+     "file": "frontend/src/app/modals/workgroup-edit/workgroup-edit.component.ts",
+     "line": 276,
+     "snippet": "this.workgroupList = originList",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "workgroupList written in subscribe (.subscribe)",
+     "file": "frontend/src/app/modals/workgroup-edit/workgroup-edit.component.ts",
+     "line": 293,
+     "snippet": "this.workgroupList = res.member",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "workgroupList written in subscribe (.subscribe)",
+     "file": "frontend/src/app/modals/workgroup-edit/workgroup-edit.component.ts",
+     "line": 307,
+     "snippet": "this.workgroupList = res.member",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "RepoSwichComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "RepoSwichComponent",
+     "LayoutModalComponent",
+     "WindowSizeComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "currentTab",
+     "workgroupProject",
+     "waitBetweenSteps",
+     "testRunner",
+     "chromium_enabled",
+     "browser",
+     "gecko_enabled",
+     "edge_enabled",
+     "webkit_enabled",
+     "emulator",
+     "playwright_emulators",
+     "chromium_emulators",
+     "gecko_emulators",
+     "edge_emulators",
+     "repoWidth",
+     "repoHeight",
+     "emulator_enabled",
+     "reportComment",
+     "applyGlobalSettings",
+     "userEmail",
+     "workgroupOwner",
+     "workgroupList",
+     "selectedOwner",
+     "projectName",
+     "displayedColumnsWorkgroup"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ParentComponent",
+   "file": "frontend/src/app/parent/parent.component.ts",
+   "line": 18,
+   "selector": "app-parent",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isDark written in subscribe (.subscribe)",
+     "file": "frontend/src/app/parent/parent.component.ts",
+     "line": 99,
+     "snippet": "this.isDark = this.themeService.isDarkMode()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedStory written in subscribe (.subscribe)",
+     "file": "frontend/src/app/parent/parent.component.ts",
+     "line": 157,
+     "snippet": "this.selectedStory = this.stories.find(o => o._id === story_id)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "activeView written in subscribe (.subscribe)",
+     "file": "frontend/src/app/parent/parent.component.ts",
+     "line": 102,
+     "snippet": "this.activeView = viewName",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/parent/parent.component.ts",
+     "line": 181,
+     "snippet": "this.selectedScenario = scenario",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "stories written in subscribe (.subscribe)",
+     "file": "frontend/src/app/parent/parent.component.ts",
+     "line": 143,
+     "snippet": "this.stories = resp",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "StoriesBarComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "StoryEditorComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ReportHistoryComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FileManagerComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ReportComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "files"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "StoriesBarComponent",
+     "StoryEditorComponent",
+     "ReportHistoryComponent",
+     "FileManagerComponent",
+     "ReportComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isDark",
+     "selectedStory",
+     "activeView",
+     "selectedScenario",
+     "stories",
+     "testRunningForGroup",
+     "report"
+    ],
+    "service": [],
+    "unknown": [
+     "files"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RegistrationComponent",
+   "file": "frontend/src/app/registration/registration.component.ts",
+   "line": 11,
+   "selector": "app-registration",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "themeService.isDarkMode()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "themeService": "ThemingService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isDark",
+     "error"
+    ],
+    "service": [
+     "themeService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ReportComponent",
+   "file": "frontend/src/app/report/report.component.ts",
+   "line": 15,
+   "selector": "app-report",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isDark written in subscribe (.subscribe)",
+     "file": "frontend/src/app/report/report.component.ts",
+     "line": 89,
+     "snippet": "this.isDark = this.themeService.isDarkMode()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "testDone written in method via subscribe:call",
+     "file": "frontend/src/app/report/report.component.ts",
+     "line": 100,
+     "snippet": "this.testDone = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "reportComponent written in listener (window.addEventListener)",
+     "file": "frontend/src/app/report/report.component.ts",
+     "line": 124,
+     "snippet": "this.reportComponent = JSON.parse(storedReportComponentString)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "reportComponent written in method via subscribe:call",
+     "file": "frontend/src/app/report/report.component.ts",
+     "line": 134,
+     "snippet": "this.reportComponent = report",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showResults written in method via subscribe:call",
+     "file": "frontend/src/app/report/report.component.ts",
+     "line": 103,
+     "snippet": "this.showResults = true",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isDark",
+     "testDone",
+     "reportComponent",
+     "showResults"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ReportHistoryComponent",
+   "file": "frontend/src/app/report-history/report-history.component.ts",
+   "line": 19,
+   "selector": "app-report-history",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "reports written in listener (window.addEventListener)",
+     "file": "frontend/src/app/report-history/report-history.component.ts",
+     "line": 66,
+     "snippet": "this.reports[prop][i] = this.updatedReports",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "reports written in subscribe (.subscribe)",
+     "file": "frontend/src/app/report-history/report-history.component.ts",
+     "line": 91,
+     "snippet": "this.reports = resp",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "reports written in subscribe (.subscribe)",
+     "file": "frontend/src/app/report-history/report-history.component.ts",
+     "line": 143,
+     "snippet": "this.reports = newReports",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "themeService.isDarkMode()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "themeService": "ThemingService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isDark",
+     "selectedStory",
+     "reports"
+    ],
+    "service": [
+     "themeService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ResetPasswordComponent",
+   "file": "frontend/src/app/reset-password/reset-password.component.ts",
+   "line": 10,
+   "selector": "app-reset-password",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "frontend/src/app/reset-password/reset-password.component.ts",
+     "line": 53,
+     "snippet": "this.error = undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "frontend/src/app/reset-password/reset-password.component.ts",
+     "line": 59,
+     "snippet": "this.error = \"Email couldn't be send.\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "frontend/src/app/reset-password/reset-password.component.ts",
+     "line": 62,
+     "snippet": "this.error = error.error",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "success written in subscribe (.subscribe)",
+     "file": "frontend/src/app/reset-password/reset-password.component.ts",
+     "line": 54,
+     "snippet": "this.success = this.defaultSuccessMessage",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "success written in subscribe (.subscribe)",
+     "file": "frontend/src/app/reset-password/reset-password.component.ts",
+     "line": 57,
+     "snippet": "this.success = undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "themeService.isDarkMode()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "themeService": "ThemingService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isDark",
+     "error",
+     "success",
+     "defaultSuccessMessage"
+    ],
+    "service": [
+     "themeService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ScenarioEditorComponent",
+   "file": "frontend/src/app/scenario-editor/scenario-editor.component.ts",
+   "line": 19,
+   "selector": "app-scenario-editor",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/scenario-editor/scenario-editor.component.ts",
+     "line": 347,
+     "snippet": "this.selectedScenario.name = newTitle",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/scenario-editor/scenario-editor.component.ts",
+     "line": 349,
+     "snippet": "this.selectedScenario.saved = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "BaseEditorComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ExampleComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "StoryEditorComponent mutates selectedStory.background.saved bound to [newlySelectedStory]; this template does not look at that inside newlySelectedStory"
+    },
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "StoryEditorComponent mutates selectedScenario.saved bound to [newlySelectedScenario]; this template does not look at that inside newlySelectedScenario"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "BaseEditorComponent",
+     "ExampleComponent",
+     "RenameScenarioComponent",
+     "CreateScenarioComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isDark",
+     "arrowLeft",
+     "selectedScenario",
+     "arrowRight",
+     "testRunning",
+     "selectedStory",
+     "originalStepTypes",
+     "selectedBlock"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "TEMPLATE_NAME"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "StoriesBarComponent",
+   "file": "frontend/src/app/stories-bar/stories-bar.component.ts",
+   "line": 25,
+   "selector": "app-stories-bar",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isDark written in subscribe (.subscribe)",
+     "file": "frontend/src/app/stories-bar/stories-bar.component.ts",
+     "line": 258,
+     "snippet": "this.isDark = this.themeService.isDarkMode()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isCustomStory written in subscribe (.subscribe)",
+     "file": "frontend/src/app/stories-bar/stories-bar.component.ts",
+     "line": 211,
+     "snippet": "this.isCustomStory = localStorage.getItem('source') === 'db'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "stories written in subscribe (.subscribe)",
+     "file": "frontend/src/app/stories-bar/stories-bar.component.ts",
+     "line": 209,
+     "snippet": "this.stories = stories.filter(s => s != null)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "stories written in subscribe (.subscribe)",
+     "file": "frontend/src/app/stories-bar/stories-bar.component.ts",
+     "line": 217,
+     "snippet": "this.stories = resp.filter(s => s != null)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "stories written in subscribe (.subscribe)",
+     "file": "frontend/src/app/stories-bar/stories-bar.component.ts",
+     "line": 268,
+     "snippet": "this.stories[storyIndex].scenarios[scenarioIndex].lastTestPassed = custom.lastTestPassed",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "stories written in method via subscribe:call",
+     "file": "frontend/src/app/stories-bar/stories-bar.component.ts",
+     "line": 570,
+     "snippet": "this.stories.splice(this.stories.findIndex(x => x === this.selectedStory), 1)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "groups written in subscribe (.subscribe)",
+     "file": "frontend/src/app/stories-bar/stories-bar.component.ts",
+     "line": 200,
+     "snippet": "this.groups = groups",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "groups written in subscribe (.subscribe)",
+     "file": "frontend/src/app/stories-bar/stories-bar.component.ts",
+     "line": 228,
+     "snippet": "this.groups = resp",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "groups written in subscribe (.subscribe)",
+     "file": "frontend/src/app/stories-bar/stories-bar.component.ts",
+     "line": 244,
+     "snippet": "this.groups = resp",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "groups written in subscribe (.subscribe)",
+     "file": "frontend/src/app/stories-bar/stories-bar.component.ts",
+     "line": 251,
+     "snippet": "this.groups = resp",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "groups written in subscribe (.subscribe)",
+     "file": "frontend/src/app/stories-bar/stories-bar.component.ts",
+     "line": 557,
+     "snippet": "this.groups = groups",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredStories written in subscribe (.subscribe)",
+     "file": "frontend/src/app/stories-bar/stories-bar.component.ts",
+     "line": 210,
+     "snippet": "this.filteredStories = this.stories",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredStories written in subscribe (.subscribe)",
+     "file": "frontend/src/app/stories-bar/stories-bar.component.ts",
+     "line": 218,
+     "snippet": "this.filteredStories = this.stories",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredStories written in method via subscribe:call",
+     "file": "frontend/src/app/stories-bar/stories-bar.component.ts",
+     "line": 579,
+     "snippet": "this.filteredStories = storiesToFilter.filter(story => story.title.toLowerCase().includes(this.storyString.toLowerCase()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredStories written in method via subscribe:call",
+     "file": "frontend/src/app/stories-bar/stories-bar.component.ts",
+     "line": 581,
+     "snippet": "this.filteredStories = storiesToFilter",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedStory written in method via subscribe:call",
+     "file": "frontend/src/app/stories-bar/stories-bar.component.ts",
+     "line": 445,
+     "snippet": "this.selectedStory = story",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedStory written in subscribe (.subscribe)",
+     "file": "frontend/src/app/stories-bar/stories-bar.component.ts",
+     "line": 490,
+     "snippet": "this.selectedStory.scenarios.push(resp)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedStory written in method via subscribe:call",
+     "file": "frontend/src/app/stories-bar/stories-bar.component.ts",
+     "line": 713,
+     "snippet": "scenario.stepDefinitions.given[index].isExample = new Array(value.values.length)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedStory written in method via subscribe:call",
+     "file": "frontend/src/app/stories-bar/stories-bar.component.ts",
+     "line": 715,
+     "snippet": "scenario.stepDefinitions.given[index].isExample[i] = val.startsWith('<') && val.endsWith('>')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedStory written in method via subscribe:call",
+     "file": "frontend/src/app/stories-bar/stories-bar.component.ts",
+     "line": 721,
+     "snippet": "scenario.stepDefinitions.when[index].isExample = new Array(value.values.length)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedStory written in method via subscribe:call",
+     "file": "frontend/src/app/stories-bar/stories-bar.component.ts",
+     "line": 723,
+     "snippet": "scenario.stepDefinitions.when[index].isExample[i] = val.startsWith('<') && val.endsWith('>')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedStory written in method via subscribe:call",
+     "file": "frontend/src/app/stories-bar/stories-bar.component.ts",
+     "line": 729,
+     "snippet": "scenario.stepDefinitions.then[index].isExample = new Array(value.values.length)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedStory written in method via subscribe:call",
+     "file": "frontend/src/app/stories-bar/stories-bar.component.ts",
+     "line": 731,
+     "snippet": "scenario.stepDefinitions.then[index].isExample[i] = val.startsWith('<') && val.endsWith('>')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredGroups written in subscribe (.subscribe)",
+     "file": "frontend/src/app/stories-bar/stories-bar.component.ts",
+     "line": 229,
+     "snippet": "this.filteredGroups = this.groups",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredGroups written in method via subscribe:call",
+     "file": "frontend/src/app/stories-bar/stories-bar.component.ts",
+     "line": 590,
+     "snippet": "this.filteredGroups = this.groups.filter(group => group.name.toLowerCase().includes(this.groupString.toLowerCase()))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredGroups written in method via subscribe:call",
+     "file": "frontend/src/app/stories-bar/stories-bar.component.ts",
+     "line": 592,
+     "snippet": "this.filteredGroups = this.groups",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "liGroupList written in subscribe (.subscribe)",
+     "file": "frontend/src/app/stories-bar/stories-bar.component.ts",
+     "line": 201,
+     "snippet": "this.liGroupList = new Array(this.groups.length).fill(\"\")",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "liGroupList written in subscribe (.subscribe)",
+     "file": "frontend/src/app/stories-bar/stories-bar.component.ts",
+     "line": 233,
+     "snippet": "this.liGroupList = new Array(allGroups.length).fill(\"\")",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "CreateNewGroupComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "UpdateGroupComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ExecutionListComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "liGroupList.[] (subscribe); the same function just assigned liGroupList",
+     "line": 235
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "CreateNewGroupComponent",
+     "CreateNewStoryComponent",
+     "UpdateGroupComponent",
+     "CreateScenarioComponent",
+     "ExecutionListComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 23,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isDark",
+     "storyString",
+     "showFilter",
+     "isCustomStory",
+     "assigneeModel",
+     "stories",
+     "groups",
+     "testPassedModel",
+     "groupModel",
+     "isFilterActive",
+     "filteredStories",
+     "selectedStory",
+     "groupString",
+     "filteredGroups",
+     "liGroupList"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "StoryEditorComponent",
+   "file": "frontend/src/app/story-editor/story-editor.component.ts",
+   "line": 55,
+   "selector": "app-story-editor",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "stories written in method via subscribe:call",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 666,
+     "snippet": "this.stories = stories",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "stories written in method via subscribe:call",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 873,
+     "snippet": "story.background.stepDefinitions = background.stepDefinitions",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "stories written in method via subscribe:call",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 1596,
+     "snippet": "this.stories.splice( this.stories.findIndex((x) => x === this.selectedStory), 1 )",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "storiesLoaded written in subscribe (.subscribe)",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 468,
+     "snippet": "this.storiesLoaded = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "storiesError written in subscribe (.subscribe)",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 469,
+     "snippet": "this.storiesError = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "storiesError written in subscribe (.subscribe)",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 485,
+     "snippet": "this.storiesError = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showEditor written in subscribe (.subscribe)",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 470,
+     "snippet": "this.showEditor = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showEditor written in subscribe (.subscribe)",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 478,
+     "snippet": "this.showEditor = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showEditor written in subscribe (.subscribe)",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 486,
+     "snippet": "this.showEditor = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showEditor written in method via subscribe:call",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 757,
+     "snippet": "this.showEditor = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showEditor written in method via subscribe:call",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 921,
+     "snippet": "this.showEditor = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showEditor written in method via subscribe:call",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 922,
+     "snippet": "this.showEditor = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isDark written in subscribe (.subscribe)",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 520,
+     "snippet": "this.isDark = this.themeService.isDarkMode()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "db written in subscribe (.subscribe)",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 472,
+     "snippet": "this.db = localStorage.getItem(\"source\") === \"db\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedStory written in method via subscribe:call",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 655,
+     "snippet": "this.selectedStory.background.saved = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedStory written in method via subscribe:call",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 658,
+     "snippet": "this.selectedStory.background.saved = tmpBackgroundSaved",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedStory written in subscribe (.subscribe)",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 700,
+     "snippet": "this.selectedStory = resp",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedStory written in method via subscribe:call",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 751,
+     "snippet": "this.selectedStory.scenarios.splice(indexScenario, 1)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedStory written in subscribe (.subscribe)",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 770,
+     "snippet": "this.selectedStory.scenarios.push(resp)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedStory written in method via subscribe:call",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 782,
+     "snippet": "delete step.checked",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedStory written in method via subscribe:call",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 784,
+     "snippet": "step.outdated = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedStory written in method via subscribe:call",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 800,
+     "snippet": "delete this.selectedStory.background.saved",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedStory written in method via subscribe:call",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 869,
+     "snippet": "delete this.selectedStory.background.saved",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedStory written in subscribe (.subscribe)",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 908,
+     "snippet": "this.selectedStory.background = emptyBackground",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedStory written in subscribe (.subscribe)",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 909,
+     "snippet": "this.selectedStory.background.saved = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedStory written in method via subscribe:call",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 1517,
+     "snippet": "this.selectedStory.title = newStoryTitle",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedStory written in method via subscribe:call",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 1523,
+     "snippet": "this.selectedStory.body = newStoryDescription",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedStory written in method via subscribe:call",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 1529,
+     "snippet": "this.selectedStory.background.name = newBackgroundName",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "backgrounds written in after-view-hook",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 432,
+     "snippet": "this.backgrounds = this.stories .filter((s) => s !== null) .map((s) => s.background)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "backgrounds written in after-view-hook",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 444,
+     "snippet": "this.backgrounds = this.backgrounds.concat(this.blockAsBackground)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showBackground written in subscribe (.subscribe)",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 899,
+     "snippet": "this.showBackground = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "openBlockModal written in after-view-hook",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 422,
+     "snippet": "this.openBlockModal = undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "testRunning written in method via subscribe:call",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 1037,
+     "snippet": "this.testRunning = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "testRunning written in method via subscribe:call",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 1229,
+     "snippet": "this.testRunning = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in subscribe (.subscribe)",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 587,
+     "snippet": "this.selectedScenario.saved = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedScenario written in method via subscribe:call",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 919,
+     "snippet": "this.selectedScenario = scenario",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "originalStepTypes written in subscribe (.subscribe)",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 692,
+     "snippet": "this.originalStepTypes = resp",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "globalSettingsActivated written in subscribe (.subscribe)",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 1324,
+     "snippet": "this.globalSettingsActivated = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "globalSettingsActivated written in subscribe (.subscribe)",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 1329,
+     "snippet": "this.globalSettingsActivated = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "globalSettingsActivated written in subscribe (.subscribe)",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 1334,
+     "snippet": "this.globalSettingsActivated = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "testRunner written in subscribe (.subscribe)",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 1326,
+     "snippet": "this.testRunner = settings.testRunner",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "emulator_enabled written in method via subscribe:call",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 925,
+     "snippet": "this.emulator_enabled = scenario.emulator ?? this.repoSettings?.emulator ?? false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showResults written in method via subscribe:call",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 920,
+     "snippet": "this.showResults = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showResults written in method via subscribe:call",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 1228,
+     "snippet": "this.showResults = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "testDone written in method via subscribe:call",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 923,
+     "snippet": "this.testDone = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "testDone written in method via subscribe:call",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 1227,
+     "snippet": "this.testDone = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "reportIsSaved written in method via subscribe:call",
+     "file": "frontend/src/app/story-editor/story-editor.component.ts",
+     "line": 1036,
+     "snippet": "this.reportIsSaved = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "backgroundService.currentBackground"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "BaseEditorComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ScenarioEditorComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SaveBlockFormComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "WorkgroupEditComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ExecutionListComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "selectedScenario.emulator (method); the same function just assigned selectedScenario",
+     "line": 928
+    },
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "selectedScenario.stepWaitTime (method); the same function just assigned selectedScenario",
+     "line": 931
+    },
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "selectedScenario.browser (method); the same function just assigned selectedScenario",
+     "line": 933
+    },
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "selectedScenario.width (method); the same function just assigned selectedScenario",
+     "line": 935
+    },
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "selectedScenario.height (method); the same function just assigned selectedScenario",
+     "line": 937
+    },
+    {
+     "note": "unknown-member",
+     "detail": "name, emulator"
+    }
+   ],
+   "injected_types": {
+    "backgroundService": "BackgroundService"
+   },
+   "children": {
+    "resolved": [
+     "BaseEditorComponent",
+     "WindowSizeComponent",
+     "ScenarioEditorComponent",
+     "RenameStoryComponent",
+     "RenameBackgroundComponent",
+     "SaveBlockFormComponent",
+     "CreateScenarioComponent",
+     "WorkgroupEditComponent",
+     "ExecutionListComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 22,
+    "library_unknown": 5
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "stories",
+     "storiesLoaded",
+     "storiesError",
+     "showEditor",
+     "isDark",
+     "db",
+     "selectedStory",
+     "preConditionResults",
+     "backgrounds",
+     "filteredBackgrounds",
+     "showBackground",
+     "openBlockModal",
+     "testRunning",
+     "selectedScenario",
+     "originalStepTypes",
+     "globalSettingsActivated",
+     "testRunner",
+     "chromium_enabled",
+     "gecko_enabled",
+     "edge_enabled",
+     "webkit_enabled",
+     "playwright_emulators",
+     "chromium_emulators",
+     "gecko_emulators",
+     "edge_emulators",
+     "emulator_enabled",
+     "showResults",
+     "testDone",
+     "reportIsSaved",
+     "testRunningGroup"
+    ],
+    "service": [
+     "backgroundService"
+    ],
+    "unknown": [
+     "name",
+     "emulator"
+    ],
+    "safe": [
+     "TEMPLATE_NAME"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TermsComponent",
+   "file": "frontend/src/app/terms/terms.component.ts",
+   "line": 6,
+   "selector": "app-terms",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TransferOwnershipToast",
+   "file": "frontend/src/app/transferOwnership-toastr.ts",
+   "line": 15,
+   "selector": "[pink-toast-component]",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "unknown",
+   "own_verdict": "unknown",
+   "reasons": [
+    {
+     "rule": "unknown-member",
+     "detail": "state, title, options, message, width (base Toast not found)"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "confirmString",
+     "cancelString"
+    ],
+    "service": [],
+    "unknown": [
+     "state",
+     "title",
+     "options",
+     "message",
+     "width"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": "Toast"
+  }
+ ]
+}

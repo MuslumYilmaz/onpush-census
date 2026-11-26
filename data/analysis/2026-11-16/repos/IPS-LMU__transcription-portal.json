@@ -1,0 +1,1570 @@
+{
+ "full_name": "IPS-LMU/transcription-portal",
+ "angular_major": 22,
+ "eager_only": true,
+ "main": true,
+ "results": [
+  {
+   "class": "AppComponent",
+   "file": "apps/transcription-portal/src/app/app.component.ts",
+   "line": 9,
+   "selector": "tportal-root",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "versionChecker.isNewVersionAvailable"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "versionChecker": "VersionCheckerService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "versionChecker"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": "SubscriberComponent"
+  },
+  {
+   "class": "AlertComponent",
+   "file": "apps/transcription-portal/src/app/components/alert/alert.component.ts",
+   "line": 17,
+   "selector": "tportal-alerts",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "queue written in subscribe (.subscribe)",
+     "file": "apps/transcription-portal/src/app/components/alert/alert.component.ts",
+     "line": 44,
+     "snippet": "queueItem.duration--",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queue written in subscribe (.subscribe)",
+     "file": "apps/transcription-portal/src/app/components/alert/alert.component.ts",
+     "line": 46,
+     "snippet": "queueItem.animation = 'closed'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queue written in method via subscribe:call",
+     "file": "apps/transcription-portal/src/app/components/alert/alert.component.ts",
+     "line": 65,
+     "snippet": "this.queue.push(entry)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queue written in timer (setTimeout)",
+     "file": "apps/transcription-portal/src/app/components/alert/alert.component.ts",
+     "line": 81,
+     "snippet": "this.queue = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queue written in timer (setTimeout)",
+     "file": "apps/transcription-portal/src/app/components/alert/alert.component.ts",
+     "line": 99,
+     "snippet": "this.queue.splice(index, 1)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "queue"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": "SubscriberComponent"
+  },
+  {
+   "class": "BrowserTestComponent",
+   "file": "apps/transcription-portal/src/app/components/browser-test/browser-test.component.ts",
+   "line": 9,
+   "selector": "tportal-browser-test",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "compatibility.rules"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "compatibility": "CompatibilityService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "compatibility"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FileInfoTableComponent",
+   "file": "apps/transcription-portal/src/app/components/file-info-table/file-info-table.component.ts",
+   "line": 8,
+   "selector": "tportal-file-info-table",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "fileinfo"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "OperationArrowComponent",
+   "file": "apps/transcription-portal/src/app/components/operation-arrow/operation-arrow.component.ts",
+   "line": 4,
+   "selector": "tportal-operation-arrow",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "first",
+     "type"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PopoverComponent",
+   "file": "apps/transcription-portal/src/app/components/popover/popover.component.ts",
+   "line": 21,
+   "selector": "tportal-popover",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "apps/transcription-portal/src/app/components/popover/popover.component.ts",
+     "line": 108,
+     "snippet": "this.cd.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "apps/transcription-portal/src/app/components/popover/popover.component.ts",
+     "line": 177,
+     "snippet": "this.cd.detectChanges()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "height",
+     "width",
+     "margin",
+     "type",
+     "title",
+     "content",
+     "contentContext",
+     "polygon",
+     "pointer"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": "SubscriberComponent"
+  },
+  {
+   "class": "ContextMenuComponent",
+   "file": "apps/transcription-portal/src/app/components/proceedings-table/context-menu/context-menu.component.ts",
+   "line": 5,
+   "selector": "tportal-context-menu",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "selectedTasks"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ProceedingsTableAsrOperationComponent",
+   "file": "apps/transcription-portal/src/app/components/proceedings-table/operations/proceeding-table-asr-operation/proceedings-table-asr-operation.component.ts",
+   "line": 8,
+   "selector": "tportal-proceedings-table-asr-operation",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "unknown",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-unknown",
+     "detail": "ProceedingsTableOpIconComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ProceedingsTableOpIconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "storeTaskOperation"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "ProceedingsTableOperationComponent"
+   ],
+   "base_files": [
+    "apps/transcription-portal/src/app/components/proceedings-table/operations/proceeding-table-operation/proceedings-table-operation.component.ts"
+   ],
+   "base_unresolved": "SubscriberComponent"
+  },
+  {
+   "class": "ProceedingsTableOpIconComponent",
+   "file": "apps/transcription-portal/src/app/components/proceedings-table/operations/proceeding-table-operation/proceeding-table-op-icon/proceedings-table-op-icon.component.ts",
+   "line": 6,
+   "selector": "tportal-proceedings-table-op-icon",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "unknown",
+   "own_verdict": "unknown",
+   "reasons": [
+    {
+     "rule": "unknown-member",
+     "detail": "$safeNavigationMigration (base SubscriberComponent not found)"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "storeTaskOperation",
+     "TaskStatus",
+     "mouseEnter"
+    ],
+    "service": [],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": "SubscriberComponent"
+  },
+  {
+   "class": "ProceedingsTableOperationComponent",
+   "file": "apps/transcription-portal/src/app/components/proceedings-table/operations/proceeding-table-operation/proceedings-table-operation.component.ts",
+   "line": 6,
+   "selector": "tportal-proceedings-table-operation",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "unknown",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-unknown",
+     "detail": "ProceedingsTableOpIconComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ProceedingsTableOpIconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "storeTaskOperation"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": "SubscriberComponent"
+  },
+  {
+   "class": "ProceedingsTableSummarizationOperationComponent",
+   "file": "apps/transcription-portal/src/app/components/proceedings-table/operations/proceeding-table-summarization-operation/proceedings-table-summarization-operation.component.ts",
+   "line": 8,
+   "selector": "tportal-proceedings-table-summarization-operation",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "unknown",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-unknown",
+     "detail": "ProceedingsTableOpIconComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ProceedingsTableOpIconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "storeTaskOperation"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "ProceedingsTableOperationComponent"
+   ],
+   "base_files": [
+    "apps/transcription-portal/src/app/components/proceedings-table/operations/proceeding-table-operation/proceedings-table-operation.component.ts"
+   ],
+   "base_unresolved": "SubscriberComponent"
+  },
+  {
+   "class": "ProceedingsTableToolOperationComponent",
+   "file": "apps/transcription-portal/src/app/components/proceedings-table/operations/proceeding-table-tool-operation/proceedings-table-tool-operation.component.ts",
+   "line": 7,
+   "selector": "tportal-proceedings-table-tool-operation",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "unknown",
+   "own_verdict": "unknown",
+   "reasons": [
+    {
+     "rule": "unknown-member",
+     "detail": "$safeNavigationMigration (base SubscriberComponent not found)"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-unknown",
+     "detail": "ProceedingsTableOpIconComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ProceedingsTableOpIconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "storeTaskOperation",
+     "TaskStatus"
+    ],
+    "service": [],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "ProceedingsTableOperationComponent"
+   ],
+   "base_files": [
+    "apps/transcription-portal/src/app/components/proceedings-table/operations/proceeding-table-operation/proceedings-table-operation.component.ts"
+   ],
+   "base_unresolved": "SubscriberComponent"
+  },
+  {
+   "class": "ProceedingsTableTranslationOperationComponent",
+   "file": "apps/transcription-portal/src/app/components/proceedings-table/operations/proceeding-table-translation-operation/proceedings-table-translation-operation.component.ts",
+   "line": 8,
+   "selector": "tportal-proceedings-table-translation-operation",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "unknown",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-unknown",
+     "detail": "ProceedingsTableOpIconComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ProceedingsTableOpIconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "storeTaskOperation"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "ProceedingsTableOperationComponent"
+   ],
+   "base_files": [
+    "apps/transcription-portal/src/app/components/proceedings-table/operations/proceeding-table-operation/proceedings-table-operation.component.ts"
+   ],
+   "base_unresolved": "SubscriberComponent"
+  },
+  {
+   "class": "ProceedingsTableUploadOperationComponent",
+   "file": "apps/transcription-portal/src/app/components/proceedings-table/operations/proceeding-table-upload-operation/proceedings-table-upload-operation.component.ts",
+   "line": 8,
+   "selector": "tportal-proceedings-table-upload-operation",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "unknown",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-unknown",
+     "detail": "ProceedingsTableOpIconComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ProceedingsTableOpIconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "storeTaskOperation",
+     "TaskStatus",
+     "offlineResultsFound"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "ProceedingsTableOperationComponent"
+   ],
+   "base_files": [
+    "apps/transcription-portal/src/app/components/proceedings-table/operations/proceeding-table-operation/proceedings-table-operation.component.ts"
+   ],
+   "base_unresolved": "SubscriberComponent"
+  },
+  {
+   "class": "ProceedingsTableWordAlignmentOperationComponent",
+   "file": "apps/transcription-portal/src/app/components/proceedings-table/operations/proceeding-table-word-alignment-operation/proceedings-table-word-alignment-operation.component.ts",
+   "line": 8,
+   "selector": "tportal-proceedings-table-word-alignment-operation",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "unknown",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-unknown",
+     "detail": "ProceedingsTableOpIconComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ProceedingsTableOpIconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "storeTaskOperation"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "ProceedingsTableOperationComponent"
+   ],
+   "base_files": [
+    "apps/transcription-portal/src/app/components/proceedings-table/operations/proceeding-table-operation/proceedings-table-operation.component.ts"
+   ],
+   "base_unresolved": "SubscriberComponent"
+  },
+  {
+   "class": "ProceedingTableNameColComponent",
+   "file": "apps/transcription-portal/src/app/components/proceedings-table/proceeding-table-name-col/proceeding-table-name-col.component.ts",
+   "line": 9,
+   "selector": "tportal-proceeding-table-name-col",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 4
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "entry",
+     "shortStyle",
+     "getLastOperationRound",
+     "dirOpened",
+     "TaskStatus",
+     "mouseOver"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": "SubscriberComponent"
+  },
+  {
+   "class": "ProceedingsTableOperationSelectorComponent",
+   "file": "apps/transcription-portal/src/app/components/proceedings-table/proceedings-table-operation-selector/proceedings-table-operation-selector.component.ts",
+   "line": 10,
+   "selector": "tportal-proceedings-table-operation-selector",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "unknown",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-unknown",
+     "detail": "ProceedingsTableUploadOperationComponent"
+    },
+    {
+     "rule": "R3-child-unknown",
+     "detail": "ProceedingsTableAsrOperationComponent"
+    },
+    {
+     "rule": "R3-child-unknown",
+     "detail": "ProceedingsTableToolOperationComponent"
+    },
+    {
+     "rule": "R3-child-unknown",
+     "detail": "ProceedingsTableWordAlignmentOperationComponent"
+    },
+    {
+     "rule": "R3-child-unknown",
+     "detail": "ProceedingsTableSummarizationOperationComponent"
+    },
+    {
+     "rule": "R3-child-unknown",
+     "detail": "ProceedingsTableTranslationOperationComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ProceedingsTableUploadOperationComponent",
+     "ProceedingsTableAsrOperationComponent",
+     "ProceedingsTableToolOperationComponent",
+     "ProceedingsTableWordAlignmentOperationComponent",
+     "ProceedingsTableSummarizationOperationComponent",
+     "ProceedingsTableTranslationOperationComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "storeTaskOperation",
+     "factory"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": "SubscriberComponent"
+  },
+  {
+   "class": "ProceedingsTableComponent",
+   "file": "apps/transcription-portal/src/app/components/proceedings-table/proceedings-table.component.ts",
+   "line": 71,
+   "selector": "tportal-proceedings",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ResultsTableComponent",
+   "file": "apps/transcription-portal/src/app/components/results-table/results-table.component.ts",
+   "line": 16,
+   "selector": "tportal-results-table",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "apps/transcription-portal/src/app/components/results-table/results-table.component.ts",
+     "line": 259,
+     "snippet": "this.cd.detectChanges()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "convertedArray"
+    ],
+    "service": [],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TextCarouselComponent",
+   "file": "apps/transcription-portal/src/app/components/text-carousel/text-carousel.component.ts",
+   "line": 5,
+   "selector": "tportal-text-carousel",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ToolLoaderComponent",
+   "file": "apps/transcription-portal/src/app/components/tool-loader/tool-loader.component.ts",
+   "line": 7,
+   "selector": "tportal-tool-loader",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedTool written in after-await",
+     "file": "apps/transcription-portal/src/app/components/tool-loader/tool-loader.component.ts",
+     "line": 64,
+     "snippet": "this.selectedTool.url = url ? this.sanitizer.bypassSecurityTrustResourceUrl(url) : undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedTool written in promise (.then)",
+     "file": "apps/transcription-portal/src/app/components/tool-loader/tool-loader.component.ts",
+     "line": 69,
+     "snippet": "this.selectedTool = { name: '', url: undefined, }",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedTool written in after-await",
+     "file": "apps/transcription-portal/src/app/components/tool-loader/tool-loader.component.ts",
+     "line": 78,
+     "snippet": "this.selectedTool.url = undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in after-await",
+     "file": "apps/transcription-portal/src/app/components/tool-loader/tool-loader.component.ts",
+     "line": 63,
+     "snippet": "this.error = undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in after-await",
+     "file": "apps/transcription-portal/src/app/components/tool-loader/tool-loader.component.ts",
+     "line": 67,
+     "snippet": "this.error = undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in after-await",
+     "file": "apps/transcription-portal/src/app/components/tool-loader/tool-loader.component.ts",
+     "line": 77,
+     "snippet": "this.error = `Can't load tool \"${openedTool?.operation?.name}:\" ${e.message}`",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "selectedTool",
+     "error"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AboutModalComponent",
+   "file": "apps/transcription-portal/src/app/modals/about-modal/about-modal.component.ts",
+   "line": 7,
+   "selector": "tportal-about-modal",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "literature"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DownloadModalComponent",
+   "file": "apps/transcription-portal/src/app/modals/download-modal/download-modal.component.ts",
+   "line": 15,
+   "selector": "tportal-download-modal",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FilePreviewModalComponent",
+   "file": "apps/transcription-portal/src/app/modals/file-preview-modal/file-preview-modal.component.ts",
+   "line": 12,
+   "selector": "tportal-file-preview-modal",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FirstModalComponent",
+   "file": "apps/transcription-portal/src/app/modals/first-modal/first-modal.component.ts",
+   "line": 7,
+   "selector": "tportal-first-modal",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": "SubscriberComponent"
+  },
+  {
+   "class": "HotkeyComponent",
+   "file": "apps/transcription-portal/src/app/modals/hotkeys-modal/hotkey/hotkey.component.ts",
+   "line": 3,
+   "selector": "tportal-hotkey",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "key"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HotkeysModalComponent",
+   "file": "apps/transcription-portal/src/app/modals/hotkeys-modal/hotkeys-modal.component.ts",
+   "line": 10,
+   "selector": "tportal-hotkeys-modal",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "shortcutService.groups"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "shortcutService": "ShortcutService"
+   },
+   "children": {
+    "resolved": [
+     "HotkeyComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "platform"
+    ],
+    "service": [
+     "shortcutService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": "SubscriberComponent"
+  },
+  {
+   "class": "QueueModalComponent",
+   "file": "apps/transcription-portal/src/app/modals/queue-modal/queue-modal.component.ts",
+   "line": 36,
+   "selector": "tportal-queue-modal",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "queuedTasks written in subscribe (.subscribe)",
+     "file": "apps/transcription-portal/src/app/modals/queue-modal/queue-modal.component.ts",
+     "line": 159,
+     "snippet": "this.queuedTasks = tasks.filter((a) => a.status === TaskStatus.QUEUED)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "defaultUserSettings written in subscribe (.subscribe)",
+     "file": "apps/transcription-portal/src/app/modals/queue-modal/queue-modal.component.ts",
+     "line": 129,
+     "snippet": "this.defaultUserSettings = { ...defaultUserSettings }",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "defaultUserSettings written in method via subscribe:call",
+     "file": "apps/transcription-portal/src/app/modals/queue-modal/queue-modal.component.ts",
+     "line": 211,
+     "snippet": "this.defaultUserSettings.selectedSummarizationNumberOfWords = this.selectedSummarizationNumberOfWords",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "operations written in subscribe (.subscribe)",
+     "file": "apps/transcription-portal/src/app/modals/queue-modal/queue-modal.component.ts",
+     "line": 165,
+     "snippet": "this.operations = operations ?? []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "asrProviders written in subscribe (.subscribe)",
+     "file": "apps/transcription-portal/src/app/modals/queue-modal/queue-modal.component.ts",
+     "line": 138,
+     "snippet": "this.asrProviders = appSettings?.api?.services.filter((a) => a.type === 'ASR') ?? []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "appSettings written in subscribe (.subscribe)",
+     "file": "apps/transcription-portal/src/app/modals/queue-modal/queue-modal.component.ts",
+     "line": 136,
+     "snippet": "this.appSettings = appSettings",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "languages written in subscribe (.subscribe)",
+     "file": "apps/transcription-portal/src/app/modals/queue-modal/queue-modal.component.ts",
+     "line": 146,
+     "snippet": "this.languages.asr = availableLanguages?.asr ?? []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "languages written in subscribe (.subscribe)",
+     "file": "apps/transcription-portal/src/app/modals/queue-modal/queue-modal.component.ts",
+     "line": 147,
+     "snippet": "this.languages.maus = availableLanguages?.maus ?? []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "translationProvider written in subscribe (.subscribe)",
+     "file": "apps/transcription-portal/src/app/modals/queue-modal/queue-modal.component.ts",
+     "line": 140,
+     "snippet": "this.translationProvider = appSettings?.api.services.find((a) => a.provider === 'LibreTranslate')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "summarizationProviders written in subscribe (.subscribe)",
+     "file": "apps/transcription-portal/src/app/modals/queue-modal/queue-modal.component.ts",
+     "line": 139,
+     "snippet": "this.summarizationProviders = appSettings?.api?.services.filter((a) => a.type === 'Summarization') ?? []",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "modeStoreService.currentMode"
+    },
+    {
+     "rule": "unknown-member",
+     "detail": "$safeNavigationMigration (base SubscriberComponent not found)"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "modeStoreService": "ModeStoreService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 5
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "queuedTasks",
+     "defaultUserSettings",
+     "operations",
+     "getLastOperationResultFromLatestRound",
+     "asrProviders",
+     "appSettings",
+     "languages",
+     "translationProvider",
+     "summarizationProviders"
+    ],
+    "service": [
+     "modeStoreService"
+    ],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": "SubscriberComponent"
+  },
+  {
+   "class": "SplitModalComponent",
+   "file": "apps/transcription-portal/src/app/modals/split-modal/split-modal.component.ts",
+   "line": 6,
+   "selector": "tportal-split-modal",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": "SubscriberComponent"
+  },
+  {
+   "class": "StatisticsModalComponent",
+   "file": "apps/transcription-portal/src/app/modals/statistics-modal/statistics-modal.component.ts",
+   "line": 13,
+   "selector": "tportal-statistics",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UrlModeModalComponent",
+   "file": "apps/transcription-portal/src/app/modals/url-mode-modal/url-mode-modal.component.ts",
+   "line": 7,
+   "selector": "tportal-url-mode-modal",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "YesNoModalComponent",
+   "file": "apps/transcription-portal/src/app/modals/yes-no-modal/yes-no-modal.component.ts",
+   "line": 6,
+   "selector": "tportal-yes-no-modal",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "type",
+     "title",
+     "message"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LoadingComponent",
+   "file": "apps/transcription-portal/src/app/pages/loading/loading.component.ts",
+   "line": 8,
+   "selector": "tportal-loading",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "apps/transcription-portal/src/app/pages/loading/loading.component.ts",
+     "line": 39,
+     "snippet": "this.error = error.message",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "error"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": "SubscriberComponent"
+  },
+  {
+   "class": "MainComponent",
+   "file": "apps/transcription-portal/src/app/pages/main/main.component.ts",
+   "line": 40,
+   "selector": "tportal-main",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "toolSelectedOperation written in subscribe (.subscribe)",
+     "file": "apps/transcription-portal/src/app/pages/main/main.component.ts",
+     "line": 124,
+     "snippet": "this.toolSelectedOperation = toolOperation",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "modeStoreService.currentMode"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "consoleLoggingService.console"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "notification.permissionGranted"
+    },
+    {
+     "rule": "unknown-member",
+     "detail": "$safeNavigationMigration (base SubscriberComponent not found)"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "AlertComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ToolLoaderComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "appStoreService": "AppStoreService",
+    "modeStoreService": "ModeStoreService",
+    "consoleLoggingService": "ConsoleLoggingService",
+    "notification": "NotificationService",
+    "preprocessingStoreService": "PreprocessingStoreService"
+   },
+   "children": {
+    "resolved": [
+     "AlertComponent",
+     "ProceedingsTableComponent",
+     "ToolLoaderComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isCollapsed",
+     "accessCodeInputFieldType",
+     "toolSelectedOperation",
+     "newProceedingsWidth",
+     "newToolWidth"
+    ],
+    "service": [
+     "appStoreService",
+     "modeStoreService",
+     "consoleLoggingService",
+     "notification",
+     "preprocessingStoreService"
+    ],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": "SubscriberComponent"
+  }
+ ]
+}

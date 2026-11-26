@@ -1,0 +1,4266 @@
+{
+ "full_name": "richard-austin/security-cam",
+ "angular_major": 21,
+ "eager_only": false,
+ "main": true,
+ "results": [
+  {
+   "class": "AboutComponent",
+   "file": "client/src/app/about/about.component.ts",
+   "line": 11,
+   "selector": "app-about",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "version written in subscribe (.subscribe)",
+     "file": "client/src/app/about/about.component.ts",
+     "line": 32,
+     "snippet": "this.version = version.version",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "openSourceInfo written in subscribe (.subscribe)",
+     "file": "client/src/app/about/about.component.ts",
+     "line": 41,
+     "snippet": "this.openSourceInfo = info",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "_baseUrl": "BaseUrl"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [
+     {
+      "tag": "app-reporting",
+      "candidates": [
+       "ReportingComponent",
+       "ReportingComponent"
+      ]
+     }
+    ],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "version",
+     "openSourceInfo"
+    ],
+    "service": [
+     "_baseUrl"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AdHocHostingConfigComponent",
+   "file": "client/src/app/ad-hoc-hosting-config/ad-hoc-hosting-config.component.ts",
+   "line": 23,
+   "selector": "app-ad-hoc-hosting-config",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "devices written in subscribe (.subscribe)",
+     "file": "client/src/app/ad-hoc-hosting-config/ad-hoc-hosting-config.component.ts",
+     "line": 165,
+     "snippet": "this.devices = devices",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "devices written in subscribe (.subscribe)",
+     "file": "client/src/app/ad-hoc-hosting-config/ad-hoc-hosting-config.component.ts",
+     "line": 171,
+     "snippet": "this.devices = new Array<Device>()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tableForms written in method via subscribe:call",
+     "file": "client/src/app/ad-hoc-hosting-config/ad-hoc-hosting-config.component.ts",
+     "line": 104,
+     "snippet": "this.tableForms = new UntypedFormArray(formGroups)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "savedDataHash written in subscribe (.subscribe)",
+     "file": "client/src/app/ad-hoc-hosting-config/ad-hoc-hosting-config.component.ts",
+     "line": 149,
+     "snippet": "this.savedDataHash = objectHash(this.devices)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "savedDataHash written in subscribe (.subscribe)",
+     "file": "client/src/app/ad-hoc-hosting-config/ad-hoc-hosting-config.component.ts",
+     "line": 168,
+     "snippet": "this.savedDataHash = objectHash(this.devices)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "devices (subscribe); the same function just assigned devices",
+     "line": 172
+    },
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "tableForms.at.() (method); the same function just assigned tableForms",
+     "line": 107
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "RowDeleteConfirmComponent"
+    ],
+    "ambiguous": [
+     {
+      "tag": "app-reporting",
+      "candidates": [
+       "ReportingComponent",
+       "ReportingComponent"
+      ]
+     }
+    ],
+    "library_onpush": 19,
+    "library_unknown": 5
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "devices",
+     "UtilsService",
+     "showDeviceDeleteConfirm",
+     "tableForms",
+     "columns",
+     "isGuest",
+     "confirmSave",
+     "confirmRestore",
+     "savedDataHash",
+     "confirmNew",
+     "footerColumns"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "trackBy",
+     "animationEnter",
+     "animationLeave"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AppComponent",
+   "file": "client/src/app/app.component.ts",
+   "line": 3,
+   "selector": "app-root",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "NavComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "NavComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CameraAdminPageHostingComponent",
+   "file": "client/src/app/camera-admin-page-hosting/camera-admin-page-hosting.component.ts",
+   "line": 10,
+   "selector": "app-camera-admin-page-hosting",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "cameraName written in subscribe (.subscribe)",
+     "file": "client/src/app/camera-admin-page-hosting/camera-admin-page-hosting.component.ts",
+     "line": 39,
+     "snippet": "this.cameraName = cam.name",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [
+     {
+      "tag": "app-reporting",
+      "candidates": [
+       "ReportingComponent",
+       "ReportingComponent"
+      ]
+     }
+    ],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "cameraName"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CameraParamsComponent",
+   "file": "client/src/app/camera-params/camera-params.component.ts",
+   "line": 11,
+   "selector": "app-camera-params",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "cam written in subscribe (.subscribe)",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 39,
+     "snippet": "this.cam = cam",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "downloading written in method via after-view-hook:call",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 89,
+     "snippet": "this.downloading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "downloading written in subscribe (.subscribe)",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 93,
+     "snippet": "this.downloading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "downloading written in subscribe (.subscribe)",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 123,
+     "snippet": "this.downloading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "downloading written in subscribe (.subscribe)",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 150,
+     "snippet": "this.downloading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "downloading written in subscribe (.subscribe)",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 165,
+     "snippet": "this.downloading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "camControlFormGroup written in subscribe (.subscribe)",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 41,
+     "snippet": "this.camControlFormGroup = new UntypedFormGroup({ irselector: new UntypedFormControl('', [Validators.required]), cameraN",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "camControlFormGroup written in subscribe (.subscribe)",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 49,
+     "snippet": "this.camControlFormGroup = new UntypedFormGroup({ lampStatus: new UntypedFormControl('', [Validators.required]), wdrStat",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "_confirmReboot written in subscribe (.subscribe)",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 151,
+     "snippet": "this._confirmReboot = this._reboot = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "_confirmReboot written in subscribe (.subscribe)",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 162,
+     "snippet": "this._confirmReboot = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "_confirmReboot written in subscribe (.subscribe)",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 166,
+     "snippet": "this._confirmReboot = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "_confirmReboot written in subscribe (.subscribe)",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 167,
+     "snippet": "this._confirmReboot = this._reboot = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "irselector written in subscribe (.subscribe)",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 59,
+     "snippet": "this.irselector = this.camControlFormGroup.controls['irselector']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "irselector written in subscribe (.subscribe)",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 97,
+     "snippet": "this.irselector.setValue(this.cameraParams.infraredstat)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cameraParams written in subscribe (.subscribe)",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 94,
+     "snippet": "this.cameraParams = result",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cameraParams written in subscribe (.subscribe)",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 156,
+     "snippet": "this.cameraParams.infraredstat = this.irselector.value",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cameraParams written in subscribe (.subscribe)",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 158,
+     "snippet": "this.cameraParams.lamp_mode = this.lampStatus.value",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cameraParams written in subscribe (.subscribe)",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 159,
+     "snippet": "this.cameraParams.wdr = this.wdrStatus.value",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cameraParams written in subscribe (.subscribe)",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 161,
+     "snippet": "this.cameraParams.name_1 = this.cameraName.value",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cameraName written in subscribe (.subscribe)",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 64,
+     "snippet": "this.cameraName = this.camControlFormGroup.controls['cameraName']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cameraName written in subscribe (.subscribe)",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 104,
+     "snippet": "this.cameraName.setValue(this.cameraParams.name_1)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dateFormat written in subscribe (.subscribe)",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 65,
+     "snippet": "this.dateFormat = this.camControlFormGroup.controls['dateFormat']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dateFormat written in subscribe (.subscribe)",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 105,
+     "snippet": "this.dateFormat.setValue(this.cameraParams.name_0)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dateFormat written in subscribe (.subscribe)",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 106,
+     "snippet": "this.dateFormat.disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "lampStatus written in subscribe (.subscribe)",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 61,
+     "snippet": "this.lampStatus = this.camControlFormGroup.controls['lampStatus']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "lampStatus written in subscribe (.subscribe)",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 99,
+     "snippet": "this.lampStatus.setValue(this.cameraParams.lamp_mode)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "wdrStatus written in subscribe (.subscribe)",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 62,
+     "snippet": "this.wdrStatus = this.camControlFormGroup.controls['wdrStatus']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "wdrStatus written in subscribe (.subscribe)",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 100,
+     "snippet": "this.wdrStatus.setValue(this.cameraParams.wdr)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "wdrStatus written in subscribe (.subscribe)",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 101,
+     "snippet": "this.wdrStatus.disable()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [
+     {
+      "tag": "app-reporting",
+      "candidates": [
+       "ReportingComponent",
+       "ReportingComponent"
+      ]
+     }
+    ],
+    "library_onpush": 46,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "cam",
+     "downloading",
+     "camControlFormGroup",
+     "cameraTypes",
+     "_confirmReboot",
+     "irselector",
+     "cameraParams",
+     "cameraName",
+     "dateFormat",
+     "lampStatus",
+     "wdrStatus",
+     "isGuest",
+     "UtilsService"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChangeEmailComponent",
+   "file": "client/src/app/change-email/change-email.component.ts",
+   "line": 10,
+   "selector": "app-change-email",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "changeEmailForm written in method via subscribe:call",
+     "file": "client/src/app/change-email/change-email.component.ts",
+     "line": 57,
+     "snippet": "passwordCtl.setErrors(errors)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "changeEmailForm written in method via subscribe:call",
+     "file": "client/src/app/change-email/change-email.component.ts",
+     "line": 58,
+     "snippet": "passwordCtl.markAsTouched({onlySelf: true})",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "changeEmailForm written in subscribe (.subscribe)",
+     "file": "client/src/app/change-email/change-email.component.ts",
+     "line": 91,
+     "snippet": "this.changeEmailForm.controls['newEmail'].setValue(result.email)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [
+     {
+      "tag": "app-reporting",
+      "candidates": [
+       "ReportingComponent",
+       "ReportingComponent"
+      ]
+     }
+    ],
+    "library_onpush": 18,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "changeEmailForm",
+     "UtilsService"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChangePasswordComponent",
+   "file": "client/src/app/change-password/change-password.component.ts",
+   "line": 9,
+   "selector": "app-change-password2",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "changePasswordForm written in method via subscribe:call",
+     "file": "client/src/app/change-password/change-password.component.ts",
+     "line": 56,
+     "snippet": "oldPasswordCtl.setErrors(errors)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "changePasswordForm written in method via subscribe:call",
+     "file": "client/src/app/change-password/change-password.component.ts",
+     "line": 57,
+     "snippet": "oldPasswordCtl.markAsTouched({onlySelf: true})",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [
+     {
+      "tag": "app-reporting",
+      "candidates": [
+       "ReportingComponent",
+       "ReportingComponent"
+      ]
+     }
+    ],
+    "library_onpush": 18,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "changePasswordForm",
+     "UtilsService"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CloudProxyComponent",
+   "file": "client/src/app/cloud-proxy/cloud-proxy.component.ts",
+   "line": 11,
+   "selector": "app-cloud-proxy",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "cps written in subscribe (.subscribe)",
+     "file": "client/src/app/cloud-proxy/cloud-proxy.component.ts",
+     "line": 28,
+     "snippet": "this.cps = status",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cps written in subscribe (.subscribe)",
+     "file": "client/src/app/cloud-proxy/cloud-proxy.component.ts",
+     "line": 41,
+     "snippet": "this.cps = this.utils.cloudProxyRunning = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cps written in subscribe (.subscribe)",
+     "file": "client/src/app/cloud-proxy/cloud-proxy.component.ts",
+     "line": 58,
+     "snippet": "this.cps = this.utils.cloudProxyRunning = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cbEnabled written in subscribe (.subscribe)",
+     "file": "client/src/app/cloud-proxy/cloud-proxy.component.ts",
+     "line": 42,
+     "snippet": "this.cbEnabled = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cbEnabled written in subscribe (.subscribe)",
+     "file": "client/src/app/cloud-proxy/cloud-proxy.component.ts",
+     "line": 46,
+     "snippet": "this.cbEnabled = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cbEnabled written in subscribe (.subscribe)",
+     "file": "client/src/app/cloud-proxy/cloud-proxy.component.ts",
+     "line": 55,
+     "snippet": "this.cbEnabled = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cbEnabled written in subscribe (.subscribe)",
+     "file": "client/src/app/cloud-proxy/cloud-proxy.component.ts",
+     "line": 63,
+     "snippet": "this.cbEnabled = true",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [
+     {
+      "tag": "app-reporting",
+      "candidates": [
+       "ReportingComponent",
+       "ReportingComponent"
+      ]
+     }
+    ],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "UtilsService",
+     "isGuest",
+     "cps",
+     "cbEnabled"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AddAsOnvifDeviceComponent",
+   "file": "client/src/app/config-setup/add-as-onvif-device/add-as-onvif-device.component.ts",
+   "line": 50,
+   "selector": "app-add-as-onvif-device",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "ConfigSetupComponent mutates cameras bound to [cameras]; this template does not look at that inside cameras"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 10,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "addCameraForm",
+     "UtilsService"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "OnvifCredentialsComponent",
+   "file": "client/src/app/config-setup/camera-credentials/onvif-credentials.component.ts",
+   "line": 18,
+   "selector": "app-camera-credentials",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "usernameTooltip written in after-view-hook",
+     "file": "client/src/app/config-setup/camera-credentials/onvif-credentials.component.ts",
+     "line": 95,
+     "snippet": "this.usernameTooltip = \"Enter the user name for Onvif authentication. This is used on overall Onvif discovery\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "passwordTooltip written in after-view-hook",
+     "file": "client/src/app/config-setup/camera-credentials/onvif-credentials.component.ts",
+     "line": 96,
+     "snippet": "this.passwordTooltip = \"Enter the password for Onvif authentication.\"",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 14,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "setPasswordForm",
+     "usernameTooltip",
+     "UtilsService",
+     "passwordTooltip"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "camera"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfigSetupComponent",
+   "file": "client/src/app/config-setup/config-setup.component.ts",
+   "line": 50,
+   "selector": "app-config-setup",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "client/src/app/config-setup/config-setup.component.ts",
+     "line": 617,
+     "snippet": "this.cd.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "haveOnvifCredentials written in subscribe (.subscribe)",
+     "file": "client/src/app/config-setup/config-setup.component.ts",
+     "line": 712,
+     "snippet": "this.haveOnvifCredentials = result == \"true\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "updating written in subscribe (.subscribe)",
+     "file": "client/src/app/config-setup/config-setup.component.ts",
+     "line": 621,
+     "snippet": "this.updating = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "discovering written in subscribe (.subscribe)",
+     "file": "client/src/app/config-setup/config-setup.component.ts",
+     "line": 653,
+     "snippet": "this.discovering = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "snapShotKey written in subscribe (.subscribe)",
+     "file": "client/src/app/config-setup/config-setup.component.ts",
+     "line": 693,
+     "snippet": "this.snapShotKey = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "snapshotLoading written in promise (ab.then)",
+     "file": "client/src/app/config-setup/config-setup.component.ts",
+     "line": 680,
+     "snippet": "this.snapshotLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "snapshotLoading written in subscribe (.subscribe)",
+     "file": "client/src/app/config-setup/config-setup.component.ts",
+     "line": 692,
+     "snippet": "this.snapshotLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "snapshot written in promise (ab.then)",
+     "file": "client/src/app/config-setup/config-setup.component.ts",
+     "line": 679,
+     "snippet": "this.snapshot = this.sanitizer.bypassSecurityTrustResourceUrl('data:image/jpeg;base64,' + this.toBase64(body))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "gettingCameraDetails written in subscribe (.subscribe)",
+     "file": "client/src/app/config-setup/config-setup.component.ts",
+     "line": 791,
+     "snippet": "this.gettingCameraDetails = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "OnvifCredentialsComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "OnvifFailuresComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "cameraSvc": "CameraService"
+   },
+   "children": {
+    "resolved": [
+     "ConfirmCanDeactivateComponent",
+     "OnvifCredentialsComponent",
+     "OnvifFailuresComponent",
+     "RowDeleteConfirmComponent",
+     "RecordingSetupComponent",
+     "AddAsOnvifDeviceComponent"
+    ],
+    "ambiguous": [
+     {
+      "tag": "app-reporting",
+      "candidates": [
+       "ReportingComponent",
+       "ReportingComponent"
+      ]
+     }
+    ],
+    "library_onpush": 71,
+    "library_unknown": 26
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "checkDeactivate",
+     "haveOnvifCredentials",
+     "isGuest",
+     "UtilsService",
+     "showOnvifCredentialsForm",
+     "downloading",
+     "updating",
+     "discovering",
+     "failed",
+     "cameras",
+     "camControls",
+     "streamControls",
+     "confirmNew",
+     "confirmNewLookup",
+     "snapShotKey",
+     "snapshotLoading",
+     "snapshot",
+     "camForCredentialsEntry",
+     "confirmSave",
+     "camForRecordingSetup",
+     "showCameraDeleteConfirm",
+     "expandedElement",
+     "cameraColumns",
+     "showStreamDeleteConfirm",
+     "streamColumns",
+     "streamFooterColumns",
+     "gettingCameraDetails",
+     "showAddCameraDialogue",
+     "confirmRestore",
+     "savedDataHash",
+     "cameraFooterColumns"
+    ],
+    "service": [
+     "cameraSvc"
+    ],
+    "unknown": [],
+    "safe": [
+     "animationEnter",
+     "animationLeave",
+     "reporting"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfirmCanDeactivateComponent",
+   "file": "client/src/app/config-setup/confirm-can-deactivate/confirm-can-deactivate.component.ts",
+   "line": 4,
+   "selector": "app-confirm-can-deactivate",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "OnvifFailuresComponent",
+   "file": "client/src/app/config-setup/onvif-failures/onvif-failures.component.ts",
+   "line": 19,
+   "selector": "app-onvif-failures",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "failControls written in method via after-view-hook:call",
+     "file": "client/src/app/config-setup/onvif-failures/onvif-failures.component.ts",
+     "line": 100,
+     "snippet": "this.failControls = new UntypedFormArray(toFailureGroups)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "gettingCameraDetails written in subscribe (.subscribe)",
+     "file": "client/src/app/config-setup/onvif-failures/onvif-failures.component.ts",
+     "line": 74,
+     "snippet": "this.gettingCameraDetails = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "gettingCameraDetails written in subscribe (.subscribe)",
+     "file": "client/src/app/config-setup/onvif-failures/onvif-failures.component.ts",
+     "line": 78,
+     "snippet": "this.gettingCameraDetails = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "failControls.at.() (method); the same function just assigned failControls",
+     "line": 104
+    },
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "ConfigSetupComponent mutates cameras bound to [cameras]; this template does not look at that inside cameras"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 11,
+    "library_unknown": 6
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "failControls",
+     "gettingCameraDetails",
+     "UtilsService",
+     "onvifUrl",
+     "displayedColumns"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "failures"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RecordingSetupComponent",
+   "file": "client/src/app/config-setup/recording-setup/recording-setup.component.ts",
+   "line": 57,
+   "selector": "app-recording-setup",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "ConfigSetupComponent mutates cameras bound to [cameras]; this template does not look at that inside cameras"
+    }
+   ],
+   "injected_types": {
+    "cameraSvc": "CameraService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 81,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "formGroup",
+     "UtilsService",
+     "RecordingType",
+     "localCamera"
+    ],
+    "service": [
+     "cameraSvc"
+    ],
+    "unknown": [],
+    "safe": [
+     "camKey"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RowDeleteConfirmComponent",
+   "file": "client/src/app/config-setup/row-delete-confirm/row-delete-confirm.component.ts",
+   "line": 5,
+   "selector": "app-row-delete-confirm",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "UtilsService"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "streamKey",
+     "camKey",
+     "name"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CreateUserAccountContainerComponent",
+   "file": "client/src/app/create-user-account-container/create-user-account-container.component.ts",
+   "line": 13,
+   "selector": "app-create-user-account-container",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "client/src/app/create-user-account-container/create-user-account-container.component.ts",
+     "line": 44,
+     "snippet": "this.cd.detectChanges()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "height"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DrawdownCalcContainerComponent",
+   "file": "client/src/app/drawdown-calc-container/drawdown-calc-container.component.ts",
+   "line": 4,
+   "selector": "app-drawdown-calc-container",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "height written in after-view-hook",
+     "file": "client/src/app/drawdown-calc-container/drawdown-calc-container.component.ts",
+     "line": 24,
+     "snippet": "this.height = window.outerHeight - 70",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "height"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GetActiveIPAddressesComponent",
+   "file": "client/src/app/get-active-ipaddresses/get-active-ipaddresses.component.ts",
+   "line": 17,
+   "selector": "app-get-active-ipaddresses",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "ipDetails written in subscribe (.subscribe)",
+     "file": "client/src/app/get-active-ipaddresses/get-active-ipaddresses.component.ts",
+     "line": 37,
+     "snippet": "this.ipDetails = result",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [
+     {
+      "tag": "app-reporting",
+      "candidates": [
+       "ReportingComponent",
+       "ReportingComponent"
+      ]
+     }
+    ],
+    "library_onpush": 3,
+    "library_unknown": 4
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "ipDetails",
+     "displayedColumns"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GetLocalWifiDetailsComponent",
+   "file": "client/src/app/get-local-wifi-details/get-local-wifi-details.component.ts",
+   "line": 20,
+   "selector": "app-get-local-wifi-details",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in method via subscribe:call",
+     "file": "client/src/app/get-local-wifi-details/get-local-wifi-details.component.ts",
+     "line": 42,
+     "snippet": "this.loading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "client/src/app/get-local-wifi-details/get-local-wifi-details.component.ts",
+     "line": 47,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "client/src/app/get-local-wifi-details/get-local-wifi-details.component.ts",
+     "line": 52,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "wifiDetails written in subscribe (.subscribe)",
+     "file": "client/src/app/get-local-wifi-details/get-local-wifi-details.component.ts",
+     "line": 45,
+     "snippet": "this.wifiDetails = result",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "wifiDetails written in subscribe (.subscribe)",
+     "file": "client/src/app/get-local-wifi-details/get-local-wifi-details.component.ts",
+     "line": 46,
+     "snippet": "this.wifiDetails = this.wifiDetails.sort((dets1, dets2) => { this.loading = false; return dets1.in_use ? -1 : parseInt(d",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "wifiDetails (subscribe); the same function just assigned wifiDetails",
+     "line": 46
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [
+     {
+      "tag": "app-reporting",
+      "candidates": [
+       "ReportingComponent",
+       "ReportingComponent"
+      ]
+     }
+    ],
+    "library_onpush": 5,
+    "library_unknown": 8
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "loading",
+     "wifiDetails",
+     "displayedColumns"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IdleTimeoutModalComponent",
+   "file": "client/src/app/idle-timeout-modal/idle-timeout-modal.component.ts",
+   "line": 5,
+   "selector": "app-idle-timeout-modal",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "Math",
+     "data",
+     "Number"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LiveContainerComponent",
+   "file": "client/src/app/live-container/live-container.component.ts",
+   "line": 22,
+   "selector": "app-live-container",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "client/src/app/live-container/live-container.component.ts",
+     "line": 98,
+     "snippet": "this.cd.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "camera written in subscribe (.subscribe)",
+     "file": "client/src/app/live-container/live-container.component.ts",
+     "line": 47,
+     "snippet": "this.camera = cam",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "VideoComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PTZControlsComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "VideoComponent",
+     "PTZControlsComponent"
+    ],
+    "ambiguous": [
+     {
+      "tag": "app-reporting",
+      "candidates": [
+       "ReportingComponent",
+       "ReportingComponent"
+      ]
+     }
+    ],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "camera"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "reporting"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PresetButtonComponent",
+   "file": "client/src/app/live-container/ptzcontrols/preset-button/preset-button.component.ts",
+   "line": 10,
+   "selector": "app-preset-button",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "operation",
+     "isGuest",
+     "presetNumber"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PTZButtonComponent",
+   "file": "client/src/app/live-container/ptzcontrols/ptzbutton/ptzbutton.component.ts",
+   "line": 12,
+   "selector": "app-ptzbutton",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isGuest",
+     "UtilsService"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "ptzBtnMatTooltip",
+     "scale",
+     "matIcon"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PTZControlsComponent",
+   "file": "client/src/app/live-container/ptzcontrols/ptzcontrols.component.ts",
+   "line": 12,
+   "selector": "app-ptzcontrols",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "maxPresets written in subscribe (.subscribe)",
+     "file": "client/src/app/live-container/ptzcontrols/ptzcontrols.component.ts",
+     "line": 76,
+     "snippet": "this.maxPresets = result.maxPresets > 32 ? 32 : this.presetsInfo.maxPresets",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "presetsInfo written in subscribe (.subscribe)",
+     "file": "client/src/app/live-container/ptzcontrols/ptzcontrols.component.ts",
+     "line": 75,
+     "snippet": "this.presetsInfo = result",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "PTZButtonComponent",
+     "PresetButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 9,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "eMoveDirections",
+     "savePreset",
+     "clearPreset",
+     "maxPresets",
+     "presetsInfo",
+     "isGuest",
+     "UtilsService"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "reporting",
+     "camera"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MultiCamViewComponent",
+   "file": "client/src/app/multi-cam-view/multi-cam-view.component.ts",
+   "line": 20,
+   "selector": "app-multi-cam-view",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "cams written in subscribe (.subscribe)",
+     "file": "client/src/app/multi-cam-view/multi-cam-view.component.ts",
+     "line": 115,
+     "snippet": "this.cams = cameras",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "VideoComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "cameraSvc": "CameraService"
+   },
+   "children": {
+    "resolved": [
+     "VideoComponent"
+    ],
+    "ambiguous": [
+     {
+      "tag": "app-reporting",
+      "candidates": [
+       "ReportingComponent",
+       "ReportingComponent"
+      ]
+     }
+    ],
+    "library_onpush": 10,
+    "library_unknown": 4
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "UtilsService",
+     "showStreamSelector",
+     "numColumns",
+     "cams",
+     "expandedElement",
+     "cameraColumns",
+     "streamColumns"
+    ],
+    "service": [
+     "cameraSvc"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NavComponent",
+   "file": "client/src/app/nav/nav.component.ts",
+   "line": 25,
+   "selector": "app-nav",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "noTemperature written in subscribe (.subscribe)",
+     "file": "client/src/app/nav/nav.component.ts",
+     "line": 165,
+     "snippet": "this.noTemperature = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "noTemperature written in subscribe (.subscribe)",
+     "file": "client/src/app/nav/nav.component.ts",
+     "line": 174,
+     "snippet": "this.noTemperature = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "noTemperature written in subscribe (.subscribe)",
+     "file": "client/src/app/nav/nav.component.ts",
+     "line": 179,
+     "snippet": "this.noTemperature = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tempAlertClass written in subscribe (.subscribe)",
+     "file": "client/src/app/nav/nav.component.ts",
+     "line": 167,
+     "snippet": "this.tempAlertClass = 'success'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tempAlertClass written in subscribe (.subscribe)",
+     "file": "client/src/app/nav/nav.component.ts",
+     "line": 169,
+     "snippet": "this.tempAlertClass = 'warning'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tempAlertClass written in subscribe (.subscribe)",
+     "file": "client/src/app/nav/nav.component.ts",
+     "line": 171,
+     "snippet": "this.tempAlertClass = 'danger'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tempAlertClass written in subscribe (.subscribe)",
+     "file": "client/src/app/nav/nav.component.ts",
+     "line": 180,
+     "snippet": "this.tempAlertClass = 'alert-danger'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "temperature written in subscribe (.subscribe)",
+     "file": "client/src/app/nav/nav.component.ts",
+     "line": 164,
+     "snippet": "this.temperature = parseFloat(strTemp)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isGuest written in after-await",
+     "file": "client/src/app/nav/nav.component.ts",
+     "line": 337,
+     "snippet": "this.isGuest = (await this.utilsService.isGuest()).guestAccount",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isGuest written in after-await",
+     "file": "client/src/app/nav/nav.component.ts",
+     "line": 339,
+     "snippet": "this.isGuest = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "confirmLogout written in method via subscribe:call",
+     "file": "client/src/app/nav/nav.component.ts",
+     "line": 143,
+     "snippet": "this.confirmLogout = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "cameraSvc.getCameras()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "utilsService.adHocDevices, cloudProxyRunning, activeMQTransportActive"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "cameraSvc": "CameraService",
+    "utilsService": "UtilsService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [
+     {
+      "tag": "app-reporting",
+      "candidates": [
+       "ReportingComponent",
+       "ReportingComponent"
+      ]
+     }
+    ],
+    "library_onpush": 16,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "noTemperature",
+     "tempAlertClass",
+     "temperature",
+     "UtilsService",
+     "cameraTypes",
+     "isGuest",
+     "confirmLogout"
+    ],
+    "service": [
+     "cameraSvc",
+     "utilsService"
+    ],
+    "unknown": [],
+    "safe": [
+     "enableAdHocDeviceHosting"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RecordingControlComponent",
+   "file": "client/src/app/recording-control/recording-control.component.ts",
+   "line": 45,
+   "selector": "app-recording-control",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "client/src/app/recording-control/recording-control.component.ts",
+     "line": 452,
+     "snippet": "this.cd.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "visible written in method via subscribe:call",
+     "file": "client/src/app/recording-control/recording-control.component.ts",
+     "line": 157,
+     "snippet": "this.visible = this.noVideo = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "visible written in method via subscribe:call",
+     "file": "client/src/app/recording-control/recording-control.component.ts",
+     "line": 360,
+     "snippet": "this.visible = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "_minDate written in method via subscribe:call",
+     "file": "client/src/app/recording-control/recording-control.component.ts",
+     "line": 288,
+     "snippet": "this._minDate = ds.date",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "_maxDate written in method via subscribe:call",
+     "file": "client/src/app/recording-control/recording-control.component.ts",
+     "line": 300,
+     "snippet": "this._maxDate = ds.date",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "_selectedDate written in subscribe (.subscribe)",
+     "file": "client/src/app/recording-control/recording-control.component.ts",
+     "line": 180,
+     "snippet": "this._selectedDate = mostRecentDateSlot.date",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "motionEvents written in method via subscribe:call",
+     "file": "client/src/app/recording-control/recording-control.component.ts",
+     "line": 348,
+     "snippet": "this.motionEvents = events",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "downloading written in after-await",
+     "file": "client/src/app/recording-control/recording-control.component.ts",
+     "line": 257,
+     "snippet": "this.downloading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "stream written in subscribe (.subscribe)",
+     "file": "client/src/app/recording-control/recording-control.component.ts",
+     "line": 88,
+     "snippet": "this.stream = stream",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showAudioControls written in method via listener:ref",
+     "file": "client/src/app/recording-control/recording-control.component.ts",
+     "line": 369,
+     "snippet": "this.showAudioControls = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "volume written in method via subscribe:call",
+     "file": "client/src/app/recording-control/recording-control.component.ts",
+     "line": 375,
+     "snippet": "this.volume = this.video().mediaFeeder.isMuted ? 0 : this.video().video.volume",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "volume written in method via subscribe:call",
+     "file": "client/src/app/recording-control/recording-control.component.ts",
+     "line": 391,
+     "snippet": "this.volume = volume",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "volume written in method via subscribe:call",
+     "file": "client/src/app/recording-control/recording-control.component.ts",
+     "line": 426,
+     "snippet": "this.volume = audioLevel.mute ? 0 : audioLevel.level",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedPlaybackMode written in method via subscribe:call",
+     "file": "client/src/app/recording-control/recording-control.component.ts",
+     "line": 171,
+     "snippet": "this.selectedPlaybackMode = 'startPause'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "paused written in listener (video.onpause)",
+     "file": "client/src/app/recording-control/recording-control.component.ts",
+     "line": 265,
+     "snippet": "this.paused = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "paused written in listener (video.onplay)",
+     "file": "client/src/app/recording-control/recording-control.component.ts",
+     "line": 269,
+     "snippet": "this.paused = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "noVideo written in method via subscribe:call",
+     "file": "client/src/app/recording-control/recording-control.component.ts",
+     "line": 157,
+     "snippet": "this.noVideo = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "noVideo written in subscribe (.subscribe)",
+     "file": "client/src/app/recording-control/recording-control.component.ts",
+     "line": 183,
+     "snippet": "this.noVideo = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cam written in subscribe (.subscribe)",
+     "file": "client/src/app/recording-control/recording-control.component.ts",
+     "line": 87,
+     "snippet": "this.cam = cam",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "VideoComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "VideoComponent",
+     "AudioControlComponent"
+    ],
+    "ambiguous": [
+     {
+      "tag": "app-reporting",
+      "candidates": [
+       "ReportingComponent",
+       "ReportingComponent"
+      ]
+     }
+    ],
+    "library_onpush": 27,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "visible",
+     "_minDate",
+     "_maxDate",
+     "_selectedDate",
+     "UtilsService",
+     "motionEvents",
+     "downloading",
+     "confirmDelete",
+     "isGuest",
+     "stream",
+     "showAudioControls",
+     "volume",
+     "selectedPlaybackMode",
+     "paused",
+     "noVideo",
+     "cam"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "dateFilter",
+     "enterClass",
+     "farewell",
+     "video"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ReportingComponent",
+   "file": "client/src/app/reporting/reporting.component.ts",
+   "line": 7,
+   "selector": "app-reporting",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "AboutComponent writes errorReporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/about/about.component.ts",
+     "line": 36,
+     "snippet": "this.errorReporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "AboutComponent writes errorReporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/about/about.component.ts",
+     "line": 44,
+     "snippet": "this.errorReporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "CameraAdminPageHostingComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/camera-admin-page-hosting/camera-admin-page-hosting.component.ts",
+     "line": 88,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "CameraParamsComponent writes reporting.().warningMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 115,
+     "snippet": "this.reporting().warningMessage = ` Unauthorised: The credentials for this camera are not correctly set. Please go to Ge"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "CameraParamsComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 121,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "CameraParamsComponent writes reporting.().successMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 152,
+     "snippet": "this.reporting().successMessage = 'Update Successful'"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "CameraParamsComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 168,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "CameraParamsComponent calls reporting.dismiss() through a view/content query of ReportingComponent; dismiss writes e",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 88,
+     "snippet": "this.reporting().dismiss()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "CameraParamsComponent calls reporting.dismiss() through a view/content query of ReportingComponent; dismiss writes e",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 130,
+     "snippet": "this.reporting().dismiss()"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "ChangeEmailComponent writes reporting.().successMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/change-email/change-email.component.ts",
+     "line": 39,
+     "snippet": "this.reporting().successMessage = \"Email changed\""
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "ChangeEmailComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/change-email/change-email.component.ts",
+     "line": 47,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "ChangeEmailComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/change-email/change-email.component.ts",
+     "line": 49,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "ChangeEmailComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/change-email/change-email.component.ts",
+     "line": 94,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "ChangePasswordComponent writes reporting.().successMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/change-password/change-password.component.ts",
+     "line": 38,
+     "snippet": "this.reporting().successMessage = \"Password changed\""
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "ChangePasswordComponent writes reporting.().warningMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/change-password/change-password.component.ts",
+     "line": 46,
+     "snippet": "this.reporting().warningMessage = reason.error+\" : \"+reason.message"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "ChangePasswordComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/change-password/change-password.component.ts",
+     "line": 48,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "CloudProxyComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/cloud-proxy/cloud-proxy.component.ts",
+     "line": 32,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "CloudProxyComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/cloud-proxy/cloud-proxy.component.ts",
+     "line": 45,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "CloudProxyComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/cloud-proxy/cloud-proxy.component.ts",
+     "line": 62,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "CloudProxyComponent writes reporting.().warningMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/cloud-proxy/cloud-proxy.component.ts",
+     "line": 82,
+     "snippet": "this.reporting().warningMessage = msgObj.message"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "CloudProxyComponent writes reporting.().successMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/cloud-proxy/cloud-proxy.component.ts",
+     "line": 85,
+     "snippet": "this.reporting().successMessage = msgObj.message"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "CloudProxyComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/cloud-proxy/cloud-proxy.component.ts",
+     "line": 88,
+     "snippet": "this.reporting().errorMessage = new HttpErrorResponse({error: msgObj.message})"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "CloudProxyComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/cloud-proxy/cloud-proxy.component.ts",
+     "line": 91,
+     "snippet": "this.reporting().errorMessage = new HttpErrorResponse({error: \"Unknown message from server\"})"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "GetActiveIPAddressesComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/get-active-ipaddresses/get-active-ipaddresses.component.ts",
+     "line": 40,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "GetLocalWifiDetailsComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/get-local-wifi-details/get-local-wifi-details.component.ts",
+     "line": 53,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "GetLocalWifiDetailsComponent writes reporting.().warningMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/get-local-wifi-details/get-local-wifi-details.component.ts",
+     "line": 71,
+     "snippet": "this.reporting().warningMessage = \"Wi-Fi is disabled. You should go to Wi-Fi Admin->Wi-Fi Settings to enable it.\""
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "GetLocalWifiDetailsComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/get-local-wifi-details/get-local-wifi-details.component.ts",
+     "line": 74,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "LiveContainerComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/live-container/live-container.component.ts",
+     "line": 83,
+     "snippet": "this.reporting().errorMessage = new HttpErrorResponse({ error: 'No camera has been specified', status: 0, statusText: ''"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "LiveContainerComponent calls reporting.dismiss() through a view/content query of ReportingComponent; dismiss writes e",
+     "file": "client/src/app/live-container/live-container.component.ts",
+     "line": 60,
+     "snippet": "this.reporting().dismiss()"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "MultiCamViewComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/multi-cam-view/multi-cam-view.component.ts",
+     "line": 101,
+     "snippet": "this.reporting().errorMessage = new HttpErrorResponse({ error: 'No camera has been specified', status: 0, statusText: ''"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "MultiCamViewComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/multi-cam-view/multi-cam-view.component.ts",
+     "line": 120,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "MultiCamViewComponent calls reporting.dismiss() through a view/content query of ReportingComponent; dismiss writes e",
+     "file": "client/src/app/multi-cam-view/multi-cam-view.component.ts",
+     "line": 68,
+     "snippet": "this.reporting().dismiss()"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "NavComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/nav/nav.component.ts",
+     "line": 62,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "NavComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/nav/nav.component.ts",
+     "line": 351,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "NavComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/nav/nav.component.ts",
+     "line": 370,
+     "snippet": "this.reporting().errorMessage = error"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "RecordingControlComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/recording-control/recording-control.component.ts",
+     "line": 187,
+     "snippet": "this.reporting().errorMessage = error"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "RecordingControlComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/recording-control/recording-control.component.ts",
+     "line": 207,
+     "snippet": "this.reporting().errorMessage = new HttpErrorResponse({ error: 'No recording has been specified', status: 0, statusText:"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "RecordingControlComponent writes reporting.().successMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/recording-control/recording-control.component.ts",
+     "line": 232,
+     "snippet": "this.reporting().successMessage = 'Recording ' + this.selector().value.dateTime + ' deleted'"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "RecordingControlComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/recording-control/recording-control.component.ts",
+     "line": 236,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "RecordingControlComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/recording-control/recording-control.component.ts",
+     "line": 250,
+     "snippet": "this.reporting().errorMessage = new HttpErrorResponse({ error: result.reason, status: 500 /*error.status */ })"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "RecordingControlComponent calls reporting.dismiss() through a view/content query of ReportingComponent; dismiss writes e",
+     "file": "client/src/app/recording-control/recording-control.component.ts",
+     "line": 156,
+     "snippet": "this.reporting().dismiss()"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "SetIpComponent writes errorReporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/set-ip/set-ip.component.ts",
+     "line": 27,
+     "snippet": "this.errorReporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "SetUpGuestAccountComponent writes reporting.().successMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/set-up-guest-account/set-up-guest-account.component.ts",
+     "line": 46,
+     "snippet": "this.reporting().successMessage = \"Guest account settings changed\""
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "SetUpGuestAccountComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/set-up-guest-account/set-up-guest-account.component.ts",
+     "line": 59,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "SetUpGuestAccountComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/set-up-guest-account/set-up-guest-account.component.ts",
+     "line": 61,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "WifiSettingsComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 56,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "WifiSettingsComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 72,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "WifiSettingsComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 100,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "WifiSettingsComponent writes reporting.().successMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 118,
+     "snippet": "this.reporting().successMessage = JSON.parse(result.response)?.message"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "WifiSettingsComponent writes reporting.().warningMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 132,
+     "snippet": "this.reporting().warningMessage = 'Incorrect password for ' + this.selector().value + \", Please try again\""
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "WifiSettingsComponent writes reporting.().warningMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 134,
+     "snippet": "this.reporting().warningMessage = 'Please enter the password for ' + this.selector().value"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "WifiSettingsComponent writes reporting.().warningMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 138,
+     "snippet": "this.reporting().warningMessage = response.message"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "WifiSettingsComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 140,
+     "snippet": "this.reporting().errorMessage = new HttpErrorResponse({error: response.message})"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "WifiSettingsComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 205,
+     "snippet": "this.reporting().errorMessage = e"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "WifiSettingsComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 211,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "WifiSettingsComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 230,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "WifiSettingsComponent calls reporting.dismiss() through a view/content query of ReportingComponent; dismiss writes e",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 148,
+     "snippet": "this.reporting().dismiss()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "WifiSettingsComponent calls reporting.dismiss() through a view/content query of ReportingComponent; dismiss writes e",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 154,
+     "snippet": "this.reporting().dismiss()"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "ActivemqCredentialsComponent writes reporting.().successMessage through a view/content query of ReportingComponent",
+     "file": "initialAdmin/src/app/activemq-credentials/activemq-credentials.component.ts",
+     "line": 117,
+     "snippet": "this.reporting().successMessage = \"ActiveMQ client credentials \" + (this.updateExisting ? \" updated\" : \" created\") + \" s"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "ActivemqCredentialsComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "initialAdmin/src/app/activemq-credentials/activemq-credentials.component.ts",
+     "line": 121,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "ActivemqCredentialsComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "initialAdmin/src/app/activemq-credentials/activemq-credentials.component.ts",
+     "line": 139,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "ActivemqCredentialsComponent calls reporting.dismiss() through a view/content query of ReportingComponent; dismiss writes e",
+     "file": "initialAdmin/src/app/activemq-credentials/activemq-credentials.component.ts",
+     "line": 109,
+     "snippet": "this.reporting().dismiss()"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "RegisterLocalNvrAccountComponent writes reporting.().successMessage through a view/content query of ReportingComponent",
+     "file": "initialAdmin/src/app/register-local-nvr-account/register-local-nvr-account.component.ts",
+     "line": 96,
+     "snippet": "this.reporting().successMessage = \"Local client account \" + (this.updateExisting ? \" updated\":\" created\") + \" successful"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "RegisterLocalNvrAccountComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "initialAdmin/src/app/register-local-nvr-account/register-local-nvr-account.component.ts",
+     "line": 100,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "RegisterLocalNvrAccountComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "initialAdmin/src/app/register-local-nvr-account/register-local-nvr-account.component.ts",
+     "line": 127,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "RegisterLocalNvrAccountComponent calls reporting.dismiss() through a view/content query of ReportingComponent; dismiss writes e",
+     "file": "initialAdmin/src/app/register-local-nvr-account/register-local-nvr-account.component.ts",
+     "line": 89,
+     "snippet": "this.reporting().dismiss()"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "SetupSMTPClientComponent writes reporting.().successMessage through a view/content query of ReportingComponent",
+     "file": "initialAdmin/src/app/setup-smtpclient/setup-smtpclient.component.ts",
+     "line": 94,
+     "snippet": "this.reporting().successMessage = \"SMTP settings updated\""
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "SetupSMTPClientComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "initialAdmin/src/app/setup-smtpclient/setup-smtpclient.component.ts",
+     "line": 98,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "SetupSMTPClientComponent writes reporting.().warningMessage through a view/content query of ReportingComponent",
+     "file": "initialAdmin/src/app/setup-smtpclient/setup-smtpclient.component.ts",
+     "line": 178,
+     "snippet": "this.reporting().warningMessage = reason.error"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "SetupSMTPClientComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "initialAdmin/src/app/setup-smtpclient/setup-smtpclient.component.ts",
+     "line": 180,
+     "snippet": "this.reporting().errorMessage = reason"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isHTML",
+     "e",
+     "message",
+     "style",
+     "styles",
+     "validationErrors",
+     "showMessageInError",
+     "showMessageFromMessage"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "embedded"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SetIpComponent",
+   "file": "client/src/app/set-ip/set-ip.component.ts",
+   "line": 7,
+   "selector": "app-set-ip",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "myIp written in subscribe (.subscribe)",
+     "file": "client/src/app/set-ip/set-ip.component.ts",
+     "line": 24,
+     "snippet": "this.myIp = ip.myIp",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [
+     {
+      "tag": "app-reporting",
+      "candidates": [
+       "ReportingComponent",
+       "ReportingComponent"
+      ]
+     }
+    ],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "myIp"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SetUpGuestAccountComponent",
+   "file": "client/src/app/set-up-guest-account/set-up-guest-account.component.ts",
+   "line": 10,
+   "selector": "app-set-up-guest-account",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "setupGuestAccountForm written in subscribe (.subscribe)",
+     "file": "client/src/app/set-up-guest-account/set-up-guest-account.component.ts",
+     "line": 49,
+     "snippet": "this.setupGuestAccountForm.controls['password'].setValue('')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "setupGuestAccountForm written in subscribe (.subscribe)",
+     "file": "client/src/app/set-up-guest-account/set-up-guest-account.component.ts",
+     "line": 50,
+     "snippet": "this.setupGuestAccountForm.controls['confirmPassword'].setValue('')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "setupGuestAccountForm written in method via subscribe:call",
+     "file": "client/src/app/set-up-guest-account/set-up-guest-account.component.ts",
+     "line": 69,
+     "snippet": "passwordCtl.setErrors(errors)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "setupGuestAccountForm written in method via subscribe:call",
+     "file": "client/src/app/set-up-guest-account/set-up-guest-account.component.ts",
+     "line": 70,
+     "snippet": "passwordCtl.markAsTouched({onlySelf: true})",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "setupGuestAccountForm written in a valueChanges/statusChanges subscription",
+     "file": "client/src/app/set-up-guest-account/set-up-guest-account.component.ts",
+     "line": 105,
+     "snippet": "this.setupGuestAccountForm.controls['confirmPassword'].updateValueAndValidity()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "setupGuestAccountForm written in after-await",
+     "file": "client/src/app/set-up-guest-account/set-up-guest-account.component.ts",
+     "line": 110,
+     "snippet": "this.setupGuestAccountForm.controls['enabled'].setValue(this.originalEnabledState)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "originalEnabledState written in after-await",
+     "file": "client/src/app/set-up-guest-account/set-up-guest-account.component.ts",
+     "line": 109,
+     "snippet": "this.originalEnabledState = this.currentEnabledState = (await this.utilsService.guestAccountEnabled()).enabled",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "currentEnabledState written in after-await",
+     "file": "client/src/app/set-up-guest-account/set-up-guest-account.component.ts",
+     "line": 109,
+     "snippet": "this.currentEnabledState = (await this.utilsService.guestAccountEnabled()).enabled",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [
+     {
+      "tag": "app-reporting",
+      "candidates": [
+       "ReportingComponent",
+       "ReportingComponent"
+      ]
+     }
+    ],
+    "library_onpush": 13,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "setupGuestAccountForm",
+     "UtilsService",
+     "originalEnabledState",
+     "currentEnabledState"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AudioControlComponent",
+   "file": "client/src/app/video/audio-control/audio-control.component.ts",
+   "line": 17,
+   "selector": "app-audio-control",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "UtilsService",
+     "mute",
+     "level"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "audioLatencyLimiting",
+     "zeroTo100"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "VideoComponent",
+   "file": "client/src/app/video/video.component.ts",
+   "line": 24,
+   "selector": "app-video",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "currentTime written in listener (this.video.ontimeupdate)",
+     "file": "client/src/app/video/video.component.ts",
+     "line": 224,
+     "snippet": "this.currentTime = new Date(this.video.currentTime * 1000).toISOString().substring(11, 19)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "totalTime written in listener (this.video.ontimeupdate)",
+     "file": "client/src/app/video/video.component.ts",
+     "line": 226,
+     "snippet": "this.totalTime = new Date(this.video.duration * 1000).toISOString().substring(11, 19)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "audioBackchannel written in after-view-hook",
+     "file": "client/src/app/video/video.component.ts",
+     "line": 218,
+     "snippet": "this.audioBackchannel = new AudioBackchannel(this.utilsService, this.reporting(), this.video)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "utilsService.speakActive, isGuestAccount"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "LiveContainerComponent writes video.().visible through a view/content query of VideoComponent",
+     "file": "client/src/app/live-container/live-container.component.ts",
+     "line": 61,
+     "snippet": "this.video().visible = false"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "LiveContainerComponent writes video.().visible through a view/content query of VideoComponent",
+     "file": "client/src/app/live-container/live-container.component.ts",
+     "line": 67,
+     "snippet": "this.video().visible = true"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "LiveContainerComponent calls video.setSource() through a view/content query of VideoComponent; setSource writes stream",
+     "file": "client/src/app/live-container/live-container.component.ts",
+     "line": 65,
+     "snippet": "this.video().setSource(this.camera, this.stream)"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "LiveContainerComponent calls video.setInitialAudioSettings() through a view/content query of VideoComponent; setInitialAudioSettings writes mediaFeeder",
+     "file": "client/src/app/live-container/live-container.component.ts",
+     "line": 66,
+     "snippet": "this.video().setInitialAudioSettings(false,0.4, false, true)"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "RecordingControlComponent calls video.setSource() through a view/content query of VideoComponent; setSource writes stream",
+     "file": "client/src/app/recording-control/recording-control.component.ts",
+     "line": 223,
+     "snippet": "this.video().setSource(this.cam, this.stream, $event.value.manifest)"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "RecordingControlComponent calls video.setSource() through a view/content query of VideoComponent; setSource writes stream",
+     "file": "client/src/app/recording-control/recording-control.component.ts",
+     "line": 358,
+     "snippet": "this.video().setSource(this.cam, this.stream, this.manifest)"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "viewchild-write-not-rendered",
+     "detail": "RecordingControlComponent writes video.().video.currentTime; this template does not show video"
+    },
+    {
+     "note": "viewchild-write-not-rendered",
+     "detail": "RecordingControlComponent writes video.().video.currentTime; this template does not show video"
+    },
+    {
+     "note": "viewchild-write-not-rendered",
+     "detail": "RecordingControlComponent writes video.().video.currentTime; this template does not show video"
+    },
+    {
+     "note": "viewchild-write-not-rendered",
+     "detail": "RecordingControlComponent writes video.().video.playbackRate; this template does not show video"
+    },
+    {
+     "note": "viewchild-write-not-rendered",
+     "detail": "RecordingControlComponent writes video.().video.playbackRate; this template does not show video"
+    },
+    {
+     "note": "viewchild-write-not-rendered",
+     "detail": "RecordingControlComponent writes video.().video.playbackRate; this template does not show video"
+    },
+    {
+     "note": "viewchild-write-not-rendered",
+     "detail": "RecordingControlComponent writes video.().video.muted; this template does not show video"
+    },
+    {
+     "note": "viewchild-write-not-rendered",
+     "detail": "RecordingControlComponent writes video.().video.volume; this template does not show video"
+    },
+    {
+     "note": "viewchild-write-not-rendered",
+     "detail": "RecordingControlComponent writes video.().video.controls; this template does not show video"
+    },
+    {
+     "note": "viewchild-write-not-rendered",
+     "detail": "RecordingControlComponent writes video.().video.controls; this template does not show video"
+    }
+   ],
+   "injected_types": {
+    "utilsService": "UtilsService"
+   },
+   "children": {
+    "resolved": [
+     "AudioControlComponent"
+    ],
+    "ambiguous": [
+     {
+      "tag": "app-reporting",
+      "candidates": [
+       "ReportingComponent",
+       "ReportingComponent"
+      ]
+     }
+    ],
+    "library_onpush": 6,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "visible",
+     "mediaFeeder",
+     "currentTime",
+     "totalTime",
+     "multi",
+     "stream",
+     "UtilsService",
+     "audioBackchannel"
+    ],
+    "service": [
+     "utilsService"
+    ],
+    "unknown": [],
+    "safe": [
+     "isLive",
+     "showAudioControls",
+     "enterClass",
+     "farewell"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "WifiSettingsComponent",
+   "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+   "line": 18,
+   "selector": "app-wifi-settings",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "ethernetConnectionStatus written in subscribe (.subscribe)",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 189,
+     "snippet": "this.ethernetConnectionStatus = result.status",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "ethernetConnectionStatus written in subscribe (.subscribe)",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 193,
+     "snippet": "this.ethernetConnectionStatus = 'ETHERNET_NOT_IN_USE'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "ethernetConnectionStatus written in subscribe (.subscribe)",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 200,
+     "snippet": "this.ethernetConnectionStatus = 'ETHERNET_IN_USE'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isReady written in subscribe (.subscribe)",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 203,
+     "snippet": "this.isReady = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isReady written in subscribe (.subscribe)",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 208,
+     "snippet": "this.isReady = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "wifiEnabled written in subscribe (.subscribe)",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 84,
+     "snippet": "this.wifiEnabled = result.status === 'on'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "wifiEnabled written in subscribe (.subscribe)",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 221,
+     "snippet": "this.wifiEnabled = result.status === 'on'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in method via subscribe:call",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 46,
+     "snippet": "this.loading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 50,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 55,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 89,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 93,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 99,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 225,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "wifiList written in subscribe (.subscribe)",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 65,
+     "snippet": "this.wifiList = result .filter(this.onlyUnique) .sort((a, b) => parseInt(b.signal) - parseInt(a.signal))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "wifiList written in subscribe (.subscribe)",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 92,
+     "snippet": "this.wifiList = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "needPassword written in subscribe (.subscribe)",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 121,
+     "snippet": "this.needPassword = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "needPassword written in subscribe (.subscribe)",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 135,
+     "snippet": "this.needPassword = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "currentWifiConnection written in subscribe (.subscribe)",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 49,
+     "snippet": "this.currentWifiConnection = result",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "currentWifiConnection written in subscribe (.subscribe)",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 119,
+     "snippet": "this.currentWifiConnection.accessPoint = this.selector().value",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "connecting written in subscribe (.subscribe)",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 120,
+     "snippet": "this.connecting = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "connecting written in subscribe (.subscribe)",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 124,
+     "snippet": "this.connecting = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [
+     {
+      "tag": "app-reporting",
+      "candidates": [
+       "ReportingComponent",
+       "ReportingComponent"
+      ]
+     }
+    ],
+    "library_onpush": 15,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "ethernetConnectionStatus",
+     "isReady",
+     "wifiEnabled",
+     "UtilsService",
+     "loading",
+     "wifiList",
+     "needPassword",
+     "enterPasswordForm",
+     "currentWifiConnection",
+     "connecting"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ActivemqCredentialsComponent",
+   "file": "initialAdmin/src/app/activemq-credentials/activemq-credentials.component.ts",
+   "line": 6,
+   "selector": "app-activemq-credentials",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "title written in subscribe (.subscribe)",
+     "file": "initialAdmin/src/app/activemq-credentials/activemq-credentials.component.ts",
+     "line": 132,
+     "snippet": "this.title = value.hasActiveMQCreds ? \"Update ActiveMQ Credentials\" : \"Enter ActiveMQ Credentials\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "title written in subscribe (.subscribe)",
+     "file": "initialAdmin/src/app/activemq-credentials/activemq-credentials.component.ts",
+     "line": 140,
+     "snippet": "this.title = \"Problem!\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cloudCredsForm written in stored-callback (returned)",
+     "file": "initialAdmin/src/app/activemq-credentials/activemq-credentials.component.ts",
+     "line": 52,
+     "snippet": "cpControl?.updateValueAndValidity()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "callFailed written in subscribe (.subscribe)",
+     "file": "initialAdmin/src/app/activemq-credentials/activemq-credentials.component.ts",
+     "line": 122,
+     "snippet": "this.callFailed = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "callFailed written in subscribe (.subscribe)",
+     "file": "initialAdmin/src/app/activemq-credentials/activemq-credentials.component.ts",
+     "line": 142,
+     "snippet": "this.callFailed = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "initialAdmin/src/app/activemq-credentials/activemq-credentials.component.ts",
+     "line": 136,
+     "snippet": "this.error = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "initialAdmin/src/app/activemq-credentials/activemq-credentials.component.ts",
+     "line": 142,
+     "snippet": "this.error = this.callFailed = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "committed written in subscribe (.subscribe)",
+     "file": "initialAdmin/src/app/activemq-credentials/activemq-credentials.component.ts",
+     "line": 118,
+     "snippet": "this.committed = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "buttonTitle written in subscribe (.subscribe)",
+     "file": "initialAdmin/src/app/activemq-credentials/activemq-credentials.component.ts",
+     "line": 133,
+     "snippet": "this.buttonTitle = value.hasActiveMQCreds ? \"Update Creds\" : \"Confirm Creds\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "buttonTitle written in subscribe (.subscribe)",
+     "file": "initialAdmin/src/app/activemq-credentials/activemq-credentials.component.ts",
+     "line": 141,
+     "snippet": "this.buttonTitle = \"Problem!\"",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [
+     {
+      "tag": "app-reporting",
+      "candidates": [
+       "ReportingComponent",
+       "ReportingComponent"
+      ]
+     }
+    ],
+    "library_onpush": 24,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "title",
+     "cloudCredsForm",
+     "UtilsService",
+     "callFailed",
+     "error",
+     "committed",
+     "buttonTitle"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AppComponent",
+   "file": "initialAdmin/src/app/app.component.ts",
+   "line": 3,
+   "selector": "app-root",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "amqOff"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RegisterLocalNvrAccountComponent",
+   "file": "initialAdmin/src/app/register-local-nvr-account/register-local-nvr-account.component.ts",
+   "line": 6,
+   "selector": "app-register-local-nvr-account",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "title written in subscribe (.subscribe)",
+     "file": "initialAdmin/src/app/register-local-nvr-account/register-local-nvr-account.component.ts",
+     "line": 122,
+     "snippet": "this.title = value ? \"Update the existing NVR account\" : \"Register a New NVR Account\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "title written in subscribe (.subscribe)",
+     "file": "initialAdmin/src/app/register-local-nvr-account/register-local-nvr-account.component.ts",
+     "line": 128,
+     "snippet": "this.title = \"Problem!\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nvrAccountRegistrationForm written in stored-callback (returned)",
+     "file": "initialAdmin/src/app/register-local-nvr-account/register-local-nvr-account.component.ts",
+     "line": 42,
+     "snippet": "cpControl?.updateValueAndValidity()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nvrAccountRegistrationForm written in stored-callback (returned)",
+     "file": "initialAdmin/src/app/register-local-nvr-account/register-local-nvr-account.component.ts",
+     "line": 64,
+     "snippet": "cpControl?.updateValueAndValidity()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "callFailed written in subscribe (.subscribe)",
+     "file": "initialAdmin/src/app/register-local-nvr-account/register-local-nvr-account.component.ts",
+     "line": 101,
+     "snippet": "this.callFailed = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "callFailed written in subscribe (.subscribe)",
+     "file": "initialAdmin/src/app/register-local-nvr-account/register-local-nvr-account.component.ts",
+     "line": 130,
+     "snippet": "this.callFailed = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "initialAdmin/src/app/register-local-nvr-account/register-local-nvr-account.component.ts",
+     "line": 124,
+     "snippet": "this.error = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "initialAdmin/src/app/register-local-nvr-account/register-local-nvr-account.component.ts",
+     "line": 130,
+     "snippet": "this.error = this.callFailed = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "committed written in subscribe (.subscribe)",
+     "file": "initialAdmin/src/app/register-local-nvr-account/register-local-nvr-account.component.ts",
+     "line": 97,
+     "snippet": "this.committed = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "buttonTitle written in subscribe (.subscribe)",
+     "file": "initialAdmin/src/app/register-local-nvr-account/register-local-nvr-account.component.ts",
+     "line": 123,
+     "snippet": "this.buttonTitle = value ? \"Update Account\" : \"Register Account\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "buttonTitle written in subscribe (.subscribe)",
+     "file": "initialAdmin/src/app/register-local-nvr-account/register-local-nvr-account.component.ts",
+     "line": 129,
+     "snippet": "this.buttonTitle = \"Problem!\"",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [
+     {
+      "tag": "app-reporting",
+      "candidates": [
+       "ReportingComponent",
+       "ReportingComponent"
+      ]
+     }
+    ],
+    "library_onpush": 29,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "title",
+     "nvrAccountRegistrationForm",
+     "UtilsService",
+     "callFailed",
+     "error",
+     "committed",
+     "buttonTitle"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ReportingComponent",
+   "file": "initialAdmin/src/app/reporting/reporting.component.ts",
+   "line": 5,
+   "selector": "app-reporting",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "AboutComponent writes errorReporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/about/about.component.ts",
+     "line": 36,
+     "snippet": "this.errorReporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "AboutComponent writes errorReporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/about/about.component.ts",
+     "line": 44,
+     "snippet": "this.errorReporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "CameraAdminPageHostingComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/camera-admin-page-hosting/camera-admin-page-hosting.component.ts",
+     "line": 88,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "CameraParamsComponent writes reporting.().warningMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 115,
+     "snippet": "this.reporting().warningMessage = ` Unauthorised: The credentials for this camera are not correctly set. Please go to Ge"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "CameraParamsComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 121,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "CameraParamsComponent writes reporting.().successMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 152,
+     "snippet": "this.reporting().successMessage = 'Update Successful'"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "CameraParamsComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 168,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "CameraParamsComponent calls reporting.dismiss() through a view/content query of ReportingComponent; dismiss writes e",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 88,
+     "snippet": "this.reporting().dismiss()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "CameraParamsComponent calls reporting.dismiss() through a view/content query of ReportingComponent; dismiss writes e",
+     "file": "client/src/app/camera-params/camera-params.component.ts",
+     "line": 130,
+     "snippet": "this.reporting().dismiss()"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "ChangeEmailComponent writes reporting.().successMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/change-email/change-email.component.ts",
+     "line": 39,
+     "snippet": "this.reporting().successMessage = \"Email changed\""
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "ChangeEmailComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/change-email/change-email.component.ts",
+     "line": 47,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "ChangeEmailComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/change-email/change-email.component.ts",
+     "line": 49,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "ChangeEmailComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/change-email/change-email.component.ts",
+     "line": 94,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "ChangePasswordComponent writes reporting.().successMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/change-password/change-password.component.ts",
+     "line": 38,
+     "snippet": "this.reporting().successMessage = \"Password changed\""
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "ChangePasswordComponent writes reporting.().warningMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/change-password/change-password.component.ts",
+     "line": 46,
+     "snippet": "this.reporting().warningMessage = reason.error+\" : \"+reason.message"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "ChangePasswordComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/change-password/change-password.component.ts",
+     "line": 48,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "CloudProxyComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/cloud-proxy/cloud-proxy.component.ts",
+     "line": 32,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "CloudProxyComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/cloud-proxy/cloud-proxy.component.ts",
+     "line": 45,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "CloudProxyComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/cloud-proxy/cloud-proxy.component.ts",
+     "line": 62,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "CloudProxyComponent writes reporting.().warningMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/cloud-proxy/cloud-proxy.component.ts",
+     "line": 82,
+     "snippet": "this.reporting().warningMessage = msgObj.message"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "CloudProxyComponent writes reporting.().successMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/cloud-proxy/cloud-proxy.component.ts",
+     "line": 85,
+     "snippet": "this.reporting().successMessage = msgObj.message"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "CloudProxyComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/cloud-proxy/cloud-proxy.component.ts",
+     "line": 88,
+     "snippet": "this.reporting().errorMessage = new HttpErrorResponse({error: msgObj.message})"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "CloudProxyComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/cloud-proxy/cloud-proxy.component.ts",
+     "line": 91,
+     "snippet": "this.reporting().errorMessage = new HttpErrorResponse({error: \"Unknown message from server\"})"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "GetActiveIPAddressesComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/get-active-ipaddresses/get-active-ipaddresses.component.ts",
+     "line": 40,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "GetLocalWifiDetailsComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/get-local-wifi-details/get-local-wifi-details.component.ts",
+     "line": 53,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "GetLocalWifiDetailsComponent writes reporting.().warningMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/get-local-wifi-details/get-local-wifi-details.component.ts",
+     "line": 71,
+     "snippet": "this.reporting().warningMessage = \"Wi-Fi is disabled. You should go to Wi-Fi Admin->Wi-Fi Settings to enable it.\""
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "GetLocalWifiDetailsComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/get-local-wifi-details/get-local-wifi-details.component.ts",
+     "line": 74,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "LiveContainerComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/live-container/live-container.component.ts",
+     "line": 83,
+     "snippet": "this.reporting().errorMessage = new HttpErrorResponse({ error: 'No camera has been specified', status: 0, statusText: ''"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "LiveContainerComponent calls reporting.dismiss() through a view/content query of ReportingComponent; dismiss writes e",
+     "file": "client/src/app/live-container/live-container.component.ts",
+     "line": 60,
+     "snippet": "this.reporting().dismiss()"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "MultiCamViewComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/multi-cam-view/multi-cam-view.component.ts",
+     "line": 101,
+     "snippet": "this.reporting().errorMessage = new HttpErrorResponse({ error: 'No camera has been specified', status: 0, statusText: ''"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "MultiCamViewComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/multi-cam-view/multi-cam-view.component.ts",
+     "line": 120,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "MultiCamViewComponent calls reporting.dismiss() through a view/content query of ReportingComponent; dismiss writes e",
+     "file": "client/src/app/multi-cam-view/multi-cam-view.component.ts",
+     "line": 68,
+     "snippet": "this.reporting().dismiss()"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "NavComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/nav/nav.component.ts",
+     "line": 62,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "NavComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/nav/nav.component.ts",
+     "line": 351,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "NavComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/nav/nav.component.ts",
+     "line": 370,
+     "snippet": "this.reporting().errorMessage = error"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "RecordingControlComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/recording-control/recording-control.component.ts",
+     "line": 187,
+     "snippet": "this.reporting().errorMessage = error"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "RecordingControlComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/recording-control/recording-control.component.ts",
+     "line": 207,
+     "snippet": "this.reporting().errorMessage = new HttpErrorResponse({ error: 'No recording has been specified', status: 0, statusText:"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "RecordingControlComponent writes reporting.().successMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/recording-control/recording-control.component.ts",
+     "line": 232,
+     "snippet": "this.reporting().successMessage = 'Recording ' + this.selector().value.dateTime + ' deleted'"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "RecordingControlComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/recording-control/recording-control.component.ts",
+     "line": 236,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "RecordingControlComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/recording-control/recording-control.component.ts",
+     "line": 250,
+     "snippet": "this.reporting().errorMessage = new HttpErrorResponse({ error: result.reason, status: 500 /*error.status */ })"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "RecordingControlComponent calls reporting.dismiss() through a view/content query of ReportingComponent; dismiss writes e",
+     "file": "client/src/app/recording-control/recording-control.component.ts",
+     "line": 156,
+     "snippet": "this.reporting().dismiss()"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "SetIpComponent writes errorReporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/set-ip/set-ip.component.ts",
+     "line": 27,
+     "snippet": "this.errorReporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "SetUpGuestAccountComponent writes reporting.().successMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/set-up-guest-account/set-up-guest-account.component.ts",
+     "line": 46,
+     "snippet": "this.reporting().successMessage = \"Guest account settings changed\""
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "SetUpGuestAccountComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/set-up-guest-account/set-up-guest-account.component.ts",
+     "line": 59,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "SetUpGuestAccountComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/set-up-guest-account/set-up-guest-account.component.ts",
+     "line": 61,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "WifiSettingsComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 56,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "WifiSettingsComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 72,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "WifiSettingsComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 100,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "WifiSettingsComponent writes reporting.().successMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 118,
+     "snippet": "this.reporting().successMessage = JSON.parse(result.response)?.message"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "WifiSettingsComponent writes reporting.().warningMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 132,
+     "snippet": "this.reporting().warningMessage = 'Incorrect password for ' + this.selector().value + \", Please try again\""
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "WifiSettingsComponent writes reporting.().warningMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 134,
+     "snippet": "this.reporting().warningMessage = 'Please enter the password for ' + this.selector().value"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "WifiSettingsComponent writes reporting.().warningMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 138,
+     "snippet": "this.reporting().warningMessage = response.message"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "WifiSettingsComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 140,
+     "snippet": "this.reporting().errorMessage = new HttpErrorResponse({error: response.message})"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "WifiSettingsComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 205,
+     "snippet": "this.reporting().errorMessage = e"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "WifiSettingsComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 211,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "WifiSettingsComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 230,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "WifiSettingsComponent calls reporting.dismiss() through a view/content query of ReportingComponent; dismiss writes e",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 148,
+     "snippet": "this.reporting().dismiss()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "WifiSettingsComponent calls reporting.dismiss() through a view/content query of ReportingComponent; dismiss writes e",
+     "file": "client/src/app/wifi-settings/wifi-settings.component.ts",
+     "line": 154,
+     "snippet": "this.reporting().dismiss()"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "ActivemqCredentialsComponent writes reporting.().successMessage through a view/content query of ReportingComponent",
+     "file": "initialAdmin/src/app/activemq-credentials/activemq-credentials.component.ts",
+     "line": 117,
+     "snippet": "this.reporting().successMessage = \"ActiveMQ client credentials \" + (this.updateExisting ? \" updated\" : \" created\") + \" s"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "ActivemqCredentialsComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "initialAdmin/src/app/activemq-credentials/activemq-credentials.component.ts",
+     "line": 121,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "ActivemqCredentialsComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "initialAdmin/src/app/activemq-credentials/activemq-credentials.component.ts",
+     "line": 139,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "ActivemqCredentialsComponent calls reporting.dismiss() through a view/content query of ReportingComponent; dismiss writes e",
+     "file": "initialAdmin/src/app/activemq-credentials/activemq-credentials.component.ts",
+     "line": 109,
+     "snippet": "this.reporting().dismiss()"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "RegisterLocalNvrAccountComponent writes reporting.().successMessage through a view/content query of ReportingComponent",
+     "file": "initialAdmin/src/app/register-local-nvr-account/register-local-nvr-account.component.ts",
+     "line": 96,
+     "snippet": "this.reporting().successMessage = \"Local client account \" + (this.updateExisting ? \" updated\":\" created\") + \" successful"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "RegisterLocalNvrAccountComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "initialAdmin/src/app/register-local-nvr-account/register-local-nvr-account.component.ts",
+     "line": 100,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "RegisterLocalNvrAccountComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "initialAdmin/src/app/register-local-nvr-account/register-local-nvr-account.component.ts",
+     "line": 127,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "RegisterLocalNvrAccountComponent calls reporting.dismiss() through a view/content query of ReportingComponent; dismiss writes e",
+     "file": "initialAdmin/src/app/register-local-nvr-account/register-local-nvr-account.component.ts",
+     "line": 89,
+     "snippet": "this.reporting().dismiss()"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "SetupSMTPClientComponent writes reporting.().successMessage through a view/content query of ReportingComponent",
+     "file": "initialAdmin/src/app/setup-smtpclient/setup-smtpclient.component.ts",
+     "line": 94,
+     "snippet": "this.reporting().successMessage = \"SMTP settings updated\""
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "SetupSMTPClientComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "initialAdmin/src/app/setup-smtpclient/setup-smtpclient.component.ts",
+     "line": 98,
+     "snippet": "this.reporting().errorMessage = reason"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "SetupSMTPClientComponent writes reporting.().warningMessage through a view/content query of ReportingComponent",
+     "file": "initialAdmin/src/app/setup-smtpclient/setup-smtpclient.component.ts",
+     "line": 178,
+     "snippet": "this.reporting().warningMessage = reason.error"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "SetupSMTPClientComponent writes reporting.().errorMessage through a view/content query of ReportingComponent",
+     "file": "initialAdmin/src/app/setup-smtpclient/setup-smtpclient.component.ts",
+     "line": 180,
+     "snippet": "this.reporting().errorMessage = reason"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isHTML",
+     "e",
+     "message",
+     "style",
+     "styles",
+     "validationErrors",
+     "showMessageInError",
+     "showMessageFromMessage"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "embedded"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SetupSMTPClientComponent",
+   "file": "initialAdmin/src/app/setup-smtpclient/setup-smtpclient.component.ts",
+   "line": 20,
+   "selector": "app-setup-smtpclient",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "smtpData written in stored-callback (returned)",
+     "file": "initialAdmin/src/app/setup-smtpclient/setup-smtpclient.component.ts",
+     "line": 44,
+     "snippet": "this.smtpData.password = control.value",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "smtpData written in stored-callback (returned)",
+     "file": "initialAdmin/src/app/setup-smtpclient/setup-smtpclient.component.ts",
+     "line": 56,
+     "snippet": "this.smtpData.confirmPassword = control.value",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "smtpData written in stored-callback (returned)",
+     "file": "initialAdmin/src/app/setup-smtpclient/setup-smtpclient.component.ts",
+     "line": 64,
+     "snippet": "this.smtpData.fromAddress = control.value",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "smtpData written in subscribe (.subscribe)",
+     "file": "initialAdmin/src/app/setup-smtpclient/setup-smtpclient.component.ts",
+     "line": 171,
+     "snippet": "this.smtpData = smtpData",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "setupSMTPForm written in stored-callback (returned)",
+     "file": "initialAdmin/src/app/setup-smtpclient/setup-smtpclient.component.ts",
+     "line": 48,
+     "snippet": "cpControl?.updateValueAndValidity()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "setupSMTPForm written in method via subscribe:call",
+     "file": "initialAdmin/src/app/setup-smtpclient/setup-smtpclient.component.ts",
+     "line": 148,
+     "snippet": "this.setupSMTPForm = new FormGroup({ auth: new FormControl(this.smtpData.auth, [Validators.required]), username: new For",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "callFailed written in subscribe (.subscribe)",
+     "file": "initialAdmin/src/app/setup-smtpclient/setup-smtpclient.component.ts",
+     "line": 99,
+     "snippet": "this.callFailed = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "callFailed written in subscribe (.subscribe)",
+     "file": "initialAdmin/src/app/setup-smtpclient/setup-smtpclient.component.ts",
+     "line": 181,
+     "snippet": "this.callFailed = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "committed written in subscribe (.subscribe)",
+     "file": "initialAdmin/src/app/setup-smtpclient/setup-smtpclient.component.ts",
+     "line": 95,
+     "snippet": "this.committed = true",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "smtpData.confirmPassword (subscribe); the same function just assigned smtpData",
+     "line": 172
+    },
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "setupSMTPForm (method); the same function just assigned setupSMTPForm",
+     "line": 164
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [
+     {
+      "tag": "app-reporting",
+      "candidates": [
+       "ReportingComponent",
+       "ReportingComponent"
+      ]
+     }
+    ],
+    "library_onpush": 41,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "smtpData",
+     "setupSMTPForm",
+     "UtilsService",
+     "callFailed",
+     "error",
+     "committed"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>OnPush migration report</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #f6f7f9;
+  --text: #1c2128;
+  --muted: #5f6b7a;
+  --border: #dde1e6;
+  --accent: #2457c5;
+  --row-hover: #f0f4fb;
+  --eager-bg: #fdf0d5;
+  --eager-text: #8a4b00;
+  --onpush-bg: #dcf3e3;
+  --onpush-text: #1a6b3a;
+  --ready-bg: #dde8fd;
+  --ready-text: #1f4fa8;
+  --ambiguous-bg: #f1e4fb;
+  --ambiguous-text: #6c2c96;
+  --bar: #4f7fd9;
+  --shadow: 0 6px 24px rgb(15 23 42 / 0.16);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171c;
+    --surface: #1c2027;
+    --text: #e3e7ec;
+    --muted: #97a1ad;
+    --border: #2f3540;
+    --accent: #8ab4ff;
+    --row-hover: #1f2631;
+    --eager-bg: #47320d;
+    --eager-text: #f7c96b;
+    --onpush-bg: #173a25;
+    --onpush-text: #7fdc9f;
+    --ready-bg: #1d3157;
+    --ready-text: #a9c6ff;
+    --ambiguous-bg: #3b2450;
+    --ambiguous-text: #d7b0f5;
+    --bar: #5d8ee8;
+    --shadow: 0 6px 24px rgb(0 0 0 / 0.5);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+code {
+  font: 12.5px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+h1 .muted {
+  font-weight: 400;
+}
+
+h2 {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+
+h3 {
+  font-size: 14px;
+  margin: 24px 0 8px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.page-header,
+main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.page-header {
+  padding-top: 20px;
+  padding-bottom: 12px;
+}
+
+main {
+  padding-bottom: 48px;
+}
+
+.page-header p {
+  margin: 4px 0 0;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+  align-content: start;
+}
+
+.stat,
+.waves {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+button.stat {
+  display: flex;
+  flex-direction: column;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+button.stat:hover {
+  border-color: var(--accent);
+}
+
+button.stat:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button.stat[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  background: var(--row-hover);
+}
+
+.stat-value,
+.stat-label {
+  display: block;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  color: var(--muted);
+}
+
+.meter,
+.wave-bar {
+  display: block;
+  height: 6px;
+  margin-top: 6px;
+  border-radius: 3px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.meter span,
+.wave-bar span {
+  display: block;
+  height: 100%;
+  background: var(--bar);
+}
+
+.meter span {
+  background: var(--onpush-text);
+}
+
+.wave-row {
+  display: grid;
+  grid-template-columns: 56px 1fr 40px;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wave-row .wave-bar {
+  height: 10px;
+  margin: 0;
+}
+
+.filters td {
+  background: var(--surface);
+  vertical-align: middle;
+}
+
+.filters input,
+.filters select {
+  font: inherit;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.name-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.name-filters input {
+  flex: 1 1 160px;
+}
+
+.name-filters select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+#match-count {
+  white-space: nowrap;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 6px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.components {
+  min-width: 860px;
+}
+
+.components thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.components thead th {
+  background: var(--surface);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+th.group {
+  text-align: center;
+  color: var(--muted);
+  font-weight: 500;
+  border-bottom: none;
+}
+
+th button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+th[aria-sort] button {
+  color: var(--accent);
+}
+
+th[aria-sort="ascending"] button::after {
+  content: " \25B2";
+  font-size: 10px;
+}
+
+th[aria-sort="descending"] button::after {
+  content: " \25BC";
+  font-size: 10px;
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.components tbody tr:hover {
+  background: var(--row-hover);
+}
+
+.name .sub,
+.edges .sub {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.badge,
+.tag {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.badge.eager {
+  background: var(--eager-bg);
+  color: var(--eager-text);
+}
+
+.badge.onpush {
+  background: var(--onpush-bg);
+  color: var(--onpush-text);
+}
+
+.badge.ready {
+  background: var(--ready-bg);
+  color: var(--ready-text);
+}
+
+.tag {
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.tag.ambiguous {
+  border-color: transparent;
+  background: var(--ambiguous-bg);
+  color: var(--ambiguous-text);
+}
+
+button.count {
+  font: inherit;
+  color: var(--accent);
+  background: none;
+  border: none;
+  border-bottom: 1px dotted var(--accent);
+  padding: 0;
+  cursor: pointer;
+}
+
+.popover {
+  position: fixed;
+  z-index: 10;
+  width: 400px;
+  max-width: calc(100vw - 16px);
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 8px 0;
+  text-align: left;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.popover-title {
+  padding: 0 12px 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.popover ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.popover li {
+  padding: 2px 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.popover .more {
+  display: block;
+  padding: 4px 12px 0;
+}
+
+.empty {
+  padding: 24px 0;
+  text-align: center;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.detail-title {
+  font-size: 20px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+  margin: 12px 0 0;
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 0 32px;
+}
+
+.edges {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.edges li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.warnings th {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+@media (max-width: 760px) {
+  .summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+<body>
+<header class="page-header">
+  <h1><span id="workspace"></span> <span class="muted">OnPush migration</span></h1>
+  <p id="meta" class="muted"></p>
+</header>
+<main>
+  <section id="list-view">
+    <div id="summary" class="summary"></div>
+    <table class="components">
+      <thead>
+        <tr>
+          <th rowspan="2"><button type="button" data-sort="name">Component</button></th>
+          <th rowspan="2"><button type="button" data-sort="state">State</button></th>
+          <th rowspan="2"><button type="button" data-sort="ready">Ready</button></th>
+          <th rowspan="2" class="num"><button type="button" data-sort="wave">Wave</button></th>
+          <th colspan="2" class="group">Dependents</th>
+          <th colspan="2" class="group">Dependencies</th>
+          <th rowspan="2" class="num"><button type="button" data-sort="warnings">Warnings</button></th>
+        </tr>
+        <tr>
+          <th class="num"><button type="button" data-sort="dependents">direct</button></th>
+          <th class="num"><button type="button" data-sort="transitiveDependents">transitive</button></th>
+          <th class="num"><button type="button" data-sort="dependencies">direct</button></th>
+          <th class="num"><button type="button" data-sort="transitiveDependencies">transitive</button></th>
+        </tr>
+        <tr id="filters" class="filters">
+          <td>
+            <div class="name-filters">
+              <input id="query" type="search" placeholder="Search name, selector or file" aria-label="Search name, selector or file">
+              <select id="project" aria-label="Project">
+                <option value="">All projects</option>
+              </select>
+            </div>
+          </td>
+          <td>
+            <select id="state" aria-label="Change detection">
+              <option value="">All states</option>
+              <option value="eager">Eager</option>
+              <option value="onpush">OnPush</option>
+            </select>
+          </td>
+          <td>
+            <select id="ready" aria-label="Ready to migrate">
+              <option value="">All</option>
+              <option value="ready">Ready</option>
+              <option value="not-ready">Not ready</option>
+            </select>
+          </td>
+          <td colspan="6" class="num"><output id="match-count" class="muted"></output></td>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="empty" class="empty muted" hidden>No components match the filters.</p>
+  </section>
+  <section id="detail-view" hidden></section>
+</main>
+<script id="report-data" type="application/json">{"meta":{"generatedAt":"2026-11-18T15:24:05.751Z","workspace":"alvachien__achihui","angularVersion":"22.1.1","gitCommit":"9c7c4996bd606d7711f3aa64ea8627a03a52a74d","counts":{"total":121,"eager":0,"onpush":121,"ready":0,"perWave":{},"cycles":0}},"components":[{"id":"src/app/app.component.ts#AppComponent","name":"AppComponent","file":"src/app/app.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-root","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/app.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-content","nz-dropdown-menu","nz-footer","nz-header","nz-layout","nz-sider","router-outlet"],"warnings":[]},{"id":"src/app/pages/about/about.component.ts#AboutComponent","name":"AboutComponent","file":"src/app/pages/about/about.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-about","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/about/about.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-divider"],"warnings":[]},{"id":"src/app/pages/blog/collection-detail/collection-detail.component.ts#CollectionDetailComponent","name":"CollectionDetailComponent","file":"src/app/pages/blog/collection-detail/collection-detail.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-blog-collection-detail","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/blog/collection-detail/collection-detail.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-form-control","nz-form-item","nz-form-label","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-spin"],"warnings":[]},{"id":"src/app/pages/blog/collection-list/collection-list.component.ts#CollectionListComponent","name":"CollectionListComponent","file":"src/app/pages/blog/collection-list/collection-list.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-blog-collection-list","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/blog/collection-list/collection-list.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-dropdown-menu","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-spin","nz-table"],"warnings":[]},{"id":"src/app/pages/blog/post-detail/post-detail.component.ts#PostDetailComponent","name":"PostDetailComponent","file":"src/app/pages/blog/post-detail/post-detail.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-blog-post-detail","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/blog/post-detail/post-detail.component.html","line":1},"dependencies":[{"to":"src/app/pages/reusable-components/markdown-editor/markdown-editor.component.ts#MarkdownEditorComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-form-control","nz-form-item","nz-form-label","nz-option","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-radio-group","nz-select","nz-spin"],"warnings":[]},{"id":"src/app/pages/blog/post-list/post-list.component.ts#PostListComponent","name":"PostListComponent","file":"src/app/pages/blog/post-list/post-list.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-blog-post-list","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/blog/post-list/post-list.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-dropdown-menu","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-spin","nz-table"],"warnings":[]},{"id":"src/app/pages/blog/user-setting/user-setting.component.ts#UserSettingComponent","name":"UserSettingComponent","file":"src/app/pages/blog/user-setting/user-setting.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-user-setting","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/blog/user-setting/user-setting.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-form-control","nz-form-item","nz-form-label","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-spin"],"warnings":[{"kind":"async-assignment","message":"this.uiMode assigned inside subscribe() callback without markForCheck (also lines 89)","line":77,"file":"src/app/pages/blog/user-setting/user-setting.component.ts"}]},{"id":"src/app/pages/credits/credits.component.ts#CreditsComponent","name":"CreditsComponent","file":"src/app/pages/credits/credits.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-credits","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/credits/credits.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-list","nz-list-item","nz-list-item-meta"],"warnings":[]},{"id":"src/app/pages/event/event.component.ts#EventComponent","name":"EventComponent","file":"src/app/pages/event/event.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-event","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/event/event.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-calendar"],"warnings":[]},{"id":"src/app/pages/event/normal-event-detail/normal-event-detail.component.ts#NormalEventDetailComponent","name":"NormalEventDetailComponent","file":"src/app/pages/event/normal-event-detail/normal-event-detail.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-normal-event-detail","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/event/normal-event-detail/normal-event-detail.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-form-control","nz-form-item","nz-form-label","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-range-picker","nz-textarea-count"],"warnings":[]},{"id":"src/app/pages/event/normal-event-list/normal-event-list.component.ts#NormalEventListComponent","name":"NormalEventListComponent","file":"src/app/pages/event/normal-event-list/normal-event-list.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-normal-event-list","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/event/normal-event-list/normal-event-list.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-dropdown-menu","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-spin","nz-table"],"warnings":[]},{"id":"src/app/pages/event/overview/overview.component.ts#OverviewComponent","name":"OverviewComponent","file":"src/app/pages/event/overview/overview.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-overview","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/event/overview/overview.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-calendar"],"warnings":[]},{"id":"src/app/pages/event/recur-event-detail/recur-event-detail.component.ts#RecurEventDetailComponent","name":"RecurEventDetailComponent","file":"src/app/pages/event/recur-event-detail/recur-event-detail.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-recur-event-detail","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/event/recur-event-detail/recur-event-detail.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-form-control","nz-form-item","nz-form-label","nz-option","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-range-picker","nz-select","nz-table","nz-textarea-count"],"warnings":[]},{"id":"src/app/pages/event/recur-event-list/recur-event-list.component.ts#RecurEventListComponent","name":"RecurEventListComponent","file":"src/app/pages/event/recur-event-list/recur-event-list.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-recur-event-list","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/event/recur-event-list/recur-event-list.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-dropdown-menu","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-spin","nz-table"],"warnings":[]},{"id":"src/app/pages/event/search/search.component.ts#SearchComponent","name":"SearchComponent","file":"src/app/pages/event/search/search.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-event-search","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/event/search/search.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-result"],"warnings":[]},{"id":"src/app/pages/fatal-error/fatal-error.component.ts#FatalErrorComponent","name":"FatalErrorComponent","file":"src/app/pages/fatal-error/fatal-error.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-fatal-error","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/fatal-error/fatal-error.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-result"],"warnings":[]},{"id":"src/app/pages/finance/account-reconcile/reconcile-by-month/reconcile-by-month.component.ts#ReconcileByMonthComponent","name":"ReconcileByMonthComponent","file":"src/app/pages/finance/account-reconcile/reconcile-by-month/reconcile-by-month.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-reconcile-by-month","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/account-reconcile/reconcile-by-month/reconcile-by-month.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-date-picker","nz-divider","nz-form-control","nz-form-item","nz-form-label","nz-input-number","nz-modal","nz-option","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-select","nz-step","nz-steps","nz-table"],"warnings":[]},{"id":"src/app/pages/finance/account/account-change-name-dialog/account-change-name-dialog.component.ts#AccountChangeNameDialogComponent","name":"AccountChangeNameDialogComponent","file":"src/app/pages/finance/account/account-change-name-dialog/account-change-name-dialog.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-account-change-name-dialog","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/account/account-change-name-dialog/account-change-name-dialog.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-form-control","nz-form-item","nz-form-label"],"warnings":[]},{"id":"src/app/pages/finance/account/account-detail/account-detail.component.ts#AccountDetailComponent","name":"AccountDetailComponent","file":"src/app/pages/finance/account/account-detail/account-detail.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-fin-account-detail","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/account/account-detail/account-detail.component.html","line":1},"dependencies":[{"to":"src/app/pages/finance/account/account-extra-asset/account-extra-asset.component.ts#AccountExtraAssetComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/finance/account/account-extra-downpayment/account-extra-downpayment.component.ts#AccountExtraDownpaymentComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/finance/account/account-extra-loan/account-extra-loan.component.ts#AccountExtraLoanComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/controlcenter-tree-select/controlcenter-tree-select.component.ts#ControlCenterTreeSelectComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-date-picker","nz-divider","nz-form-control","nz-form-item","nz-form-label","nz-input-number","nz-option","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-tags","nz-page-header-title","nz-select","nz-spin"],"warnings":[]},{"id":"src/app/pages/finance/account/account-extra-asset/account-extra-asset.component.ts#AccountExtraAssetComponent","name":"AccountExtraAssetComponent","file":"src/app/pages/finance/account/account-extra-asset/account-extra-asset.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-finance-account-extra-asset","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/account/account-extra-asset/account-extra-asset.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/pages/finance/account/account-detail/account-detail.component.ts#AccountDetailComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/finance/document/document-asset-buy-create/document-asset-buy-create.component.ts#DocumentAssetBuyCreateComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-date-picker","nz-form-control","nz-form-item","nz-form-label","nz-input-number","nz-option","nz-select"],"warnings":[]},{"id":"src/app/pages/finance/account/account-extra-downpayment/account-extra-downpayment.component.ts#AccountExtraDownpaymentComponent","name":"AccountExtraDownpaymentComponent","file":"src/app/pages/finance/account/account-extra-downpayment/account-extra-downpayment.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-finance-account-extra-downpayment","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/account/account-extra-downpayment/account-extra-downpayment.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/pages/finance/account/account-detail/account-detail.component.ts#AccountDetailComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/finance/document/document-downpayment-create/document-downpayment-create.component.ts#DocumentDownpaymentCreateComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-date-picker","nz-form-control","nz-form-item","nz-form-label","nz-option","nz-select","nz-table"],"warnings":[]},{"id":"src/app/pages/finance/account/account-extra-loan/account-extra-loan.component.ts#AccountExtraLoanComponent","name":"AccountExtraLoanComponent","file":"src/app/pages/finance/account/account-extra-loan/account-extra-loan.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-finance-account-extra-loan","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/account/account-extra-loan/account-extra-loan.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/pages/finance/account/account-detail/account-detail.component.ts#AccountDetailComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/finance/document/document-loan-create/document-loan-create.component.ts#DocumentLoanCreateComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-alert","nz-date-picker","nz-form-control","nz-form-item","nz-form-label","nz-option","nz-select","nz-table"],"warnings":[]},{"id":"src/app/pages/finance/account/account-hierarchy/account-hierarchy.component.ts#AccountHierarchyComponent","name":"AccountHierarchyComponent","file":"src/app/pages/finance/account/account-hierarchy/account-hierarchy.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-fin-account-hierarchy","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/account/account-hierarchy/account-hierarchy.component.html","line":1},"dependencies":[{"to":"src/app/pages/finance/document/document-item-view/document-item-view.component.ts#DocumentItemViewComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/controlcenter-tree-select/controlcenter-tree-select.component.ts#ControlCenterTreeSelectComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-date-picker","nz-descriptions","nz-descriptions-item","nz-divider","nz-dropdown-menu","nz-form-control","nz-form-item","nz-form-label","nz-input-number","nz-modal","nz-option","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-resize-handle","nz-select","nz-spin","nz-tree"],"warnings":[]},{"id":"src/app/pages/finance/account/account-list/account-list.component.ts#AccountListComponent","name":"AccountListComponent","file":"src/app/pages/finance/account/account-list/account-list.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-fin-account-list","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/account/account-list/account-list.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-divider","nz-dropdown-menu","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-spin","nz-table"],"warnings":[]},{"id":"src/app/pages/finance/account/account.component.ts#AccountComponent","name":"AccountComponent","file":"src/app/pages/finance/account/account.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-finance-account","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/account/account.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["router-outlet"],"warnings":[]},{"id":"src/app/pages/finance/config/account-category-list/account-category-list.component.ts#AccountCategoryListComponent","name":"AccountCategoryListComponent","file":"src/app/pages/finance/config/account-category-list/account-category-list.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-fin-account-category-list","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/config/account-category-list/account-category-list.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/pages/finance/config/config.component.ts#ConfigComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-spin","nz-switch","nz-table"],"warnings":[]},{"id":"src/app/pages/finance/config/asset-category-list/asset-category-list.component.ts#AssetCategoryListComponent","name":"AssetCategoryListComponent","file":"src/app/pages/finance/config/asset-category-list/asset-category-list.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-fin-asset-category-list","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/config/asset-category-list/asset-category-list.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/pages/finance/config/config.component.ts#ConfigComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-spin","nz-table"],"warnings":[]},{"id":"src/app/pages/finance/config/config.component.ts#ConfigComponent","name":"ConfigComponent","file":"src/app/pages/finance/config/config.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-finance-config","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/config/config.component.html","line":1},"dependencies":[{"to":"src/app/pages/finance/config/account-category-list/account-category-list.component.ts#AccountCategoryListComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/finance/config/asset-category-list/asset-category-list.component.ts#AssetCategoryListComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/finance/config/doc-type-list/doc-type-list.component.ts#DocTypeListComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/finance/config/tran-type-hierarchy/tran-type-hierarchy.component.ts#TranTypeHierarchyComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/finance/config/tran-type-list/tran-type-list.component.ts#TranTypeListComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-page-header","nz-page-header-content","nz-result","nz-tab","nz-tabs"],"warnings":[]},{"id":"src/app/pages/finance/config/doc-type-list/doc-type-list.component.ts#DocTypeListComponent","name":"DocTypeListComponent","file":"src/app/pages/finance/config/doc-type-list/doc-type-list.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-fin-doc-type-list","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/config/doc-type-list/doc-type-list.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/pages/finance/config/config.component.ts#ConfigComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-spin","nz-table"],"warnings":[]},{"id":"src/app/pages/finance/config/tran-type-hierarchy/tran-type-hierarchy.component.ts#TranTypeHierarchyComponent","name":"TranTypeHierarchyComponent","file":"src/app/pages/finance/config/tran-type-hierarchy/tran-type-hierarchy.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-fin-tran-type-hierarchy","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/config/tran-type-hierarchy/tran-type-hierarchy.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/pages/finance/config/config.component.ts#ConfigComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-spin","nz-tree"],"warnings":[]},{"id":"src/app/pages/finance/config/tran-type-list/tran-type-list.component.ts#TranTypeListComponent","name":"TranTypeListComponent","file":"src/app/pages/finance/config/tran-type-list/tran-type-list.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-fin-tran-type-list","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/config/tran-type-list/tran-type-list.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/pages/finance/config/config.component.ts#ConfigComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-spin","nz-switch","nz-table"],"warnings":[]},{"id":"src/app/pages/finance/control-center/control-center-detail/control-center-detail.component.ts#ControlCenterDetailComponent","name":"ControlCenterDetailComponent","file":"src/app/pages/finance/control-center/control-center-detail/control-center-detail.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-fin-control-center-detail","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/control-center/control-center-detail/control-center-detail.component.html","line":1},"dependencies":[{"to":"src/app/shared/controlcenter-tree-select/controlcenter-tree-select.component.ts#ControlCenterTreeSelectComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-form-control","nz-form-item","nz-form-label","nz-option","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-select","nz-spin"],"warnings":[]},{"id":"src/app/pages/finance/control-center/control-center-hierarchy/control-center-hierarchy.component.ts#ControlCenterHierarchyComponent","name":"ControlCenterHierarchyComponent","file":"src/app/pages/finance/control-center/control-center-hierarchy/control-center-hierarchy.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-fin-control-center-hierarchy","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/control-center/control-center-hierarchy/control-center-hierarchy.component.html","line":1},"dependencies":[{"to":"src/app/pages/finance/document/document-item-view/document-item-view.component.ts#DocumentItemViewComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-resize-handle","nz-spin","nz-tree"],"warnings":[]},{"id":"src/app/pages/finance/control-center/control-center-list/control-center-list.component.ts#ControlCenterListComponent","name":"ControlCenterListComponent","file":"src/app/pages/finance/control-center/control-center-list/control-center-list.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-control-center-list","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/control-center/control-center-list/control-center-list.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-divider","nz-dropdown-menu","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-spin","nz-table"],"warnings":[]},{"id":"src/app/pages/finance/control-center/control-center.component.ts#ControlCenterComponent","name":"ControlCenterComponent","file":"src/app/pages/finance/control-center/control-center.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-control-center","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/control-center/control-center.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/pages/finance/currency/currency.component.ts#CurrencyComponent","name":"CurrencyComponent","file":"src/app/pages/finance/currency/currency.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-finance-currency","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/currency/currency.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-page-header","nz-page-header-content","nz-spin","nz-table"],"warnings":[]},{"id":"src/app/pages/finance/document/document-asset-buy-create/document-asset-buy-create.component.ts#DocumentAssetBuyCreateComponent","name":"DocumentAssetBuyCreateComponent","file":"src/app/pages/finance/document/document-asset-buy-create/document-asset-buy-create.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-fin-document-asset-buy-create","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/document/document-asset-buy-create/document-asset-buy-create.component.html","line":1},"dependencies":[{"to":"src/app/pages/finance/account/account-extra-asset/account-extra-asset.component.ts#AccountExtraAssetComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/finance/document/document-header/document-header.component.ts#DocumentHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/finance/document/document-items/document-items.component.ts#DocumentItemsComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/controlcenter-tree-select/controlcenter-tree-select.component.ts#ControlCenterTreeSelectComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-divider","nz-form-control","nz-form-item","nz-form-label","nz-input-number","nz-option","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-result","nz-select","nz-spin","nz-step","nz-steps"],"warnings":[{"kind":"async-assignment","message":"this.docIdCreated assigned inside subscribe() callback without markForCheck (also lines 367)","line":357,"file":"src/app/pages/finance/document/document-asset-buy-create/document-asset-buy-create.component.ts"},{"kind":"async-assignment","message":"this.docPostingFailed assigned inside subscribe() callback without markForCheck (also lines 368)","line":358,"file":"src/app/pages/finance/document/document-asset-buy-create/document-asset-buy-create.component.ts"}]},{"id":"src/app/pages/finance/document/document-asset-sold-create/document-asset-sold-create.component.ts#DocumentAssetSoldCreateComponent","name":"DocumentAssetSoldCreateComponent","file":"src/app/pages/finance/document/document-asset-sold-create/document-asset-sold-create.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-fin-document-asset-sold-create","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/document/document-asset-sold-create/document-asset-sold-create.component.html","line":1},"dependencies":[{"to":"src/app/pages/finance/document/document-header/document-header.component.ts#DocumentHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/finance/document/document-items/document-items.component.ts#DocumentItemsComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/controlcenter-tree-select/controlcenter-tree-select.component.ts#ControlCenterTreeSelectComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-divider","nz-form-control","nz-form-item","nz-form-label","nz-input-number","nz-option","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-result","nz-select","nz-spin","nz-step","nz-steps"],"warnings":[{"kind":"async-assignment","message":"this.uiAccountCtgyFilterEx assigned inside subscribe() callback without markForCheck","line":204,"file":"src/app/pages/finance/document/document-asset-sold-create/document-asset-sold-create.component.ts"},{"kind":"async-assignment","message":"this.docIdCreated assigned inside subscribe() callback without markForCheck (also lines 353)","line":343,"file":"src/app/pages/finance/document/document-asset-sold-create/document-asset-sold-create.component.ts"},{"kind":"async-assignment","message":"this.docPostingFailed assigned inside subscribe() callback without markForCheck (also lines 354)","line":344,"file":"src/app/pages/finance/document/document-asset-sold-create/document-asset-sold-create.component.ts"}]},{"id":"src/app/pages/finance/document/document-asset-value-change-create/document-asset-value-change-create.component.ts#DocumentAssetValueChangeCreateComponent","name":"DocumentAssetValueChangeCreateComponent","file":"src/app/pages/finance/document/document-asset-value-change-create/document-asset-value-change-create.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-document-asset-value-change-create","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/document/document-asset-value-change-create/document-asset-value-change-create.component.html","line":1},"dependencies":[{"to":"src/app/pages/finance/document/document-header/document-header.component.ts#DocumentHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/controlcenter-tree-select/controlcenter-tree-select.component.ts#ControlCenterTreeSelectComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-divider","nz-form-control","nz-form-item","nz-form-label","nz-input-number","nz-option","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-result","nz-select","nz-spin","nz-step","nz-steps","nz-table"],"warnings":[]},{"id":"src/app/pages/finance/document/document-change-date-dialog/document-change-date-dialog.component.ts#DocumentChangeDateDialogComponent","name":"DocumentChangeDateDialogComponent","file":"src/app/pages/finance/document/document-change-date-dialog/document-change-date-dialog.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-document-change-date-dialog","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/document/document-change-date-dialog/document-change-date-dialog.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-date-picker","nz-form-control","nz-form-item","nz-form-label"],"warnings":[]},{"id":"src/app/pages/finance/document/document-change-desp-dialog/document-change-desp-dialog.component.ts#DocumentChangeDespDialogComponent","name":"DocumentChangeDespDialogComponent","file":"src/app/pages/finance/document/document-change-desp-dialog/document-change-desp-dialog.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-document-change-desp-dialog","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/document/document-change-desp-dialog/document-change-desp-dialog.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-form-control","nz-form-item","nz-form-label"],"warnings":[]},{"id":"src/app/pages/finance/document/document-detail/document-detail.component.ts#DocumentDetailComponent","name":"DocumentDetailComponent","file":"src/app/pages/finance/document/document-detail/document-detail.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-fin-document-detail","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/document/document-detail/document-detail.component.html","line":1},"dependencies":[{"to":"src/app/pages/finance/document/document-header/document-header.component.ts#DocumentHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/finance/document/document-items/document-items.component.ts#DocumentItemsComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-form-control","nz-form-item","nz-form-label","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title"],"warnings":[]},{"id":"src/app/pages/finance/document/document-downpayment-create/document-downpayment-create.component.ts#DocumentDownpaymentCreateComponent","name":"DocumentDownpaymentCreateComponent","file":"src/app/pages/finance/document/document-downpayment-create/document-downpayment-create.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-fin-document-downpayment-create","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/document/document-downpayment-create/document-downpayment-create.component.html","line":1},"dependencies":[{"to":"src/app/pages/finance/account/account-extra-downpayment/account-extra-downpayment.component.ts#AccountExtraDownpaymentComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/finance/document/document-header/document-header.component.ts#DocumentHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/controlcenter-tree-select/controlcenter-tree-select.component.ts#ControlCenterTreeSelectComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/trantype-tree-select/trantype-tree-select.component.ts#TranTypeTreeSelectComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-divider","nz-form-control","nz-form-item","nz-form-label","nz-input-number","nz-option","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-result","nz-select","nz-spin","nz-step","nz-steps"],"warnings":[{"kind":"async-assignment","message":"this.baseCurrency assigned inside subscribe() callback without markForCheck","line":223,"file":"src/app/pages/finance/document/document-downpayment-create/document-downpayment-create.component.ts"},{"kind":"async-assignment","message":"this.docIdCreated assigned inside subscribe() callback without markForCheck (also lines 333)","line":328,"file":"src/app/pages/finance/document/document-downpayment-create/document-downpayment-create.component.ts"},{"kind":"async-assignment","message":"this.docPostingFailed assigned inside subscribe() callback without markForCheck (also lines 334)","line":329,"file":"src/app/pages/finance/document/document-downpayment-create/document-downpayment-create.component.ts"}]},{"id":"src/app/pages/finance/document/document-header/document-header.component.ts#DocumentHeaderComponent","name":"DocumentHeaderComponent","file":"src/app/pages/finance/document/document-header/document-header.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-fin-document-header","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/document/document-header/document-header.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/pages/finance/document/document-asset-buy-create/document-asset-buy-create.component.ts#DocumentAssetBuyCreateComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/finance/document/document-asset-sold-create/document-asset-sold-create.component.ts#DocumentAssetSoldCreateComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/finance/document/document-asset-value-change-create/document-asset-value-change-create.component.ts#DocumentAssetValueChangeCreateComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/finance/document/document-detail/document-detail.component.ts#DocumentDetailComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/finance/document/document-downpayment-create/document-downpayment-create.component.ts#DocumentDownpaymentCreateComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/finance/document/document-loan-create/document-loan-create.component.ts#DocumentLoanCreateComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/finance/document/document-normal-create/document-normal-create.component.ts#DocumentNormalCreateComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/finance/document/document-transfer-create/document-transfer-create.component.ts#DocumentTransferCreateComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":8,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-date-picker","nz-form-control","nz-form-item","nz-form-label","nz-input-number","nz-option","nz-select"],"warnings":[]},{"id":"src/app/pages/finance/document/document-item-insight/document-item-insight.component.ts#DocumentItemInsightComponent","name":"DocumentItemInsightComponent","file":"src/app/pages/finance/document/document-item-insight/document-item-insight.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-document-item-insight","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/document/document-item-insight/document-item-insight.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-card","nz-divider","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-result","nz-statistic","nz-table","nz-tag","nz-transfer"],"warnings":[]},{"id":"src/app/pages/finance/document/document-item-search/document-item-search.component.ts#DocumentItemSearchComponent","name":"DocumentItemSearchComponent","file":"src/app/pages/finance/document/document-item-search/document-item-search.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-document-item-search","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/document/document-item-search/document-item-search.component.html","line":1},"dependencies":[{"to":"src/app/pages/finance/document/document-item-view/document-item-view.component.ts#DocumentItemViewComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-date-picker","nz-option","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-result","nz-select"],"warnings":[]},{"id":"src/app/pages/finance/document/document-item-view/document-item-view.component.ts#DocumentItemViewComponent","name":"DocumentItemViewComponent","file":"src/app/pages/finance/document/document-item-view/document-item-view.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-fin-document-item-view","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/document/document-item-view/document-item-view.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/pages/finance/account/account-hierarchy/account-hierarchy.component.ts#AccountHierarchyComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/finance/control-center/control-center-hierarchy/control-center-hierarchy.component.ts#ControlCenterHierarchyComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/finance/document/document-item-search/document-item-search.component.ts#DocumentItemSearchComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":3,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-table"],"warnings":[]},{"id":"src/app/pages/finance/document/document-items/document-items.component.ts#DocumentItemsComponent","name":"DocumentItemsComponent","file":"src/app/pages/finance/document/document-items/document-items.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-fin-document-items","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/document/document-items/document-items.component.html","line":1},"dependencies":[{"to":"src/app/shared/controlcenter-tree-select/controlcenter-tree-select.component.ts#ControlCenterTreeSelectComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/trantype-tree-select/trantype-tree-select.component.ts#TranTypeTreeSelectComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/pages/finance/document/document-asset-buy-create/document-asset-buy-create.component.ts#DocumentAssetBuyCreateComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/finance/document/document-asset-sold-create/document-asset-sold-create.component.ts#DocumentAssetSoldCreateComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/finance/document/document-detail/document-detail.component.ts#DocumentDetailComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/finance/document/document-normal-create/document-normal-create.component.ts#DocumentNormalCreateComponent","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":4,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-alert","nz-divider","nz-form-control","nz-form-item","nz-input-number","nz-option","nz-select","nz-table"],"warnings":[]},{"id":"src/app/pages/finance/document/document-list/document-list.component.ts#DocumentListComponent","name":"DocumentListComponent","file":"src/app/pages/finance/document/document-list/document-list.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-fin-document-list","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/document/document-list/document-list.component.html","line":1},"dependencies":[{"to":"src/app/shared/date-scope/date-scope.component.ts#DateScopeComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-divider","nz-dropdown-menu","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-spin","nz-table"],"warnings":[]},{"id":"src/app/pages/finance/document/document-loan-create/document-loan-create.component.ts#DocumentLoanCreateComponent","name":"DocumentLoanCreateComponent","file":"src/app/pages/finance/document/document-loan-create/document-loan-create.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-document-loan-create","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/document/document-loan-create/document-loan-create.component.html","line":1},"dependencies":[{"to":"src/app/pages/finance/account/account-extra-loan/account-extra-loan.component.ts#AccountExtraLoanComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/finance/document/document-header/document-header.component.ts#DocumentHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/controlcenter-tree-select/controlcenter-tree-select.component.ts#ControlCenterTreeSelectComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":3,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-alert","nz-breadcrumb","nz-breadcrumb-item","nz-divider","nz-form-control","nz-form-item","nz-form-label","nz-input-number","nz-option","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-result","nz-select","nz-spin","nz-step","nz-steps"],"warnings":[]},{"id":"src/app/pages/finance/document/document-loan-repay-create/document-loan-repay-create.component.ts#DocumentLoanRepayCreateComponent","name":"DocumentLoanRepayCreateComponent","file":"src/app/pages/finance/document/document-loan-repay-create/document-loan-repay-create.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-document-loan-repay-create","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/document/document-loan-repay-create/document-loan-repay-create.component.html","line":1},"dependencies":[{"to":"src/app/shared/controlcenter-tree-select/controlcenter-tree-select.component.ts#ControlCenterTreeSelectComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-date-picker","nz-descriptions","nz-descriptions-item","nz-divider","nz-form-control","nz-form-item","nz-form-label","nz-input-number","nz-option","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-range-picker","nz-result","nz-select","nz-spin","nz-step","nz-steps","nz-table"],"warnings":[]},{"id":"src/app/pages/finance/document/document-normal-create/document-normal-create.component.ts#DocumentNormalCreateComponent","name":"DocumentNormalCreateComponent","file":"src/app/pages/finance/document/document-normal-create/document-normal-create.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-fin-document-normal-create","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/document/document-normal-create/document-normal-create.component.html","line":1},"dependencies":[{"to":"src/app/pages/finance/document/document-header/document-header.component.ts#DocumentHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/finance/document/document-items/document-items.component.ts#DocumentItemsComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-alert","nz-breadcrumb","nz-breadcrumb-item","nz-card","nz-descriptions","nz-descriptions-item","nz-divider","nz-page-header","nz-page-header-subtitle","nz-page-header-title","nz-result","nz-spin","nz-statistic","nz-step","nz-steps","nz-table"],"warnings":[{"kind":"async-assignment","message":"this.docIdCreated assigned inside subscribe() callback without markForCheck (also lines 285)","line":277,"file":"src/app/pages/finance/document/document-normal-create/document-normal-create.component.ts"},{"kind":"async-assignment","message":"this.docPostingFailed assigned inside subscribe() callback without markForCheck (also lines 286)","line":278,"file":"src/app/pages/finance/document/document-normal-create/document-normal-create.component.ts"}]},{"id":"src/app/pages/finance/document/document-normal-mass-create-item/document-normal-mass-create-item.component.ts#DocumentNormalMassCreateItemComponent","name":"DocumentNormalMassCreateItemComponent","file":"src/app/pages/finance/document/document-normal-mass-create-item/document-normal-mass-create-item.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-document-normal-mass-create-item","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/document/document-normal-mass-create-item/document-normal-mass-create-item.component.html","line":1},"dependencies":[{"to":"src/app/shared/controlcenter-tree-select/controlcenter-tree-select.component.ts#ControlCenterTreeSelectComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/trantype-tree-select/trantype-tree-select.component.ts#TranTypeTreeSelectComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/pages/finance/document/document-normal-mass-create/document-normal-mass-create.component.ts#DocumentNormalMassCreateComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/finance/document/document-recurred-mass-create/document-recurred-mass-create.component.ts#DocumentRecurredMassCreateComponent","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-date-picker","nz-form-control","nz-form-item","nz-form-label","nz-input-number","nz-option","nz-select"],"warnings":[]},{"id":"src/app/pages/finance/document/document-normal-mass-create/document-normal-mass-create.component.ts#DocumentNormalMassCreateComponent","name":"DocumentNormalMassCreateComponent","file":"src/app/pages/finance/document/document-normal-mass-create/document-normal-mass-create.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-document-normal-mass-create","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/document/document-normal-mass-create/document-normal-mass-create.component.html","line":1},"dependencies":[{"to":"src/app/pages/finance/document/document-normal-mass-create-item/document-normal-mass-create-item.component.ts#DocumentNormalMassCreateItemComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":3,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-collapse","nz-collapse-panel","nz-descriptions","nz-descriptions-item","nz-divider","nz-page-header","nz-page-header-subtitle","nz-page-header-title","nz-result","nz-step","nz-steps"],"warnings":[]},{"id":"src/app/pages/finance/document/document-recurred-mass-create/document-recurred-mass-create.component.ts#DocumentRecurredMassCreateComponent","name":"DocumentRecurredMassCreateComponent","file":"src/app/pages/finance/document/document-recurred-mass-create/document-recurred-mass-create.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-document-recurred-mass-create","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/document/document-recurred-mass-create/document-recurred-mass-create.component.html","line":1},"dependencies":[{"to":"src/app/pages/finance/document/document-normal-mass-create-item/document-normal-mass-create-item.component.ts#DocumentNormalMassCreateItemComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/controlcenter-tree-select/controlcenter-tree-select.component.ts#ControlCenterTreeSelectComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/trantype-tree-select/trantype-tree-select.component.ts#TranTypeTreeSelectComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":3,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-collapse","nz-collapse-panel","nz-descriptions","nz-descriptions-item","nz-divider","nz-form-control","nz-form-item","nz-form-label","nz-input-number","nz-option","nz-page-header","nz-page-header-subtitle","nz-page-header-title","nz-range-picker","nz-result","nz-select","nz-step","nz-steps","nz-table"],"warnings":[]},{"id":"src/app/pages/finance/document/document-transfer-create/document-transfer-create.component.ts#DocumentTransferCreateComponent","name":"DocumentTransferCreateComponent","file":"src/app/pages/finance/document/document-transfer-create/document-transfer-create.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-document-transfer-create","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/document/document-transfer-create/document-transfer-create.component.html","line":1},"dependencies":[{"to":"src/app/pages/finance/document/document-header/document-header.component.ts#DocumentHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/controlcenter-tree-select/controlcenter-tree-select.component.ts#ControlCenterTreeSelectComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-form-control","nz-form-item","nz-form-label","nz-input-number","nz-option","nz-page-header","nz-page-header-subtitle","nz-page-header-title","nz-result","nz-select","nz-spin","nz-step","nz-steps"],"warnings":[]},{"id":"src/app/pages/finance/document/document.component.ts#DocumentComponent","name":"DocumentComponent","file":"src/app/pages/finance/document/document.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-document","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/document/document.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["router-outlet"],"warnings":[]},{"id":"src/app/pages/finance/finance.component.ts#FinanceAssetDepreciationDlgComponent","name":"FinanceAssetDepreciationDlgComponent","file":"src/app/pages/finance/finance.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-finance-asset-deprec-dlg","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/finance-asset-deprec.dlg.html","line":1},"dependencies":[{"to":"src/app/shared/controlcenter-tree-select/controlcenter-tree-select.component.ts#ControlCenterTreeSelectComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-form-control","nz-form-item","nz-input-number","nz-option","nz-select","nz-table"],"warnings":[{"kind":"input-mutation","message":"input listItems mutated in place; assign a new value instead","line":690,"file":"src/app/pages/finance/finance.component.ts"}]},{"id":"src/app/pages/finance/finance.component.ts#FinanceComponent","name":"FinanceComponent","file":"src/app/pages/finance/finance.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-finance","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/finance.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-calendar","nz-card","nz-divider","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-spin","nz-statistic","nz-switch"],"warnings":[]},{"id":"src/app/pages/finance/order/order-detail/order-detail.component.ts#OrderDetailComponent","name":"OrderDetailComponent","file":"src/app/pages/finance/order/order-detail/order-detail.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-fin-order-detail","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/order/order-detail/order-detail.component.html","line":1},"dependencies":[{"to":"src/app/shared/controlcenter-tree-select/controlcenter-tree-select.component.ts#ControlCenterTreeSelectComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-date-picker","nz-form-control","nz-form-item","nz-form-label","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-result","nz-spin","nz-table"],"warnings":[]},{"id":"src/app/pages/finance/order/order-list/order-list.component.ts#OrderListComponent","name":"OrderListComponent","file":"src/app/pages/finance/order/order-list/order-list.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-fin-order-list","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/order/order-list/order-list.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-divider","nz-dropdown-menu","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-result","nz-spin","nz-switch","nz-table"],"warnings":[]},{"id":"src/app/pages/finance/order/order.component.ts#OrderComponent","name":"OrderComponent","file":"src/app/pages/finance/order/order.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-fin-order","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/order/order.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["router-outlet"],"warnings":[]},{"id":"src/app/pages/finance/plan/plan-detail/plan-detail.component.ts#PlanDetailComponent","name":"PlanDetailComponent","file":"src/app/pages/finance/plan/plan-detail/plan-detail.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-plan-detail","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/plan/plan-detail/plan-detail.component.html","line":1},"dependencies":[{"to":"src/app/shared/controlcenter-tree-select/controlcenter-tree-select.component.ts#ControlCenterTreeSelectComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/trantype-tree-select/trantype-tree-select.component.ts#TranTypeTreeSelectComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-date-picker","nz-form-control","nz-form-item","nz-form-label","nz-input-number","nz-option","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-result","nz-select","nz-spin"],"warnings":[]},{"id":"src/app/pages/finance/plan/plan-list/plan-list.component.ts#PlanListComponent","name":"PlanListComponent","file":"src/app/pages/finance/plan/plan-list/plan-list.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-plan-list","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/plan/plan-list/plan-list.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-divider","nz-dropdown-menu","nz-form-control","nz-form-item","nz-form-label","nz-input-number","nz-modal","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-spin","nz-table"],"warnings":[]},{"id":"src/app/pages/finance/plan/plan.component.ts#PlanComponent","name":"PlanComponent","file":"src/app/pages/finance/plan/plan.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-plan","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/plan/plan.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/pages/finance/report/account-month-on-month-report/account-month-on-month-report.component.ts#AccountMonthOnMonthReportComponent","name":"AccountMonthOnMonthReportComponent","file":"src/app/pages/finance/report/account-month-on-month-report/account-month-on-month-report.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-account-month-on-month-report","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/report/account-month-on-month-report/account-month-on-month-report.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-option","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-radio-group","nz-select"],"warnings":[]},{"id":"src/app/pages/finance/report/account-report/account-report.component.ts#AccountReportComponent","name":"AccountReportComponent","file":"src/app/pages/finance/report/account-report/account-report.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-finance-report-account","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/report/account-report/account-report.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-card","nz-divider","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-spin","nz-table"],"warnings":[]},{"id":"src/app/pages/finance/report/cash-month-on-month-report/cash-month-on-month-report.component.ts#CashMonthOnMonthReportComponent","name":"CashMonthOnMonthReportComponent","file":"src/app/pages/finance/report/cash-month-on-month-report/cash-month-on-month-report.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-cash-month-on-month-report","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/report/cash-month-on-month-report/cash-month-on-month-report.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-radio-group"],"warnings":[]},{"id":"src/app/pages/finance/report/cash-report/cash-report.component.ts#CashReportComponent","name":"CashReportComponent","file":"src/app/pages/finance/report/cash-report/cash-report.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-cash-report","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/report/cash-report/cash-report.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/pages/finance/report/control-center-month-on-month-report/control-center-month-on-month-report.component.ts#ControlCenterMonthOnMonthReportComponent","name":"ControlCenterMonthOnMonthReportComponent","file":"src/app/pages/finance/report/control-center-month-on-month-report/control-center-month-on-month-report.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-control-center-month-on-month-report","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/report/control-center-month-on-month-report/control-center-month-on-month-report.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-cascader","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-radio-group"],"warnings":[]},{"id":"src/app/pages/finance/report/control-center-report/control-center-report.component.ts#ControlCenterReportComponent","name":"ControlCenterReportComponent","file":"src/app/pages/finance/report/control-center-report/control-center-report.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-finance-report-controlcenter","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/report/control-center-report/control-center-report.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-divider","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-spin","nz-table"],"warnings":[]},{"id":"src/app/pages/finance/report/order-report/order-report.component.ts#OrderReportComponent","name":"OrderReportComponent","file":"src/app/pages/finance/report/order-report/order-report.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-finance-report-order","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/report/order-report/order-report.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-divider","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-spin","nz-switch","nz-table"],"warnings":[]},{"id":"src/app/pages/finance/report/report.component.ts#ReportComponent","name":"ReportComponent","file":"src/app/pages/finance/report/report.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-finance-report","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/report/report.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-dropdown-menu","nz-list","nz-list-empty","nz-list-footer","nz-list-header","nz-list-item","nz-page-header","nz-page-header-extra","nz-page-header-title","nz-progress","nz-result","nz-spin"],"warnings":[]},{"id":"src/app/pages/finance/report/statement-of-income-expense-month-on-month/statement-of-income-expense-month-on-month.component.ts#StatementOfIncomeExpenseMonthOnMonthComponent","name":"StatementOfIncomeExpenseMonthOnMonthComponent","file":"src/app/pages/finance/report/statement-of-income-expense-month-on-month/statement-of-income-expense-month-on-month.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-statement-of-income-expense-month-on-month","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/report/statement-of-income-expense-month-on-month/statement-of-income-expense-month-on-month.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-radio-group","nz-switch"],"warnings":[]},{"id":"src/app/pages/finance/report/statement-of-income-expense/statement-of-income-expense.component.ts#StatementOfIncomeExpenseComponent","name":"StatementOfIncomeExpenseComponent","file":"src/app/pages/finance/report/statement-of-income-expense/statement-of-income-expense.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-statement-of-income-expense","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/report/statement-of-income-expense/statement-of-income-expense.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/pages/finance/report/tran-type-month-on-month-report/tran-type-month-on-month-report.component.ts#TranTypeMonthOnMonthReportComponent","name":"TranTypeMonthOnMonthReportComponent","file":"src/app/pages/finance/report/tran-type-month-on-month-report/tran-type-month-on-month-report.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-tran-type-month-on-month-report","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/report/tran-type-month-on-month-report/tran-type-month-on-month-report.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-cascader","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-radio-group"],"warnings":[]},{"id":"src/app/pages/finance/report/tran-type-report/tran-type-report.component.ts#TranTypeReportComponent","name":"TranTypeReportComponent","file":"src/app/pages/finance/report/tran-type-report/tran-type-report.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-finance-report-trantype","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/finance/report/tran-type-report/tran-type-report.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-divider","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-progress","nz-radio-group","nz-spin","nz-table"],"warnings":[]},{"id":"src/app/pages/home-def/home-def-detail/home-def-detail.component.ts#HomeDefDetailComponent","name":"HomeDefDetailComponent","file":"src/app/pages/home-def/home-def-detail/home-def-detail.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-home-def-detail","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/home-def/home-def-detail/home-def-detail.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-divider","nz-form-control","nz-form-item","nz-form-label","nz-input-wrapper","nz-option","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-select","nz-table"],"warnings":[]},{"id":"src/app/pages/home-def/home-def-list/home-def-list.component.ts#HomeDefListComponent","name":"HomeDefListComponent","file":"src/app/pages/home-def/home-def-list/home-def-list.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-home-def-list","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/home-def/home-def-list/home-def-list.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-dropdown-menu","nz-page-header","nz-page-header-extra","nz-spin","nz-table"],"warnings":[]},{"id":"src/app/pages/home-def/home-def.component.ts#HomeDefComponent","name":"HomeDefComponent","file":"src/app/pages/home-def/home-def.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-home-def","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/home-def/home-def.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["router-outlet"],"warnings":[]},{"id":"src/app/pages/lack-authority/lack-authority.component.ts#LackAuthorityComponent","name":"LackAuthorityComponent","file":"src/app/pages/lack-authority/lack-authority.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-lack-authority","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/lack-authority/lack-authority.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-result"],"warnings":[]},{"id":"src/app/pages/language/language.component.ts#LanguageComponent","name":"LanguageComponent","file":"src/app/pages/language/language.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-language","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/language/language.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-page-header","nz-page-header-content","nz-spin","nz-switch","nz-table"],"warnings":[]},{"id":"src/app/pages/library/book-selection-dlg/book-selection-dlg.component.ts#BookSelectionDlgComponent","name":"BookSelectionDlgComponent","file":"src/app/pages/library/book-selection-dlg/book-selection-dlg.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-book-selection-dlg","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/library/book-selection-dlg/book-selection-dlg.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-table"],"warnings":[]},{"id":"src/app/pages/library/book/book-associations/book-associations.component.ts#BookAssociationsComponent","name":"BookAssociationsComponent","file":"src/app/pages/library/book/book-associations/book-associations.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-book-associations","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/library/book/book-associations/book-associations.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/pages/library/book/book-detail/book-detail.component.ts#BookDetailComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-divider","nz-table","nz-tree-select"],"warnings":[]},{"id":"src/app/pages/library/book/book-detail/book-detail.component.ts#BookDetailComponent","name":"BookDetailComponent","file":"src/app/pages/library/book/book-detail/book-detail.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-book-detail","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/library/book/book-detail/book-detail.component.html","line":1},"dependencies":[{"to":"src/app/pages/library/book/book-associations/book-associations.component.ts#BookAssociationsComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-divider","nz-form-control","nz-form-item","nz-form-label","nz-input-number","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-spin","nz-table","nz-tag"],"warnings":[]},{"id":"src/app/pages/library/book/book-list/book-list.component.ts#BookListComponent","name":"BookListComponent","file":"src/app/pages/library/book/book-list/book-list.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-book-list","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/library/book/book-list/book-list.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-divider","nz-dropdown-menu","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-spin","nz-table"],"warnings":[]},{"id":"src/app/pages/library/borrow-record-create-dlg/borrow-record-create-dlg.component.ts#BorrowRecordCreateDlgComponent","name":"BorrowRecordCreateDlgComponent","file":"src/app/pages/library/borrow-record-create-dlg/borrow-record-create-dlg.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-borrow-record-create-dlg","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/library/borrow-record-create-dlg/borrow-record-create-dlg.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-divider","nz-form-control","nz-form-item","nz-form-label","nz-range-picker","nz-space","nz-switch"],"warnings":[]},{"id":"src/app/pages/library/borrow-record-list/borrow-record-list.component.ts#BorrowRecordListComponent","name":"BorrowRecordListComponent","file":"src/app/pages/library/borrow-record-list/borrow-record-list.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-borrow-record-list","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/library/borrow-record-list/borrow-record-list.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-dropdown-menu","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-spin","nz-table"],"warnings":[]},{"id":"src/app/pages/library/config/book-category-hierarchy/book-category-hierarchy.component.ts#BookCategoryHierarchyComponent","name":"BookCategoryHierarchyComponent","file":"src/app/pages/library/config/book-category-hierarchy/book-category-hierarchy.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-book-category-hierarchy","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/library/config/book-category-hierarchy/book-category-hierarchy.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/pages/library/config/config.component.ts#ConfigComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-spin","nz-tree"],"warnings":[]},{"id":"src/app/pages/library/config/book-category-list/book-category-list.component.ts#BookCategoryListComponent","name":"BookCategoryListComponent","file":"src/app/pages/library/config/book-category-list/book-category-list.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-book-category-list","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/library/config/book-category-list/book-category-list.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/pages/library/config/config.component.ts#ConfigComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-spin","nz-table"],"warnings":[]},{"id":"src/app/pages/library/config/config.component.ts#ConfigComponent","name":"ConfigComponent","file":"src/app/pages/library/config/config.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-config","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/library/config/config.component.html","line":1},"dependencies":[{"to":"src/app/pages/library/config/book-category-hierarchy/book-category-hierarchy.component.ts#BookCategoryHierarchyComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/library/config/book-category-list/book-category-list.component.ts#BookCategoryListComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/library/config/organization-type-list/organization-type-list.component.ts#OrganizationTypeListComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/library/config/person-role-list/person-role-list.component.ts#PersonRoleListComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-page-header","nz-page-header-content","nz-tab","nz-tabs"],"warnings":[]},{"id":"src/app/pages/library/config/organization-type-list/organization-type-list.component.ts#OrganizationTypeListComponent","name":"OrganizationTypeListComponent","file":"src/app/pages/library/config/organization-type-list/organization-type-list.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-organization-type-list","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/library/config/organization-type-list/organization-type-list.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/pages/library/config/config.component.ts#ConfigComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-spin","nz-table"],"warnings":[]},{"id":"src/app/pages/library/config/organization-type-selection-dlg/organization-type-selection-dlg.component.ts#OrganizationTypeSelectionDlgComponent","name":"OrganizationTypeSelectionDlgComponent","file":"src/app/pages/library/config/organization-type-selection-dlg/organization-type-selection-dlg.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-organization-type-selection-dlg","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/library/config/organization-type-selection-dlg/organization-type-selection-dlg.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/pages/library/config/person-role-list/person-role-list.component.ts#PersonRoleListComponent","name":"PersonRoleListComponent","file":"src/app/pages/library/config/person-role-list/person-role-list.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-person-role-list","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/library/config/person-role-list/person-role-list.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/pages/library/config/config.component.ts#ConfigComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-spin","nz-table"],"warnings":[]},{"id":"src/app/pages/library/config/person-role-selection-dlg/person-role-selection-dlg.component.ts#PersonRoleSelectionDlgComponent","name":"PersonRoleSelectionDlgComponent","file":"src/app/pages/library/config/person-role-selection-dlg/person-role-selection-dlg.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-person-role-selection-dlg","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/library/config/person-role-selection-dlg/person-role-selection-dlg.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/pages/library/library.component.ts#LibraryComponent","name":"LibraryComponent","file":"src/app/pages/library/library.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-library","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/library/library.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["router-outlet"],"warnings":[]},{"id":"src/app/pages/library/location-selection-dlg/location-selection-dlg.component.ts#LocationSelectionDlgComponent","name":"LocationSelectionDlgComponent","file":"src/app/pages/library/location-selection-dlg/location-selection-dlg.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-location-selection-dlg","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/library/location-selection-dlg/location-selection-dlg.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-table"],"warnings":[]},{"id":"src/app/pages/library/location/location-detail/location-detail.component.ts#LocationDetailComponent","name":"LocationDetailComponent","file":"src/app/pages/library/location/location-detail/location-detail.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-location-detail","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/library/location/location-detail/location-detail.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-form-control","nz-form-item","nz-form-label","nz-option","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-select"],"warnings":[]},{"id":"src/app/pages/library/location/location-list/location-list.component.ts#LocationListComponent","name":"LocationListComponent","file":"src/app/pages/library/location/location-list/location-list.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-location-list","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/library/location/location-list/location-list.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-dropdown-menu","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-spin","nz-table"],"warnings":[]},{"id":"src/app/pages/library/organization-selection-dlg/organization-selection-dlg.component.ts#OrganizationSelectionDlgComponent","name":"OrganizationSelectionDlgComponent","file":"src/app/pages/library/organization-selection-dlg/organization-selection-dlg.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-organization-selection-dlg","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/library/organization-selection-dlg/organization-selection-dlg.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-divider","nz-dropdown-menu","nz-table"],"warnings":[]},{"id":"src/app/pages/library/organization/organization-detail/organization-detail.component.ts#OrganizationDetailComponent","name":"OrganizationDetailComponent","file":"src/app/pages/library/organization/organization-detail/organization-detail.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-organization-detail","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/library/organization/organization-detail/organization-detail.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-divider","nz-form-control","nz-form-item","nz-form-label","nz-option","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-select","nz-table"],"warnings":[]},{"id":"src/app/pages/library/organization/organization-list/organization-list.component.ts#OrganizationListComponent","name":"OrganizationListComponent","file":"src/app/pages/library/organization/organization-list/organization-list.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-organization-list","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/library/organization/organization-list/organization-list.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-divider","nz-dropdown-menu","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-spin","nz-table"],"warnings":[]},{"id":"src/app/pages/library/overview/library-overview.component.ts#LibraryOverviewComponent","name":"LibraryOverviewComponent","file":"src/app/pages/library/overview/library-overview.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-library-overview","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/library/overview/library-overview.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-card","nz-empty","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-progress","nz-spin","nz-statistic"],"warnings":[]},{"id":"src/app/pages/library/person-selection-dlg/person-selection-dlg.component.ts#PersonSelectionDlgComponent","name":"PersonSelectionDlgComponent","file":"src/app/pages/library/person-selection-dlg/person-selection-dlg.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-person-selection-dlg","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/library/person-selection-dlg/person-selection-dlg.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-divider","nz-dropdown-menu","nz-table"],"warnings":[]},{"id":"src/app/pages/library/person/person-detail/person-detail.component.ts#PersonDetailComponent","name":"PersonDetailComponent","file":"src/app/pages/library/person/person-detail/person-detail.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-person-detail","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/library/person/person-detail/person-detail.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-divider","nz-form-control","nz-form-item","nz-form-label","nz-option","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-select","nz-table"],"warnings":[]},{"id":"src/app/pages/library/person/person-list/person-list.component.ts#PersonListComponent","name":"PersonListComponent","file":"src/app/pages/library/person/person-list/person-list.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-person-list","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/library/person/person-list/person-list.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-divider","nz-dropdown-menu","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-spin","nz-table"],"warnings":[]},{"id":"src/app/pages/library/reading-record-create-dlg/reading-record-create-dlg.component.ts#ReadingRecordCreateDlgComponent","name":"ReadingRecordCreateDlgComponent","file":"src/app/pages/library/reading-record-create-dlg/reading-record-create-dlg.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-reading-record-create-dlg","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/library/reading-record-create-dlg/reading-record-create-dlg.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-date-picker","nz-divider","nz-form-control","nz-form-item","nz-form-label","nz-range-picker","nz-space","nz-switch"],"warnings":[]},{"id":"src/app/pages/library/reading-record-finalize-dlg/reading-record-finalize-dlg.component.ts#ReadingRecordFinalizeDlgComponent","name":"ReadingRecordFinalizeDlgComponent","file":"src/app/pages/library/reading-record-finalize-dlg/reading-record-finalize-dlg.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-reading-record-finalize-dlg","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/library/reading-record-finalize-dlg/reading-record-finalize-dlg.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-date-picker","nz-form-control","nz-form-item","nz-form-label"],"warnings":[]},{"id":"src/app/pages/library/reading-record-list/reading-record-list.component.ts#ReadingRecordListComponent","name":"ReadingRecordListComponent","file":"src/app/pages/library/reading-record-list/reading-record-list.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-reading-record-list","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/library/reading-record-list/reading-record-list.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-breadcrumb","nz-breadcrumb-item","nz-divider","nz-dropdown-menu","nz-page-header","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title","nz-spin","nz-table","nz-tag"],"warnings":[]},{"id":"src/app/pages/library/search/search.component.ts#SearchComponent","name":"SearchComponent","file":"src/app/pages/library/search/search.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-search","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/library/search/search.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-result"],"warnings":[]},{"id":"src/app/pages/message-dialog/message-dialog.component.ts#MessageDialogComponent","name":"MessageDialogComponent","file":"src/app/pages/message-dialog/message-dialog.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-message-dialog","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/message-dialog/message-dialog.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-table"],"warnings":[]},{"id":"src/app/pages/not-found/not-found.component.ts#NotFoundComponent","name":"NotFoundComponent","file":"src/app/pages/not-found/not-found.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-not-found","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/not-found/not-found.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-result"],"warnings":[]},{"id":"src/app/pages/reusable-components/markdown-editor/markdown-editor.component.ts#MarkdownEditorComponent","name":"MarkdownEditorComponent","file":"src/app/pages/reusable-components/markdown-editor/markdown-editor.component.ts","project":"achihui","projectAssigned":true,"selector":"ac-markdown-editor","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/reusable-components/markdown-editor/markdown-editor.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/pages/blog/post-detail/post-detail.component.ts#PostDetailComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-code-editor","nz-divider"],"warnings":[]},{"id":"src/app/pages/signin-callback/signin-callback.component.ts#SignInCallbackComponent","name":"SignInCallbackComponent","file":"src/app/pages/signin-callback/signin-callback.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-signin-callback","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/signin-callback/signin-callback.component.ts","line":19},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/pages/user-detail/user-detail.component.ts#UserDetailComponent","name":"UserDetailComponent","file":"src/app/pages/user-detail/user-detail.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-user-detail","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/user-detail/user-detail.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-descriptions","nz-descriptions-item","nz-page-header","nz-page-header-content","nz-page-header-extra","nz-page-header-subtitle","nz-page-header-title"],"warnings":[]},{"id":"src/app/pages/version/version.component.ts#VersionComponent","name":"VersionComponent","file":"src/app/pages/version/version.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-version","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/version/version.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-timeline","nz-timeline-item"],"warnings":[]},{"id":"src/app/pages/welcome/welcome.component.ts#WelcomeComponent","name":"WelcomeComponent","file":"src/app/pages/welcome/welcome.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-welcome","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/welcome/welcome.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-card","nz-divider"],"warnings":[]},{"id":"src/app/shared/controlcenter-tree-select/controlcenter-tree-select.component.ts#ControlCenterTreeSelectComponent","name":"ControlCenterTreeSelectComponent","file":"src/app/shared/controlcenter-tree-select/controlcenter-tree-select.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-controlcenter-tree-select","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/controlcenter-tree-select/controlcenter-tree-select.component.ts","line":52},"dependencies":[],"dependents":[{"from":"src/app/pages/finance/account/account-detail/account-detail.component.ts#AccountDetailComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/finance/account/account-hierarchy/account-hierarchy.component.ts#AccountHierarchyComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/finance/control-center/control-center-detail/control-center-detail.component.ts#ControlCenterDetailComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/finance/document/document-asset-buy-create/document-asset-buy-create.component.ts#DocumentAssetBuyCreateComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/finance/document/document-asset-sold-create/document-asset-sold-create.component.ts#DocumentAssetSoldCreateComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/finance/document/document-asset-value-change-create/document-asset-value-change-create.component.ts#DocumentAssetValueChangeCreateComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/finance/document/document-downpayment-create/document-downpayment-create.component.ts#DocumentDownpaymentCreateComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/finance/document/document-items/document-items.component.ts#DocumentItemsComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/finance/document/document-loan-create/document-loan-create.component.ts#DocumentLoanCreateComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/finance/document/document-loan-repay-create/document-loan-repay-create.component.ts#DocumentLoanRepayCreateComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/finance/document/document-normal-mass-create-item/document-normal-mass-create-item.component.ts#DocumentNormalMassCreateItemComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/finance/document/document-recurred-mass-create/document-recurred-mass-create.component.ts#DocumentRecurredMassCreateComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/finance/document/document-transfer-create/document-transfer-create.component.ts#DocumentTransferCreateComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/finance/finance.component.ts#FinanceAssetDepreciationDlgComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/finance/order/order-detail/order-detail.component.ts#OrderDetailComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/finance/plan/plan-detail/plan-detail.component.ts#PlanDetailComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":19,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-tree-select"],"warnings":[]},{"id":"src/app/shared/date-scope/date-scope.component.ts#DateScopeComponent","name":"DateScopeComponent","file":"src/app/shared/date-scope/date-scope.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-date-scope","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/date-scope/date-scope.component.ts","line":25},"dependencies":[],"dependents":[{"from":"src/app/pages/finance/document/document-list/document-list.component.ts#DocumentListComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-dropdown-menu"],"warnings":[]},{"id":"src/app/shared/filter-dialog/filter-dialog.component.ts#SharedFilterDialogComponent","name":"SharedFilterDialogComponent","file":"src/app/shared/filter-dialog/filter-dialog.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-filter-dialog","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/filter-dialog/filter-dialog.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-option","nz-select","nz-tree"],"warnings":[]},{"id":"src/app/shared/trantype-tree-select/trantype-tree-select.component.ts#TranTypeTreeSelectComponent","name":"TranTypeTreeSelectComponent","file":"src/app/shared/trantype-tree-select/trantype-tree-select.component.ts","project":"achihui","projectAssigned":true,"selector":"hih-trantype-tree-select","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/trantype-tree-select/trantype-tree-select.component.ts","line":55},"dependencies":[],"dependents":[{"from":"src/app/pages/finance/document/document-downpayment-create/document-downpayment-create.component.ts#DocumentDownpaymentCreateComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/finance/document/document-items/document-items.component.ts#DocumentItemsComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/finance/document/document-normal-mass-create-item/document-normal-mass-create-item.component.ts#DocumentNormalMassCreateItemComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/finance/document/document-recurred-mass-create/document-recurred-mass-create.component.ts#DocumentRecurredMassCreateComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/finance/plan/plan-detail/plan-detail.component.ts#PlanDetailComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":10,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["nz-tree-select"],"warnings":[]}],"cycles":[]}</script>
+<script type="module">
+const report = JSON.parse(document.getElementById("report-data").textContent);
+const { components } = report;
+const byId = new Map(components.map((component) => [component.id, component]));
+
+const POPOVER_LIMIT = 50;
+const STATE_LABELS = { eager: "Eager", onpush: "OnPush" };
+const STATE_ORDER = { eager: 0, onpush: 1 };
+
+const $ = (selector) => document.querySelector(selector);
+const listView = $("#list-view");
+const detailView = $("#detail-view");
+const tbody = $("#rows");
+const filters = {
+  query: $("#query"),
+  project: $("#project"),
+  state: $("#state"),
+  ready: $("#ready"),
+};
+
+/** Filter values set by the summary boxes; "all" resets every filter. */
+const PRESETS = {
+  all: { query: "", project: "", state: "", ready: "" },
+  onpush: { state: "onpush", ready: "" },
+  eager: { state: "eager", ready: "" },
+  ready: { state: "", ready: "ready" },
+};
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
+}
+
+function detailHref(id) {
+  return `#/c/${encodeURIComponent(id)}`;
+}
+
+function stateBadge(component) {
+  return `<span class="badge ${component.changeDetection}">${STATE_LABELS[component.changeDetection]}</span>`;
+}
+
+function componentLink(component) {
+  return `<a href="${detailHref(component.id)}" title="${escapeHtml(component.file)}">${escapeHtml(component.name)}</a>`;
+}
+
+function byStateThenName(a, b) {
+  return STATE_ORDER[a.changeDetection] - STATE_ORDER[b.changeDetection] || compareValues(a.name, b.name) || compareValues(a.id, b.id);
+}
+
+function compareValues(a, b) {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
+function distinctComponents(ids) {
+  return [...new Set(ids)].map((id) => byId.get(id)).sort(byStateThenName);
+}
+
+/** Neighbour components, eager first; edges to one component with several kinds count once. */
+const neighbours = new Map(
+  components.map((component) => [
+    component.id,
+    {
+      dependents: distinctComponents(component.dependents.map(({ from }) => from)),
+      dependencies: distinctComponents(component.dependencies.map(({ to }) => to)),
+    },
+  ]),
+);
+
+const searchText = new Map(
+  components.map((component) => [
+    component.id,
+    `${component.name}\n${component.selector ?? ""}\n${component.file}`.toLowerCase(),
+  ]),
+);
+
+function renderHeader() {
+  const { meta } = report;
+  document.title = `${meta.workspace} - OnPush migration`;
+  $("#workspace").textContent = meta.workspace;
+  const commit = meta.gitCommit === null
+    ? "not a git repository"
+    : `commit <code title="${escapeHtml(meta.gitCommit)}">${escapeHtml(meta.gitCommit.slice(0, 10))}</code>`;
+  $("#meta").innerHTML = [
+    `Angular ${escapeHtml(meta.angularVersion)}`,
+    commit,
+    `generated ${escapeHtml(new Date(meta.generatedAt).toLocaleString())}`,
+  ].join(" &middot; ");
+}
+
+function renderSummary() {
+  const { total, eager, onpush, ready, perWave, cycles } = report.meta.counts;
+  const percent = total === 0 ? 0 : Math.round((onpush / total) * 100);
+  const statContent = (label, value, note) =>
+    `<span class="stat-value">${value}</span><span class="stat-label">${label}</span>${note}`;
+  const stat = (label, value) => `<div class="stat">${statContent(label, value, "")}</div>`;
+  const presetStat = (preset, label, value, note = "") =>
+    `<button type="button" class="stat" data-preset="${preset}">${statContent(label, value, note)}</button>`;
+  const waves = Object.entries(perWave).sort(([a], [b]) => Number(a) - Number(b));
+  const largestWave = Math.max(1, ...waves.map(([, count]) => count));
+  const waveRows = waves
+    .map(
+      ([wave, count]) =>
+        `<div class="wave-row"><span>Wave ${wave}</span><span class="wave-bar"><span style="width:${(count / largestWave) * 100}%"></span></span><span class="num">${count}</span></div>`,
+    )
+    .join("");
+  $("#summary").innerHTML = `
+    <div class="stats">
+      ${presetStat("all", "components", total)}
+      ${presetStat("onpush", "OnPush", `${percent}%`, `<span class="meter" title="${onpush} of ${total} OnPush"><span style="width:${percent}%"></span></span>`)}
+      ${presetStat("eager", "eager", eager)}
+      ${presetStat("ready", "ready now", ready)}
+      ${stat("cycle groups", cycles)}
+    </div>
+    <div class="waves">
+      <h2>Eager components per migration wave</h2>
+      ${waveRows || '<p class="muted">No eager components left.</p>'}
+    </div>`;
+}
+
+function countCell(component, list) {
+  const count = neighbours.get(component.id)[list].length;
+  const content = count === 0
+    ? '<span class="muted">0</span>'
+    : `<button type="button" class="count" data-list="${list}" aria-haspopup="true">${count}</button>`;
+  return `<td class="num">${content}</td>`;
+}
+
+function rowHtml(component) {
+  return `<tr data-id="${escapeHtml(component.id)}">
+    <td class="name">${componentLink(component)}<span class="sub">${escapeHtml(component.project)}</span></td>
+    <td>${stateBadge(component)}</td>
+    <td>${component.ready ? '<span class="badge ready">ready</span>' : ""}</td>
+    <td class="num">${component.wave ?? ""}</td>
+    ${countCell(component, "dependents")}
+    <td class="num">${component.transitiveDependents}</td>
+    ${countCell(component, "dependencies")}
+    <td class="num">${component.transitiveDependencies}</td>
+    <td class="num">${component.warnings.length || ""}</td>
+  </tr>`;
+}
+
+const rows = (() => {
+  const template = document.createElement("template");
+  template.innerHTML = components.map(rowHtml).join("");
+  return new Map([...template.content.children].map((row) => [row.dataset.id, row]));
+})();
+
+/** `value` may return null for "not applicable", which sorts last in both directions. */
+const SORTS = {
+  name: { value: (c) => c.name, firstDirection: 1 },
+  state: { value: (c) => STATE_ORDER[c.changeDetection], firstDirection: 1 },
+  ready: { value: (c) => (c.ready ? 1 : 0), firstDirection: -1 },
+  wave: { value: (c) => c.wave, firstDirection: 1 },
+  dependents: { value: (c) => neighbours.get(c.id).dependents.length, firstDirection: -1 },
+  transitiveDependents: { value: (c) => c.transitiveDependents, firstDirection: -1 },
+  dependencies: { value: (c) => neighbours.get(c.id).dependencies.length, firstDirection: -1 },
+  transitiveDependencies: { value: (c) => c.transitiveDependencies, firstDirection: -1 },
+  warnings: { value: (c) => c.warnings.length, firstDirection: -1 },
+};
+
+const sort = { key: "ready", direction: -1 };
+
+function comparator({ key, direction }) {
+  const { value } = SORTS[key];
+  return (a, b) => {
+    const va = value(a);
+    const vb = value(b);
+    if (va !== vb) {
+      if (va === null) return 1;
+      if (vb === null) return -1;
+      return compareValues(va, vb) * direction;
+    }
+    // Among equals, the components that unblock the most others come first.
+    return b.transitiveDependents - a.transitiveDependents || compareValues(a.name, b.name) || compareValues(a.id, b.id);
+  };
+}
+
+// Already-migrated components are neither ready nor blocked, so "not ready" means eager and blocked.
+function matchesReadiness(component) {
+  switch (filters.ready.value) {
+    case "ready":
+      return component.ready;
+    case "not-ready":
+      return component.changeDetection === "eager" && !component.ready;
+    default:
+      return true;
+  }
+}
+
+function matchesFilters(component) {
+  const query = filters.query.value.trim().toLowerCase();
+  return (
+    (filters.state.value === "" || component.changeDetection === filters.state.value) &&
+    (filters.project.value === "" || component.project === filters.project.value) &&
+    matchesReadiness(component) &&
+    (query === "" || searchText.get(component.id).includes(query))
+  );
+}
+
+function renderRows() {
+  hidePopover();
+  const shown = components.filter(matchesFilters).sort(comparator(sort));
+  tbody.replaceChildren(...shown.map((component) => rows.get(component.id)));
+  $("#match-count").textContent = `${shown.length} of ${components.length} components`;
+  $("#empty").hidden = shown.length > 0;
+  for (const button of document.querySelectorAll("thead [data-sort]")) {
+    const th = button.parentElement;
+    if (button.dataset.sort === sort.key) {
+      th.setAttribute("aria-sort", sort.direction === 1 ? "ascending" : "descending");
+    } else {
+      th.removeAttribute("aria-sort");
+    }
+  }
+  for (const box of document.querySelectorAll("[data-preset]")) {
+    const preset = Object.entries(PRESETS[box.dataset.preset]);
+    box.setAttribute("aria-pressed", String(preset.every(([filter, value]) => filters[filter].value === value)));
+  }
+}
+
+function renderProjectOptions() {
+  const counts = new Map();
+  for (const { project } of components) {
+    counts.set(project, (counts.get(project) ?? 0) + 1);
+  }
+  const options = [...counts].sort(([a], [b]) => compareValues(a, b)).map(([project, count]) => {
+    const option = document.createElement("option");
+    option.value = project;
+    option.textContent = `${project} (${count})`;
+    return option;
+  });
+  filters.project.append(...options);
+}
+
+const popover = document.createElement("div");
+popover.className = "popover";
+popover.hidden = true;
+let popoverAnchor = null;
+let hideTimer;
+
+function showPopover(button) {
+  clearTimeout(hideTimer);
+  if (popoverAnchor === button && !popover.hidden) return;
+  const component = byId.get(button.closest("tr").dataset.id);
+  const list = button.dataset.list;
+  const related = neighbours.get(component.id)[list];
+  const items = related
+    .slice(0, POPOVER_LIMIT)
+    .map((other) => `<li>${stateBadge(other)} ${componentLink(other)} <span class="muted">${escapeHtml(other.project)}</span></li>`)
+    .join("");
+  const more = related.length > POPOVER_LIMIT
+    ? `<a class="more" href="${detailHref(component.id)}">+${related.length - POPOVER_LIMIT} more in the details</a>`
+    : "";
+  const title = `${list === "dependents" ? "Used by" : "Uses"} ${related.length} ${related.length === 1 ? "component" : "components"}`;
+  popover.innerHTML = `<div class="popover-title">${title}</div><ul>${items}</ul>${more}`;
+  popoverAnchor = button;
+  // Inside the cell so that Tab moves from the count into the list.
+  button.after(popover);
+  popover.hidden = false;
+  placePopover(button);
+}
+
+function placePopover(button) {
+  const anchor = button.getBoundingClientRect();
+  const margin = 8;
+  const { offsetWidth: width, offsetHeight: height } = popover;
+  const left = Math.max(margin, Math.min(anchor.right - width, window.innerWidth - width - margin));
+  const fitsBelow = anchor.bottom + height + margin <= window.innerHeight;
+  popover.style.left = `${left}px`;
+  popover.style.top = `${fitsBelow ? anchor.bottom + 4 : Math.max(margin, anchor.top - height - 4)}px`;
+}
+
+function hidePopover() {
+  clearTimeout(hideTimer);
+  popover.hidden = true;
+  popoverAnchor = null;
+}
+
+function scheduleHidePopover() {
+  clearTimeout(hideTimer);
+  hideTimer = setTimeout(hidePopover, 200);
+}
+
+function onPopoverTarget(event, handler) {
+  const button = event.target.closest(".count");
+  if (button !== null) {
+    handler(button);
+  } else if (event.target.closest(".popover") !== null) {
+    clearTimeout(hideTimer);
+  }
+}
+
+function attachListListeners() {
+  $("#filters").addEventListener("input", renderRows);
+  $("#summary").addEventListener("click", (event) => {
+    const preset = event.target.closest("[data-preset]")?.dataset.preset;
+    if (preset === undefined) return;
+    for (const [filter, value] of Object.entries(PRESETS[preset])) {
+      filters[filter].value = value;
+    }
+    renderRows();
+  });
+  $("thead").addEventListener("click", (event) => {
+    const key = event.target.closest("[data-sort]")?.dataset.sort;
+    if (key === undefined) return;
+    sort.direction = sort.key === key ? -sort.direction : SORTS[key].firstDirection;
+    sort.key = key;
+    renderRows();
+  });
+  tbody.addEventListener("mouseover", (event) => onPopoverTarget(event, showPopover));
+  tbody.addEventListener("focusin", (event) => onPopoverTarget(event, showPopover));
+  tbody.addEventListener("click", (event) => onPopoverTarget(event, showPopover));
+  tbody.addEventListener("mouseout", (event) => {
+    if (event.target.closest(".count, .popover") !== null) scheduleHidePopover();
+  });
+  tbody.addEventListener("focusout", scheduleHidePopover);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && popoverAnchor !== null) {
+      // Focus first: focusing the anchor while the popover is hidden would show it again.
+      popoverAnchor.focus();
+      hidePopover();
+    }
+  });
+  const followAnchor = () => {
+    if (popoverAnchor !== null) placePopover(popoverAnchor);
+  };
+  window.addEventListener("scroll", followAnchor, { passive: true });
+  window.addEventListener("resize", followAnchor);
+}
+
+function edgeList(edges, otherId, emptyText) {
+  if (edges.length === 0) return `<p class="muted">${emptyText}</p>`;
+  const items = edges
+    .map((edge) => ({ edge, other: byId.get(otherId(edge)) }))
+    .sort((a, b) => byStateThenName(a.other, b.other) || compareValues(a.edge.kind, b.edge.kind))
+    .map(({ edge, other }) => {
+      const ambiguous = edge.ambiguous
+        ? ' <span class="tag ambiguous" title="The template element also matches other components\' selectors">ambiguous</span>'
+        : "";
+      return `<li>${stateBadge(other)} ${componentLink(other)} <span class="tag">${edge.kind}</span>${ambiguous}<span class="sub">${escapeHtml(other.project)}</span></li>`;
+    })
+    .join("");
+  return `<ul class="edges">${items}</ul>`;
+}
+
+function readiness(component) {
+  if (component.changeDetection === "onpush") return "already OnPush";
+  if (component.ready) {
+    return component.cycleId === null
+      ? "yes, all dependencies are OnPush"
+      : "yes, together with its cycle group: all dependencies outside the group are OnPush";
+  }
+  const blockers = component.dependencies
+    .map(({ to }) => byId.get(to))
+    .filter((other) => other.changeDetection === "eager" && (component.cycleId === null || other.cycleId !== component.cycleId));
+  const count = new Set(blockers).size;
+  return count === 0 ? "no" : `no, waiting for ${count} eager ${count === 1 ? "dependency" : "dependencies"}`;
+}
+
+function detailHtml(component) {
+  const fact = (label, value) => `<dt>${label}</dt><dd>${value}</dd>`;
+  const code = (text) => `<code>${escapeHtml(text)}</code>`;
+  const { dependents, dependencies } = neighbours.get(component.id);
+  const cycle = component.cycleId === null
+    ? ""
+    : `<h3>Cycle group ${component.cycleId}</h3><p class="muted">Members migrate together.</p><ul class="edges">${report.cycles[component.cycleId]
+        .map((id) => byId.get(id))
+        .map((member) => `<li>${stateBadge(member)} ${componentLink(member)}</li>`)
+        .join("")}</ul>`;
+  const warnings = component.warnings.length === 0
+    ? '<p class="muted">None.</p>'
+    : `<table class="warnings"><thead><tr><th>Kind</th><th>Message</th><th>Location</th></tr></thead><tbody>${component.warnings
+        .map((w) => `<tr><td><span class="tag">${escapeHtml(w.kind)}</span></td><td>${escapeHtml(w.message)}</td><td>${code(`${w.file}:${w.line}`)}</td></tr>`)
+        .join("")}</tbody></table>`;
+  const unmatched = component.unmatchedElements.length === 0
+    ? ""
+    : `<h3>Unmatched elements</h3><p class="muted">Custom elements in the template that match no component selector.</p><p>${component.unmatchedElements.map(code).join(" ")}</p>`;
+  const explicit = component.changeDetectionExplicit ? "explicit" : "implicit default";
+  return `
+    <a class="back" href="#/">&larr; All components</a>
+    <h2 class="detail-title">${escapeHtml(component.name)} ${stateBadge(component)}${component.ready ? ' <span class="badge ready">ready</span>' : ""}</h2>
+    <dl class="facts">
+      ${fact("Change detection", `${STATE_LABELS[component.changeDetection]} (${explicit})`)}
+      ${fact("Ready to migrate", readiness(component))}
+      ${fact("Wave", component.wave ?? "-")}
+      ${fact("Project", `${escapeHtml(component.project)}${component.projectAssigned ? "" : ' <span class="muted">(not in angular.json)</span>'}`)}
+      ${fact("File", code(component.file))}
+      ${fact("Selector", component.selector === null ? '<span class="muted">none</span>' : code(component.selector))}
+      ${fact("Template", code(`${component.template.file}:${component.template.line}`))}
+      ${fact("Standalone", component.standalone ? "yes" : "no")}
+      ${fact("Dependents", `${dependents.length} direct, ${component.transitiveDependents} transitive`)}
+      ${fact("Dependencies", `${dependencies.length} direct, ${component.transitiveDependencies} transitive`)}
+    </dl>
+    ${cycle}
+    <h3>Warnings (${component.warnings.length})</h3>
+    ${warnings}
+    ${unmatched}
+    <div class="columns">
+      <div><h3>Dependencies (${dependencies.length})</h3>${edgeList(component.dependencies, (edge) => edge.to, "Uses no other components.")}</div>
+      <div><h3>Dependents (${dependents.length})</h3>${edgeList(component.dependents, (edge) => edge.from, "Not used by other components.")}</div>
+    </div>`;
+}
+
+let listScrollY = 0;
+
+function route() {
+  hidePopover();
+  const match = /^#\/c\/(.+)$/.exec(location.hash);
+  if (match === null) {
+    detailView.hidden = true;
+    listView.hidden = false;
+    window.scrollTo(0, listScrollY);
+    return;
+  }
+  if (!listView.hidden) listScrollY = window.scrollY;
+  const id = decodeURIComponent(match[1]);
+  const component = byId.get(id);
+  detailView.innerHTML = component === undefined
+    ? `<a class="back" href="#/">&larr; All components</a><p>No component with id ${escapeHtml(id)} in this report.</p>`
+    : detailHtml(component);
+  listView.hidden = true;
+  detailView.hidden = false;
+  window.scrollTo(0, 0);
+}
+
+history.scrollRestoration = "manual";
+renderHeader();
+renderSummary();
+renderProjectOptions();
+renderRows();
+attachListListeners();
+window.addEventListener("hashchange", route);
+route();
+
+</script>
+</body>
+</html>

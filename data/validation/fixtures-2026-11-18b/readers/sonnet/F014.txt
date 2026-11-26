@@ -1,0 +1,1 @@
+{"label": "blocked", "reason": "ngOnInit writes `this.x = 1` inside a setTimeout callback (wrapped in zone.run) without markForCheck, and zone.run only triggers an app tick that does not mark an OnPush view dirty, so the `{{ x }}` binding would never update.", "evidence": "src/app/blocked-async.ts:ZoneRunInsideTimerComponent.ngOnInit", "confidence": "high"}

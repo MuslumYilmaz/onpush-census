@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>OnPush migration report</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #f6f7f9;
+  --text: #1c2128;
+  --muted: #5f6b7a;
+  --border: #dde1e6;
+  --accent: #2457c5;
+  --row-hover: #f0f4fb;
+  --eager-bg: #fdf0d5;
+  --eager-text: #8a4b00;
+  --onpush-bg: #dcf3e3;
+  --onpush-text: #1a6b3a;
+  --ready-bg: #dde8fd;
+  --ready-text: #1f4fa8;
+  --ambiguous-bg: #f1e4fb;
+  --ambiguous-text: #6c2c96;
+  --bar: #4f7fd9;
+  --shadow: 0 6px 24px rgb(15 23 42 / 0.16);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171c;
+    --surface: #1c2027;
+    --text: #e3e7ec;
+    --muted: #97a1ad;
+    --border: #2f3540;
+    --accent: #8ab4ff;
+    --row-hover: #1f2631;
+    --eager-bg: #47320d;
+    --eager-text: #f7c96b;
+    --onpush-bg: #173a25;
+    --onpush-text: #7fdc9f;
+    --ready-bg: #1d3157;
+    --ready-text: #a9c6ff;
+    --ambiguous-bg: #3b2450;
+    --ambiguous-text: #d7b0f5;
+    --bar: #5d8ee8;
+    --shadow: 0 6px 24px rgb(0 0 0 / 0.5);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+code {
+  font: 12.5px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+h1 .muted {
+  font-weight: 400;
+}
+
+h2 {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+
+h3 {
+  font-size: 14px;
+  margin: 24px 0 8px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.page-header,
+main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.page-header {
+  padding-top: 20px;
+  padding-bottom: 12px;
+}
+
+main {
+  padding-bottom: 48px;
+}
+
+.page-header p {
+  margin: 4px 0 0;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+  align-content: start;
+}
+
+.stat,
+.waves {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+button.stat {
+  display: flex;
+  flex-direction: column;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+button.stat:hover {
+  border-color: var(--accent);
+}
+
+button.stat:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button.stat[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  background: var(--row-hover);
+}
+
+.stat-value,
+.stat-label {
+  display: block;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  color: var(--muted);
+}
+
+.meter,
+.wave-bar {
+  display: block;
+  height: 6px;
+  margin-top: 6px;
+  border-radius: 3px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.meter span,
+.wave-bar span {
+  display: block;
+  height: 100%;
+  background: var(--bar);
+}
+
+.meter span {
+  background: var(--onpush-text);
+}
+
+.wave-row {
+  display: grid;
+  grid-template-columns: 56px 1fr 40px;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wave-row .wave-bar {
+  height: 10px;
+  margin: 0;
+}
+
+.filters td {
+  background: var(--surface);
+  vertical-align: middle;
+}
+
+.filters input,
+.filters select {
+  font: inherit;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.name-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.name-filters input {
+  flex: 1 1 160px;
+}
+
+.name-filters select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+#match-count {
+  white-space: nowrap;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 6px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.components {
+  min-width: 860px;
+}
+
+.components thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.components thead th {
+  background: var(--surface);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+th.group {
+  text-align: center;
+  color: var(--muted);
+  font-weight: 500;
+  border-bottom: none;
+}
+
+th button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+th[aria-sort] button {
+  color: var(--accent);
+}
+
+th[aria-sort="ascending"] button::after {
+  content: " \25B2";
+  font-size: 10px;
+}
+
+th[aria-sort="descending"] button::after {
+  content: " \25BC";
+  font-size: 10px;
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.components tbody tr:hover {
+  background: var(--row-hover);
+}
+
+.name .sub,
+.edges .sub {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.badge,
+.tag {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.badge.eager {
+  background: var(--eager-bg);
+  color: var(--eager-text);
+}
+
+.badge.onpush {
+  background: var(--onpush-bg);
+  color: var(--onpush-text);
+}
+
+.badge.ready {
+  background: var(--ready-bg);
+  color: var(--ready-text);
+}
+
+.tag {
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.tag.ambiguous {
+  border-color: transparent;
+  background: var(--ambiguous-bg);
+  color: var(--ambiguous-text);
+}
+
+button.count {
+  font: inherit;
+  color: var(--accent);
+  background: none;
+  border: none;
+  border-bottom: 1px dotted var(--accent);
+  padding: 0;
+  cursor: pointer;
+}
+
+.popover {
+  position: fixed;
+  z-index: 10;
+  width: 400px;
+  max-width: calc(100vw - 16px);
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 8px 0;
+  text-align: left;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.popover-title {
+  padding: 0 12px 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.popover ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.popover li {
+  padding: 2px 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.popover .more {
+  display: block;
+  padding: 4px 12px 0;
+}
+
+.empty {
+  padding: 24px 0;
+  text-align: center;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.detail-title {
+  font-size: 20px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+  margin: 12px 0 0;
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 0 32px;
+}
+
+.edges {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.edges li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.warnings th {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+@media (max-width: 760px) {
+  .summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+<body>
+<header class="page-header">
+  <h1><span id="workspace"></span> <span class="muted">OnPush migration</span></h1>
+  <p id="meta" class="muted"></p>
+</header>
+<main>
+  <section id="list-view">
+    <div id="summary" class="summary"></div>
+    <table class="components">
+      <thead>
+        <tr>
+          <th rowspan="2"><button type="button" data-sort="name">Component</button></th>
+          <th rowspan="2"><button type="button" data-sort="state">State</button></th>
+          <th rowspan="2"><button type="button" data-sort="ready">Ready</button></th>
+          <th rowspan="2" class="num"><button type="button" data-sort="wave">Wave</button></th>
+          <th colspan="2" class="group">Dependents</th>
+          <th colspan="2" class="group">Dependencies</th>
+          <th rowspan="2" class="num"><button type="button" data-sort="warnings">Warnings</button></th>
+        </tr>
+        <tr>
+          <th class="num"><button type="button" data-sort="dependents">direct</button></th>
+          <th class="num"><button type="button" data-sort="transitiveDependents">transitive</button></th>
+          <th class="num"><button type="button" data-sort="dependencies">direct</button></th>
+          <th class="num"><button type="button" data-sort="transitiveDependencies">transitive</button></th>
+        </tr>
+        <tr id="filters" class="filters">
+          <td>
+            <div class="name-filters">
+              <input id="query" type="search" placeholder="Search name, selector or file" aria-label="Search name, selector or file">
+              <select id="project" aria-label="Project">
+                <option value="">All projects</option>
+              </select>
+            </div>
+          </td>
+          <td>
+            <select id="state" aria-label="Change detection">
+              <option value="">All states</option>
+              <option value="eager">Eager</option>
+              <option value="onpush">OnPush</option>
+            </select>
+          </td>
+          <td>
+            <select id="ready" aria-label="Ready to migrate">
+              <option value="">All</option>
+              <option value="ready">Ready</option>
+              <option value="not-ready">Not ready</option>
+            </select>
+          </td>
+          <td colspan="6" class="num"><output id="match-count" class="muted"></output></td>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="empty" class="empty muted" hidden>No components match the filters.</p>
+  </section>
+  <section id="detail-view" hidden></section>
+</main>
+<script id="report-data" type="application/json">{"meta":{"generatedAt":"2026-11-18T15:24:44.299Z","workspace":"joshies-foundation__event-master-pro","angularVersion":"22.2.3","gitCommit":"20b18249a376f733b5e218de9b3db9a09bd1a81c","counts":{"total":109,"eager":0,"onpush":109,"ready":0,"perWave":{},"cycles":0}},"components":[{"id":"src/app/analytics/feature/analytics-tab.component.ts#AnalyticsTabComponent","name":"AnalyticsTabComponent","file":"src/app/analytics/feature/analytics-tab.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-analytics-tab","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/analytics/feature/analytics-tab.component.ts","line":37},"dependencies":[{"to":"src/app/analytics/ui/transaction-table.component.ts#TransactionTableComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/card.component.ts#CardComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-button","p-chart","p-skeleton"],"warnings":[]},{"id":"src/app/analytics/feature/current-rankings-page.component.ts#CurrentRankingsPageComponent","name":"CurrentRankingsPageComponent","file":"src/app/analytics/feature/current-rankings-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-current-rankings-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/analytics/feature/current-rankings-page.component.ts","line":18},"dependencies":[{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/rankings-table.component.ts#RankingsTableComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":3,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-skeleton"],"warnings":[]},{"id":"src/app/analytics/feature/duel-history-page.component.ts#DuelHistoryPageComponent","name":"DuelHistoryPageComponent","file":"src/app/analytics/feature/duel-history-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-duel-history-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/analytics/feature/duel-history-page.component.ts","line":26},"dependencies":[{"to":"src/app/shared/ui/duel-table-avatars.component.ts#DuelTableAvatarsComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":3,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-sortIcon","p-table"],"warnings":[]},{"id":"src/app/analytics/feature/lifetime-stats-page.component.ts#LifetimeStatsPageComponent","name":"LifetimeStatsPageComponent","file":"src/app/analytics/feature/lifetime-stats-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-lifetime-stats-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/analytics/feature/lifetime-stats-page.component.ts","line":27},"dependencies":[{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-sortIcon","p-table"],"warnings":[]},{"id":"src/app/analytics/feature/player-duel-stats-page.component.ts#PlayerDuelStatsPageComponent","name":"PlayerDuelStatsPageComponent","file":"src/app/analytics/feature/player-duel-stats-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-player-duel-stats-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/analytics/feature/player-duel-stats-page.component.ts","line":28},"dependencies":[{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-chart"],"warnings":[]},{"id":"src/app/analytics/feature/previous-prizes-page.component.ts#PreviousPrizesPageComponent","name":"PreviousPrizesPageComponent","file":"src/app/analytics/feature/previous-prizes-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-previous-prizes-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/analytics/feature/previous-prizes-page.component.ts","line":18},"dependencies":[{"to":"src/app/prizes/ui/prize-gallery.component.ts#PrizeGalleryComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":3,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/analytics/feature/previous-rankings-page.component.ts#PreviousRankingsPageComponent","name":"PreviousRankingsPageComponent","file":"src/app/analytics/feature/previous-rankings-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-previous-rankings-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/analytics/feature/previous-rankings-page.component.ts","line":32},"dependencies":[{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/rankings-table.component.ts#RankingsTableComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":3,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-select"],"warnings":[]},{"id":"src/app/analytics/feature/roll-history-page.component.ts#RollHistoryPageComponent","name":"RollHistoryPageComponent","file":"src/app/analytics/feature/roll-history-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-roll-history-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/analytics/feature/roll-history-page.component.ts","line":25},"dependencies":[{"to":"src/app/gm-tools/ui/gameboard-space.component.ts#GameboardSpaceComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":3,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-table"],"warnings":[]},{"id":"src/app/analytics/feature/space-stats-page.component.ts#SpaceStatsPageComponent","name":"SpaceStatsPageComponent","file":"src/app/analytics/feature/space-stats-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-space-stats-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/analytics/feature/space-stats-page.component.ts","line":26},"dependencies":[{"to":"src/app/gm-tools/ui/gameboard-space.component.ts#GameboardSpaceComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":3,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-table"],"warnings":[]},{"id":"src/app/analytics/feature/transactions-page.component.ts#TransactionsPageComponent","name":"TransactionsPageComponent","file":"src/app/analytics/feature/transactions-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-transactions-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/analytics/feature/transactions-page.component.ts","line":19},"dependencies":[{"to":"src/app/analytics/ui/transaction-table.component.ts#TransactionTableComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":3,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-skeleton"],"warnings":[]},{"id":"src/app/analytics/ui/transaction-table.component.ts#TransactionTableComponent","name":"TransactionTableComponent","file":"src/app/analytics/ui/transaction-table.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-transaction-table","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/analytics/ui/transaction-table.component.ts","line":17},"dependencies":[],"dependents":[{"from":"src/app/analytics/feature/analytics-tab.component.ts#AnalyticsTabComponent","kind":"template","ambiguous":false},{"from":"src/app/analytics/feature/transactions-page.component.ts#TransactionsPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-table"],"warnings":[]},{"id":"src/app/app.component.ts#AppComponent","name":"AppComponent","file":"src/app/app.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-root","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/app.component.ts","line":10},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-toast","router-outlet"],"warnings":[]},{"id":"src/app/auth/feature/confirm-page.component.ts#ConfirmPageComponent","name":"ConfirmPageComponent","file":"src/app/auth/feature/confirm-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-confirm-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/auth/feature/confirm-page.component.ts","line":8},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/auth/feature/login-page.component.ts#LoginPageComponent","name":"LoginPageComponent","file":"src/app/auth/feature/login-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-login-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/auth/feature/login-page.component.ts","line":10},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-button"],"warnings":[]},{"id":"src/app/auth/feature/reset-password-page.component.ts#ResetPasswordPageComponent","name":"ResetPasswordPageComponent","file":"src/app/auth/feature/reset-password-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-reset-password-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/auth/feature/reset-password-page.component.ts","line":18},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-button"],"warnings":[]},{"id":"src/app/betting/feature/accept-bets-page.component.ts#PlaceBetChoosePlayerPageComponent","name":"PlaceBetChoosePlayerPageComponent","file":"src/app/betting/feature/accept-bets-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-accept-bets-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/betting/feature/accept-bets-page.component.ts","line":25},"dependencies":[{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-button","p-table"],"warnings":[]},{"id":"src/app/betting/feature/betting-dashboard-page.component.ts#BettingDashboardPageComponent","name":"BettingDashboardPageComponent","file":"src/app/betting/feature/betting-dashboard-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-betting-dashboard-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/betting/feature/betting-dashboard-page.component.ts","line":58},"dependencies":[{"to":"src/app/betting/ui/bet-awaiting-acceptance.component.ts#BetToResolveComponent","kind":"template","ambiguous":false},{"to":"src/app/betting/ui/bet-request.component.ts#BetRequestComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/bet.component.ts#BetComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/card.component.ts#CardComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":6,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-accordion","p-accordion-content","p-accordion-header","p-accordion-panel","p-button","p-chart","p-divider","p-skeleton"],"warnings":[]},{"id":"src/app/betting/feature/betting-page.component.ts#BettingPageComponent","name":"BettingPageComponent","file":"src/app/betting/feature/betting-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-betting-pages-wrapper","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/betting/feature/betting-page.component.ts","line":10},"dependencies":[{"to":"src/app/shared/ui/card.component.ts#CardComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":3,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/betting/feature/place-bet-page.component.ts#PlaceBetPageComponent","name":"PlaceBetPageComponent","file":"src/app/betting/feature/place-bet-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-place-bet-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/betting/feature/place-bet-page.component.ts","line":88},"dependencies":[{"to":"src/app/betting/ui/bet-types/chaos-space-bet.component.ts#ChaosSpaceBetComponent","kind":"template","ambiguous":false},{"to":"src/app/betting/ui/bet-types/duel-winner-bet.component.ts#DuelWinnerBetComponent","kind":"template","ambiguous":false},{"to":"src/app/betting/ui/bet-types/event-bet.component.ts#EventBetComponent","kind":"template","ambiguous":false},{"to":"src/app/betting/ui/bet-types/gameboard-bet.component.ts#GameboardBetComponent","kind":"template","ambiguous":false},{"to":"src/app/betting/ui/bet-types/ss-event-bet.component.ts#SSEventBetComponent","kind":"template","ambiguous":false},{"to":"src/app/betting/ui/confirm-place-bet-dialog.component.ts#ConfirmPlaceBetDialogComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/card.component.ts#CardComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":13,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-avatar","p-button","p-input-number","p-select","p-toggle-switch"],"warnings":[]},{"id":"src/app/betting/feature/resolved-bets-page.component.ts#ResolvedBetsPageComponent","name":"ResolvedBetsPageComponent","file":"src/app/betting/feature/resolved-bets-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-resolved-bets-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/betting/feature/resolved-bets-page.component.ts","line":23},"dependencies":[{"to":"src/app/shared/ui/bet.component.ts#BetComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/card.component.ts#CardComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-skeleton"],"warnings":[]},{"id":"src/app/betting/feature/review-user-bets-page.component.ts#ReviewUserBetsPageComponent","name":"ReviewUserBetsPageComponent","file":"src/app/betting/feature/review-user-bets-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-review-user-bets-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/betting/feature/review-user-bets-page.component.ts","line":25},"dependencies":[{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-button","p-table"],"warnings":[]},{"id":"src/app/betting/ui/bet-awaiting-acceptance.component.ts#BetToResolveComponent","name":"BetToResolveComponent","file":"src/app/betting/ui/bet-awaiting-acceptance.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-bet-awaiting-acceptance","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/betting/ui/bet-awaiting-acceptance.component.ts","line":10},"dependencies":[{"to":"src/app/shared/ui/bet.component.ts#BetComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/betting/feature/betting-dashboard-page.component.ts#BettingDashboardPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-button"],"warnings":[]},{"id":"src/app/betting/ui/bet-request.component.ts#BetRequestComponent","name":"BetRequestComponent","file":"src/app/betting/ui/bet-request.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-bet-request","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/betting/ui/bet-request.component.ts","line":10},"dependencies":[{"to":"src/app/shared/ui/bet.component.ts#BetComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/betting/feature/betting-dashboard-page.component.ts#BettingDashboardPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-button"],"warnings":[]},{"id":"src/app/betting/ui/bet-to-resolve.component.ts#BetToResolveComponent","name":"BetToResolveComponent","file":"src/app/betting/ui/bet-to-resolve.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-bet-to-resolve","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/betting/ui/bet-to-resolve.component.ts","line":10},"dependencies":[{"to":"src/app/shared/ui/bet.component.ts#BetComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/gm-tools/feature/resolve-bets-page.component.ts#ResolveBetsPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-button"],"warnings":[]},{"id":"src/app/betting/ui/bet-types/chaos-space-bet.component.ts#ChaosSpaceBetComponent","name":"ChaosSpaceBetComponent","file":"src/app/betting/ui/bet-types/chaos-space-bet.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-chaos-space-bet","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/betting/ui/bet-types/chaos-space-bet.component.ts","line":28},"dependencies":[{"to":"src/app/betting/ui/over-under.component.ts#OverUnderComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/betting/feature/place-bet-page.component.ts#PlaceBetPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-radio-button","p-select"],"warnings":[]},{"id":"src/app/betting/ui/bet-types/duel-winner-bet.component.ts#DuelWinnerBetComponent","name":"DuelWinnerBetComponent","file":"src/app/betting/ui/bet-types/duel-winner-bet.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-duel-winner","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/betting/ui/bet-types/duel-winner-bet.component.ts","line":13},"dependencies":[],"dependents":[{"from":"src/app/betting/feature/place-bet-page.component.ts#PlaceBetPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-select"],"warnings":[]},{"id":"src/app/betting/ui/bet-types/event-bet.component.ts#EventBetComponent","name":"EventBetComponent","file":"src/app/betting/ui/bet-types/event-bet.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-event-bet","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/betting/ui/bet-types/event-bet.component.ts","line":30},"dependencies":[{"to":"src/app/betting/ui/over-under.component.ts#OverUnderComponent","kind":"template","ambiguous":false},{"to":"src/app/betting/ui/top-bottom.component.ts#TopBottomComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/betting/feature/place-bet-page.component.ts#PlaceBetPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-radio-button","p-select"],"warnings":[]},{"id":"src/app/betting/ui/bet-types/gameboard-bet.component.ts#GameboardBetComponent","name":"GameboardBetComponent","file":"src/app/betting/ui/bet-types/gameboard-bet.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-gameboard-bet","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/betting/ui/bet-types/gameboard-bet.component.ts","line":14},"dependencies":[],"dependents":[{"from":"src/app/betting/feature/place-bet-page.component.ts#PlaceBetPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-select"],"warnings":[]},{"id":"src/app/betting/ui/bet-types/ss-event-bet.component.ts#SSEventBetComponent","name":"SSEventBetComponent","file":"src/app/betting/ui/bet-types/ss-event-bet.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-ss-event-bet","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/betting/ui/bet-types/ss-event-bet.component.ts","line":17},"dependencies":[{"to":"src/app/betting/ui/over-under.component.ts#OverUnderComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/betting/feature/place-bet-page.component.ts#PlaceBetPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-select"],"warnings":[]},{"id":"src/app/betting/ui/confirm-place-bet-dialog.component.ts#ConfirmPlaceBetDialogComponent","name":"ConfirmPlaceBetDialogComponent","file":"src/app/betting/ui/confirm-place-bet-dialog.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-confirm-place-bet-dialog","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/betting/ui/confirm-place-bet-dialog.component.ts","line":15},"dependencies":[{"to":"src/app/shared/ui/bet.component.ts#BetComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/betting/feature/place-bet-page.component.ts#PlaceBetPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-confirm-dialog"],"warnings":[]},{"id":"src/app/betting/ui/over-under.component.ts#OverUnderComponent","name":"OverUnderComponent","file":"src/app/betting/ui/over-under.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-over-under","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/betting/ui/over-under.component.ts","line":8},"dependencies":[],"dependents":[{"from":"src/app/betting/ui/bet-types/chaos-space-bet.component.ts#ChaosSpaceBetComponent","kind":"template","ambiguous":false},{"from":"src/app/betting/ui/bet-types/event-bet.component.ts#EventBetComponent","kind":"template","ambiguous":false},{"from":"src/app/betting/ui/bet-types/ss-event-bet.component.ts#SSEventBetComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":4,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-input-number","p-radio-button"],"warnings":[]},{"id":"src/app/betting/ui/top-bottom.component.ts#TopBottomComponent","name":"TopBottomComponent","file":"src/app/betting/ui/top-bottom.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-top-bottom","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/betting/ui/top-bottom.component.ts","line":8},"dependencies":[],"dependents":[{"from":"src/app/betting/ui/bet-types/event-bet.component.ts#EventBetComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-input-number","p-radio-button"],"warnings":[]},{"id":"src/app/dashboard/feature/dashboard-page.component.ts#DashboardPageComponent","name":"DashboardPageComponent","file":"src/app/dashboard/feature/dashboard-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-dashboard-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/dashboard/feature/dashboard-page.component.ts","line":52},"dependencies":[{"to":"src/app/gm-tools/ui/status-tag.component.ts#StatusTagComponent","kind":"template","ambiguous":false},{"to":"src/app/home/ui/space-event-table.component.ts#SpaceEventTableComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/bet.component.ts#BetComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/card.component.ts#CardComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/countdown-timer.component.ts#CountdownTimerComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/duel-table-avatars.component.ts#DuelTableAvatarsComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/event-info.component.ts#EventInfoComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/rankings-table.component.ts#RankingsTableComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":10,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-button","p-carousel","p-skeleton"],"warnings":[]},{"id":"src/app/dashboard/feature/randomizer-page.component.ts#RandomizerPageComponent","name":"RandomizerPageComponent","file":"src/app/dashboard/feature/randomizer-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-randomizer-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/dashboard/feature/randomizer-page.component.ts","line":34},"dependencies":[{"to":"src/app/dashboard/ui/randomizer.component.ts#RandomizerComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-radio-button","p-select"],"warnings":[]},{"id":"src/app/dashboard/ui/randomizer.component.ts#RandomizerComponent","name":"RandomizerComponent","file":"src/app/dashboard/ui/randomizer.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-randomizer","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/dashboard/ui/randomizer.component.ts","line":8},"dependencies":[{"to":"src/app/shared/ui/card.component.ts#CardComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/dashboard/feature/randomizer-page.component.ts#RandomizerPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-button"],"warnings":[]},{"id":"src/app/gm-tools/feature/adjust-prize-tokens-page.component.ts#AdjustPrizeTokensPageComponent","name":"AdjustPrizeTokensPageComponent","file":"src/app/gm-tools/feature/adjust-prize-tokens-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-adjust-prize-tokens-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/adjust-prize-tokens-page.component.ts","line":30},"dependencies":[{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-button","p-skeleton","p-table"],"warnings":[]},{"id":"src/app/gm-tools/feature/bet-bulk-cancel-page.component.ts#BetBulkCancelPageComponent","name":"BetBulkCancelPageComponent","file":"src/app/gm-tools/feature/bet-bulk-cancel-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-bet-bulk-cancel-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/bet-bulk-cancel-page.component.ts","line":28},"dependencies":[{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-button","p-skeleton","p-table"],"warnings":[]},{"id":"src/app/gm-tools/feature/change-gm-page.component.ts#ChangeGmPageComponent","name":"ChangeGmPageComponent","file":"src/app/gm-tools/feature/change-gm-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-change-gm-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/change-gm-page.component.ts","line":35},"dependencies":[{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-button","p-skeleton","p-table"],"warnings":[]},{"id":"src/app/gm-tools/feature/chaos-space-event-page.component.ts#ChaosSpaceEventPageComponent","name":"ChaosSpaceEventPageComponent","file":"src/app/gm-tools/feature/chaos-space-event-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-chaos-space-event-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/chaos-space-event-page.component.ts","line":89},"dependencies":[{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-avatar","p-button","p-select","p-skeleton","p-table","p-tableCheckbox"],"warnings":[]},{"id":"src/app/gm-tools/feature/create-session-page.component.ts#CreateSessionPageComponent","name":"CreateSessionPageComponent","file":"src/app/gm-tools/feature/create-session-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-create-session-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/create-session-page.component.ts","line":28},"dependencies":[{"to":"src/app/shared/ui/form.component.ts#FormComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-skeleton"],"warnings":[]},{"id":"src/app/gm-tools/feature/duel-page.component.ts#DuelPageComponent","name":"DuelPageComponent","file":"src/app/gm-tools/feature/duel-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-duel-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/duel-page.component.ts","line":73},"dependencies":[{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-avatar","p-button","p-input-number","p-select","p-select-button","p-skeleton","p-table"],"warnings":[]},{"id":"src/app/gm-tools/feature/edit-chaos-space-event-template-page.component.ts#EditGameboardSpaceTypePageComponent","name":"EditGameboardSpaceTypePageComponent","file":"src/app/gm-tools/feature/edit-chaos-space-event-template-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-edit-chaos-space-event-template-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/edit-chaos-space-event-template-page.component.ts","line":43},"dependencies":[{"to":"src/app/shared/ui/form.component.ts#FormComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-button","p-confirm-dialog"],"warnings":[]},{"id":"src/app/gm-tools/feature/edit-event-page.component.ts#EditEventPageComponent","name":"EditEventPageComponent","file":"src/app/gm-tools/feature/edit-event-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-edit-event-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/edit-event-page.component.ts","line":27},"dependencies":[{"to":"src/app/shared/ui/form.component.ts#FormComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-confirm-dialog"],"warnings":[]},{"id":"src/app/gm-tools/feature/edit-event-teams-page.component.ts#EditEventTeamsPageComponent","name":"EditEventTeamsPageComponent","file":"src/app/gm-tools/feature/edit-event-teams-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-edit-event-teams-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/edit-event-teams-page.component.ts","line":60},"dependencies":[{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-dialog","p-input-number","p-message"],"warnings":[]},{"id":"src/app/gm-tools/feature/edit-game-state-page.component.ts#CreateSessionPageComponent","name":"CreateSessionPageComponent","file":"src/app/gm-tools/feature/edit-game-state-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-edit-game-state-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/edit-game-state-page.component.ts","line":27},"dependencies":[{"to":"src/app/shared/ui/form.component.ts#FormComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-skeleton"],"warnings":[]},{"id":"src/app/gm-tools/feature/edit-gameboard-space-type-page.component.ts#EditGameboardSpaceTypePageComponent","name":"EditGameboardSpaceTypePageComponent","file":"src/app/gm-tools/feature/edit-gameboard-space-type-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-edit-gameboard-space-type-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/edit-gameboard-space-type-page.component.ts","line":52},"dependencies":[{"to":"src/app/gm-tools/ui/gameboard-space.component.ts#GameboardSpaceComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/form.component.ts#FormComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-button","p-confirm-dialog"],"warnings":[]},{"id":"src/app/gm-tools/feature/edit-player-permissions-page.component.ts#EditPlayerPermissionsPageComponent","name":"EditPlayerPermissionsPageComponent","file":"src/app/gm-tools/feature/edit-player-permissions-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-edit-player-permissions-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/edit-player-permissions-page.component.ts","line":32},"dependencies":[{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-checkbox","p-skeleton","p-table"],"warnings":[]},{"id":"src/app/gm-tools/feature/edit-player-profiles-page.component.ts#EditPlayerProfilesPageComponent","name":"EditPlayerProfilesPageComponent","file":"src/app/gm-tools/feature/edit-player-profiles-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-edit-player-profiles-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/edit-player-profiles-page.component.ts","line":24},"dependencies":[{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-button","p-skeleton","p-table"],"warnings":[]},{"id":"src/app/gm-tools/feature/edit-session-page.component.ts#CreateSessionPageComponent","name":"CreateSessionPageComponent","file":"src/app/gm-tools/feature/edit-session-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-create-session-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/edit-session-page.component.ts","line":27},"dependencies":[{"to":"src/app/shared/ui/form.component.ts#FormComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-skeleton"],"warnings":[]},{"id":"src/app/gm-tools/feature/edit-special-space-event-template-page.component.ts#EditGameboardSpaceTypePageComponent","name":"EditGameboardSpaceTypePageComponent","file":"src/app/gm-tools/feature/edit-special-space-event-template-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-edit-special-space-event-template-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/edit-special-space-event-template-page.component.ts","line":43},"dependencies":[{"to":"src/app/shared/ui/form.component.ts#FormComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-button","p-confirm-dialog"],"warnings":[]},{"id":"src/app/gm-tools/feature/end-round-page.component.ts#EndRoundPageComponent","name":"EndRoundPageComponent","file":"src/app/gm-tools/feature/end-round-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-end-round-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/end-round-page.component.ts","line":33},"dependencies":[{"to":"src/app/shared/ui/card.component.ts#CardComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-avatar","p-avatar-group","p-button","p-input-number","p-skeleton","p-table"],"warnings":[]},{"id":"src/app/gm-tools/feature/end-session-page.component.ts#EndSessionPageComponent","name":"EndSessionPageComponent","file":"src/app/gm-tools/feature/end-session-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-end-session-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/end-session-page.component.ts","line":17},"dependencies":[{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-button"],"warnings":[]},{"id":"src/app/gm-tools/feature/enter-event-scores-page.component.ts#EnterEventScoresPageComponent","name":"EnterEventScoresPageComponent","file":"src/app/gm-tools/feature/enter-event-scores-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-enter-event-scores-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/enter-event-scores-page.component.ts","line":28},"dependencies":[{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-avatar","p-avatar-group","p-button","p-input-number","p-skeleton","p-table"],"warnings":[]},{"id":"src/app/gm-tools/feature/enter-tournament-results-page.component.ts#EnterTournamentResultsPageComponent","name":"EnterTournamentResultsPageComponent","file":"src/app/gm-tools/feature/enter-tournament-results-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-enter-tournament-results-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/enter-tournament-results-page.component.ts","line":17},"dependencies":[{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/tournament-bracket.component.ts#TournamentBracketComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":3,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-skeleton"],"warnings":[]},{"id":"src/app/gm-tools/feature/gameboard-space-entry-page.component.ts#GameboardSpaceEntryPageComponent","name":"GameboardSpaceEntryPageComponent","file":"src/app/gm-tools/feature/gameboard-space-entry-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-space-entry-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/gameboard-space-entry-page.component.ts","line":82},"dependencies":[{"to":"src/app/gm-tools/ui/gameboard-space.component.ts#GameboardSpaceComponent","kind":"template","ambiguous":false},{"to":"src/app/gm-tools/ui/new-duel.component.ts#NewDuelComponent","kind":"template","ambiguous":false},{"to":"src/app/gm-tools/ui/override-points-card.component.ts#OverridePointsCardComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":9,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-button","p-checkbox","p-dialog","p-input-number","p-select-button","p-skeleton","p-table"],"warnings":[]},{"id":"src/app/gm-tools/feature/gm-tools-page.component.ts#GmToolsPageComponent","name":"GmToolsPageComponent","file":"src/app/gm-tools/feature/gm-tools-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-gm-tools-pages-wrapper","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/gm-tools-page.component.ts","line":16},"dependencies":[{"to":"src/app/shared/ui/card.component.ts#CardComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":3,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/gm-tools/feature/manage-chaos-space-event-templates-page.component.ts#ManageSpecialSpaceEventTemplatesPageComponent","name":"ManageSpecialSpaceEventTemplatesPageComponent","file":"src/app/gm-tools/feature/manage-chaos-space-event-templates-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-manage-chaos-space-event-templates-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/manage-chaos-space-event-templates-page.component.ts","line":17},"dependencies":[{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-skeleton"],"warnings":[]},{"id":"src/app/gm-tools/feature/manage-duels-page.component.ts#ManageDuelsPageComponent","name":"ManageDuelsPageComponent","file":"src/app/gm-tools/feature/manage-duels-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-manage-duels-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/manage-duels-page.component.ts","line":14},"dependencies":[{"to":"src/app/gm-tools/ui/duels-table.component.ts#DuelsTableComponent","kind":"template","ambiguous":false},{"to":"src/app/gm-tools/ui/new-duel.component.ts#NewDuelComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":8,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/gm-tools/feature/manage-events-page.component.ts#ManageEventsPageComponent","name":"ManageEventsPageComponent","file":"src/app/gm-tools/feature/manage-events-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-manage-events-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/manage-events-page.component.ts","line":37},"dependencies":[{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-button","p-skeleton"],"warnings":[]},{"id":"src/app/gm-tools/feature/manage-gameboard-space-types-page.component.ts#ManageGameboardSpaceTypesPageComponent","name":"ManageGameboardSpaceTypesPageComponent","file":"src/app/gm-tools/feature/manage-gameboard-space-types-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-manage-gameboard-space-types-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/manage-gameboard-space-types-page.component.ts","line":21},"dependencies":[{"to":"src/app/gm-tools/ui/gameboard-space.component.ts#GameboardSpaceComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":3,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-skeleton"],"warnings":[]},{"id":"src/app/gm-tools/feature/manage-prize-pool-page.component.ts#ManagePrizePoolPageComponent","name":"ManagePrizePoolPageComponent","file":"src/app/gm-tools/feature/manage-prize-pool-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-manage-prize-pool-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/manage-prize-pool-page.component.ts","line":42},"dependencies":[{"to":"src/app/shared/ui/card.component.ts#CardComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-button","p-confirm-dialog","p-skeleton","p-toggleswitch"],"warnings":[]},{"id":"src/app/gm-tools/feature/manage-special-space-event-templates-page.component.ts#ManageSpecialSpaceEventTemplatesPageComponent","name":"ManageSpecialSpaceEventTemplatesPageComponent","file":"src/app/gm-tools/feature/manage-special-space-event-templates-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-manage-special-space-events-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/manage-special-space-event-templates-page.component.ts","line":17},"dependencies":[{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-skeleton"],"warnings":[]},{"id":"src/app/gm-tools/feature/new-chaos-space-event-template-page.component.ts#NewChaosSpaceEventTemplatePageComponent","name":"NewChaosSpaceEventTemplatePageComponent","file":"src/app/gm-tools/feature/new-chaos-space-event-template-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-new-chaos-space-event-template-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/new-chaos-space-event-template-page.component.ts","line":31},"dependencies":[{"to":"src/app/shared/ui/form.component.ts#FormComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-confirm-dialog"],"warnings":[]},{"id":"src/app/gm-tools/feature/new-event-page.component.ts#NewEventPageComponent","name":"NewEventPageComponent","file":"src/app/gm-tools/feature/new-event-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-new-event-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/new-event-page.component.ts","line":27},"dependencies":[{"to":"src/app/shared/ui/form.component.ts#FormComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-confirm-dialog"],"warnings":[]},{"id":"src/app/gm-tools/feature/new-gameboard-space-type-page.component.ts#NewGameboardSpaceTypePageComponent","name":"NewGameboardSpaceTypePageComponent","file":"src/app/gm-tools/feature/new-gameboard-space-type-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-new-space-type-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/new-gameboard-space-type-page.component.ts","line":31},"dependencies":[{"to":"src/app/gm-tools/ui/gameboard-space.component.ts#GameboardSpaceComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/form.component.ts#FormComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-confirm-dialog"],"warnings":[]},{"id":"src/app/gm-tools/feature/new-special-space-event-template-page.component.ts#NewSpecialSpaceEventTemplatePageComponent","name":"NewSpecialSpaceEventTemplatePageComponent","file":"src/app/gm-tools/feature/new-special-space-event-template-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-new-special-space-event-template-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/new-special-space-event-template-page.component.ts","line":31},"dependencies":[{"to":"src/app/shared/ui/form.component.ts#FormComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-confirm-dialog"],"warnings":[]},{"id":"src/app/gm-tools/feature/override-bank-balance-page.component.ts#OverridePointsPageComponent","name":"OverridePointsPageComponent","file":"src/app/gm-tools/feature/override-bank-balance-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-override-bank-balance-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/override-bank-balance-page.component.ts","line":39},"dependencies":[{"to":"src/app/gm-tools/ui/confirm-bank-balance-override-dialog.component.ts#ConfirmBankBalanceOverrideDialogComponent","kind":"template","ambiguous":false},{"to":"src/app/gm-tools/ui/override-definition-table.component.ts#OverrideDefinitionTableComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/card.component.ts#CardComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":6,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-button","p-radio-button","p-skeleton"],"warnings":[]},{"id":"src/app/gm-tools/feature/override-points-choose-player-page.component.ts#OverridePointsChoosePlayerPageComponent","name":"OverridePointsChoosePlayerPageComponent","file":"src/app/gm-tools/feature/override-points-choose-player-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-override-points-choose-player-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/override-points-choose-player-page.component.ts","line":26},"dependencies":[{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-button","p-skeleton","p-table"],"warnings":[]},{"id":"src/app/gm-tools/feature/override-points-page.component.ts#OverridePointsPageComponent","name":"OverridePointsPageComponent","file":"src/app/gm-tools/feature/override-points-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-override-points-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/override-points-page.component.ts","line":26},"dependencies":[{"to":"src/app/gm-tools/ui/override-points-card.component.ts#OverridePointsCardComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":7,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/gm-tools/feature/resolve-bets-page.component.ts#ResolveBetsPageComponent","name":"ResolveBetsPageComponent","file":"src/app/gm-tools/feature/resolve-bets-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-resolve-bets-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/resolve-bets-page.component.ts","line":33},"dependencies":[{"to":"src/app/betting/ui/bet-to-resolve.component.ts#BetToResolveComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/card.component.ts#CardComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":6,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-accordion","p-accordion-content","p-accordion-header","p-accordion-panel","p-divider","p-skeleton"],"warnings":[]},{"id":"src/app/gm-tools/feature/resolve-chaos-space-events-page.component.ts#ResolveChaosSpaceEventsPageComponent","name":"ResolveChaosSpaceEventsPageComponent","file":"src/app/gm-tools/feature/resolve-chaos-space-events-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-resolve-chaos-space-events-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/resolve-chaos-space-events-page.component.ts","line":40},"dependencies":[{"to":"src/app/gm-tools/ui/status-tag.component.ts#StatusTagComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":3,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-avatar","p-button","p-skeleton","p-table"],"warnings":[]},{"id":"src/app/gm-tools/feature/resolve-duels-page.component.ts#ResolveDuelsPageComponent","name":"ResolveDuelsPageComponent","file":"src/app/gm-tools/feature/resolve-duels-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-resolve-duels-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/resolve-duels-page.component.ts","line":30},"dependencies":[{"to":"src/app/gm-tools/ui/duels-table.component.ts#DuelsTableComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-button","p-skeleton"],"warnings":[]},{"id":"src/app/gm-tools/feature/resolve-special-space-events-page.component.ts#ResolveSpecialSpaceEventsPageComponent","name":"ResolveSpecialSpaceEventsPageComponent","file":"src/app/gm-tools/feature/resolve-special-space-events-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-resolve-special-space-events-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/resolve-special-space-events-page.component.ts","line":40},"dependencies":[{"to":"src/app/gm-tools/ui/status-tag.component.ts#StatusTagComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":3,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-avatar","p-button","p-skeleton","p-table"],"warnings":[]},{"id":"src/app/gm-tools/feature/review-gameboard-space-entry-page.component.ts#ReviewGameboardSpaceEntryPageComponent","name":"ReviewGameboardSpaceEntryPageComponent","file":"src/app/gm-tools/feature/review-gameboard-space-entry-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-review-gameboard-space-entry-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/review-gameboard-space-entry-page.component.ts","line":30},"dependencies":[{"to":"src/app/gm-tools/ui/gameboard-space.component.ts#GameboardSpaceComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":3,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-button","p-skeleton","p-table"],"warnings":[]},{"id":"src/app/gm-tools/feature/review-score-changes-page.component.ts#ReviewScoreChangesPageComponent","name":"ReviewScoreChangesPageComponent","file":"src/app/gm-tools/feature/review-score-changes-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-review-score-changes-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/review-score-changes-page.component.ts","line":41},"dependencies":[{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-button","p-skeleton","p-table"],"warnings":[]},{"id":"src/app/gm-tools/feature/send-notifications-page.component.ts#SendNotificationsPageComponent","name":"SendNotificationsPageComponent","file":"src/app/gm-tools/feature/send-notifications-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-send-notifications-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/send-notifications-page.component.ts","line":34},"dependencies":[{"to":"src/app/shared/ui/card.component.ts#CardComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/form.component.ts#FormComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":6,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-skeleton"],"warnings":[]},{"id":"src/app/gm-tools/feature/special-space-event-page.component.ts#SpecialSpaceEventPageComponent","name":"SpecialSpaceEventPageComponent","file":"src/app/gm-tools/feature/special-space-event-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-special-space-event-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/special-space-event-page.component.ts","line":80},"dependencies":[{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-avatar","p-button","p-input-number","p-select","p-skeleton","p-table"],"warnings":[]},{"id":"src/app/gm-tools/feature/start-session-early-page.component.ts#StartSessionEarlyPageComponent","name":"StartSessionEarlyPageComponent","file":"src/app/gm-tools/feature/start-session-early-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-start-session-early-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/feature/start-session-early-page.component.ts","line":20},"dependencies":[{"to":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-button"],"warnings":[]},{"id":"src/app/gm-tools/ui/confirm-bank-balance-override-dialog.component.ts#ConfirmBankBalanceOverrideDialogComponent","name":"ConfirmBankBalanceOverrideDialogComponent","file":"src/app/gm-tools/ui/confirm-bank-balance-override-dialog.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-confirm-bank-balance-override-dialog","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/ui/confirm-bank-balance-override-dialog.component.ts","line":18},"dependencies":[{"to":"src/app/gm-tools/ui/override-definition-table.component.ts#OverrideDefinitionTableComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/gm-tools/feature/override-bank-balance-page.component.ts#OverridePointsPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-confirm-dialog"],"warnings":[]},{"id":"src/app/gm-tools/ui/confirm-score-override-dialog.component.ts#ConfirmScoreOverrideDialogComponent","name":"ConfirmScoreOverrideDialogComponent","file":"src/app/gm-tools/ui/confirm-score-override-dialog.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-confirm-score-override-dialog","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/ui/confirm-score-override-dialog.component.ts","line":22},"dependencies":[{"to":"src/app/gm-tools/ui/override-definition-table.component.ts#OverrideDefinitionTableComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/gm-tools/ui/override-points-card.component.ts#OverridePointsCardComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":3,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-confirm-dialog"],"warnings":[]},{"id":"src/app/gm-tools/ui/duels-table.component.ts#DuelsTableComponent","name":"DuelsTableComponent","file":"src/app/gm-tools/ui/duels-table.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-duels-table","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/ui/duels-table.component.ts","line":19},"dependencies":[{"to":"src/app/gm-tools/ui/status-tag.component.ts#StatusTagComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/duel-table-avatars.component.ts#DuelTableAvatarsComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/gm-tools/feature/manage-duels-page.component.ts#ManageDuelsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/resolve-duels-page.component.ts#ResolveDuelsPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-button","p-table"],"warnings":[]},{"id":"src/app/gm-tools/ui/gameboard-space.component.ts#GameboardSpaceComponent","name":"GameboardSpaceComponent","file":"src/app/gm-tools/ui/gameboard-space.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-gameboard-space","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/ui/gameboard-space.component.ts","line":11},"dependencies":[],"dependents":[{"from":"src/app/analytics/feature/roll-history-page.component.ts#RollHistoryPageComponent","kind":"template","ambiguous":false},{"from":"src/app/analytics/feature/space-stats-page.component.ts#SpaceStatsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/edit-gameboard-space-type-page.component.ts#EditGameboardSpaceTypePageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/gameboard-space-entry-page.component.ts#GameboardSpaceEntryPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/manage-gameboard-space-types-page.component.ts#ManageGameboardSpaceTypesPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/new-gameboard-space-type-page.component.ts#NewGameboardSpaceTypePageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/review-gameboard-space-entry-page.component.ts#ReviewGameboardSpaceEntryPageComponent","kind":"template","ambiguous":false},{"from":"src/app/rules/feature/rules-page/rules-page.component.ts#RulesPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":8,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/gm-tools/ui/new-duel.component.ts#NewDuelComponent","name":"NewDuelComponent","file":"src/app/gm-tools/ui/new-duel.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-new-duel","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/ui/new-duel.component.ts","line":30},"dependencies":[{"to":"src/app/shared/ui/card.component.ts#CardComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/gm-tools/feature/gameboard-space-entry-page.component.ts#GameboardSpaceEntryPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/manage-duels-page.component.ts#ManageDuelsPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-avatar","p-button","p-select"],"warnings":[]},{"id":"src/app/gm-tools/ui/override-definition-table.component.ts#OverrideDefinitionTableComponent","name":"OverrideDefinitionTableComponent","file":"src/app/gm-tools/ui/override-definition-table.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-override-definition-table","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/ui/override-definition-table.component.ts","line":29},"dependencies":[],"dependents":[{"from":"src/app/gm-tools/feature/override-bank-balance-page.component.ts#OverridePointsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/ui/confirm-bank-balance-override-dialog.component.ts#ConfirmBankBalanceOverrideDialogComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/ui/confirm-score-override-dialog.component.ts#ConfirmScoreOverrideDialogComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/ui/override-points-card.component.ts#OverridePointsCardComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":6,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-input-number"],"warnings":[]},{"id":"src/app/gm-tools/ui/override-points-card.component.ts#OverridePointsCardComponent","name":"OverridePointsCardComponent","file":"src/app/gm-tools/ui/override-points-card.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-override-points-card","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/ui/override-points-card.component.ts","line":52},"dependencies":[{"to":"src/app/gm-tools/ui/confirm-score-override-dialog.component.ts#ConfirmScoreOverrideDialogComponent","kind":"template","ambiguous":false},{"to":"src/app/gm-tools/ui/override-definition-table.component.ts#OverrideDefinitionTableComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/card.component.ts#CardComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/gm-tools/feature/gameboard-space-entry-page.component.ts#GameboardSpaceEntryPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/override-points-page.component.ts#OverridePointsPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":4,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-button","p-checkbox","p-radio-button","p-skeleton"],"warnings":[]},{"id":"src/app/gm-tools/ui/status-tag.component.ts#StatusTagComponent","name":"StatusTagComponent","file":"src/app/gm-tools/ui/status-tag.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-status-tag","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/gm-tools/ui/status-tag.component.ts","line":15},"dependencies":[],"dependents":[{"from":"src/app/dashboard/feature/dashboard-page.component.ts#DashboardPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/resolve-chaos-space-events-page.component.ts#ResolveChaosSpaceEventsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/resolve-special-space-events-page.component.ts#ResolveSpecialSpaceEventsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/ui/duels-table.component.ts#DuelsTableComponent","kind":"template","ambiguous":false},{"from":"src/app/home/feature/home-page/home-page.component.ts#HomePageComponent","kind":"template","ambiguous":false},{"from":"src/app/home/ui/space-event-table.component.ts#SpaceEventTableComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":8,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-tag"],"warnings":[]},{"id":"src/app/home/feature/home-page/home-page.component.ts#HomePageComponent","name":"HomePageComponent","file":"src/app/home/feature/home-page/home-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-home-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/home/feature/home-page/home-page.component.html","line":1},"dependencies":[{"to":"src/app/gm-tools/ui/status-tag.component.ts#StatusTagComponent","kind":"template","ambiguous":false},{"to":"src/app/home/ui/space-event-table.component.ts#SpaceEventTableComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/card.component.ts#CardComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/countdown-timer.component.ts#CountdownTimerComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/duel-table-avatars.component.ts#DuelTableAvatarsComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/event-info.component.ts#EventInfoComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/rankings-table.component.ts#RankingsTableComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":10,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-button","p-skeleton"],"warnings":[]},{"id":"src/app/home/ui/space-event-table.component.ts#SpaceEventTableComponent","name":"SpaceEventTableComponent","file":"src/app/home/ui/space-event-table.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-space-event-table","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/home/ui/space-event-table.component.ts","line":19},"dependencies":[{"to":"src/app/gm-tools/ui/status-tag.component.ts#StatusTagComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/dashboard/feature/dashboard-page.component.ts#DashboardPageComponent","kind":"template","ambiguous":false},{"from":"src/app/home/feature/home-page/home-page.component.ts#HomePageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-avatar","p-button"],"warnings":[]},{"id":"src/app/prizes/feature/prizes-page.component.ts#PrizesPageComponent","name":"PrizesPageComponent","file":"src/app/prizes/feature/prizes-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-prizes-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/prizes/feature/prizes-page.component.ts","line":20},"dependencies":[{"to":"src/app/prizes/ui/prize-gallery.component.ts#PrizeGalleryComponent","kind":"template","ambiguous":false},{"to":"src/app/prizes/ui/prize-machine.component.ts#PrizeMachineComponent","kind":"template","ambiguous":false},{"to":"src/app/prizes/ui/prize-reveal.component.ts#PrizeRevealComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/prizes/ui/prize-gallery.component.ts#PrizeGalleryComponent","name":"PrizeGalleryComponent","file":"src/app/prizes/ui/prize-gallery.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-prize-gallery","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/prizes/ui/prize-gallery.component.ts","line":9},"dependencies":[],"dependents":[{"from":"src/app/analytics/feature/previous-prizes-page.component.ts#PreviousPrizesPageComponent","kind":"template","ambiguous":false},{"from":"src/app/prizes/feature/prizes-page.component.ts#PrizesPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-dialog"],"warnings":[]},{"id":"src/app/prizes/ui/prize-machine.component.ts#PrizeMachineComponent","name":"PrizeMachineComponent","file":"src/app/prizes/ui/prize-machine.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-prize-machine","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/prizes/ui/prize-machine.component.ts","line":7},"dependencies":[],"dependents":[{"from":"src/app/prizes/feature/prizes-page.component.ts#PrizesPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-button"],"warnings":[]},{"id":"src/app/prizes/ui/prize-reveal.component.ts#PrizeRevealComponent","name":"PrizeRevealComponent","file":"src/app/prizes/ui/prize-reveal.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-prize-reveal","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/prizes/ui/prize-reveal.component.ts","line":72},"dependencies":[],"dependents":[{"from":"src/app/prizes/feature/prizes-page.component.ts#PrizesPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-button","p-dialog"],"warnings":[]},{"id":"src/app/profile/feature/profile-page/profile-page.component.ts#ProfilePageComponent","name":"ProfilePageComponent","file":"src/app/profile/feature/profile-page/profile-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-profile-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/profile/feature/profile-page/profile-page.component.html","line":1},"dependencies":[{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-button","p-skeleton","p-toggle-switch"],"warnings":[]},{"id":"src/app/rules/feature/rules-page/rules-page.component.ts#RulesPageComponent","name":"RulesPageComponent","file":"src/app/rules/feature/rules-page/rules-page.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-rules-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/rules/feature/rules-page/rules-page.component.html","line":1},"dependencies":[{"to":"src/app/gm-tools/ui/gameboard-space.component.ts#GameboardSpaceComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/card.component.ts#CardComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/form.component.ts#FormComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":6,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-button","p-image","p-skeleton"],"warnings":[]},{"id":"src/app/shared/ui/bet.component.ts#BetComponent","name":"BetComponent","file":"src/app/shared/ui/bet.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-bet","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/ui/bet.component.ts","line":25},"dependencies":[],"dependents":[{"from":"src/app/betting/feature/betting-dashboard-page.component.ts#BettingDashboardPageComponent","kind":"template","ambiguous":false},{"from":"src/app/betting/feature/resolved-bets-page.component.ts#ResolvedBetsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/betting/ui/bet-awaiting-acceptance.component.ts#BetToResolveComponent","kind":"template","ambiguous":false},{"from":"src/app/betting/ui/bet-request.component.ts#BetRequestComponent","kind":"template","ambiguous":false},{"from":"src/app/betting/ui/bet-to-resolve.component.ts#BetToResolveComponent","kind":"template","ambiguous":false},{"from":"src/app/betting/ui/confirm-place-bet-dialog.component.ts#ConfirmPlaceBetDialogComponent","kind":"template","ambiguous":false},{"from":"src/app/dashboard/feature/dashboard-page.component.ts#DashboardPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":9,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-avatar","p-avatar-group"],"warnings":[]},{"id":"src/app/shared/ui/card-link.component.ts#CardLinkComponent","name":"CardLinkComponent","file":"src/app/shared/ui/card-link.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-card-link","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/ui/card-link.component.ts","line":17},"dependencies":[],"dependents":[{"from":"src/app/shared/ui/card.component.ts#CardComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":22,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/shared/ui/card.component.ts#CardComponent","name":"CardComponent","file":"src/app/shared/ui/card.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-card","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/ui/card.component.ts","line":8},"dependencies":[{"to":"src/app/shared/ui/card-link.component.ts#CardLinkComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/analytics/feature/analytics-tab.component.ts#AnalyticsTabComponent","kind":"template","ambiguous":false},{"from":"src/app/betting/feature/betting-dashboard-page.component.ts#BettingDashboardPageComponent","kind":"template","ambiguous":false},{"from":"src/app/betting/feature/betting-page.component.ts#BettingPageComponent","kind":"template","ambiguous":false},{"from":"src/app/betting/feature/place-bet-page.component.ts#PlaceBetPageComponent","kind":"template","ambiguous":false},{"from":"src/app/betting/feature/resolved-bets-page.component.ts#ResolvedBetsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/dashboard/feature/dashboard-page.component.ts#DashboardPageComponent","kind":"template","ambiguous":false},{"from":"src/app/dashboard/ui/randomizer.component.ts#RandomizerComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/end-round-page.component.ts#EndRoundPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/gm-tools-page.component.ts#GmToolsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/manage-prize-pool-page.component.ts#ManagePrizePoolPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/override-bank-balance-page.component.ts#OverridePointsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/resolve-bets-page.component.ts#ResolveBetsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/send-notifications-page.component.ts#SendNotificationsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/ui/new-duel.component.ts#NewDuelComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/ui/override-points-card.component.ts#OverridePointsCardComponent","kind":"template","ambiguous":false},{"from":"src/app/home/feature/home-page/home-page.component.ts#HomePageComponent","kind":"template","ambiguous":false},{"from":"src/app/rules/feature/rules-page/rules-page.component.ts#RulesPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":21,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/shared/ui/countdown-timer.component.ts#CountdownTimerComponent","name":"CountdownTimerComponent","file":"src/app/shared/ui/countdown-timer.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-countdown-timer","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/ui/countdown-timer.component.ts","line":7},"dependencies":[],"dependents":[{"from":"src/app/dashboard/feature/dashboard-page.component.ts#DashboardPageComponent","kind":"template","ambiguous":false},{"from":"src/app/home/feature/home-page/home-page.component.ts#HomePageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/shared/ui/duel-table-avatars.component.ts#DuelTableAvatarsComponent","name":"DuelTableAvatarsComponent","file":"src/app/shared/ui/duel-table-avatars.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-duel-table-avatars","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/ui/duel-table-avatars.component.ts","line":9},"dependencies":[],"dependents":[{"from":"src/app/analytics/feature/duel-history-page.component.ts#DuelHistoryPageComponent","kind":"template","ambiguous":false},{"from":"src/app/dashboard/feature/dashboard-page.component.ts#DashboardPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/ui/duels-table.component.ts#DuelsTableComponent","kind":"template","ambiguous":false},{"from":"src/app/home/feature/home-page/home-page.component.ts#HomePageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":6,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-avatar"],"warnings":[]},{"id":"src/app/shared/ui/event-info.component.ts#EventInfoComponent","name":"EventInfoComponent","file":"src/app/shared/ui/event-info.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-event-info","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/ui/event-info.component.ts","line":11},"dependencies":[{"to":"src/app/shared/ui/tournament-bracket.component.ts#TournamentBracketComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/dashboard/feature/dashboard-page.component.ts#DashboardPageComponent","kind":"template","ambiguous":false},{"from":"src/app/home/feature/home-page/home-page.component.ts#HomePageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-button"],"warnings":[]},{"id":"src/app/shared/ui/form-field/form-field.component.ts#FormFieldComponent","name":"FormFieldComponent","file":"src/app/shared/ui/form-field/form-field.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-form-field","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/ui/form-field/form-field.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/shared/ui/form.component.ts#FormComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":14,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-button","p-checkbox","p-date-picker","p-editor","p-input-number","p-multi-select","p-select","p-skeleton"],"warnings":[]},{"id":"src/app/shared/ui/form.component.ts#FormComponent","name":"FormComponent","file":"src/app/shared/ui/form.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-form","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/ui/form.component.ts","line":20},"dependencies":[{"to":"src/app/shared/ui/form-field/form-field.component.ts#FormFieldComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/gm-tools/feature/create-session-page.component.ts#CreateSessionPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/edit-chaos-space-event-template-page.component.ts#EditGameboardSpaceTypePageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/edit-event-page.component.ts#EditEventPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/edit-game-state-page.component.ts#CreateSessionPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/edit-gameboard-space-type-page.component.ts#EditGameboardSpaceTypePageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/edit-session-page.component.ts#CreateSessionPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/edit-special-space-event-template-page.component.ts#EditGameboardSpaceTypePageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/new-chaos-space-event-template-page.component.ts#NewChaosSpaceEventTemplatePageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/new-event-page.component.ts#NewEventPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/new-gameboard-space-type-page.component.ts#NewGameboardSpaceTypePageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/new-special-space-event-template-page.component.ts#NewSpecialSpaceEventTemplatePageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/send-notifications-page.component.ts#SendNotificationsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/rules/feature/rules-page/rules-page.component.ts#RulesPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":13,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/shared/ui/header-link.component.ts#HeaderLinkComponent","name":"HeaderLinkComponent","file":"src/app/shared/ui/header-link.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-header-link","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/ui/header-link.component.ts","line":8},"dependencies":[],"dependents":[{"from":"src/app/analytics/feature/current-rankings-page.component.ts#CurrentRankingsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/analytics/feature/duel-history-page.component.ts#DuelHistoryPageComponent","kind":"template","ambiguous":false},{"from":"src/app/analytics/feature/lifetime-stats-page.component.ts#LifetimeStatsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/analytics/feature/player-duel-stats-page.component.ts#PlayerDuelStatsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/analytics/feature/previous-prizes-page.component.ts#PreviousPrizesPageComponent","kind":"template","ambiguous":false},{"from":"src/app/analytics/feature/previous-rankings-page.component.ts#PreviousRankingsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/analytics/feature/roll-history-page.component.ts#RollHistoryPageComponent","kind":"template","ambiguous":false},{"from":"src/app/analytics/feature/space-stats-page.component.ts#SpaceStatsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/analytics/feature/transactions-page.component.ts#TransactionsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/betting/feature/accept-bets-page.component.ts#PlaceBetChoosePlayerPageComponent","kind":"template","ambiguous":false},{"from":"src/app/betting/feature/place-bet-page.component.ts#PlaceBetPageComponent","kind":"template","ambiguous":false},{"from":"src/app/betting/feature/resolved-bets-page.component.ts#ResolvedBetsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/betting/feature/review-user-bets-page.component.ts#ReviewUserBetsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/dashboard/feature/randomizer-page.component.ts#RandomizerPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/adjust-prize-tokens-page.component.ts#AdjustPrizeTokensPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/bet-bulk-cancel-page.component.ts#BetBulkCancelPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/change-gm-page.component.ts#ChangeGmPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/chaos-space-event-page.component.ts#ChaosSpaceEventPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/create-session-page.component.ts#CreateSessionPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/duel-page.component.ts#DuelPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/edit-chaos-space-event-template-page.component.ts#EditGameboardSpaceTypePageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/edit-event-page.component.ts#EditEventPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/edit-event-teams-page.component.ts#EditEventTeamsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/edit-game-state-page.component.ts#CreateSessionPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/edit-gameboard-space-type-page.component.ts#EditGameboardSpaceTypePageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/edit-player-permissions-page.component.ts#EditPlayerPermissionsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/edit-player-profiles-page.component.ts#EditPlayerProfilesPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/edit-session-page.component.ts#CreateSessionPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/edit-special-space-event-template-page.component.ts#EditGameboardSpaceTypePageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/end-round-page.component.ts#EndRoundPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/end-session-page.component.ts#EndSessionPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/enter-event-scores-page.component.ts#EnterEventScoresPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/enter-tournament-results-page.component.ts#EnterTournamentResultsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/gameboard-space-entry-page.component.ts#GameboardSpaceEntryPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/manage-chaos-space-event-templates-page.component.ts#ManageSpecialSpaceEventTemplatesPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/manage-duels-page.component.ts#ManageDuelsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/manage-events-page.component.ts#ManageEventsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/manage-gameboard-space-types-page.component.ts#ManageGameboardSpaceTypesPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/manage-prize-pool-page.component.ts#ManagePrizePoolPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/manage-special-space-event-templates-page.component.ts#ManageSpecialSpaceEventTemplatesPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/new-chaos-space-event-template-page.component.ts#NewChaosSpaceEventTemplatePageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/new-event-page.component.ts#NewEventPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/new-gameboard-space-type-page.component.ts#NewGameboardSpaceTypePageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/new-special-space-event-template-page.component.ts#NewSpecialSpaceEventTemplatePageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/override-bank-balance-page.component.ts#OverridePointsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/override-points-choose-player-page.component.ts#OverridePointsChoosePlayerPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/override-points-page.component.ts#OverridePointsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/resolve-bets-page.component.ts#ResolveBetsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/resolve-chaos-space-events-page.component.ts#ResolveChaosSpaceEventsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/resolve-duels-page.component.ts#ResolveDuelsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/resolve-special-space-events-page.component.ts#ResolveSpecialSpaceEventsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/review-gameboard-space-entry-page.component.ts#ReviewGameboardSpaceEntryPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/review-score-changes-page.component.ts#ReviewScoreChangesPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/send-notifications-page.component.ts#SendNotificationsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/special-space-event-page.component.ts#SpecialSpaceEventPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/start-session-early-page.component.ts#StartSessionEarlyPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":56,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/shared/ui/page-header.component.ts#PageHeaderComponent","name":"PageHeaderComponent","file":"src/app/shared/ui/page-header.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-page-header","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/ui/page-header.component.ts","line":10},"dependencies":[],"dependents":[{"from":"src/app/analytics/feature/analytics-tab.component.ts#AnalyticsTabComponent","kind":"template","ambiguous":false},{"from":"src/app/analytics/feature/current-rankings-page.component.ts#CurrentRankingsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/analytics/feature/duel-history-page.component.ts#DuelHistoryPageComponent","kind":"template","ambiguous":false},{"from":"src/app/analytics/feature/lifetime-stats-page.component.ts#LifetimeStatsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/analytics/feature/player-duel-stats-page.component.ts#PlayerDuelStatsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/analytics/feature/previous-prizes-page.component.ts#PreviousPrizesPageComponent","kind":"template","ambiguous":false},{"from":"src/app/analytics/feature/previous-rankings-page.component.ts#PreviousRankingsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/analytics/feature/roll-history-page.component.ts#RollHistoryPageComponent","kind":"template","ambiguous":false},{"from":"src/app/analytics/feature/space-stats-page.component.ts#SpaceStatsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/analytics/feature/transactions-page.component.ts#TransactionsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/betting/feature/accept-bets-page.component.ts#PlaceBetChoosePlayerPageComponent","kind":"template","ambiguous":false},{"from":"src/app/betting/feature/betting-dashboard-page.component.ts#BettingDashboardPageComponent","kind":"template","ambiguous":false},{"from":"src/app/betting/feature/betting-page.component.ts#BettingPageComponent","kind":"template","ambiguous":false},{"from":"src/app/betting/feature/place-bet-page.component.ts#PlaceBetPageComponent","kind":"template","ambiguous":false},{"from":"src/app/betting/feature/resolved-bets-page.component.ts#ResolvedBetsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/betting/feature/review-user-bets-page.component.ts#ReviewUserBetsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/dashboard/feature/randomizer-page.component.ts#RandomizerPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/adjust-prize-tokens-page.component.ts#AdjustPrizeTokensPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/bet-bulk-cancel-page.component.ts#BetBulkCancelPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/change-gm-page.component.ts#ChangeGmPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/chaos-space-event-page.component.ts#ChaosSpaceEventPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/create-session-page.component.ts#CreateSessionPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/duel-page.component.ts#DuelPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/edit-chaos-space-event-template-page.component.ts#EditGameboardSpaceTypePageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/edit-event-page.component.ts#EditEventPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/edit-event-teams-page.component.ts#EditEventTeamsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/edit-game-state-page.component.ts#CreateSessionPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/edit-gameboard-space-type-page.component.ts#EditGameboardSpaceTypePageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/edit-player-permissions-page.component.ts#EditPlayerPermissionsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/edit-player-profiles-page.component.ts#EditPlayerProfilesPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/edit-session-page.component.ts#CreateSessionPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/edit-special-space-event-template-page.component.ts#EditGameboardSpaceTypePageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/end-round-page.component.ts#EndRoundPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/end-session-page.component.ts#EndSessionPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/enter-event-scores-page.component.ts#EnterEventScoresPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/enter-tournament-results-page.component.ts#EnterTournamentResultsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/gameboard-space-entry-page.component.ts#GameboardSpaceEntryPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/gm-tools-page.component.ts#GmToolsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/manage-chaos-space-event-templates-page.component.ts#ManageSpecialSpaceEventTemplatesPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/manage-duels-page.component.ts#ManageDuelsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/manage-events-page.component.ts#ManageEventsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/manage-gameboard-space-types-page.component.ts#ManageGameboardSpaceTypesPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/manage-prize-pool-page.component.ts#ManagePrizePoolPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/manage-special-space-event-templates-page.component.ts#ManageSpecialSpaceEventTemplatesPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/new-chaos-space-event-template-page.component.ts#NewChaosSpaceEventTemplatePageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/new-event-page.component.ts#NewEventPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/new-gameboard-space-type-page.component.ts#NewGameboardSpaceTypePageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/new-special-space-event-template-page.component.ts#NewSpecialSpaceEventTemplatePageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/override-bank-balance-page.component.ts#OverridePointsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/override-points-choose-player-page.component.ts#OverridePointsChoosePlayerPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/override-points-page.component.ts#OverridePointsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/resolve-bets-page.component.ts#ResolveBetsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/resolve-chaos-space-events-page.component.ts#ResolveChaosSpaceEventsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/resolve-duels-page.component.ts#ResolveDuelsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/resolve-special-space-events-page.component.ts#ResolveSpecialSpaceEventsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/review-gameboard-space-entry-page.component.ts#ReviewGameboardSpaceEntryPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/review-score-changes-page.component.ts#ReviewScoreChangesPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/send-notifications-page.component.ts#SendNotificationsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/special-space-event-page.component.ts#SpecialSpaceEventPageComponent","kind":"template","ambiguous":false},{"from":"src/app/gm-tools/feature/start-session-early-page.component.ts#StartSessionEarlyPageComponent","kind":"template","ambiguous":false},{"from":"src/app/home/feature/home-page/home-page.component.ts#HomePageComponent","kind":"template","ambiguous":false},{"from":"src/app/prizes/feature/prizes-page.component.ts#PrizesPageComponent","kind":"template","ambiguous":false},{"from":"src/app/profile/feature/profile-page/profile-page.component.ts#ProfilePageComponent","kind":"template","ambiguous":false},{"from":"src/app/rules/feature/rules-page/rules-page.component.ts#RulesPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":64,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/shared/ui/rankings-table.component.ts#RankingsTableComponent","name":"RankingsTableComponent","file":"src/app/shared/ui/rankings-table.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-rankings-table","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/ui/rankings-table.component.ts","line":20},"dependencies":[],"dependents":[{"from":"src/app/analytics/feature/current-rankings-page.component.ts#CurrentRankingsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/analytics/feature/previous-rankings-page.component.ts#PreviousRankingsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/dashboard/feature/dashboard-page.component.ts#DashboardPageComponent","kind":"template","ambiguous":false},{"from":"src/app/home/feature/home-page/home-page.component.ts#HomePageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":4,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-image","p-table"],"warnings":[]},{"id":"src/app/shared/ui/tournament-bracket.component.ts#TournamentBracketComponent","name":"TournamentBracketComponent","file":"src/app/shared/ui/tournament-bracket.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-tournament-bracket","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/ui/tournament-bracket.component.ts","line":31},"dependencies":[],"dependents":[{"from":"src/app/gm-tools/feature/enter-tournament-results-page.component.ts#EnterTournamentResultsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/shared/ui/event-info.component.ts#EventInfoComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":4,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-avatar","p-avatar-group","p-button","p-tree"],"warnings":[]},{"id":"src/app/shell/feature/logged-in-app-shell.component.ts#LoggedInAppShellComponent","name":"LoggedInAppShellComponent","file":"src/app/shell/feature/logged-in-app-shell.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-logged-in-app-shell","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shell/feature/logged-in-app-shell.component.ts","line":20},"dependencies":[{"to":"src/app/shell/ui/footer.component.ts#FooterComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-confirm-dialog","router-outlet"],"warnings":[]},{"id":"src/app/shell/ui/footer-link.component.ts#FooterLinkComponent","name":"FooterLinkComponent","file":"src/app/shell/ui/footer-link.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-footer-link","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shell/ui/footer-link.component.ts","line":18},"dependencies":[],"dependents":[{"from":"src/app/shell/ui/footer.component.ts#FooterComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["p-overlay-badge"],"warnings":[]},{"id":"src/app/shell/ui/footer.component.ts#FooterComponent","name":"FooterComponent","file":"src/app/shell/ui/footer.component.ts","project":"joshies","projectAssigned":true,"selector":"joshies-footer","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shell/ui/footer.component.ts","line":11},"dependencies":[{"to":"src/app/shell/ui/footer-link.component.ts#FooterLinkComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/shell/feature/logged-in-app-shell.component.ts#LoggedInAppShellComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]}],"cycles":[]}</script>
+<script type="module">
+const report = JSON.parse(document.getElementById("report-data").textContent);
+const { components } = report;
+const byId = new Map(components.map((component) => [component.id, component]));
+
+const POPOVER_LIMIT = 50;
+const STATE_LABELS = { eager: "Eager", onpush: "OnPush" };
+const STATE_ORDER = { eager: 0, onpush: 1 };
+
+const $ = (selector) => document.querySelector(selector);
+const listView = $("#list-view");
+const detailView = $("#detail-view");
+const tbody = $("#rows");
+const filters = {
+  query: $("#query"),
+  project: $("#project"),
+  state: $("#state"),
+  ready: $("#ready"),
+};
+
+/** Filter values set by the summary boxes; "all" resets every filter. */
+const PRESETS = {
+  all: { query: "", project: "", state: "", ready: "" },
+  onpush: { state: "onpush", ready: "" },
+  eager: { state: "eager", ready: "" },
+  ready: { state: "", ready: "ready" },
+};
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
+}
+
+function detailHref(id) {
+  return `#/c/${encodeURIComponent(id)}`;
+}
+
+function stateBadge(component) {
+  return `<span class="badge ${component.changeDetection}">${STATE_LABELS[component.changeDetection]}</span>`;
+}
+
+function componentLink(component) {
+  return `<a href="${detailHref(component.id)}" title="${escapeHtml(component.file)}">${escapeHtml(component.name)}</a>`;
+}
+
+function byStateThenName(a, b) {
+  return STATE_ORDER[a.changeDetection] - STATE_ORDER[b.changeDetection] || compareValues(a.name, b.name) || compareValues(a.id, b.id);
+}
+
+function compareValues(a, b) {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
+function distinctComponents(ids) {
+  return [...new Set(ids)].map((id) => byId.get(id)).sort(byStateThenName);
+}
+
+/** Neighbour components, eager first; edges to one component with several kinds count once. */
+const neighbours = new Map(
+  components.map((component) => [
+    component.id,
+    {
+      dependents: distinctComponents(component.dependents.map(({ from }) => from)),
+      dependencies: distinctComponents(component.dependencies.map(({ to }) => to)),
+    },
+  ]),
+);
+
+const searchText = new Map(
+  components.map((component) => [
+    component.id,
+    `${component.name}\n${component.selector ?? ""}\n${component.file}`.toLowerCase(),
+  ]),
+);
+
+function renderHeader() {
+  const { meta } = report;
+  document.title = `${meta.workspace} - OnPush migration`;
+  $("#workspace").textContent = meta.workspace;
+  const commit = meta.gitCommit === null
+    ? "not a git repository"
+    : `commit <code title="${escapeHtml(meta.gitCommit)}">${escapeHtml(meta.gitCommit.slice(0, 10))}</code>`;
+  $("#meta").innerHTML = [
+    `Angular ${escapeHtml(meta.angularVersion)}`,
+    commit,
+    `generated ${escapeHtml(new Date(meta.generatedAt).toLocaleString())}`,
+  ].join(" &middot; ");
+}
+
+function renderSummary() {
+  const { total, eager, onpush, ready, perWave, cycles } = report.meta.counts;
+  const percent = total === 0 ? 0 : Math.round((onpush / total) * 100);
+  const statContent = (label, value, note) =>
+    `<span class="stat-value">${value}</span><span class="stat-label">${label}</span>${note}`;
+  const stat = (label, value) => `<div class="stat">${statContent(label, value, "")}</div>`;
+  const presetStat = (preset, label, value, note = "") =>
+    `<button type="button" class="stat" data-preset="${preset}">${statContent(label, value, note)}</button>`;
+  const waves = Object.entries(perWave).sort(([a], [b]) => Number(a) - Number(b));
+  const largestWave = Math.max(1, ...waves.map(([, count]) => count));
+  const waveRows = waves
+    .map(
+      ([wave, count]) =>
+        `<div class="wave-row"><span>Wave ${wave}</span><span class="wave-bar"><span style="width:${(count / largestWave) * 100}%"></span></span><span class="num">${count}</span></div>`,
+    )
+    .join("");
+  $("#summary").innerHTML = `
+    <div class="stats">
+      ${presetStat("all", "components", total)}
+      ${presetStat("onpush", "OnPush", `${percent}%`, `<span class="meter" title="${onpush} of ${total} OnPush"><span style="width:${percent}%"></span></span>`)}
+      ${presetStat("eager", "eager", eager)}
+      ${presetStat("ready", "ready now", ready)}
+      ${stat("cycle groups", cycles)}
+    </div>
+    <div class="waves">
+      <h2>Eager components per migration wave</h2>
+      ${waveRows || '<p class="muted">No eager components left.</p>'}
+    </div>`;
+}
+
+function countCell(component, list) {
+  const count = neighbours.get(component.id)[list].length;
+  const content = count === 0
+    ? '<span class="muted">0</span>'
+    : `<button type="button" class="count" data-list="${list}" aria-haspopup="true">${count}</button>`;
+  return `<td class="num">${content}</td>`;
+}
+
+function rowHtml(component) {
+  return `<tr data-id="${escapeHtml(component.id)}">
+    <td class="name">${componentLink(component)}<span class="sub">${escapeHtml(component.project)}</span></td>
+    <td>${stateBadge(component)}</td>
+    <td>${component.ready ? '<span class="badge ready">ready</span>' : ""}</td>
+    <td class="num">${component.wave ?? ""}</td>
+    ${countCell(component, "dependents")}
+    <td class="num">${component.transitiveDependents}</td>
+    ${countCell(component, "dependencies")}
+    <td class="num">${component.transitiveDependencies}</td>
+    <td class="num">${component.warnings.length || ""}</td>
+  </tr>`;
+}
+
+const rows = (() => {
+  const template = document.createElement("template");
+  template.innerHTML = components.map(rowHtml).join("");
+  return new Map([...template.content.children].map((row) => [row.dataset.id, row]));
+})();
+
+/** `value` may return null for "not applicable", which sorts last in both directions. */
+const SORTS = {
+  name: { value: (c) => c.name, firstDirection: 1 },
+  state: { value: (c) => STATE_ORDER[c.changeDetection], firstDirection: 1 },
+  ready: { value: (c) => (c.ready ? 1 : 0), firstDirection: -1 },
+  wave: { value: (c) => c.wave, firstDirection: 1 },
+  dependents: { value: (c) => neighbours.get(c.id).dependents.length, firstDirection: -1 },
+  transitiveDependents: { value: (c) => c.transitiveDependents, firstDirection: -1 },
+  dependencies: { value: (c) => neighbours.get(c.id).dependencies.length, firstDirection: -1 },
+  transitiveDependencies: { value: (c) => c.transitiveDependencies, firstDirection: -1 },
+  warnings: { value: (c) => c.warnings.length, firstDirection: -1 },
+};
+
+const sort = { key: "ready", direction: -1 };
+
+function comparator({ key, direction }) {
+  const { value } = SORTS[key];
+  return (a, b) => {
+    const va = value(a);
+    const vb = value(b);
+    if (va !== vb) {
+      if (va === null) return 1;
+      if (vb === null) return -1;
+      return compareValues(va, vb) * direction;
+    }
+    // Among equals, the components that unblock the most others come first.
+    return b.transitiveDependents - a.transitiveDependents || compareValues(a.name, b.name) || compareValues(a.id, b.id);
+  };
+}
+
+// Already-migrated components are neither ready nor blocked, so "not ready" means eager and blocked.
+function matchesReadiness(component) {
+  switch (filters.ready.value) {
+    case "ready":
+      return component.ready;
+    case "not-ready":
+      return component.changeDetection === "eager" && !component.ready;
+    default:
+      return true;
+  }
+}
+
+function matchesFilters(component) {
+  const query = filters.query.value.trim().toLowerCase();
+  return (
+    (filters.state.value === "" || component.changeDetection === filters.state.value) &&
+    (filters.project.value === "" || component.project === filters.project.value) &&
+    matchesReadiness(component) &&
+    (query === "" || searchText.get(component.id).includes(query))
+  );
+}
+
+function renderRows() {
+  hidePopover();
+  const shown = components.filter(matchesFilters).sort(comparator(sort));
+  tbody.replaceChildren(...shown.map((component) => rows.get(component.id)));
+  $("#match-count").textContent = `${shown.length} of ${components.length} components`;
+  $("#empty").hidden = shown.length > 0;
+  for (const button of document.querySelectorAll("thead [data-sort]")) {
+    const th = button.parentElement;
+    if (button.dataset.sort === sort.key) {
+      th.setAttribute("aria-sort", sort.direction === 1 ? "ascending" : "descending");
+    } else {
+      th.removeAttribute("aria-sort");
+    }
+  }
+  for (const box of document.querySelectorAll("[data-preset]")) {
+    const preset = Object.entries(PRESETS[box.dataset.preset]);
+    box.setAttribute("aria-pressed", String(preset.every(([filter, value]) => filters[filter].value === value)));
+  }
+}
+
+function renderProjectOptions() {
+  const counts = new Map();
+  for (const { project } of components) {
+    counts.set(project, (counts.get(project) ?? 0) + 1);
+  }
+  const options = [...counts].sort(([a], [b]) => compareValues(a, b)).map(([project, count]) => {
+    const option = document.createElement("option");
+    option.value = project;
+    option.textContent = `${project} (${count})`;
+    return option;
+  });
+  filters.project.append(...options);
+}
+
+const popover = document.createElement("div");
+popover.className = "popover";
+popover.hidden = true;
+let popoverAnchor = null;
+let hideTimer;
+
+function showPopover(button) {
+  clearTimeout(hideTimer);
+  if (popoverAnchor === button && !popover.hidden) return;
+  const component = byId.get(button.closest("tr").dataset.id);
+  const list = button.dataset.list;
+  const related = neighbours.get(component.id)[list];
+  const items = related
+    .slice(0, POPOVER_LIMIT)
+    .map((other) => `<li>${stateBadge(other)} ${componentLink(other)} <span class="muted">${escapeHtml(other.project)}</span></li>`)
+    .join("");
+  const more = related.length > POPOVER_LIMIT
+    ? `<a class="more" href="${detailHref(component.id)}">+${related.length - POPOVER_LIMIT} more in the details</a>`
+    : "";
+  const title = `${list === "dependents" ? "Used by" : "Uses"} ${related.length} ${related.length === 1 ? "component" : "components"}`;
+  popover.innerHTML = `<div class="popover-title">${title}</div><ul>${items}</ul>${more}`;
+  popoverAnchor = button;
+  // Inside the cell so that Tab moves from the count into the list.
+  button.after(popover);
+  popover.hidden = false;
+  placePopover(button);
+}
+
+function placePopover(button) {
+  const anchor = button.getBoundingClientRect();
+  const margin = 8;
+  const { offsetWidth: width, offsetHeight: height } = popover;
+  const left = Math.max(margin, Math.min(anchor.right - width, window.innerWidth - width - margin));
+  const fitsBelow = anchor.bottom + height + margin <= window.innerHeight;
+  popover.style.left = `${left}px`;
+  popover.style.top = `${fitsBelow ? anchor.bottom + 4 : Math.max(margin, anchor.top - height - 4)}px`;
+}
+
+function hidePopover() {
+  clearTimeout(hideTimer);
+  popover.hidden = true;
+  popoverAnchor = null;
+}
+
+function scheduleHidePopover() {
+  clearTimeout(hideTimer);
+  hideTimer = setTimeout(hidePopover, 200);
+}
+
+function onPopoverTarget(event, handler) {
+  const button = event.target.closest(".count");
+  if (button !== null) {
+    handler(button);
+  } else if (event.target.closest(".popover") !== null) {
+    clearTimeout(hideTimer);
+  }
+}
+
+function attachListListeners() {
+  $("#filters").addEventListener("input", renderRows);
+  $("#summary").addEventListener("click", (event) => {
+    const preset = event.target.closest("[data-preset]")?.dataset.preset;
+    if (preset === undefined) return;
+    for (const [filter, value] of Object.entries(PRESETS[preset])) {
+      filters[filter].value = value;
+    }
+    renderRows();
+  });
+  $("thead").addEventListener("click", (event) => {
+    const key = event.target.closest("[data-sort]")?.dataset.sort;
+    if (key === undefined) return;
+    sort.direction = sort.key === key ? -sort.direction : SORTS[key].firstDirection;
+    sort.key = key;
+    renderRows();
+  });
+  tbody.addEventListener("mouseover", (event) => onPopoverTarget(event, showPopover));
+  tbody.addEventListener("focusin", (event) => onPopoverTarget(event, showPopover));
+  tbody.addEventListener("click", (event) => onPopoverTarget(event, showPopover));
+  tbody.addEventListener("mouseout", (event) => {
+    if (event.target.closest(".count, .popover") !== null) scheduleHidePopover();
+  });
+  tbody.addEventListener("focusout", scheduleHidePopover);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && popoverAnchor !== null) {
+      // Focus first: focusing the anchor while the popover is hidden would show it again.
+      popoverAnchor.focus();
+      hidePopover();
+    }
+  });
+  const followAnchor = () => {
+    if (popoverAnchor !== null) placePopover(popoverAnchor);
+  };
+  window.addEventListener("scroll", followAnchor, { passive: true });
+  window.addEventListener("resize", followAnchor);
+}
+
+function edgeList(edges, otherId, emptyText) {
+  if (edges.length === 0) return `<p class="muted">${emptyText}</p>`;
+  const items = edges
+    .map((edge) => ({ edge, other: byId.get(otherId(edge)) }))
+    .sort((a, b) => byStateThenName(a.other, b.other) || compareValues(a.edge.kind, b.edge.kind))
+    .map(({ edge, other }) => {
+      const ambiguous = edge.ambiguous
+        ? ' <span class="tag ambiguous" title="The template element also matches other components\' selectors">ambiguous</span>'
+        : "";
+      return `<li>${stateBadge(other)} ${componentLink(other)} <span class="tag">${edge.kind}</span>${ambiguous}<span class="sub">${escapeHtml(other.project)}</span></li>`;
+    })
+    .join("");
+  return `<ul class="edges">${items}</ul>`;
+}
+
+function readiness(component) {
+  if (component.changeDetection === "onpush") return "already OnPush";
+  if (component.ready) {
+    return component.cycleId === null
+      ? "yes, all dependencies are OnPush"
+      : "yes, together with its cycle group: all dependencies outside the group are OnPush";
+  }
+  const blockers = component.dependencies
+    .map(({ to }) => byId.get(to))
+    .filter((other) => other.changeDetection === "eager" && (component.cycleId === null || other.cycleId !== component.cycleId));
+  const count = new Set(blockers).size;
+  return count === 0 ? "no" : `no, waiting for ${count} eager ${count === 1 ? "dependency" : "dependencies"}`;
+}
+
+function detailHtml(component) {
+  const fact = (label, value) => `<dt>${label}</dt><dd>${value}</dd>`;
+  const code = (text) => `<code>${escapeHtml(text)}</code>`;
+  const { dependents, dependencies } = neighbours.get(component.id);
+  const cycle = component.cycleId === null
+    ? ""
+    : `<h3>Cycle group ${component.cycleId}</h3><p class="muted">Members migrate together.</p><ul class="edges">${report.cycles[component.cycleId]
+        .map((id) => byId.get(id))
+        .map((member) => `<li>${stateBadge(member)} ${componentLink(member)}</li>`)
+        .join("")}</ul>`;
+  const warnings = component.warnings.length === 0
+    ? '<p class="muted">None.</p>'
+    : `<table class="warnings"><thead><tr><th>Kind</th><th>Message</th><th>Location</th></tr></thead><tbody>${component.warnings
+        .map((w) => `<tr><td><span class="tag">${escapeHtml(w.kind)}</span></td><td>${escapeHtml(w.message)}</td><td>${code(`${w.file}:${w.line}`)}</td></tr>`)
+        .join("")}</tbody></table>`;
+  const unmatched = component.unmatchedElements.length === 0
+    ? ""
+    : `<h3>Unmatched elements</h3><p class="muted">Custom elements in the template that match no component selector.</p><p>${component.unmatchedElements.map(code).join(" ")}</p>`;
+  const explicit = component.changeDetectionExplicit ? "explicit" : "implicit default";
+  return `
+    <a class="back" href="#/">&larr; All components</a>
+    <h2 class="detail-title">${escapeHtml(component.name)} ${stateBadge(component)}${component.ready ? ' <span class="badge ready">ready</span>' : ""}</h2>
+    <dl class="facts">
+      ${fact("Change detection", `${STATE_LABELS[component.changeDetection]} (${explicit})`)}
+      ${fact("Ready to migrate", readiness(component))}
+      ${fact("Wave", component.wave ?? "-")}
+      ${fact("Project", `${escapeHtml(component.project)}${component.projectAssigned ? "" : ' <span class="muted">(not in angular.json)</span>'}`)}
+      ${fact("File", code(component.file))}
+      ${fact("Selector", component.selector === null ? '<span class="muted">none</span>' : code(component.selector))}
+      ${fact("Template", code(`${component.template.file}:${component.template.line}`))}
+      ${fact("Standalone", component.standalone ? "yes" : "no")}
+      ${fact("Dependents", `${dependents.length} direct, ${component.transitiveDependents} transitive`)}
+      ${fact("Dependencies", `${dependencies.length} direct, ${component.transitiveDependencies} transitive`)}
+    </dl>
+    ${cycle}
+    <h3>Warnings (${component.warnings.length})</h3>
+    ${warnings}
+    ${unmatched}
+    <div class="columns">
+      <div><h3>Dependencies (${dependencies.length})</h3>${edgeList(component.dependencies, (edge) => edge.to, "Uses no other components.")}</div>
+      <div><h3>Dependents (${dependents.length})</h3>${edgeList(component.dependents, (edge) => edge.from, "Not used by other components.")}</div>
+    </div>`;
+}
+
+let listScrollY = 0;
+
+function route() {
+  hidePopover();
+  const match = /^#\/c\/(.+)$/.exec(location.hash);
+  if (match === null) {
+    detailView.hidden = true;
+    listView.hidden = false;
+    window.scrollTo(0, listScrollY);
+    return;
+  }
+  if (!listView.hidden) listScrollY = window.scrollY;
+  const id = decodeURIComponent(match[1]);
+  const component = byId.get(id);
+  detailView.innerHTML = component === undefined
+    ? `<a class="back" href="#/">&larr; All components</a><p>No component with id ${escapeHtml(id)} in this report.</p>`
+    : detailHtml(component);
+  listView.hidden = true;
+  detailView.hidden = false;
+  window.scrollTo(0, 0);
+}
+
+history.scrollRestoration = "manual";
+renderHeader();
+renderSummary();
+renderProjectOptions();
+renderRows();
+attachListListeners();
+window.addEventListener("hashchange", route);
+route();
+
+</script>
+</body>
+</html>

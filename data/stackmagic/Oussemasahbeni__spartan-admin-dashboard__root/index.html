@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>OnPush migration report</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #f6f7f9;
+  --text: #1c2128;
+  --muted: #5f6b7a;
+  --border: #dde1e6;
+  --accent: #2457c5;
+  --row-hover: #f0f4fb;
+  --eager-bg: #fdf0d5;
+  --eager-text: #8a4b00;
+  --onpush-bg: #dcf3e3;
+  --onpush-text: #1a6b3a;
+  --ready-bg: #dde8fd;
+  --ready-text: #1f4fa8;
+  --ambiguous-bg: #f1e4fb;
+  --ambiguous-text: #6c2c96;
+  --bar: #4f7fd9;
+  --shadow: 0 6px 24px rgb(15 23 42 / 0.16);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171c;
+    --surface: #1c2027;
+    --text: #e3e7ec;
+    --muted: #97a1ad;
+    --border: #2f3540;
+    --accent: #8ab4ff;
+    --row-hover: #1f2631;
+    --eager-bg: #47320d;
+    --eager-text: #f7c96b;
+    --onpush-bg: #173a25;
+    --onpush-text: #7fdc9f;
+    --ready-bg: #1d3157;
+    --ready-text: #a9c6ff;
+    --ambiguous-bg: #3b2450;
+    --ambiguous-text: #d7b0f5;
+    --bar: #5d8ee8;
+    --shadow: 0 6px 24px rgb(0 0 0 / 0.5);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+code {
+  font: 12.5px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+h1 .muted {
+  font-weight: 400;
+}
+
+h2 {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+
+h3 {
+  font-size: 14px;
+  margin: 24px 0 8px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.page-header,
+main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.page-header {
+  padding-top: 20px;
+  padding-bottom: 12px;
+}
+
+main {
+  padding-bottom: 48px;
+}
+
+.page-header p {
+  margin: 4px 0 0;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+  align-content: start;
+}
+
+.stat,
+.waves {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+button.stat {
+  display: flex;
+  flex-direction: column;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+button.stat:hover {
+  border-color: var(--accent);
+}
+
+button.stat:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button.stat[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  background: var(--row-hover);
+}
+
+.stat-value,
+.stat-label {
+  display: block;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  color: var(--muted);
+}
+
+.meter,
+.wave-bar {
+  display: block;
+  height: 6px;
+  margin-top: 6px;
+  border-radius: 3px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.meter span,
+.wave-bar span {
+  display: block;
+  height: 100%;
+  background: var(--bar);
+}
+
+.meter span {
+  background: var(--onpush-text);
+}
+
+.wave-row {
+  display: grid;
+  grid-template-columns: 56px 1fr 40px;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wave-row .wave-bar {
+  height: 10px;
+  margin: 0;
+}
+
+.filters td {
+  background: var(--surface);
+  vertical-align: middle;
+}
+
+.filters input,
+.filters select {
+  font: inherit;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.name-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.name-filters input {
+  flex: 1 1 160px;
+}
+
+.name-filters select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+#match-count {
+  white-space: nowrap;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 6px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.components {
+  min-width: 860px;
+}
+
+.components thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.components thead th {
+  background: var(--surface);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+th.group {
+  text-align: center;
+  color: var(--muted);
+  font-weight: 500;
+  border-bottom: none;
+}
+
+th button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+th[aria-sort] button {
+  color: var(--accent);
+}
+
+th[aria-sort="ascending"] button::after {
+  content: " \25B2";
+  font-size: 10px;
+}
+
+th[aria-sort="descending"] button::after {
+  content: " \25BC";
+  font-size: 10px;
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.components tbody tr:hover {
+  background: var(--row-hover);
+}
+
+.name .sub,
+.edges .sub {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.badge,
+.tag {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.badge.eager {
+  background: var(--eager-bg);
+  color: var(--eager-text);
+}
+
+.badge.onpush {
+  background: var(--onpush-bg);
+  color: var(--onpush-text);
+}
+
+.badge.ready {
+  background: var(--ready-bg);
+  color: var(--ready-text);
+}
+
+.tag {
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.tag.ambiguous {
+  border-color: transparent;
+  background: var(--ambiguous-bg);
+  color: var(--ambiguous-text);
+}
+
+button.count {
+  font: inherit;
+  color: var(--accent);
+  background: none;
+  border: none;
+  border-bottom: 1px dotted var(--accent);
+  padding: 0;
+  cursor: pointer;
+}
+
+.popover {
+  position: fixed;
+  z-index: 10;
+  width: 400px;
+  max-width: calc(100vw - 16px);
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 8px 0;
+  text-align: left;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.popover-title {
+  padding: 0 12px 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.popover ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.popover li {
+  padding: 2px 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.popover .more {
+  display: block;
+  padding: 4px 12px 0;
+}
+
+.empty {
+  padding: 24px 0;
+  text-align: center;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.detail-title {
+  font-size: 20px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+  margin: 12px 0 0;
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 0 32px;
+}
+
+.edges {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.edges li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.warnings th {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+@media (max-width: 760px) {
+  .summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+<body>
+<header class="page-header">
+  <h1><span id="workspace"></span> <span class="muted">OnPush migration</span></h1>
+  <p id="meta" class="muted"></p>
+</header>
+<main>
+  <section id="list-view">
+    <div id="summary" class="summary"></div>
+    <table class="components">
+      <thead>
+        <tr>
+          <th rowspan="2"><button type="button" data-sort="name">Component</button></th>
+          <th rowspan="2"><button type="button" data-sort="state">State</button></th>
+          <th rowspan="2"><button type="button" data-sort="ready">Ready</button></th>
+          <th rowspan="2" class="num"><button type="button" data-sort="wave">Wave</button></th>
+          <th colspan="2" class="group">Dependents</th>
+          <th colspan="2" class="group">Dependencies</th>
+          <th rowspan="2" class="num"><button type="button" data-sort="warnings">Warnings</button></th>
+        </tr>
+        <tr>
+          <th class="num"><button type="button" data-sort="dependents">direct</button></th>
+          <th class="num"><button type="button" data-sort="transitiveDependents">transitive</button></th>
+          <th class="num"><button type="button" data-sort="dependencies">direct</button></th>
+          <th class="num"><button type="button" data-sort="transitiveDependencies">transitive</button></th>
+        </tr>
+        <tr id="filters" class="filters">
+          <td>
+            <div class="name-filters">
+              <input id="query" type="search" placeholder="Search name, selector or file" aria-label="Search name, selector or file">
+              <select id="project" aria-label="Project">
+                <option value="">All projects</option>
+              </select>
+            </div>
+          </td>
+          <td>
+            <select id="state" aria-label="Change detection">
+              <option value="">All states</option>
+              <option value="eager">Eager</option>
+              <option value="onpush">OnPush</option>
+            </select>
+          </td>
+          <td>
+            <select id="ready" aria-label="Ready to migrate">
+              <option value="">All</option>
+              <option value="ready">Ready</option>
+              <option value="not-ready">Not ready</option>
+            </select>
+          </td>
+          <td colspan="6" class="num"><output id="match-count" class="muted"></output></td>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="empty" class="empty muted" hidden>No components match the filters.</p>
+  </section>
+  <section id="detail-view" hidden></section>
+</main>
+<script id="report-data" type="application/json">{"meta":{"generatedAt":"2026-11-18T15:22:48.549Z","workspace":"Oussemasahbeni__spartan-admin-dashboard","angularVersion":"22.2.0","gitCommit":"a7ed735279ecc0ac8899803098e9a101b022b3d1","counts":{"total":133,"eager":0,"onpush":133,"ready":0,"perWave":{},"cycles":0}},"components":[{"id":"src/app/app.ts#App","name":"App","file":"src/app/app.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-root","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/app.ts","line":10},"dependencies":[{"to":"src/app/libs/sonner/src/lib/hlm-toaster.ts#HlmToaster","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["router-outlet"],"warnings":[]},{"id":"src/app/features/ai-assistant/components/ai-response/ai-markdown-renderer.ts#AiMarkdownRenderer","name":"AiMarkdownRenderer","file":"src/app/features/ai-assistant/components/ai-response/ai-markdown-renderer.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-ai-markdown-renderer","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/ai-assistant/components/ai-response/ai-markdown-renderer.ts","line":10},"dependencies":[],"dependents":[{"from":"src/app/features/ai-assistant/components/ai-response/ai-response.ts#AiResponseCard","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":3,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/features/ai-assistant/components/ai-response/ai-response.ts#AiResponseCard","name":"AiResponseCard","file":"src/app/features/ai-assistant/components/ai-response/ai-response.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-ai-response","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/ai-assistant/components/ai-response/ai-response.ts","line":28},"dependencies":[{"to":"src/app/features/ai-assistant/components/ai-response/ai-markdown-renderer.ts#AiMarkdownRenderer","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/features/ai-assistant/components/chat-list/chat-list.ts#ChatList","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ng-icon"],"warnings":[]},{"id":"src/app/features/ai-assistant/components/assistant-input/assistant-input.ts#AssistantInput","name":"AssistantInput","file":"src/app/features/ai-assistant/components/assistant-input/assistant-input.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-assistant-input","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/ai-assistant/components/assistant-input/assistant-input.html","line":1},"dependencies":[{"to":"src/app/libs/dropdown-menu/src/lib/hlm-dropdown-menu-checkbox-indicator.ts#HlmDropdownMenuCheckboxIndicator","kind":"template","ambiguous":false},{"to":"src/app/libs/dropdown-menu/src/lib/hlm-dropdown-menu-item-sub-indicator.ts#HlmDropdownMenuItemSubIndicator","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/features/ai-assistant/pages/ai-assistant.ts#AiAssistant","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-attachment","hlm-attachment-actions","hlm-attachment-content","hlm-attachment-description","hlm-attachment-group","hlm-attachment-media","hlm-attachment-title","hlm-dropdown-menu","hlm-dropdown-menu-group","hlm-dropdown-menu-separator","hlm-dropdown-menu-sub","hlm-input-group-addon","ng-icon"],"warnings":[]},{"id":"src/app/features/ai-assistant/components/chat-list/chat-list.ts#ChatList","name":"ChatList","file":"src/app/features/ai-assistant/components/chat-list/chat-list.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-chat-list","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/ai-assistant/components/chat-list/chat-list.ts","line":10},"dependencies":[{"to":"src/app/features/ai-assistant/components/ai-response/ai-response.ts#AiResponseCard","kind":"template","ambiguous":false},{"to":"src/app/features/ai-assistant/components/user-message/user-message.ts#UserMessageCard","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/features/ai-assistant/pages/ai-assistant.ts#AiAssistant","kind":"template","ambiguous":false}],"transitiveDependencies":3,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/features/ai-assistant/components/empty-state/empty-state.ts#AssistantEmptyState","name":"AssistantEmptyState","file":"src/app/features/ai-assistant/components/empty-state/empty-state.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-assistant-empty-state","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/ai-assistant/components/empty-state/empty-state.ts","line":29},"dependencies":[],"dependents":[{"from":"src/app/features/ai-assistant/pages/ai-assistant.ts#AiAssistant","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ng-icon"],"warnings":[]},{"id":"src/app/features/ai-assistant/components/user-message/user-message.ts#UserMessageCard","name":"UserMessageCard","file":"src/app/features/ai-assistant/components/user-message/user-message.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-user-message","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/ai-assistant/components/user-message/user-message.ts","line":27},"dependencies":[],"dependents":[{"from":"src/app/features/ai-assistant/components/chat-list/chat-list.ts#ChatList","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-bubble","hlm-bubble-content","hlm-message","hlm-message-content","hlm-message-footer","ng-icon"],"warnings":[]},{"id":"src/app/features/ai-assistant/pages/ai-assistant.ts#AiAssistant","name":"AiAssistant","file":"src/app/features/ai-assistant/pages/ai-assistant.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-ai-assistant","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/ai-assistant/pages/ai-assistant.ts","line":11},"dependencies":[{"to":"src/app/features/ai-assistant/components/assistant-input/assistant-input.ts#AssistantInput","kind":"template","ambiguous":false},{"to":"src/app/features/ai-assistant/components/chat-list/chat-list.ts#ChatList","kind":"template","ambiguous":false},{"to":"src/app/features/ai-assistant/components/empty-state/empty-state.ts#AssistantEmptyState","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":8,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/features/auth/layout.ts#AuthLayout","name":"AuthLayout","file":"src/app/features/auth/layout.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-auth-layout","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/auth/layout.ts","line":18},"dependencies":[{"to":"src/app/shared/components/theme-switch/theme-switch.ts#ThemeSwitch","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/features/auth/login/login.ts#Login","kind":"template","ambiguous":false},{"from":"src/app/features/auth/reset-password/reset-password.ts#ResetPassword","kind":"template","ambiguous":false},{"from":"src/app/features/auth/signup/signup.ts#Signup","kind":"template","ambiguous":false},{"from":"src/app/features/auth/two-step-verification/two-step-verification.ts#TwoStepVerification","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":4,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ng-icon"],"warnings":[]},{"id":"src/app/features/auth/login/login.ts#Login","name":"Login","file":"src/app/features/auth/login/login.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-login","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/auth/login/login.html","line":1},"dependencies":[{"to":"src/app/features/auth/layout.ts#AuthLayout","kind":"template","ambiguous":false},{"to":"src/app/libs/checkbox/src/lib/hlm-checkbox.ts#HlmCheckbox","kind":"template","ambiguous":false},{"to":"src/app/libs/field/src/lib/hlm-field-error.ts#HlmFieldError","kind":"template","ambiguous":false},{"to":"src/app/libs/spinner/src/lib/hlm-spinner.ts#HlmSpinner","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-field","hlm-field-label","hlm-input-group","hlm-input-group-addon","ng-icon"],"warnings":[]},{"id":"src/app/features/auth/reset-password/reset-password.ts#ResetPassword","name":"ResetPassword","file":"src/app/features/auth/reset-password/reset-password.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-forget-password","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/auth/reset-password/reset-password.html","line":1},"dependencies":[{"to":"src/app/features/auth/layout.ts#AuthLayout","kind":"template","ambiguous":false},{"to":"src/app/libs/field/src/lib/hlm-field-error.ts#HlmFieldError","kind":"template","ambiguous":false},{"to":"src/app/libs/spinner/src/lib/hlm-spinner.ts#HlmSpinner","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-alert","hlm-field","hlm-field-label","ng-icon"],"warnings":[]},{"id":"src/app/features/auth/signup/signup.ts#Signup","name":"Signup","file":"src/app/features/auth/signup/signup.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-signup","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/auth/signup/signup.html","line":1},"dependencies":[{"to":"src/app/features/auth/layout.ts#AuthLayout","kind":"template","ambiguous":false},{"to":"src/app/libs/field/src/lib/hlm-field-error.ts#HlmFieldError","kind":"template","ambiguous":false},{"to":"src/app/libs/spinner/src/lib/hlm-spinner.ts#HlmSpinner","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-field","hlm-field-label","hlm-input-group","hlm-input-group-addon","ng-icon"],"warnings":[]},{"id":"src/app/features/auth/two-step-verification/two-step-verification.ts#TwoStepVerification","name":"TwoStepVerification","file":"src/app/features/auth/two-step-verification/two-step-verification.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-two-step-verification","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/auth/two-step-verification/two-step-verification.html","line":1},"dependencies":[{"to":"src/app/features/auth/layout.ts#AuthLayout","kind":"template","ambiguous":false},{"to":"src/app/libs/input-otp/src/lib/hlm-input-otp-separator.ts#HlmInputOtpSeparator","kind":"template","ambiguous":false},{"to":"src/app/libs/input-otp/src/lib/hlm-input-otp-slot.ts#HlmInputOtpSlot","kind":"template","ambiguous":false},{"to":"src/app/libs/input-otp/src/lib/hlm-input-otp.ts#HlmInputOtp","kind":"template","ambiguous":false},{"to":"src/app/libs/spinner/src/lib/hlm-spinner.ts#HlmSpinner","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":7,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-alert","hlm-input-otp-group"],"warnings":[]},{"id":"src/app/features/calendar/components/calendar-form/calendar-form.ts#CalendarForm","name":"CalendarForm","file":"src/app/features/calendar/components/calendar-form/calendar-form.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-calendar-form","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/calendar/components/calendar-form/calendar-form.html","line":1},"dependencies":[{"to":"src/app/libs/date-picker/src/lib/hlm-date-picker-trigger.ts#HlmDatePickerTrigger","kind":"template","ambiguous":false},{"to":"src/app/libs/date-picker/src/lib/hlm-date-picker.ts#HlmDatePicker","kind":"template","ambiguous":false},{"to":"src/app/libs/field/src/lib/hlm-field-error.ts#HlmFieldError","kind":"template","ambiguous":false},{"to":"src/app/libs/spinner/src/lib/hlm-spinner.ts#HlmSpinner","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":10,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-dialog-footer","hlm-dialog-header","hlm-field","hlm-field-label"],"warnings":[]},{"id":"src/app/features/calendar/components/event-details/event-details.ts#EventDetails","name":"EventDetails","file":"src/app/features/calendar/components/event-details/event-details.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-event-details","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/calendar/components/event-details/event-details.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-badge","hlm-dialog-footer","hlm-dialog-header","ng-icon"],"warnings":[]},{"id":"src/app/features/calendar/pages/calendar.ts#Calendar","name":"Calendar","file":"src/app/features/calendar/pages/calendar.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-calendar","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/calendar/pages/calendar.html","line":1},"dependencies":[{"to":"src/app/libs/date-picker/src/lib/hlm-date-picker-trigger.ts#HlmDatePickerTrigger","kind":"template","ambiguous":false},{"to":"src/app/libs/date-picker/src/lib/hlm-date-picker.ts#HlmDatePicker","kind":"template","ambiguous":false},{"to":"src/app/libs/dropdown-menu/src/lib/hlm-dropdown-menu-checkbox-indicator.ts#HlmDropdownMenuCheckboxIndicator","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":9,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["full-calendar","hlm-button-group","hlm-dropdown-menu","hlm-dropdown-menu-group","hlm-dropdown-menu-label","hlm-dropdown-menu-separator","hlm-toggle-group","ng-icon"],"warnings":[]},{"id":"src/app/features/dashboards/dashboard-1/analytics/analytics.ts#AnalyticsDashboard","name":"AnalyticsDashboard","file":"src/app/features/dashboards/dashboard-1/analytics/analytics.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-dashboard1-analytics","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/dashboards/dashboard-1/analytics/analytics.html","line":1},"dependencies":[{"to":"src/app/features/dashboards/dashboard-1/analytics/components/buyers-profile-card.ts#BuyersProfileCard","kind":"template","ambiguous":false},{"to":"src/app/features/dashboards/dashboard-1/analytics/components/customers-card.ts#CustomersCard","kind":"template","ambiguous":false},{"to":"src/app/features/dashboards/dashboard-1/analytics/components/sales-card.ts#SalesCard","kind":"template","ambiguous":false},{"to":"src/app/features/dashboards/dashboard-1/analytics/components/traffic-source-card.ts#TrafficSourceCard","kind":"template","ambiguous":false},{"to":"src/app/features/dashboards/dashboard-1/analytics/components/visitors-card.ts#VisitorsCard","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/features/dashboards/dashboard-1/layout.ts#Dashboard1Layout","kind":"template","ambiguous":false}],"transitiveDependencies":5,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/features/dashboards/dashboard-1/analytics/components/buyers-profile-card.ts#BuyersProfileCard","name":"BuyersProfileCard","file":"src/app/features/dashboards/dashboard-1/analytics/components/buyers-profile-card.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-buyers-profile-card","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/dashboards/dashboard-1/analytics/components/buyers-profile-card.ts","line":19},"dependencies":[],"dependents":[{"from":"src/app/features/dashboards/dashboard-1/analytics/analytics.ts#AnalyticsDashboard","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ng-icon","tanstack-chart"],"warnings":[]},{"id":"src/app/features/dashboards/dashboard-1/analytics/components/customers-card.ts#CustomersCard","name":"CustomersCard","file":"src/app/features/dashboards/dashboard-1/analytics/components/customers-card.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-customers-card","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/dashboards/dashboard-1/analytics/components/customers-card.ts","line":34},"dependencies":[],"dependents":[{"from":"src/app/features/dashboards/dashboard-1/analytics/analytics.ts#AnalyticsDashboard","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ng-icon","tanstack-chart"],"warnings":[]},{"id":"src/app/features/dashboards/dashboard-1/analytics/components/sales-card.ts#SalesCard","name":"SalesCard","file":"src/app/features/dashboards/dashboard-1/analytics/components/sales-card.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-sales-card","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/dashboards/dashboard-1/analytics/components/sales-card.ts","line":35},"dependencies":[],"dependents":[{"from":"src/app/features/dashboards/dashboard-1/analytics/analytics.ts#AnalyticsDashboard","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-tabs","hlm-tabs-list","ng-icon","tanstack-chart"],"warnings":[]},{"id":"src/app/features/dashboards/dashboard-1/analytics/components/traffic-source-card.ts#TrafficSourceCard","name":"TrafficSourceCard","file":"src/app/features/dashboards/dashboard-1/analytics/components/traffic-source-card.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-traffic-source-card","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/dashboards/dashboard-1/analytics/components/traffic-source-card.ts","line":27},"dependencies":[],"dependents":[{"from":"src/app/features/dashboards/dashboard-1/analytics/analytics.ts#AnalyticsDashboard","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-tabs","hlm-tabs-list","tanstack-chart"],"warnings":[]},{"id":"src/app/features/dashboards/dashboard-1/analytics/components/visitors-card.ts#VisitorsCard","name":"VisitorsCard","file":"src/app/features/dashboards/dashboard-1/analytics/components/visitors-card.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-visitors-card","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/dashboards/dashboard-1/analytics/components/visitors-card.ts","line":35},"dependencies":[],"dependents":[{"from":"src/app/features/dashboards/dashboard-1/analytics/analytics.ts#AnalyticsDashboard","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-tabs","hlm-tabs-list","ng-icon","tanstack-chart"],"warnings":[]},{"id":"src/app/features/dashboards/dashboard-1/layout.ts#Dashboard1Layout","name":"Dashboard1Layout","file":"src/app/features/dashboards/dashboard-1/layout.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-dashboard1-layout","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/dashboards/dashboard-1/layout.html","line":1},"dependencies":[{"to":"src/app/features/dashboards/dashboard-1/analytics/analytics.ts#AnalyticsDashboard","kind":"template","ambiguous":false},{"to":"src/app/features/dashboards/dashboard-1/overview/overview.ts#OverviewDashboard","kind":"template","ambiguous":false},{"to":"src/app/libs/spinner/src/lib/hlm-spinner.ts#HlmSpinner","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":23,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-tabs","hlm-tabs-list","ng-icon"],"warnings":[]},{"id":"src/app/features/dashboards/dashboard-1/overview/components/metric-card.ts#OverviewMetricCard","name":"OverviewMetricCard","file":"src/app/features/dashboards/dashboard-1/overview/components/metric-card.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-metric-card","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/dashboards/dashboard-1/overview/components/metric-card.ts","line":37},"dependencies":[],"dependents":[{"from":"src/app/features/dashboards/dashboard-1/overview/overview.ts#OverviewDashboard","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ng-icon","tanstack-chart"],"warnings":[]},{"id":"src/app/features/dashboards/dashboard-1/overview/components/payments/action-dropdown.ts#PaymentsActionDropdown","name":"PaymentsActionDropdown","file":"src/app/features/dashboards/dashboard-1/overview/components/payments/action-dropdown.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-action-dropdown","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/dashboards/dashboard-1/overview/components/payments/action-dropdown.ts","line":14},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-dropdown-menu","hlm-dropdown-menu-group","hlm-dropdown-menu-separator","ng-icon"],"warnings":[]},{"id":"src/app/features/dashboards/dashboard-1/overview/components/payments/payments-table.ts#PaymentsTable","name":"PaymentsTable","file":"src/app/features/dashboards/dashboard-1/overview/components/payments/payments-table.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-payments-table","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/dashboards/dashboard-1/overview/components/payments/payments-table.ts","line":42},"dependencies":[{"to":"src/app/shared/datatable/columns-manager/columns-manager.ts#DataTableColumnsManager","kind":"template","ambiguous":false},{"to":"src/app/shared/datatable/table/data-table.ts#DataTable","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/features/dashboards/dashboard-1/overview/overview.ts#OverviewDashboard","kind":"template","ambiguous":false}],"transitiveDependencies":11,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-input-group","hlm-input-group-addon","ng-icon"],"warnings":[]},{"id":"src/app/features/dashboards/dashboard-1/overview/components/sales-activity-chart.ts#AreaChartCard","name":"AreaChartCard","file":"src/app/features/dashboards/dashboard-1/overview/components/sales-activity-chart.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-area-chart-card","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/dashboards/dashboard-1/overview/components/sales-activity-chart.ts","line":42},"dependencies":[],"dependents":[{"from":"src/app/features/dashboards/dashboard-1/overview/overview.ts#OverviewDashboard","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["tanstack-chart"],"warnings":[]},{"id":"src/app/features/dashboards/dashboard-1/overview/components/subscriptions-chart.ts#BarChartCard","name":"BarChartCard","file":"src/app/features/dashboards/dashboard-1/overview/components/subscriptions-chart.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-bar-chart-card","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/dashboards/dashboard-1/overview/components/subscriptions-chart.ts","line":43},"dependencies":[],"dependents":[{"from":"src/app/features/dashboards/dashboard-1/overview/overview.ts#OverviewDashboard","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["tanstack-chart"],"warnings":[]},{"id":"src/app/features/dashboards/dashboard-1/overview/components/team-members-card.ts#TeamMembersCard","name":"TeamMembersCard","file":"src/app/features/dashboards/dashboard-1/overview/components/team-members-card.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-team-members-card","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/dashboards/dashboard-1/overview/components/team-members-card.ts","line":20},"dependencies":[],"dependents":[{"from":"src/app/features/dashboards/dashboard-1/overview/overview.ts#OverviewDashboard","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-avatar","hlm-dropdown-menu","hlm-dropdown-menu-separator","ng-icon"],"warnings":[]},{"id":"src/app/features/dashboards/dashboard-1/overview/overview.ts#OverviewDashboard","name":"OverviewDashboard","file":"src/app/features/dashboards/dashboard-1/overview/overview.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-dashboard1-overview","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/dashboards/dashboard-1/overview/overview.html","line":1},"dependencies":[{"to":"src/app/features/dashboards/dashboard-1/overview/components/metric-card.ts#OverviewMetricCard","kind":"template","ambiguous":false},{"to":"src/app/features/dashboards/dashboard-1/overview/components/payments/payments-table.ts#PaymentsTable","kind":"template","ambiguous":false},{"to":"src/app/features/dashboards/dashboard-1/overview/components/sales-activity-chart.ts#AreaChartCard","kind":"template","ambiguous":false},{"to":"src/app/features/dashboards/dashboard-1/overview/components/subscriptions-chart.ts#BarChartCard","kind":"template","ambiguous":false},{"to":"src/app/features/dashboards/dashboard-1/overview/components/team-members-card.ts#TeamMembersCard","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/features/dashboards/dashboard-1/layout.ts#Dashboard1Layout","kind":"template","ambiguous":false}],"transitiveDependencies":16,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/features/dashboards/dashboard-2/components/charts/revenue-chart-card.ts#RevenueChartCard","name":"RevenueChartCard","file":"src/app/features/dashboards/dashboard-2/components/charts/revenue-chart-card.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-revenue-chart-card","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/dashboards/dashboard-2/components/charts/revenue-chart-card.ts","line":46},"dependencies":[],"dependents":[{"from":"src/app/features/dashboards/dashboard-2/dashboard-2.ts#Dashboard2","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-dropdown-menu","hlm-dropdown-menu-group","ng-icon","tanstack-chart"],"warnings":[]},{"id":"src/app/features/dashboards/dashboard-2/components/charts/visitor-chart-card.ts#VisitorChartCard","name":"VisitorChartCard","file":"src/app/features/dashboards/dashboard-2/components/charts/visitor-chart-card.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-visitor-chart-card","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/dashboards/dashboard-2/components/charts/visitor-chart-card.ts","line":50},"dependencies":[],"dependents":[{"from":"src/app/features/dashboards/dashboard-2/dashboard-2.ts#Dashboard2","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ng-icon","tanstack-chart"],"warnings":[]},{"id":"src/app/features/dashboards/dashboard-2/components/stat-card/stat-card.ts#StatCard","name":"StatCard","file":"src/app/features/dashboards/dashboard-2/components/stat-card/stat-card.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-stat-card","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/dashboards/dashboard-2/components/stat-card/stat-card.ts","line":20},"dependencies":[],"dependents":[{"from":"src/app/features/dashboards/dashboard-2/dashboard-2.ts#Dashboard2","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ng-icon"],"warnings":[]},{"id":"src/app/features/dashboards/dashboard-2/components/transactions-table/transactions-table.ts#TransactionsTable","name":"TransactionsTable","file":"src/app/features/dashboards/dashboard-2/components/transactions-table/transactions-table.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-transactions-table","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/dashboards/dashboard-2/components/transactions-table/transactions-table.ts","line":41},"dependencies":[{"to":"src/app/shared/datatable/columns-manager/columns-manager.ts#DataTableColumnsManager","kind":"template","ambiguous":false},{"to":"src/app/shared/datatable/table/data-table.ts#DataTable","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/features/dashboards/dashboard-2/dashboard-2.ts#Dashboard2","kind":"template","ambiguous":false}],"transitiveDependencies":11,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-avatar","hlm-input-group","hlm-input-group-addon","ng-icon"],"warnings":[]},{"id":"src/app/features/dashboards/dashboard-2/dashboard-2.ts#Dashboard2","name":"Dashboard2","file":"src/app/features/dashboards/dashboard-2/dashboard-2.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-dashboard-2","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/dashboards/dashboard-2/dashboard-2.html","line":1},"dependencies":[{"to":"src/app/features/dashboards/dashboard-2/components/charts/revenue-chart-card.ts#RevenueChartCard","kind":"template","ambiguous":false},{"to":"src/app/features/dashboards/dashboard-2/components/charts/visitor-chart-card.ts#VisitorChartCard","kind":"template","ambiguous":false},{"to":"src/app/features/dashboards/dashboard-2/components/stat-card/stat-card.ts#StatCard","kind":"template","ambiguous":false},{"to":"src/app/features/dashboards/dashboard-2/components/transactions-table/transactions-table.ts#TransactionsTable","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":15,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ng-icon"],"warnings":[]},{"id":"src/app/features/errors/not-found.ts#NotFound","name":"NotFound","file":"src/app/features/errors/not-found.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-not-found","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/errors/not-found.ts","line":14},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/features/errors/service-unavailable.ts#ServiceUnavailable","name":"ServiceUnavailable","file":"src/app/features/errors/service-unavailable.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-service-unavailable","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/errors/service-unavailable.ts","line":14},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/features/errors/unauthorized.ts#Unauthorized","name":"Unauthorized","file":"src/app/features/errors/unauthorized.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-unauthorized","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/errors/unauthorized.ts","line":14},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/features/file-manager/components/file-actions/file-actions.ts#FileActions","name":"FileActions","file":"src/app/features/file-manager/components/file-actions/file-actions.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-file-actions","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/file-manager/components/file-actions/file-actions.ts","line":16},"dependencies":[],"dependents":[{"from":"src/app/features/file-manager/components/file-grid-view/file-grid-view.ts#FileGridView","kind":"template","ambiguous":false},{"from":"src/app/features/file-manager/components/file-list-view/file-list-view.ts#FileListView","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":3,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-dropdown-menu","hlm-dropdown-menu-group","hlm-dropdown-menu-separator","ng-icon"],"warnings":[]},{"id":"src/app/features/file-manager/components/file-grid-view/file-grid-view.ts#FileGridView","name":"FileGridView","file":"src/app/features/file-manager/components/file-grid-view/file-grid-view.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-file-grid-view","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/file-manager/components/file-grid-view/file-grid-view.ts","line":36},"dependencies":[{"to":"src/app/features/file-manager/components/file-actions/file-actions.ts#FileActions","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/features/file-manager/pages/file-manager.ts#FileManager","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-card","hlm-card-header","ng-icon"],"warnings":[]},{"id":"src/app/features/file-manager/components/file-list-view/file-list-view.ts#FileListView","name":"FileListView","file":"src/app/features/file-manager/components/file-list-view/file-list-view.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-file-list-view","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/file-manager/components/file-list-view/file-list-view.ts","line":50},"dependencies":[{"to":"src/app/features/file-manager/components/file-actions/file-actions.ts#FileActions","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/features/file-manager/pages/file-manager.ts#FileManager","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-avatar","hlm-badge","ng-icon"],"warnings":[]},{"id":"src/app/features/file-manager/pages/file-manager.ts#FileManager","name":"FileManager","file":"src/app/features/file-manager/pages/file-manager.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-file-manager","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/file-manager/pages/file-manager.html","line":1},"dependencies":[{"to":"src/app/features/file-manager/components/file-grid-view/file-grid-view.ts#FileGridView","kind":"template","ambiguous":false},{"to":"src/app/features/file-manager/components/file-list-view/file-list-view.ts#FileListView","kind":"template","ambiguous":false},{"to":"src/app/libs/dropdown-menu/src/lib/hlm-dropdown-menu-item-sub-indicator.ts#HlmDropdownMenuItemSubIndicator","kind":"template","ambiguous":false},{"to":"src/app/libs/dropdown-menu/src/lib/hlm-dropdown-menu-radio-indicator.ts#HlmDropdownMenuRadioIndicator","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-card","hlm-card-header","hlm-dropdown-menu","hlm-dropdown-menu-group","hlm-dropdown-menu-label","hlm-dropdown-menu-separator","hlm-dropdown-menu-sub","hlm-empty","hlm-empty-header","hlm-empty-media","hlm-input-group","hlm-input-group-addon","hlm-toggle-group","ng-icon"],"warnings":[]},{"id":"src/app/features/kanban/components/task-card/task-card.ts#TaskCard","name":"TaskCard","file":"src/app/features/kanban/components/task-card/task-card.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-task-card","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/kanban/components/task-card/task-card.ts","line":62},"dependencies":[],"dependents":[{"from":"src/app/features/kanban/pages/kanban.ts#Kanban","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-avatar","hlm-badge","hlm-progress","hlm-progress-indicator","hlm-separator","ng-icon"],"warnings":[]},{"id":"src/app/features/kanban/components/task-details/task-details.ts#TaskDetails","name":"TaskDetails","file":"src/app/features/kanban/components/task-details/task-details.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-task-details","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/kanban/components/task-details/task-details.ts","line":74},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-avatar","hlm-badge","hlm-progress","hlm-progress-indicator","ng-icon"],"warnings":[]},{"id":"src/app/features/kanban/components/task-form/task-form.ts#TaskForm","name":"TaskForm","file":"src/app/features/kanban/components/task-form/task-form.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-task-form","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/kanban/components/task-form/task-form.html","line":1},"dependencies":[{"to":"src/app/libs/date-picker/src/lib/hlm-date-picker-trigger.ts#HlmDatePickerTrigger","kind":"template","ambiguous":false},{"to":"src/app/libs/date-picker/src/lib/hlm-date-picker.ts#HlmDatePicker","kind":"template","ambiguous":false},{"to":"src/app/libs/field/src/lib/hlm-field-error.ts#HlmFieldError","kind":"template","ambiguous":false},{"to":"src/app/libs/select/src/lib/hlm-select-content.ts#HlmSelectContent","kind":"template","ambiguous":false},{"to":"src/app/libs/select/src/lib/hlm-select-item.ts#HlmSelectItem","kind":"template","ambiguous":false},{"to":"src/app/libs/select/src/lib/hlm-select-trigger.ts#HlmSelectTrigger","kind":"template","ambiguous":false},{"to":"src/app/libs/spinner/src/lib/hlm-spinner.ts#HlmSpinner","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":10,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-dialog-footer","hlm-dialog-header","hlm-field","hlm-field-label","hlm-select","hlm-select-value"],"warnings":[]},{"id":"src/app/features/kanban/pages/kanban.ts#Kanban","name":"Kanban","file":"src/app/features/kanban/pages/kanban.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-kanban","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/kanban/pages/kanban.html","line":1},"dependencies":[{"to":"src/app/features/kanban/components/task-card/task-card.ts#TaskCard","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-button-group","hlm-button-group-separator","hlm-dropdown-menu","hlm-empty","hlm-empty-header","hlm-empty-media","hlm-input-group","hlm-input-group-addon","hlm-tabs-list","ng-icon"],"warnings":[]},{"id":"src/app/features/settings/account/account-panel.ts#SettingsAccount","name":"SettingsAccount","file":"src/app/features/settings/account/account-panel.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-settings-account","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/settings/account/account-panel.html","line":1},"dependencies":[{"to":"src/app/libs/field/src/lib/hlm-field-error.ts#HlmFieldError","kind":"template","ambiguous":false},{"to":"src/app/libs/select/src/lib/hlm-select-content.ts#HlmSelectContent","kind":"template","ambiguous":false},{"to":"src/app/libs/select/src/lib/hlm-select-item.ts#HlmSelectItem","kind":"template","ambiguous":false},{"to":"src/app/libs/select/src/lib/hlm-select-trigger.ts#HlmSelectTrigger","kind":"template","ambiguous":false},{"to":"src/app/libs/spinner/src/lib/hlm-spinner.ts#HlmSpinner","kind":"template","ambiguous":false},{"to":"src/app/shared/components/country-picker/country-picker.ts#CountryPicker","kind":"template","ambiguous":false},{"to":"src/app/shared/components/phone-number-picker/phone-number-picker.ts#PhoneNumberPicker","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/features/settings/pages/settings.ts#Settings","kind":"template","ambiguous":false}],"transitiveDependencies":13,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-field","hlm-field-description","hlm-field-label","hlm-select","hlm-select-placeholder","hlm-separator","ng-icon"],"warnings":[]},{"id":"src/app/features/settings/notifications/notifications.ts#SettingsNotifications","name":"SettingsNotifications","file":"src/app/features/settings/notifications/notifications.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-settings-notifications","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/settings/notifications/notifications.html","line":1},"dependencies":[{"to":"src/app/libs/checkbox/src/lib/hlm-checkbox.ts#HlmCheckbox","kind":"template","ambiguous":false},{"to":"src/app/libs/spinner/src/lib/hlm-spinner.ts#HlmSpinner","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/features/settings/pages/settings.ts#Settings","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-separator"],"warnings":[]},{"id":"src/app/features/settings/pages/settings.ts#Settings","name":"Settings","file":"src/app/features/settings/pages/settings.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-settings","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/settings/pages/settings.html","line":1},"dependencies":[{"to":"src/app/features/settings/account/account-panel.ts#SettingsAccount","kind":"template","ambiguous":false},{"to":"src/app/features/settings/notifications/notifications.ts#SettingsNotifications","kind":"template","ambiguous":false},{"to":"src/app/features/settings/plan-billing/plan-billing.ts#SettingsPlanBilling","kind":"template","ambiguous":false},{"to":"src/app/features/settings/security/security-panel.ts#SettingsSecurity","kind":"template","ambiguous":false},{"to":"src/app/features/settings/team/team.ts#SettingsTeam","kind":"template","ambiguous":false},{"to":"src/app/libs/sheet/src/lib/hlm-sheet-content.ts#HlmSheetContent","kind":"template","ambiguous":false},{"to":"src/app/libs/sheet/src/lib/hlm-sheet.ts#HlmSheet","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":23,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-separator","hlm-sheet-header","ng-icon"],"warnings":[]},{"id":"src/app/features/settings/plan-billing/plan-billing.ts#SettingsPlanBilling","name":"SettingsPlanBilling","file":"src/app/features/settings/plan-billing/plan-billing.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-settings-plan-billing","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/settings/plan-billing/plan-billing.html","line":1},"dependencies":[{"to":"src/app/libs/field/src/lib/hlm-field-error.ts#HlmFieldError","kind":"template","ambiguous":false},{"to":"src/app/libs/radio-group/src/lib/hlm-radio-indicator.ts#HlmRadioIndicator","kind":"template","ambiguous":false},{"to":"src/app/libs/radio-group/src/lib/hlm-radio.ts#HlmRadio","kind":"template","ambiguous":false},{"to":"src/app/libs/spinner/src/lib/hlm-spinner.ts#HlmSpinner","kind":"template","ambiguous":false},{"to":"src/app/shared/components/country-picker/country-picker.ts#CountryPicker","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/features/settings/pages/settings.ts#Settings","kind":"template","ambiguous":false}],"transitiveDependencies":8,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-alert","hlm-field","hlm-field-label","hlm-input-group","hlm-input-group-addon","hlm-radio-group","hlm-separator","ng-icon"],"warnings":[]},{"id":"src/app/features/settings/security/security-panel.ts#SettingsSecurity","name":"SettingsSecurity","file":"src/app/features/settings/security/security-panel.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-settings-security","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/settings/security/security-panel.html","line":1},"dependencies":[{"to":"src/app/libs/checkbox/src/lib/hlm-checkbox.ts#HlmCheckbox","kind":"template","ambiguous":false},{"to":"src/app/libs/field/src/lib/hlm-field-error.ts#HlmFieldError","kind":"template","ambiguous":false},{"to":"src/app/libs/spinner/src/lib/hlm-spinner.ts#HlmSpinner","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/features/settings/pages/settings.ts#Settings","kind":"template","ambiguous":false}],"transitiveDependencies":3,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-field","hlm-field-description","hlm-field-label","hlm-input-group","hlm-input-group-addon","hlm-separator","ng-icon"],"warnings":[]},{"id":"src/app/features/settings/team/team.ts#SettingsTeam","name":"SettingsTeam","file":"src/app/features/settings/team/team.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-settings-team","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/settings/team/team.html","line":1},"dependencies":[{"to":"src/app/libs/field/src/lib/hlm-field-error.ts#HlmFieldError","kind":"template","ambiguous":false},{"to":"src/app/libs/select/src/lib/hlm-select-content.ts#HlmSelectContent","kind":"template","ambiguous":false},{"to":"src/app/libs/select/src/lib/hlm-select-item.ts#HlmSelectItem","kind":"template","ambiguous":false},{"to":"src/app/libs/select/src/lib/hlm-select-trigger.ts#HlmSelectTrigger","kind":"template","ambiguous":false},{"to":"src/app/libs/spinner/src/lib/hlm-spinner.ts#HlmSpinner","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/features/settings/pages/settings.ts#Settings","kind":"template","ambiguous":false}],"transitiveDependencies":7,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-avatar","hlm-field","hlm-input-group","hlm-input-group-addon","hlm-select","hlm-select-placeholder","ng-icon"],"warnings":[]},{"id":"src/app/features/users/components/cards/card-section.ts#UsersCardSection","name":"UsersCardSection","file":"src/app/features/users/components/cards/card-section.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-users-card-section","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/users/components/cards/card-section.ts","line":33},"dependencies":[],"dependents":[{"from":"src/app/features/users/pages/users.ts#Users","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-badge","ng-icon"],"warnings":[]},{"id":"src/app/features/users/components/filters/role-filter.ts#RoleFilter","name":"RoleFilter","file":"src/app/features/users/components/filters/role-filter.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-users-role-filter","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/users/components/filters/role-filter.ts","line":30},"dependencies":[{"to":"src/app/libs/checkbox/src/lib/hlm-checkbox.ts#HlmCheckbox","kind":"template","ambiguous":false},{"to":"src/app/libs/command/src/lib/hlm-command-input.ts#HlmCommandInput","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/features/users/pages/users.ts#Users","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-command","hlm-command-group","hlm-command-list","hlm-command-separator","hlm-popover","hlm-separator","ng-icon"],"warnings":[]},{"id":"src/app/features/users/components/filters/status-filter.ts#StatusFilter","name":"StatusFilter","file":"src/app/features/users/components/filters/status-filter.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-users-status-filter","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/users/components/filters/status-filter.ts","line":30},"dependencies":[{"to":"src/app/libs/checkbox/src/lib/hlm-checkbox.ts#HlmCheckbox","kind":"template","ambiguous":false},{"to":"src/app/libs/command/src/lib/hlm-command-input.ts#HlmCommandInput","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/features/users/pages/users.ts#Users","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-badge","hlm-command","hlm-command-group","hlm-command-list","hlm-command-separator","hlm-popover","hlm-separator","ng-icon"],"warnings":[]},{"id":"src/app/features/users/components/form/user-form.ts#UserForm","name":"UserForm","file":"src/app/features/users/components/form/user-form.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-user-form","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/users/components/form/user-form.html","line":1},"dependencies":[{"to":"src/app/libs/field/src/lib/hlm-field-error.ts#HlmFieldError","kind":"template","ambiguous":false},{"to":"src/app/libs/select/src/lib/hlm-select-content.ts#HlmSelectContent","kind":"template","ambiguous":false},{"to":"src/app/libs/select/src/lib/hlm-select-item.ts#HlmSelectItem","kind":"template","ambiguous":false},{"to":"src/app/libs/select/src/lib/hlm-select-trigger.ts#HlmSelectTrigger","kind":"template","ambiguous":false},{"to":"src/app/libs/spinner/src/lib/hlm-spinner.ts#HlmSpinner","kind":"template","ambiguous":false},{"to":"src/app/shared/components/country-picker/country-picker.ts#CountryPicker","kind":"template","ambiguous":false},{"to":"src/app/shared/components/phone-number-picker/phone-number-picker.ts#PhoneNumberPicker","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":13,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-dialog-footer","hlm-dialog-header","hlm-field","hlm-field-label","hlm-select","hlm-select-placeholder"],"warnings":[]},{"id":"src/app/features/users/components/table/action-dropdown.ts#ActionDropdown","name":"ActionDropdown","file":"src/app/features/users/components/table/action-dropdown.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-action-dropdown","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/users/components/table/action-dropdown.ts","line":24},"dependencies":[{"to":"src/app/libs/alert-dialog/src/lib/hlm-alert-dialog.ts#HlmAlertDialog","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-alert-dialog-content","hlm-alert-dialog-footer","hlm-alert-dialog-header","hlm-dropdown-menu","hlm-dropdown-menu-group","hlm-dropdown-menu-separator","ng-icon"],"warnings":[]},{"id":"src/app/features/users/pages/users.ts#Users","name":"Users","file":"src/app/features/users/pages/users.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-users","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/users/pages/users.html","line":1},"dependencies":[{"to":"src/app/features/users/components/cards/card-section.ts#UsersCardSection","kind":"template","ambiguous":false},{"to":"src/app/features/users/components/filters/role-filter.ts#RoleFilter","kind":"template","ambiguous":false},{"to":"src/app/features/users/components/filters/status-filter.ts#StatusFilter","kind":"template","ambiguous":false},{"to":"src/app/shared/components/country-display/country-display.ts#CountryDisplay","kind":"template","ambiguous":false},{"to":"src/app/shared/datatable/columns-manager/columns-manager.ts#DataTableColumnsManager","kind":"template","ambiguous":false},{"to":"src/app/shared/datatable/table/data-table.ts#DataTable","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":17,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-avatar","hlm-badge","hlm-input-group","hlm-input-group-addon","ng-icon"],"warnings":[]},{"id":"src/app/layout/app/components/command-palette/command-palette.ts#CommandPalette","name":"CommandPalette","file":"src/app/layout/app/components/command-palette/command-palette.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-command-palette","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/layout/app/components/command-palette/command-palette.ts","line":65},"dependencies":[{"to":"src/app/libs/command/src/lib/hlm-command-dialog.ts#HlmCommandDialog","kind":"template","ambiguous":false},{"to":"src/app/libs/command/src/lib/hlm-command-input.ts#HlmCommandInput","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/layout/app/components/header/site-header.ts#SiteHeader","kind":"template","ambiguous":false}],"transitiveDependencies":4,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-command","hlm-command-group","hlm-command-group-label","hlm-command-list","hlm-command-separator","hlm-command-shortcut","ng-icon"],"warnings":[]},{"id":"src/app/layout/app/components/header/site-header.ts#SiteHeader","name":"SiteHeader","file":"src/app/layout/app/components/header/site-header.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-site-header","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/layout/app/components/header/site-header.ts","line":25},"dependencies":[{"to":"src/app/layout/app/components/command-palette/command-palette.ts#CommandPalette","kind":"template","ambiguous":false},{"to":"src/app/layout/app/components/notifications/notifications.ts#Notifications","kind":"template","ambiguous":false},{"to":"src/app/libs/sidebar/src/lib/hlm-sidebar-trigger.ts#HlmSidebarTrigger","kind":"template","ambiguous":false},{"to":"src/app/shared/components/breadcrumbs-header/breadcrumbs-header.ts#BreadcrumbsHeader","kind":"template","ambiguous":false},{"to":"src/app/shared/components/theme-switch/theme-switch.ts#ThemeSwitch","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/layout/app/layout.ts#MainLayout","kind":"template","ambiguous":false}],"transitiveDependencies":10,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-separator"],"warnings":[]},{"id":"src/app/layout/app/components/navigation/navigation.ts#Navigation","name":"Navigation","file":"src/app/layout/app/components/navigation/navigation.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-navigation","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/layout/app/components/navigation/navigation.html","line":1},"dependencies":[{"to":"src/app/layout/app/components/secondary/nav-secondary.ts#NavSecondary","kind":"template","ambiguous":false},{"to":"src/app/layout/app/components/user/user.ts#NavUser","kind":"template","ambiguous":false},{"to":"src/app/libs/sidebar/src/lib/hlm-sidebar.ts#HlmSidebar","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/layout/app/layout.ts#MainLayout","kind":"template","ambiguous":false}],"transitiveDependencies":7,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-collapsible","hlm-collapsible-content","hlm-dropdown-menu","hlm-dropdown-menu-label","hlm-dropdown-menu-separator","hlm-sidebar-content","hlm-sidebar-footer","hlm-sidebar-group","hlm-sidebar-header","ng-icon"],"warnings":[]},{"id":"src/app/layout/app/components/notifications/notifications.ts#Notifications","name":"Notifications","file":"src/app/layout/app/components/notifications/notifications.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-notifications","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/layout/app/components/notifications/notifications.ts","line":32},"dependencies":[],"dependents":[{"from":"src/app/layout/app/components/header/site-header.ts#SiteHeader","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-avatar","hlm-popover","ng-icon","ng-scrollbar"],"warnings":[]},{"id":"src/app/layout/app/components/secondary/nav-secondary.ts#NavSecondary","name":"NavSecondary","file":"src/app/layout/app/components/secondary/nav-secondary.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-nav-secondary","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/layout/app/components/secondary/nav-secondary.ts","line":12},"dependencies":[],"dependents":[{"from":"src/app/layout/app/components/navigation/navigation.ts#Navigation","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-sidebar-group","ng-icon"],"warnings":[]},{"id":"src/app/layout/app/components/user/user.ts#NavUser","name":"NavUser","file":"src/app/layout/app/components/user/user.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-user","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/layout/app/components/user/user.html","line":1},"dependencies":[{"to":"src/app/libs/dropdown-menu/src/lib/hlm-dropdown-menu-checkbox-indicator.ts#HlmDropdownMenuCheckboxIndicator","kind":"template","ambiguous":false},{"to":"src/app/libs/dropdown-menu/src/lib/hlm-dropdown-menu-item-sub-indicator.ts#HlmDropdownMenuItemSubIndicator","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/layout/app/components/navigation/navigation.ts#Navigation","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-avatar","hlm-badge","hlm-dropdown-menu","hlm-dropdown-menu-group","hlm-dropdown-menu-label","hlm-dropdown-menu-separator","hlm-dropdown-menu-sub","ng-icon"],"warnings":[]},{"id":"src/app/layout/app/layout.ts#MainLayout","name":"MainLayout","file":"src/app/layout/app/layout.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-main-layout","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/layout/app/layout.ts","line":11},"dependencies":[{"to":"src/app/layout/app/components/header/site-header.ts#SiteHeader","kind":"template","ambiguous":false},{"to":"src/app/layout/app/components/navigation/navigation.ts#Navigation","kind":"template","ambiguous":false},{"to":"src/app/shared/components/back-to-top/back-to-top.ts#BackToTop","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":20,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["router-outlet"],"warnings":[]},{"id":"src/app/layout/empty/empty.ts#EmptyLayout","name":"EmptyLayout","file":"src/app/layout/empty/empty.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-empty","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/layout/empty/empty.ts","line":7},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["router-outlet"],"warnings":[]},{"id":"src/app/libs/alert-dialog/src/lib/hlm-alert-dialog.ts#HlmAlertDialog","name":"HlmAlertDialog","file":"src/app/libs/alert-dialog/src/lib/hlm-alert-dialog.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-alert-dialog","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/alert-dialog/src/lib/hlm-alert-dialog.ts","line":20},"dependencies":[],"dependents":[{"from":"src/app/features/users/components/table/action-dropdown.ts#ActionDropdown","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-alert-dialog-overlay"],"warnings":[]},{"id":"src/app/libs/breadcrumb/src/lib/hlm-breadcrumb-ellipsis.ts#HlmBreadcrumbEllipsis","name":"HlmBreadcrumbEllipsis","file":"src/app/libs/breadcrumb/src/lib/hlm-breadcrumb-ellipsis.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-breadcrumb-ellipsis","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/breadcrumb/src/lib/hlm-breadcrumb-ellipsis.ts","line":16},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ng-icon"],"warnings":[]},{"id":"src/app/libs/breadcrumb/src/lib/hlm-breadcrumb-separator.ts#HlmBreadcrumbSeparator","name":"HlmBreadcrumbSeparator","file":"src/app/libs/breadcrumb/src/lib/hlm-breadcrumb-separator.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"[hlmBreadcrumbSeparator]","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/breadcrumb/src/lib/hlm-breadcrumb-separator.ts","line":18},"dependencies":[],"dependents":[{"from":"src/app/shared/components/breadcrumbs-header/breadcrumbs-header.ts#BreadcrumbsHeader","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":3,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ng-icon"],"warnings":[]},{"id":"src/app/libs/calendar/src/lib/hlm-calendar-multi.ts#HlmCalendarMulti","name":"HlmCalendarMulti","file":"src/app/libs/calendar/src/lib/hlm-calendar-multi.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-calendar-multi","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/calendar/src/lib/hlm-calendar-multi.ts","line":36},"dependencies":[{"to":"src/app/libs/select/src/lib/hlm-select-content.ts#HlmSelectContent","kind":"template","ambiguous":false},{"to":"src/app/libs/select/src/lib/hlm-select-item.ts#HlmSelectItem","kind":"template","ambiguous":false},{"to":"src/app/libs/select/src/lib/hlm-select-trigger.ts#HlmSelectTrigger","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/libs/date-picker/src/lib/hlm-date-picker-multi.ts#HlmDatePickerMulti","kind":"template","ambiguous":false}],"transitiveDependencies":5,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-select","hlm-select-group","hlm-select-value","ng-icon"],"warnings":[]},{"id":"src/app/libs/calendar/src/lib/hlm-calendar-range.ts#HlmCalendarRange","name":"HlmCalendarRange","file":"src/app/libs/calendar/src/lib/hlm-calendar-range.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-calendar-range","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/calendar/src/lib/hlm-calendar-range.ts","line":35},"dependencies":[{"to":"src/app/libs/select/src/lib/hlm-select-content.ts#HlmSelectContent","kind":"template","ambiguous":false},{"to":"src/app/libs/select/src/lib/hlm-select-item.ts#HlmSelectItem","kind":"template","ambiguous":false},{"to":"src/app/libs/select/src/lib/hlm-select-trigger.ts#HlmSelectTrigger","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/libs/date-picker/src/lib/hlm-date-range-picker.ts#HlmDateRangePicker","kind":"template","ambiguous":false}],"transitiveDependencies":5,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-select","hlm-select-group","hlm-select-value","ng-icon"],"warnings":[]},{"id":"src/app/libs/calendar/src/lib/hlm-calendar.ts#HlmCalendar","name":"HlmCalendar","file":"src/app/libs/calendar/src/lib/hlm-calendar.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-calendar","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/calendar/src/lib/hlm-calendar.ts","line":25},"dependencies":[{"to":"src/app/libs/select/src/lib/hlm-select-content.ts#HlmSelectContent","kind":"template","ambiguous":false},{"to":"src/app/libs/select/src/lib/hlm-select-item.ts#HlmSelectItem","kind":"template","ambiguous":false},{"to":"src/app/libs/select/src/lib/hlm-select-trigger.ts#HlmSelectTrigger","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/libs/date-picker/src/lib/hlm-date-picker.ts#HlmDatePicker","kind":"template","ambiguous":false}],"transitiveDependencies":5,"transitiveDependents":4,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-select","hlm-select-group","hlm-select-value","ng-icon"],"warnings":[]},{"id":"src/app/libs/calendar/src/lib/hlm-month-year-calendar.ts#HlmMonthYearCalendar","name":"HlmMonthYearCalendar","file":"src/app/libs/calendar/src/lib/hlm-month-year-calendar.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-month-year-calendar","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/calendar/src/lib/hlm-month-year-calendar.ts","line":23},"dependencies":[],"dependents":[{"from":"src/app/libs/date-picker/src/lib/hlm-month-year-picker.ts#HlmMonthYearPicker","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ng-icon"],"warnings":[]},{"id":"src/app/libs/checkbox/src/lib/hlm-checkbox.ts#HlmCheckbox","name":"HlmCheckbox","file":"src/app/libs/checkbox/src/lib/hlm-checkbox.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-checkbox","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/checkbox/src/lib/hlm-checkbox.ts","line":44},"dependencies":[],"dependents":[{"from":"src/app/features/auth/login/login.ts#Login","kind":"template","ambiguous":false},{"from":"src/app/features/settings/notifications/notifications.ts#SettingsNotifications","kind":"template","ambiguous":false},{"from":"src/app/features/settings/security/security-panel.ts#SettingsSecurity","kind":"template","ambiguous":false},{"from":"src/app/features/users/components/filters/role-filter.ts#RoleFilter","kind":"template","ambiguous":false},{"from":"src/app/features/users/components/filters/status-filter.ts#StatusFilter","kind":"template","ambiguous":false},{"from":"src/app/shared/datatable/table/selection-column.ts#TableHeadSelection","kind":"template","ambiguous":false},{"from":"src/app/shared/datatable/table/selection-column.ts#TableRowSelection","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":9,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["brn-checkbox","ng-icon"],"warnings":[]},{"id":"src/app/libs/combobox/src/lib/hlm-combobox-chip.ts#HlmComboboxChip","name":"HlmComboboxChip","file":"src/app/libs/combobox/src/lib/hlm-combobox-chip.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-combobox-chip","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/combobox/src/lib/hlm-combobox-chip.ts","line":17},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ng-icon"],"warnings":[]},{"id":"src/app/libs/combobox/src/lib/hlm-combobox-input.ts#HlmComboboxInput","name":"HlmComboboxInput","file":"src/app/libs/combobox/src/lib/hlm-combobox-input.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-combobox-input","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/combobox/src/lib/hlm-combobox-input.ts","line":16},"dependencies":[],"dependents":[{"from":"src/app/shared/components/country-picker/country-picker.ts#CountryPicker","kind":"template","ambiguous":false},{"from":"src/app/shared/components/phone-number-picker/phone-number-picker.ts#PhoneNumberPicker","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":6,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-input-group-addon","ng-icon"],"warnings":[]},{"id":"src/app/libs/combobox/src/lib/hlm-combobox-item.ts#HlmComboboxItem","name":"HlmComboboxItem","file":"src/app/libs/combobox/src/lib/hlm-combobox-item.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-combobox-item","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/combobox/src/lib/hlm-combobox-item.ts","line":15},"dependencies":[],"dependents":[{"from":"src/app/shared/components/country-picker/country-picker.ts#CountryPicker","kind":"template","ambiguous":false},{"from":"src/app/shared/components/phone-number-picker/phone-number-picker.ts#PhoneNumberPicker","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":6,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ng-icon"],"warnings":[]},{"id":"src/app/libs/combobox/src/lib/hlm-combobox-trigger.ts#HlmComboboxTrigger","name":"HlmComboboxTrigger","file":"src/app/libs/combobox/src/lib/hlm-combobox-trigger.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-combobox-trigger","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/combobox/src/lib/hlm-combobox-trigger.ts","line":17},"dependencies":[],"dependents":[{"from":"src/app/shared/components/phone-number-picker/phone-number-picker.ts#PhoneNumberPicker","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":4,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ng-icon"],"warnings":[]},{"id":"src/app/libs/command/src/lib/hlm-command-dialog.ts#HlmCommandDialog","name":"HlmCommandDialog","file":"src/app/libs/command/src/lib/hlm-command-dialog.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-command-dialog","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/command/src/lib/hlm-command-dialog.ts","line":13},"dependencies":[{"to":"src/app/libs/dialog/src/lib/hlm-dialog-content.ts#HlmDialogContent","kind":"template","ambiguous":false},{"to":"src/app/libs/dialog/src/lib/hlm-dialog.ts#HlmDialog","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/layout/app/components/command-palette/command-palette.ts#CommandPalette","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":3,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-dialog-header"],"warnings":[]},{"id":"src/app/libs/command/src/lib/hlm-command-input.ts#HlmCommandInput","name":"HlmCommandInput","file":"src/app/libs/command/src/lib/hlm-command-input.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-command-input","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/command/src/lib/hlm-command-input.ts","line":17},"dependencies":[],"dependents":[{"from":"src/app/features/users/components/filters/role-filter.ts#RoleFilter","kind":"template","ambiguous":false},{"from":"src/app/features/users/components/filters/status-filter.ts#StatusFilter","kind":"template","ambiguous":false},{"from":"src/app/layout/app/components/command-palette/command-palette.ts#CommandPalette","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":6,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-input-group","hlm-input-group-addon","ng-icon"],"warnings":[]},{"id":"src/app/libs/date-picker/src/lib/hlm-date-multi-input.ts#HlmDateMultiInput","name":"HlmDateMultiInput","file":"src/app/libs/date-picker/src/lib/hlm-date-multi-input.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-date-multi-input","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/date-picker/src/lib/hlm-date-multi-input.ts","line":16},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-input-group-addon","ng-icon"],"warnings":[]},{"id":"src/app/libs/date-picker/src/lib/hlm-date-picker-input.ts#HlmDatePickerInput","name":"HlmDatePickerInput","file":"src/app/libs/date-picker/src/lib/hlm-date-picker-input.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-date-picker-input","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/date-picker/src/lib/hlm-date-picker-input.ts","line":16},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-input-group-addon","ng-icon"],"warnings":[]},{"id":"src/app/libs/date-picker/src/lib/hlm-date-picker-multi.ts#HlmDatePickerMulti","name":"HlmDatePickerMulti","file":"src/app/libs/date-picker/src/lib/hlm-date-picker-multi.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-date-picker-multi","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/date-picker/src/lib/hlm-date-picker-multi.ts","line":44},"dependencies":[{"to":"src/app/libs/calendar/src/lib/hlm-calendar-multi.ts#HlmCalendarMulti","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":6,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-popover","hlm-popover-content"],"warnings":[]},{"id":"src/app/libs/date-picker/src/lib/hlm-date-picker-trigger.ts#HlmDatePickerTrigger","name":"HlmDatePickerTrigger","file":"src/app/libs/date-picker/src/lib/hlm-date-picker-trigger.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-date-picker-trigger","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/date-picker/src/lib/hlm-date-picker-trigger.ts","line":23},"dependencies":[],"dependents":[{"from":"src/app/features/calendar/components/calendar-form/calendar-form.ts#CalendarForm","kind":"template","ambiguous":false},{"from":"src/app/features/calendar/pages/calendar.ts#Calendar","kind":"template","ambiguous":false},{"from":"src/app/features/kanban/components/task-form/task-form.ts#TaskForm","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":3,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ng-icon"],"warnings":[]},{"id":"src/app/libs/date-picker/src/lib/hlm-date-picker.ts#HlmDatePicker","name":"HlmDatePicker","file":"src/app/libs/date-picker/src/lib/hlm-date-picker.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-date-picker","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/date-picker/src/lib/hlm-date-picker.ts","line":39},"dependencies":[{"to":"src/app/libs/calendar/src/lib/hlm-calendar.ts#HlmCalendar","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/features/calendar/components/calendar-form/calendar-form.ts#CalendarForm","kind":"template","ambiguous":false},{"from":"src/app/features/calendar/pages/calendar.ts#Calendar","kind":"template","ambiguous":false},{"from":"src/app/features/kanban/components/task-form/task-form.ts#TaskForm","kind":"template","ambiguous":false}],"transitiveDependencies":6,"transitiveDependents":3,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-popover","hlm-popover-content"],"warnings":[]},{"id":"src/app/libs/date-picker/src/lib/hlm-date-range-input.ts#HlmDateRangeInput","name":"HlmDateRangeInput","file":"src/app/libs/date-picker/src/lib/hlm-date-range-input.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-date-range-input","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/date-picker/src/lib/hlm-date-range-input.ts","line":16},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-input-group-addon","ng-icon"],"warnings":[]},{"id":"src/app/libs/date-picker/src/lib/hlm-date-range-picker.ts#HlmDateRangePicker","name":"HlmDateRangePicker","file":"src/app/libs/date-picker/src/lib/hlm-date-range-picker.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-date-range-picker","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/date-picker/src/lib/hlm-date-range-picker.ts","line":44},"dependencies":[{"to":"src/app/libs/calendar/src/lib/hlm-calendar-range.ts#HlmCalendarRange","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":6,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-popover","hlm-popover-content"],"warnings":[]},{"id":"src/app/libs/date-picker/src/lib/hlm-month-year-input.ts#HlmMonthYearInput","name":"HlmMonthYearInput","file":"src/app/libs/date-picker/src/lib/hlm-month-year-input.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-month-year-input","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/date-picker/src/lib/hlm-month-year-input.ts","line":16},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-input-group-addon","ng-icon"],"warnings":[]},{"id":"src/app/libs/date-picker/src/lib/hlm-month-year-picker.ts#HlmMonthYearPicker","name":"HlmMonthYearPicker","file":"src/app/libs/date-picker/src/lib/hlm-month-year-picker.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-month-year-picker","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/date-picker/src/lib/hlm-month-year-picker.ts","line":42},"dependencies":[{"to":"src/app/libs/calendar/src/lib/hlm-month-year-calendar.ts#HlmMonthYearCalendar","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-popover","hlm-popover-content"],"warnings":[]},{"id":"src/app/libs/dialog/src/lib/hlm-dialog-content.ts#HlmDialogContent","name":"HlmDialogContent","file":"src/app/libs/dialog/src/lib/hlm-dialog-content.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-dialog-content","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/dialog/src/lib/hlm-dialog-content.ts","line":30},"dependencies":[],"dependents":[{"from":"src/app/libs/command/src/lib/hlm-command-dialog.ts#HlmCommandDialog","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":4,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ng-icon"],"warnings":[]},{"id":"src/app/libs/dialog/src/lib/hlm-dialog.ts#HlmDialog","name":"HlmDialog","file":"src/app/libs/dialog/src/lib/hlm-dialog.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-dialog","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/dialog/src/lib/hlm-dialog.ts","line":19},"dependencies":[],"dependents":[{"from":"src/app/libs/command/src/lib/hlm-command-dialog.ts#HlmCommandDialog","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":4,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-dialog-overlay"],"warnings":[]},{"id":"src/app/libs/dropdown-menu/src/lib/hlm-dropdown-menu-checkbox-indicator.ts#HlmDropdownMenuCheckboxIndicator","name":"HlmDropdownMenuCheckboxIndicator","file":"src/app/libs/dropdown-menu/src/lib/hlm-dropdown-menu-checkbox-indicator.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-dropdown-menu-checkbox-indicator","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/dropdown-menu/src/lib/hlm-dropdown-menu-checkbox-indicator.ts","line":13},"dependencies":[],"dependents":[{"from":"src/app/features/ai-assistant/components/assistant-input/assistant-input.ts#AssistantInput","kind":"template","ambiguous":false},{"from":"src/app/features/calendar/pages/calendar.ts#Calendar","kind":"template","ambiguous":false},{"from":"src/app/layout/app/components/user/user.ts#NavUser","kind":"template","ambiguous":false},{"from":"src/app/shared/datatable/columns-manager/columns-manager.ts#DataTableColumnsManager","kind":"template","ambiguous":false},{"from":"src/app/shared/datatable/table/sort-header.ts#TableSortHeader","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":15,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ng-icon"],"warnings":[]},{"id":"src/app/libs/dropdown-menu/src/lib/hlm-dropdown-menu-item-sub-indicator.ts#HlmDropdownMenuItemSubIndicator","name":"HlmDropdownMenuItemSubIndicator","file":"src/app/libs/dropdown-menu/src/lib/hlm-dropdown-menu-item-sub-indicator.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-dropdown-menu-item-sub-indicator","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/dropdown-menu/src/lib/hlm-dropdown-menu-item-sub-indicator.ts","line":12},"dependencies":[],"dependents":[{"from":"src/app/features/ai-assistant/components/assistant-input/assistant-input.ts#AssistantInput","kind":"template","ambiguous":false},{"from":"src/app/features/file-manager/pages/file-manager.ts#FileManager","kind":"template","ambiguous":false},{"from":"src/app/layout/app/components/user/user.ts#NavUser","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":6,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ng-icon"],"warnings":[]},{"id":"src/app/libs/dropdown-menu/src/lib/hlm-dropdown-menu-radio-indicator.ts#HlmDropdownMenuRadioIndicator","name":"HlmDropdownMenuRadioIndicator","file":"src/app/libs/dropdown-menu/src/lib/hlm-dropdown-menu-radio-indicator.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-dropdown-menu-radio-indicator","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/dropdown-menu/src/lib/hlm-dropdown-menu-radio-indicator.ts","line":13},"dependencies":[],"dependents":[{"from":"src/app/features/file-manager/pages/file-manager.ts#FileManager","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ng-icon"],"warnings":[]},{"id":"src/app/libs/field/src/lib/hlm-field-error.ts#HlmFieldError","name":"HlmFieldError","file":"src/app/libs/field/src/lib/hlm-field-error.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-field-error","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/field/src/lib/hlm-field-error.ts","line":26},"dependencies":[],"dependents":[{"from":"src/app/features/auth/login/login.ts#Login","kind":"template","ambiguous":false},{"from":"src/app/features/auth/reset-password/reset-password.ts#ResetPassword","kind":"template","ambiguous":false},{"from":"src/app/features/auth/signup/signup.ts#Signup","kind":"template","ambiguous":false},{"from":"src/app/features/calendar/components/calendar-form/calendar-form.ts#CalendarForm","kind":"template","ambiguous":false},{"from":"src/app/features/kanban/components/task-form/task-form.ts#TaskForm","kind":"template","ambiguous":false},{"from":"src/app/features/settings/account/account-panel.ts#SettingsAccount","kind":"template","ambiguous":false},{"from":"src/app/features/settings/plan-billing/plan-billing.ts#SettingsPlanBilling","kind":"template","ambiguous":false},{"from":"src/app/features/settings/security/security-panel.ts#SettingsSecurity","kind":"template","ambiguous":false},{"from":"src/app/features/settings/team/team.ts#SettingsTeam","kind":"template","ambiguous":false},{"from":"src/app/features/users/components/form/user-form.ts#UserForm","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":11,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/libs/field/src/lib/hlm-field-separator.ts#HlmFieldSeparator","name":"HlmFieldSeparator","file":"src/app/libs/field/src/lib/hlm-field-separator.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-field-separator","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/field/src/lib/hlm-field-separator.ts","line":11},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-separator"],"warnings":[]},{"id":"src/app/libs/input-otp/src/lib/hlm-input-otp-fake-caret.ts#HlmInputOtpFakeCaret","name":"HlmInputOtpFakeCaret","file":"src/app/libs/input-otp/src/lib/hlm-input-otp-fake-caret.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-input-otp-fake-caret","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/input-otp/src/lib/hlm-input-otp-fake-caret.ts","line":8},"dependencies":[],"dependents":[{"from":"src/app/libs/input-otp/src/lib/hlm-input-otp-slot.ts#HlmInputOtpSlot","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/libs/input-otp/src/lib/hlm-input-otp-separator.ts#HlmInputOtpSeparator","name":"HlmInputOtpSeparator","file":"src/app/libs/input-otp/src/lib/hlm-input-otp-separator.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-input-otp-separator","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/input-otp/src/lib/hlm-input-otp-separator.ts","line":16},"dependencies":[],"dependents":[{"from":"src/app/features/auth/two-step-verification/two-step-verification.ts#TwoStepVerification","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ng-icon"],"warnings":[]},{"id":"src/app/libs/input-otp/src/lib/hlm-input-otp-slot.ts#HlmInputOtpSlot","name":"HlmInputOtpSlot","file":"src/app/libs/input-otp/src/lib/hlm-input-otp-slot.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-input-otp-slot","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/input-otp/src/lib/hlm-input-otp-slot.ts","line":13},"dependencies":[{"to":"src/app/libs/input-otp/src/lib/hlm-input-otp-fake-caret.ts#HlmInputOtpFakeCaret","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/features/auth/two-step-verification/two-step-verification.ts#TwoStepVerification","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["brn-input-otp-slot"],"warnings":[]},{"id":"src/app/libs/input-otp/src/lib/hlm-input-otp.ts#HlmInputOtp","name":"HlmInputOtp","file":"src/app/libs/input-otp/src/lib/hlm-input-otp.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-input-otp","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/input-otp/src/lib/hlm-input-otp.ts","line":30},"dependencies":[],"dependents":[{"from":"src/app/features/auth/two-step-verification/two-step-verification.ts#TwoStepVerification","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/libs/pagination/src/lib/hlm-numbered-pagination-query-params.ts#HlmNumberedPaginationQueryParams","name":"HlmNumberedPaginationQueryParams","file":"src/app/libs/pagination/src/lib/hlm-numbered-pagination-query-params.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-numbered-pagination-query-params","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/pagination/src/lib/hlm-numbered-pagination-query-params.ts","line":38},"dependencies":[{"to":"src/app/libs/pagination/src/lib/hlm-pagination-ellipsis.ts#HlmPaginationEllipsis","kind":"template","ambiguous":false},{"to":"src/app/libs/pagination/src/lib/hlm-pagination-next.ts#HlmPaginationNext","kind":"template","ambiguous":false},{"to":"src/app/libs/pagination/src/lib/hlm-pagination-previous.ts#HlmPaginationPrevious","kind":"template","ambiguous":false},{"to":"src/app/libs/select/src/lib/hlm-select-content.ts#HlmSelectContent","kind":"template","ambiguous":false},{"to":"src/app/libs/select/src/lib/hlm-select-item.ts#HlmSelectItem","kind":"template","ambiguous":false},{"to":"src/app/libs/select/src/lib/hlm-select-trigger.ts#HlmSelectTrigger","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":8,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-select","hlm-select-group","hlm-select-value"],"warnings":[]},{"id":"src/app/libs/pagination/src/lib/hlm-numbered-pagination.ts#HlmNumberedPagination","name":"HlmNumberedPagination","file":"src/app/libs/pagination/src/lib/hlm-numbered-pagination.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-numbered-pagination","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/pagination/src/lib/hlm-numbered-pagination.ts","line":36},"dependencies":[{"to":"src/app/libs/pagination/src/lib/hlm-pagination-ellipsis.ts#HlmPaginationEllipsis","kind":"template","ambiguous":false},{"to":"src/app/libs/pagination/src/lib/hlm-pagination-next.ts#HlmPaginationNext","kind":"template","ambiguous":false},{"to":"src/app/libs/pagination/src/lib/hlm-pagination-previous.ts#HlmPaginationPrevious","kind":"template","ambiguous":false},{"to":"src/app/libs/select/src/lib/hlm-select-content.ts#HlmSelectContent","kind":"template","ambiguous":false},{"to":"src/app/libs/select/src/lib/hlm-select-item.ts#HlmSelectItem","kind":"template","ambiguous":false},{"to":"src/app/libs/select/src/lib/hlm-select-trigger.ts#HlmSelectTrigger","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":8,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-select","hlm-select-group","hlm-select-value"],"warnings":[]},{"id":"src/app/libs/pagination/src/lib/hlm-pagination-ellipsis.ts#HlmPaginationEllipsis","name":"HlmPaginationEllipsis","file":"src/app/libs/pagination/src/lib/hlm-pagination-ellipsis.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-pagination-ellipsis","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/pagination/src/lib/hlm-pagination-ellipsis.ts","line":13},"dependencies":[],"dependents":[{"from":"src/app/libs/pagination/src/lib/hlm-numbered-pagination-query-params.ts#HlmNumberedPaginationQueryParams","kind":"template","ambiguous":false},{"from":"src/app/libs/pagination/src/lib/hlm-numbered-pagination.ts#HlmNumberedPagination","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ng-icon"],"warnings":[]},{"id":"src/app/libs/pagination/src/lib/hlm-pagination-next.ts#HlmPaginationNext","name":"HlmPaginationNext","file":"src/app/libs/pagination/src/lib/hlm-pagination-next.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-pagination-next","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/pagination/src/lib/hlm-pagination-next.ts","line":18},"dependencies":[],"dependents":[{"from":"src/app/libs/pagination/src/lib/hlm-numbered-pagination-query-params.ts#HlmNumberedPaginationQueryParams","kind":"template","ambiguous":false},{"from":"src/app/libs/pagination/src/lib/hlm-numbered-pagination.ts#HlmNumberedPagination","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ng-icon"],"warnings":[]},{"id":"src/app/libs/pagination/src/lib/hlm-pagination-previous.ts#HlmPaginationPrevious","name":"HlmPaginationPrevious","file":"src/app/libs/pagination/src/lib/hlm-pagination-previous.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-pagination-previous","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/pagination/src/lib/hlm-pagination-previous.ts","line":18},"dependencies":[],"dependents":[{"from":"src/app/libs/pagination/src/lib/hlm-numbered-pagination-query-params.ts#HlmNumberedPaginationQueryParams","kind":"template","ambiguous":false},{"from":"src/app/libs/pagination/src/lib/hlm-numbered-pagination.ts#HlmNumberedPagination","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ng-icon"],"warnings":[]},{"id":"src/app/libs/radio-group/src/lib/hlm-radio-indicator.ts#HlmRadioIndicator","name":"HlmRadioIndicator","file":"src/app/libs/radio-group/src/lib/hlm-radio-indicator.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-radio-indicator","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/radio-group/src/lib/hlm-radio-indicator.ts","line":11},"dependencies":[],"dependents":[{"from":"src/app/features/settings/plan-billing/plan-billing.ts#SettingsPlanBilling","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/libs/radio-group/src/lib/hlm-radio.ts#HlmRadio","name":"HlmRadio","file":"src/app/libs/radio-group/src/lib/hlm-radio.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-radio","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/radio-group/src/lib/hlm-radio.ts","line":33},"dependencies":[],"dependents":[{"from":"src/app/features/settings/plan-billing/plan-billing.ts#SettingsPlanBilling","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["brn-radio"],"warnings":[]},{"id":"src/app/libs/resizable/src/lib/hlm-resizable-handle.ts#HlmResizableHandle","name":"HlmResizableHandle","file":"src/app/libs/resizable/src/lib/hlm-resizable-handle.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-resizable-handle","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/resizable/src/lib/hlm-resizable-handle.ts","line":13},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/libs/select/src/lib/hlm-select-content.ts#HlmSelectContent","name":"HlmSelectContent","file":"src/app/libs/select/src/lib/hlm-select-content.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-select-content","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/select/src/lib/hlm-select-content.ts","line":14},"dependencies":[{"to":"src/app/libs/select/src/lib/hlm-select-scroll-down.ts#HlmSelectScrollDown","kind":"template","ambiguous":false},{"to":"src/app/libs/select/src/lib/hlm-select-scroll-up.ts#HlmSelectScrollUp","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/features/kanban/components/task-form/task-form.ts#TaskForm","kind":"template","ambiguous":false},{"from":"src/app/features/settings/account/account-panel.ts#SettingsAccount","kind":"template","ambiguous":false},{"from":"src/app/features/settings/team/team.ts#SettingsTeam","kind":"template","ambiguous":false},{"from":"src/app/features/users/components/form/user-form.ts#UserForm","kind":"template","ambiguous":false},{"from":"src/app/libs/calendar/src/lib/hlm-calendar-multi.ts#HlmCalendarMulti","kind":"template","ambiguous":false},{"from":"src/app/libs/calendar/src/lib/hlm-calendar-range.ts#HlmCalendarRange","kind":"template","ambiguous":false},{"from":"src/app/libs/calendar/src/lib/hlm-calendar.ts#HlmCalendar","kind":"template","ambiguous":false},{"from":"src/app/libs/pagination/src/lib/hlm-numbered-pagination-query-params.ts#HlmNumberedPaginationQueryParams","kind":"template","ambiguous":false},{"from":"src/app/libs/pagination/src/lib/hlm-numbered-pagination.ts#HlmNumberedPagination","kind":"template","ambiguous":false},{"from":"src/app/shared/datatable/pagination/pagination.ts#DataTablePagination","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":23,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/libs/select/src/lib/hlm-select-item.ts#HlmSelectItem","name":"HlmSelectItem","file":"src/app/libs/select/src/lib/hlm-select-item.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-select-item","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/select/src/lib/hlm-select-item.ts","line":15},"dependencies":[],"dependents":[{"from":"src/app/features/kanban/components/task-form/task-form.ts#TaskForm","kind":"template","ambiguous":false},{"from":"src/app/features/settings/account/account-panel.ts#SettingsAccount","kind":"template","ambiguous":false},{"from":"src/app/features/settings/team/team.ts#SettingsTeam","kind":"template","ambiguous":false},{"from":"src/app/features/users/components/form/user-form.ts#UserForm","kind":"template","ambiguous":false},{"from":"src/app/libs/calendar/src/lib/hlm-calendar-multi.ts#HlmCalendarMulti","kind":"template","ambiguous":false},{"from":"src/app/libs/calendar/src/lib/hlm-calendar-range.ts#HlmCalendarRange","kind":"template","ambiguous":false},{"from":"src/app/libs/calendar/src/lib/hlm-calendar.ts#HlmCalendar","kind":"template","ambiguous":false},{"from":"src/app/libs/pagination/src/lib/hlm-numbered-pagination-query-params.ts#HlmNumberedPaginationQueryParams","kind":"template","ambiguous":false},{"from":"src/app/libs/pagination/src/lib/hlm-numbered-pagination.ts#HlmNumberedPagination","kind":"template","ambiguous":false},{"from":"src/app/shared/datatable/pagination/pagination.ts#DataTablePagination","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":23,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ng-icon"],"warnings":[]},{"id":"src/app/libs/select/src/lib/hlm-select-scroll-down.ts#HlmSelectScrollDown","name":"HlmSelectScrollDown","file":"src/app/libs/select/src/lib/hlm-select-scroll-down.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-select-scroll-down","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/select/src/lib/hlm-select-scroll-down.ts","line":14},"dependencies":[],"dependents":[{"from":"src/app/libs/select/src/lib/hlm-select-content.ts#HlmSelectContent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":24,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ng-icon"],"warnings":[]},{"id":"src/app/libs/select/src/lib/hlm-select-scroll-up.ts#HlmSelectScrollUp","name":"HlmSelectScrollUp","file":"src/app/libs/select/src/lib/hlm-select-scroll-up.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-select-scroll-up","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/select/src/lib/hlm-select-scroll-up.ts","line":14},"dependencies":[],"dependents":[{"from":"src/app/libs/select/src/lib/hlm-select-content.ts#HlmSelectContent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":24,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ng-icon"],"warnings":[]},{"id":"src/app/libs/select/src/lib/hlm-select-trigger.ts#HlmSelectTrigger","name":"HlmSelectTrigger","file":"src/app/libs/select/src/lib/hlm-select-trigger.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-select-trigger","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/select/src/lib/hlm-select-trigger.ts","line":16},"dependencies":[],"dependents":[{"from":"src/app/features/kanban/components/task-form/task-form.ts#TaskForm","kind":"template","ambiguous":false},{"from":"src/app/features/settings/account/account-panel.ts#SettingsAccount","kind":"template","ambiguous":false},{"from":"src/app/features/settings/team/team.ts#SettingsTeam","kind":"template","ambiguous":false},{"from":"src/app/features/users/components/form/user-form.ts#UserForm","kind":"template","ambiguous":false},{"from":"src/app/libs/calendar/src/lib/hlm-calendar-multi.ts#HlmCalendarMulti","kind":"template","ambiguous":false},{"from":"src/app/libs/calendar/src/lib/hlm-calendar-range.ts#HlmCalendarRange","kind":"template","ambiguous":false},{"from":"src/app/libs/calendar/src/lib/hlm-calendar.ts#HlmCalendar","kind":"template","ambiguous":false},{"from":"src/app/libs/pagination/src/lib/hlm-numbered-pagination-query-params.ts#HlmNumberedPaginationQueryParams","kind":"template","ambiguous":false},{"from":"src/app/libs/pagination/src/lib/hlm-numbered-pagination.ts#HlmNumberedPagination","kind":"template","ambiguous":false},{"from":"src/app/shared/datatable/pagination/pagination.ts#DataTablePagination","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":23,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ng-icon"],"warnings":[]},{"id":"src/app/libs/sheet/src/lib/hlm-sheet-content.ts#HlmSheetContent","name":"HlmSheetContent","file":"src/app/libs/sheet/src/lib/hlm-sheet-content.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-sheet-content","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/sheet/src/lib/hlm-sheet-content.ts","line":23},"dependencies":[],"dependents":[{"from":"src/app/features/settings/pages/settings.ts#Settings","kind":"template","ambiguous":false},{"from":"src/app/libs/sidebar/src/lib/hlm-sidebar.ts#HlmSidebar","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":4,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ng-icon"],"warnings":[]},{"id":"src/app/libs/sheet/src/lib/hlm-sheet.ts#HlmSheet","name":"HlmSheet","file":"src/app/libs/sheet/src/lib/hlm-sheet.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-sheet","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/sheet/src/lib/hlm-sheet.ts","line":24},"dependencies":[],"dependents":[{"from":"src/app/features/settings/pages/settings.ts#Settings","kind":"template","ambiguous":false},{"from":"src/app/libs/sidebar/src/lib/hlm-sidebar.ts#HlmSidebar","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":4,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-sheet-overlay"],"warnings":[]},{"id":"src/app/libs/sidebar/src/lib/hlm-sidebar-menu-skeleton.ts#HlmSidebarMenuSkeleton","name":"HlmSidebarMenuSkeleton","file":"src/app/libs/sidebar/src/lib/hlm-sidebar-menu-skeleton.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-sidebar-menu-skeleton,div[hlmSidebarMenuSkeleton]","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/sidebar/src/lib/hlm-sidebar-menu-skeleton.ts","line":15},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-skeleton"],"warnings":[]},{"id":"src/app/libs/sidebar/src/lib/hlm-sidebar-trigger.ts#HlmSidebarTrigger","name":"HlmSidebarTrigger","file":"src/app/libs/sidebar/src/lib/hlm-sidebar-trigger.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"button[hlmSidebarTrigger]","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/sidebar/src/lib/hlm-sidebar-trigger.ts","line":20},"dependencies":[],"dependents":[{"from":"src/app/layout/app/components/header/site-header.ts#SiteHeader","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ng-icon"],"warnings":[]},{"id":"src/app/libs/sidebar/src/lib/hlm-sidebar.ts#HlmSidebar","name":"HlmSidebar","file":"src/app/libs/sidebar/src/lib/hlm-sidebar.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-sidebar","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/sidebar/src/lib/hlm-sidebar.ts","line":21},"dependencies":[{"to":"src/app/libs/sheet/src/lib/hlm-sheet-content.ts#HlmSheetContent","kind":"template","ambiguous":false},{"to":"src/app/libs/sheet/src/lib/hlm-sheet.ts#HlmSheet","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/layout/app/components/navigation/navigation.ts#Navigation","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-sheet-header"],"warnings":[]},{"id":"src/app/libs/sonner/src/lib/hlm-toaster.ts#HlmToaster","name":"HlmToaster","file":"src/app/libs/sonner/src/lib/hlm-toaster.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-toaster","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/sonner/src/lib/hlm-toaster.ts","line":16},"dependencies":[],"dependents":[{"from":"src/app/app.ts#App","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["brn-sonner-toaster","ng-icon"],"warnings":[]},{"id":"src/app/libs/spinner/src/lib/hlm-spinner.ts#HlmSpinner","name":"HlmSpinner","file":"src/app/libs/spinner/src/lib/hlm-spinner.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-spinner","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/spinner/src/lib/hlm-spinner.ts","line":17},"dependencies":[],"dependents":[{"from":"src/app/features/auth/login/login.ts#Login","kind":"template","ambiguous":false},{"from":"src/app/features/auth/reset-password/reset-password.ts#ResetPassword","kind":"template","ambiguous":false},{"from":"src/app/features/auth/signup/signup.ts#Signup","kind":"template","ambiguous":false},{"from":"src/app/features/auth/two-step-verification/two-step-verification.ts#TwoStepVerification","kind":"template","ambiguous":false},{"from":"src/app/features/calendar/components/calendar-form/calendar-form.ts#CalendarForm","kind":"template","ambiguous":false},{"from":"src/app/features/dashboards/dashboard-1/layout.ts#Dashboard1Layout","kind":"template","ambiguous":false},{"from":"src/app/features/kanban/components/task-form/task-form.ts#TaskForm","kind":"template","ambiguous":false},{"from":"src/app/features/settings/account/account-panel.ts#SettingsAccount","kind":"template","ambiguous":false},{"from":"src/app/features/settings/notifications/notifications.ts#SettingsNotifications","kind":"template","ambiguous":false},{"from":"src/app/features/settings/plan-billing/plan-billing.ts#SettingsPlanBilling","kind":"template","ambiguous":false},{"from":"src/app/features/settings/security/security-panel.ts#SettingsSecurity","kind":"template","ambiguous":false},{"from":"src/app/features/settings/team/team.ts#SettingsTeam","kind":"template","ambiguous":false},{"from":"src/app/features/users/components/form/user-form.ts#UserForm","kind":"template","ambiguous":false},{"from":"src/app/shared/datatable/table/data-table.ts#DataTable","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":20,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ng-icon"],"warnings":[]},{"id":"src/app/libs/tabs/src/lib/hlm-tabs-paginated-list.ts#HlmTabsPaginatedList","name":"HlmTabsPaginatedList","file":"src/app/libs/tabs/src/lib/hlm-tabs-paginated-list.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"hlm-paginated-tabs-list","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/libs/tabs/src/lib/hlm-tabs-paginated-list.ts","line":30},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ng-icon"],"warnings":[]},{"id":"src/app/shared/components/back-to-top/back-to-top.ts#BackToTop","name":"BackToTop","file":"src/app/shared/components/back-to-top/back-to-top.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-back-to-top","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/back-to-top/back-to-top.ts","line":15},"dependencies":[],"dependents":[{"from":"src/app/layout/app/layout.ts#MainLayout","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ng-icon"],"warnings":[]},{"id":"src/app/shared/components/breadcrumbs-header/breadcrumbs-header.ts#BreadcrumbsHeader","name":"BreadcrumbsHeader","file":"src/app/shared/components/breadcrumbs-header/breadcrumbs-header.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-breadcrumbs-header","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/breadcrumbs-header/breadcrumbs-header.ts","line":10},"dependencies":[{"to":"src/app/libs/breadcrumb/src/lib/hlm-breadcrumb-separator.ts#HlmBreadcrumbSeparator","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/layout/app/components/header/site-header.ts#SiteHeader","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/shared/components/country-display/country-display.ts#CountryDisplay","name":"CountryDisplay","file":"src/app/shared/components/country-display/country-display.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-country-display","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/country-display/country-display.ts","line":10},"dependencies":[],"dependents":[{"from":"src/app/features/users/pages/users.ts#Users","kind":"template","ambiguous":false},{"from":"src/app/shared/components/country-picker/country-picker.ts#CountryPicker","kind":"template","ambiguous":false},{"from":"src/app/shared/components/phone-number-picker/phone-number-picker.ts#PhoneNumberPicker","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":7,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/shared/components/country-picker/country-picker.ts#CountryPicker","name":"CountryPicker","file":"src/app/shared/components/country-picker/country-picker.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-country-picker","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/country-picker/country-picker.ts","line":13},"dependencies":[{"to":"src/app/libs/combobox/src/lib/hlm-combobox-input.ts#HlmComboboxInput","kind":"template","ambiguous":false},{"to":"src/app/libs/combobox/src/lib/hlm-combobox-item.ts#HlmComboboxItem","kind":"template","ambiguous":false},{"to":"src/app/shared/components/country-display/country-display.ts#CountryDisplay","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/features/settings/account/account-panel.ts#SettingsAccount","kind":"template","ambiguous":false},{"from":"src/app/features/settings/plan-billing/plan-billing.ts#SettingsPlanBilling","kind":"template","ambiguous":false},{"from":"src/app/features/users/components/form/user-form.ts#UserForm","kind":"template","ambiguous":false}],"transitiveDependencies":3,"transitiveDependents":4,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-combobox","hlm-combobox-content","hlm-combobox-empty"],"warnings":[]},{"id":"src/app/shared/components/phone-number-picker/phone-number-picker.ts#PhoneNumberPicker","name":"PhoneNumberPicker","file":"src/app/shared/components/phone-number-picker/phone-number-picker.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-phone-number-picker","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/phone-number-picker/phone-number-picker.ts","line":31},"dependencies":[{"to":"src/app/libs/combobox/src/lib/hlm-combobox-input.ts#HlmComboboxInput","kind":"template","ambiguous":false},{"to":"src/app/libs/combobox/src/lib/hlm-combobox-item.ts#HlmComboboxItem","kind":"template","ambiguous":false},{"to":"src/app/libs/combobox/src/lib/hlm-combobox-trigger.ts#HlmComboboxTrigger","kind":"template","ambiguous":false},{"to":"src/app/shared/components/country-display/country-display.ts#CountryDisplay","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/features/settings/account/account-panel.ts#SettingsAccount","kind":"template","ambiguous":false},{"from":"src/app/features/users/components/form/user-form.ts#UserForm","kind":"template","ambiguous":false}],"transitiveDependencies":4,"transitiveDependents":3,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-combobox","hlm-combobox-content","hlm-combobox-empty","hlm-input-group-addon","ng-icon"],"warnings":[]},{"id":"src/app/shared/components/theme-switch/theme-switch.ts#ThemeSwitch","name":"ThemeSwitch","file":"src/app/shared/components/theme-switch/theme-switch.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-theme-switch","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/theme-switch/theme-switch.ts","line":21},"dependencies":[],"dependents":[{"from":"src/app/features/auth/layout.ts#AuthLayout","kind":"template","ambiguous":false},{"from":"src/app/layout/app/components/header/site-header.ts#SiteHeader","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":7,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ng-icon"],"warnings":[]},{"id":"src/app/shared/datatable/columns-manager/columns-manager.ts#DataTableColumnsManager","name":"DataTableColumnsManager","file":"src/app/shared/datatable/columns-manager/columns-manager.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-data-table-column-manager","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/datatable/columns-manager/columns-manager.ts","line":35},"dependencies":[{"to":"src/app/libs/dropdown-menu/src/lib/hlm-dropdown-menu-checkbox-indicator.ts#HlmDropdownMenuCheckboxIndicator","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/features/dashboards/dashboard-1/overview/components/payments/payments-table.ts#PaymentsTable","kind":"template","ambiguous":false},{"from":"src/app/features/dashboards/dashboard-2/components/transactions-table/transactions-table.ts#TransactionsTable","kind":"template","ambiguous":false},{"from":"src/app/features/users/pages/users.ts#Users","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":6,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-dropdown-menu","hlm-dropdown-menu-sub","ng-icon"],"warnings":[]},{"id":"src/app/shared/datatable/pagination/pagination.ts#DataTablePagination","name":"DataTablePagination","file":"src/app/shared/datatable/pagination/pagination.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-pagination","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/datatable/pagination/pagination.ts","line":47},"dependencies":[{"to":"src/app/libs/select/src/lib/hlm-select-content.ts#HlmSelectContent","kind":"template","ambiguous":false},{"to":"src/app/libs/select/src/lib/hlm-select-item.ts#HlmSelectItem","kind":"template","ambiguous":false},{"to":"src/app/libs/select/src/lib/hlm-select-trigger.ts#HlmSelectTrigger","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/shared/datatable/table/data-table.ts#DataTable","kind":"template","ambiguous":false}],"transitiveDependencies":5,"transitiveDependents":7,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-select","hlm-select-value","ng-icon"],"warnings":[]},{"id":"src/app/shared/datatable/table/data-table.ts#DataTable","name":"DataTable","file":"src/app/shared/datatable/table/data-table.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-data-table","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/datatable/table/data-table.html","line":1},"dependencies":[{"to":"src/app/libs/spinner/src/lib/hlm-spinner.ts#HlmSpinner","kind":"template","ambiguous":false},{"to":"src/app/shared/datatable/pagination/pagination.ts#DataTablePagination","kind":"template","ambiguous":false},{"to":"src/app/shared/datatable/table/sort-header.ts#TableSortHeader","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/features/dashboards/dashboard-1/overview/components/payments/payments-table.ts#PaymentsTable","kind":"template","ambiguous":false},{"from":"src/app/features/dashboards/dashboard-2/components/transactions-table/transactions-table.ts#TransactionsTable","kind":"template","ambiguous":false},{"from":"src/app/features/users/pages/users.ts#Users","kind":"template","ambiguous":false}],"transitiveDependencies":9,"transitiveDependents":6,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/shared/datatable/table/selection-column.ts#TableHeadSelection","name":"TableHeadSelection","file":"src/app/shared/datatable/table/selection-column.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":null,"standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/datatable/table/selection-column.ts","line":12},"dependencies":[{"to":"src/app/libs/checkbox/src/lib/hlm-checkbox.ts#HlmCheckbox","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/shared/datatable/table/selection-column.ts#TableRowSelection","name":"TableRowSelection","file":"src/app/shared/datatable/table/selection-column.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":null,"standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/datatable/table/selection-column.ts","line":30},"dependencies":[{"to":"src/app/libs/checkbox/src/lib/hlm-checkbox.ts#HlmCheckbox","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/shared/datatable/table/sort-header.ts#TableSortHeader","name":"TableSortHeader","file":"src/app/shared/datatable/table/sort-header.ts","project":"spartan-admin-dashboard","projectAssigned":true,"selector":"adm-table-sort-header","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/datatable/table/sort-header.ts","line":25},"dependencies":[{"to":"src/app/libs/dropdown-menu/src/lib/hlm-dropdown-menu-checkbox-indicator.ts#HlmDropdownMenuCheckboxIndicator","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/shared/datatable/table/data-table.ts#DataTable","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":7,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["hlm-dropdown-menu","hlm-dropdown-menu-group","hlm-dropdown-menu-separator","ng-icon"],"warnings":[]}],"cycles":[]}</script>
+<script type="module">
+const report = JSON.parse(document.getElementById("report-data").textContent);
+const { components } = report;
+const byId = new Map(components.map((component) => [component.id, component]));
+
+const POPOVER_LIMIT = 50;
+const STATE_LABELS = { eager: "Eager", onpush: "OnPush" };
+const STATE_ORDER = { eager: 0, onpush: 1 };
+
+const $ = (selector) => document.querySelector(selector);
+const listView = $("#list-view");
+const detailView = $("#detail-view");
+const tbody = $("#rows");
+const filters = {
+  query: $("#query"),
+  project: $("#project"),
+  state: $("#state"),
+  ready: $("#ready"),
+};
+
+/** Filter values set by the summary boxes; "all" resets every filter. */
+const PRESETS = {
+  all: { query: "", project: "", state: "", ready: "" },
+  onpush: { state: "onpush", ready: "" },
+  eager: { state: "eager", ready: "" },
+  ready: { state: "", ready: "ready" },
+};
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
+}
+
+function detailHref(id) {
+  return `#/c/${encodeURIComponent(id)}`;
+}
+
+function stateBadge(component) {
+  return `<span class="badge ${component.changeDetection}">${STATE_LABELS[component.changeDetection]}</span>`;
+}
+
+function componentLink(component) {
+  return `<a href="${detailHref(component.id)}" title="${escapeHtml(component.file)}">${escapeHtml(component.name)}</a>`;
+}
+
+function byStateThenName(a, b) {
+  return STATE_ORDER[a.changeDetection] - STATE_ORDER[b.changeDetection] || compareValues(a.name, b.name) || compareValues(a.id, b.id);
+}
+
+function compareValues(a, b) {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
+function distinctComponents(ids) {
+  return [...new Set(ids)].map((id) => byId.get(id)).sort(byStateThenName);
+}
+
+/** Neighbour components, eager first; edges to one component with several kinds count once. */
+const neighbours = new Map(
+  components.map((component) => [
+    component.id,
+    {
+      dependents: distinctComponents(component.dependents.map(({ from }) => from)),
+      dependencies: distinctComponents(component.dependencies.map(({ to }) => to)),
+    },
+  ]),
+);
+
+const searchText = new Map(
+  components.map((component) => [
+    component.id,
+    `${component.name}\n${component.selector ?? ""}\n${component.file}`.toLowerCase(),
+  ]),
+);
+
+function renderHeader() {
+  const { meta } = report;
+  document.title = `${meta.workspace} - OnPush migration`;
+  $("#workspace").textContent = meta.workspace;
+  const commit = meta.gitCommit === null
+    ? "not a git repository"
+    : `commit <code title="${escapeHtml(meta.gitCommit)}">${escapeHtml(meta.gitCommit.slice(0, 10))}</code>`;
+  $("#meta").innerHTML = [
+    `Angular ${escapeHtml(meta.angularVersion)}`,
+    commit,
+    `generated ${escapeHtml(new Date(meta.generatedAt).toLocaleString())}`,
+  ].join(" &middot; ");
+}
+
+function renderSummary() {
+  const { total, eager, onpush, ready, perWave, cycles } = report.meta.counts;
+  const percent = total === 0 ? 0 : Math.round((onpush / total) * 100);
+  const statContent = (label, value, note) =>
+    `<span class="stat-value">${value}</span><span class="stat-label">${label}</span>${note}`;
+  const stat = (label, value) => `<div class="stat">${statContent(label, value, "")}</div>`;
+  const presetStat = (preset, label, value, note = "") =>
+    `<button type="button" class="stat" data-preset="${preset}">${statContent(label, value, note)}</button>`;
+  const waves = Object.entries(perWave).sort(([a], [b]) => Number(a) - Number(b));
+  const largestWave = Math.max(1, ...waves.map(([, count]) => count));
+  const waveRows = waves
+    .map(
+      ([wave, count]) =>
+        `<div class="wave-row"><span>Wave ${wave}</span><span class="wave-bar"><span style="width:${(count / largestWave) * 100}%"></span></span><span class="num">${count}</span></div>`,
+    )
+    .join("");
+  $("#summary").innerHTML = `
+    <div class="stats">
+      ${presetStat("all", "components", total)}
+      ${presetStat("onpush", "OnPush", `${percent}%`, `<span class="meter" title="${onpush} of ${total} OnPush"><span style="width:${percent}%"></span></span>`)}
+      ${presetStat("eager", "eager", eager)}
+      ${presetStat("ready", "ready now", ready)}
+      ${stat("cycle groups", cycles)}
+    </div>
+    <div class="waves">
+      <h2>Eager components per migration wave</h2>
+      ${waveRows || '<p class="muted">No eager components left.</p>'}
+    </div>`;
+}
+
+function countCell(component, list) {
+  const count = neighbours.get(component.id)[list].length;
+  const content = count === 0
+    ? '<span class="muted">0</span>'
+    : `<button type="button" class="count" data-list="${list}" aria-haspopup="true">${count}</button>`;
+  return `<td class="num">${content}</td>`;
+}
+
+function rowHtml(component) {
+  return `<tr data-id="${escapeHtml(component.id)}">
+    <td class="name">${componentLink(component)}<span class="sub">${escapeHtml(component.project)}</span></td>
+    <td>${stateBadge(component)}</td>
+    <td>${component.ready ? '<span class="badge ready">ready</span>' : ""}</td>
+    <td class="num">${component.wave ?? ""}</td>
+    ${countCell(component, "dependents")}
+    <td class="num">${component.transitiveDependents}</td>
+    ${countCell(component, "dependencies")}
+    <td class="num">${component.transitiveDependencies}</td>
+    <td class="num">${component.warnings.length || ""}</td>
+  </tr>`;
+}
+
+const rows = (() => {
+  const template = document.createElement("template");
+  template.innerHTML = components.map(rowHtml).join("");
+  return new Map([...template.content.children].map((row) => [row.dataset.id, row]));
+})();
+
+/** `value` may return null for "not applicable", which sorts last in both directions. */
+const SORTS = {
+  name: { value: (c) => c.name, firstDirection: 1 },
+  state: { value: (c) => STATE_ORDER[c.changeDetection], firstDirection: 1 },
+  ready: { value: (c) => (c.ready ? 1 : 0), firstDirection: -1 },
+  wave: { value: (c) => c.wave, firstDirection: 1 },
+  dependents: { value: (c) => neighbours.get(c.id).dependents.length, firstDirection: -1 },
+  transitiveDependents: { value: (c) => c.transitiveDependents, firstDirection: -1 },
+  dependencies: { value: (c) => neighbours.get(c.id).dependencies.length, firstDirection: -1 },
+  transitiveDependencies: { value: (c) => c.transitiveDependencies, firstDirection: -1 },
+  warnings: { value: (c) => c.warnings.length, firstDirection: -1 },
+};
+
+const sort = { key: "ready", direction: -1 };
+
+function comparator({ key, direction }) {
+  const { value } = SORTS[key];
+  return (a, b) => {
+    const va = value(a);
+    const vb = value(b);
+    if (va !== vb) {
+      if (va === null) return 1;
+      if (vb === null) return -1;
+      return compareValues(va, vb) * direction;
+    }
+    // Among equals, the components that unblock the most others come first.
+    return b.transitiveDependents - a.transitiveDependents || compareValues(a.name, b.name) || compareValues(a.id, b.id);
+  };
+}
+
+// Already-migrated components are neither ready nor blocked, so "not ready" means eager and blocked.
+function matchesReadiness(component) {
+  switch (filters.ready.value) {
+    case "ready":
+      return component.ready;
+    case "not-ready":
+      return component.changeDetection === "eager" && !component.ready;
+    default:
+      return true;
+  }
+}
+
+function matchesFilters(component) {
+  const query = filters.query.value.trim().toLowerCase();
+  return (
+    (filters.state.value === "" || component.changeDetection === filters.state.value) &&
+    (filters.project.value === "" || component.project === filters.project.value) &&
+    matchesReadiness(component) &&
+    (query === "" || searchText.get(component.id).includes(query))
+  );
+}
+
+function renderRows() {
+  hidePopover();
+  const shown = components.filter(matchesFilters).sort(comparator(sort));
+  tbody.replaceChildren(...shown.map((component) => rows.get(component.id)));
+  $("#match-count").textContent = `${shown.length} of ${components.length} components`;
+  $("#empty").hidden = shown.length > 0;
+  for (const button of document.querySelectorAll("thead [data-sort]")) {
+    const th = button.parentElement;
+    if (button.dataset.sort === sort.key) {
+      th.setAttribute("aria-sort", sort.direction === 1 ? "ascending" : "descending");
+    } else {
+      th.removeAttribute("aria-sort");
+    }
+  }
+  for (const box of document.querySelectorAll("[data-preset]")) {
+    const preset = Object.entries(PRESETS[box.dataset.preset]);
+    box.setAttribute("aria-pressed", String(preset.every(([filter, value]) => filters[filter].value === value)));
+  }
+}
+
+function renderProjectOptions() {
+  const counts = new Map();
+  for (const { project } of components) {
+    counts.set(project, (counts.get(project) ?? 0) + 1);
+  }
+  const options = [...counts].sort(([a], [b]) => compareValues(a, b)).map(([project, count]) => {
+    const option = document.createElement("option");
+    option.value = project;
+    option.textContent = `${project} (${count})`;
+    return option;
+  });
+  filters.project.append(...options);
+}
+
+const popover = document.createElement("div");
+popover.className = "popover";
+popover.hidden = true;
+let popoverAnchor = null;
+let hideTimer;
+
+function showPopover(button) {
+  clearTimeout(hideTimer);
+  if (popoverAnchor === button && !popover.hidden) return;
+  const component = byId.get(button.closest("tr").dataset.id);
+  const list = button.dataset.list;
+  const related = neighbours.get(component.id)[list];
+  const items = related
+    .slice(0, POPOVER_LIMIT)
+    .map((other) => `<li>${stateBadge(other)} ${componentLink(other)} <span class="muted">${escapeHtml(other.project)}</span></li>`)
+    .join("");
+  const more = related.length > POPOVER_LIMIT
+    ? `<a class="more" href="${detailHref(component.id)}">+${related.length - POPOVER_LIMIT} more in the details</a>`
+    : "";
+  const title = `${list === "dependents" ? "Used by" : "Uses"} ${related.length} ${related.length === 1 ? "component" : "components"}`;
+  popover.innerHTML = `<div class="popover-title">${title}</div><ul>${items}</ul>${more}`;
+  popoverAnchor = button;
+  // Inside the cell so that Tab moves from the count into the list.
+  button.after(popover);
+  popover.hidden = false;
+  placePopover(button);
+}
+
+function placePopover(button) {
+  const anchor = button.getBoundingClientRect();
+  const margin = 8;
+  const { offsetWidth: width, offsetHeight: height } = popover;
+  const left = Math.max(margin, Math.min(anchor.right - width, window.innerWidth - width - margin));
+  const fitsBelow = anchor.bottom + height + margin <= window.innerHeight;
+  popover.style.left = `${left}px`;
+  popover.style.top = `${fitsBelow ? anchor.bottom + 4 : Math.max(margin, anchor.top - height - 4)}px`;
+}
+
+function hidePopover() {
+  clearTimeout(hideTimer);
+  popover.hidden = true;
+  popoverAnchor = null;
+}
+
+function scheduleHidePopover() {
+  clearTimeout(hideTimer);
+  hideTimer = setTimeout(hidePopover, 200);
+}
+
+function onPopoverTarget(event, handler) {
+  const button = event.target.closest(".count");
+  if (button !== null) {
+    handler(button);
+  } else if (event.target.closest(".popover") !== null) {
+    clearTimeout(hideTimer);
+  }
+}
+
+function attachListListeners() {
+  $("#filters").addEventListener("input", renderRows);
+  $("#summary").addEventListener("click", (event) => {
+    const preset = event.target.closest("[data-preset]")?.dataset.preset;
+    if (preset === undefined) return;
+    for (const [filter, value] of Object.entries(PRESETS[preset])) {
+      filters[filter].value = value;
+    }
+    renderRows();
+  });
+  $("thead").addEventListener("click", (event) => {
+    const key = event.target.closest("[data-sort]")?.dataset.sort;
+    if (key === undefined) return;
+    sort.direction = sort.key === key ? -sort.direction : SORTS[key].firstDirection;
+    sort.key = key;
+    renderRows();
+  });
+  tbody.addEventListener("mouseover", (event) => onPopoverTarget(event, showPopover));
+  tbody.addEventListener("focusin", (event) => onPopoverTarget(event, showPopover));
+  tbody.addEventListener("click", (event) => onPopoverTarget(event, showPopover));
+  tbody.addEventListener("mouseout", (event) => {
+    if (event.target.closest(".count, .popover") !== null) scheduleHidePopover();
+  });
+  tbody.addEventListener("focusout", scheduleHidePopover);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && popoverAnchor !== null) {
+      // Focus first: focusing the anchor while the popover is hidden would show it again.
+      popoverAnchor.focus();
+      hidePopover();
+    }
+  });
+  const followAnchor = () => {
+    if (popoverAnchor !== null) placePopover(popoverAnchor);
+  };
+  window.addEventListener("scroll", followAnchor, { passive: true });
+  window.addEventListener("resize", followAnchor);
+}
+
+function edgeList(edges, otherId, emptyText) {
+  if (edges.length === 0) return `<p class="muted">${emptyText}</p>`;
+  const items = edges
+    .map((edge) => ({ edge, other: byId.get(otherId(edge)) }))
+    .sort((a, b) => byStateThenName(a.other, b.other) || compareValues(a.edge.kind, b.edge.kind))
+    .map(({ edge, other }) => {
+      const ambiguous = edge.ambiguous
+        ? ' <span class="tag ambiguous" title="The template element also matches other components\' selectors">ambiguous</span>'
+        : "";
+      return `<li>${stateBadge(other)} ${componentLink(other)} <span class="tag">${edge.kind}</span>${ambiguous}<span class="sub">${escapeHtml(other.project)}</span></li>`;
+    })
+    .join("");
+  return `<ul class="edges">${items}</ul>`;
+}
+
+function readiness(component) {
+  if (component.changeDetection === "onpush") return "already OnPush";
+  if (component.ready) {
+    return component.cycleId === null
+      ? "yes, all dependencies are OnPush"
+      : "yes, together with its cycle group: all dependencies outside the group are OnPush";
+  }
+  const blockers = component.dependencies
+    .map(({ to }) => byId.get(to))
+    .filter((other) => other.changeDetection === "eager" && (component.cycleId === null || other.cycleId !== component.cycleId));
+  const count = new Set(blockers).size;
+  return count === 0 ? "no" : `no, waiting for ${count} eager ${count === 1 ? "dependency" : "dependencies"}`;
+}
+
+function detailHtml(component) {
+  const fact = (label, value) => `<dt>${label}</dt><dd>${value}</dd>`;
+  const code = (text) => `<code>${escapeHtml(text)}</code>`;
+  const { dependents, dependencies } = neighbours.get(component.id);
+  const cycle = component.cycleId === null
+    ? ""
+    : `<h3>Cycle group ${component.cycleId}</h3><p class="muted">Members migrate together.</p><ul class="edges">${report.cycles[component.cycleId]
+        .map((id) => byId.get(id))
+        .map((member) => `<li>${stateBadge(member)} ${componentLink(member)}</li>`)
+        .join("")}</ul>`;
+  const warnings = component.warnings.length === 0
+    ? '<p class="muted">None.</p>'
+    : `<table class="warnings"><thead><tr><th>Kind</th><th>Message</th><th>Location</th></tr></thead><tbody>${component.warnings
+        .map((w) => `<tr><td><span class="tag">${escapeHtml(w.kind)}</span></td><td>${escapeHtml(w.message)}</td><td>${code(`${w.file}:${w.line}`)}</td></tr>`)
+        .join("")}</tbody></table>`;
+  const unmatched = component.unmatchedElements.length === 0
+    ? ""
+    : `<h3>Unmatched elements</h3><p class="muted">Custom elements in the template that match no component selector.</p><p>${component.unmatchedElements.map(code).join(" ")}</p>`;
+  const explicit = component.changeDetectionExplicit ? "explicit" : "implicit default";
+  return `
+    <a class="back" href="#/">&larr; All components</a>
+    <h2 class="detail-title">${escapeHtml(component.name)} ${stateBadge(component)}${component.ready ? ' <span class="badge ready">ready</span>' : ""}</h2>
+    <dl class="facts">
+      ${fact("Change detection", `${STATE_LABELS[component.changeDetection]} (${explicit})`)}
+      ${fact("Ready to migrate", readiness(component))}
+      ${fact("Wave", component.wave ?? "-")}
+      ${fact("Project", `${escapeHtml(component.project)}${component.projectAssigned ? "" : ' <span class="muted">(not in angular.json)</span>'}`)}
+      ${fact("File", code(component.file))}
+      ${fact("Selector", component.selector === null ? '<span class="muted">none</span>' : code(component.selector))}
+      ${fact("Template", code(`${component.template.file}:${component.template.line}`))}
+      ${fact("Standalone", component.standalone ? "yes" : "no")}
+      ${fact("Dependents", `${dependents.length} direct, ${component.transitiveDependents} transitive`)}
+      ${fact("Dependencies", `${dependencies.length} direct, ${component.transitiveDependencies} transitive`)}
+    </dl>
+    ${cycle}
+    <h3>Warnings (${component.warnings.length})</h3>
+    ${warnings}
+    ${unmatched}
+    <div class="columns">
+      <div><h3>Dependencies (${dependencies.length})</h3>${edgeList(component.dependencies, (edge) => edge.to, "Uses no other components.")}</div>
+      <div><h3>Dependents (${dependents.length})</h3>${edgeList(component.dependents, (edge) => edge.from, "Not used by other components.")}</div>
+    </div>`;
+}
+
+let listScrollY = 0;
+
+function route() {
+  hidePopover();
+  const match = /^#\/c\/(.+)$/.exec(location.hash);
+  if (match === null) {
+    detailView.hidden = true;
+    listView.hidden = false;
+    window.scrollTo(0, listScrollY);
+    return;
+  }
+  if (!listView.hidden) listScrollY = window.scrollY;
+  const id = decodeURIComponent(match[1]);
+  const component = byId.get(id);
+  detailView.innerHTML = component === undefined
+    ? `<a class="back" href="#/">&larr; All components</a><p>No component with id ${escapeHtml(id)} in this report.</p>`
+    : detailHtml(component);
+  listView.hidden = true;
+  detailView.hidden = false;
+  window.scrollTo(0, 0);
+}
+
+history.scrollRestoration = "manual";
+renderHeader();
+renderSummary();
+renderProjectOptions();
+renderRows();
+attachListListeners();
+window.addEventListener("hashchange", route);
+route();
+
+</script>
+</body>
+</html>

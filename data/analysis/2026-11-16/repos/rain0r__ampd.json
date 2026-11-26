@@ -1,0 +1,1970 @@
+{
+ "full_name": "rain0r/ampd",
+ "angular_major": 22,
+ "eager_only": false,
+ "main": true,
+ "results": [
+  {
+   "class": "AppComponent",
+   "file": "angularclient/src/app/app.component.ts",
+   "line": 18,
+   "selector": "app-root",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "NavbarComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AlbumDialogComponent",
+   "file": "angularclient/src/app/browse/albums/album-dialog/album-dialog.component.ts",
+   "line": 30,
+   "selector": "app-album-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TrackTableDataComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "album"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "trackTableData$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AlbumItemComponent",
+   "file": "angularclient/src/app/browse/albums/album-item/album-item.component.ts",
+   "line": 17,
+   "selector": "app-album-item",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "angularclient/src/app/browse/albums/album-item/album-item.component.ts",
+     "line": 68,
+     "snippet": "this.changeDetectorRef.detectChanges()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "album"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AlbumsComponent",
+   "file": "angularclient/src/app/browse/albums/albums.component.ts",
+   "line": 39,
+   "selector": "app-albums",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "sortBy written in rxjs-operator (tap)",
+     "file": "angularclient/src/app/browse/albums/albums.component.ts",
+     "line": 115,
+     "snippet": "this.sortBy = sortBy",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "searchTerm written in rxjs-operator (tap)",
+     "file": "angularclient/src/app/browse/albums/albums.component.ts",
+     "line": 121,
+     "snippet": "this.searchTerm = searchTerm",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "pagedAlbums$ written in subscribe (.subscribe)",
+     "file": "angularclient/src/app/browse/albums/albums.component.ts",
+     "line": 127,
+     "snippet": "this.pagedAlbums$ = this.albumService.getAlbums( searchTerm, Number(queryParams.get(\"pageIndex\")), sortBy, )",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "AlbumItemComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "BrowseNavigationComponent",
+     "AlbumItemComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 8,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "sortBy",
+     "sortByKeys",
+     "filter",
+     "searchTerm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "pagedAlbums$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BrowseComponent",
+   "file": "angularclient/src/app/browse/browse.component.ts",
+   "line": 13,
+   "selector": "app-browse",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DirectoriesComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "TracksComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "BrowseNavigationComponent",
+     "PlaylistsComponent",
+     "DirectoriesComponent",
+     "TracksComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "browsePayload$",
+     "isLoading"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CoverGridEntryComponent",
+   "file": "angularclient/src/app/browse/directories/cover-grid/cover-grid-entry/cover-grid-entry.component.ts",
+   "line": 21,
+   "selector": "app-cover-grid-entry",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "angularclient/src/app/browse/directories/cover-grid/cover-grid-entry/cover-grid-entry.component.ts",
+     "line": 76,
+     "snippet": "this.changeDetectorRef.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "directory written in subscribe (.subscribe)",
+     "file": "angularclient/src/app/browse/directories/cover-grid/cover-grid-entry/cover-grid-entry.component.ts",
+     "line": 72,
+     "snippet": "this.directory = null",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isDisplayCover$",
+     "directory",
+     "pathLink"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CoverGridComponent",
+   "file": "angularclient/src/app/browse/directories/cover-grid/cover-grid.component.ts",
+   "line": 13,
+   "selector": "app-cover-grid",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "CoverGridEntryComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "CoverGridEntryComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "dirQp",
+     "directories",
+     "maxCoversDisplayed"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "Filterable"
+   ],
+   "base_files": [
+    "angularclient/src/app/browse/filterable.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "DirectoriesComponent",
+   "file": "angularclient/src/app/browse/directories/directories.component.ts",
+   "line": 21,
+   "selector": "app-directories",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "CoverGridComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "DirectoryEntryComponent",
+     "CoverGridComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "directories",
+     "filterByStartCharValue",
+     "dirQp",
+     "dirQpLabel",
+     "filterVisible",
+     "letters",
+     "paginationFrom",
+     "paginationTo",
+     "pageSizeOptions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "filterValue"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "Filterable"
+   ],
+   "base_files": [
+    "angularclient/src/app/browse/filterable.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "DirectoryEntryComponent",
+   "file": "angularclient/src/app/browse/directories/directory-entry/directory-entry.component.ts",
+   "line": 20,
+   "selector": "app-directory-entry",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "directory",
+     "pathLink"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GenresComponent",
+   "file": "angularclient/src/app/browse/genres/genres.component.ts",
+   "line": 28,
+   "selector": "app-genres",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "angularclient/src/app/browse/genres/genres.component.ts",
+     "line": 102,
+     "snippet": "this.changeDetectorRef.detectChanges()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "AlbumItemComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "BrowseNavigationComponent",
+     "AlbumItemComponent",
+     "TrackTableDataComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "selectedIndex",
+     "trackTableData"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "genres",
+     "genrePayload"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BrowseNavigationComponent",
+   "file": "angularclient/src/app/browse/navigation/browse-navigation.component.ts",
+   "line": 30,
+   "selector": "app-browse-navigation",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 13,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "dirParam",
+     "dirUp",
+     "filterDisabled",
+     "filter"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "displayAlbums$",
+     "displayGenres$",
+     "displayRadio$",
+     "displayRecentlyListened$",
+     "displayBrowseClearQueue$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PlaylistEntryComponent",
+   "file": "angularclient/src/app/browse/playlists/playlist-entry/playlist-entry.component.ts",
+   "line": 19,
+   "selector": "app-playlist-entry",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "playlist"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PlaylistInfoDialogComponent",
+   "file": "angularclient/src/app/browse/playlists/playlist-info-dialog/playlist-info-dialog.component.ts",
+   "line": 33,
+   "selector": "app-playlist-info-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "write-inside-async-piped-stream",
+     "detail": "trackTableData before playlistInfo$, isLoadingResults.next()",
+     "line": 86
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TrackTableDataComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "data",
+     "trackTableData"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "playlistInfo",
+     "isLoadingResults"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PlaylistsComponent",
+   "file": "angularclient/src/app/browse/playlists/playlists.component.ts",
+   "line": 16,
+   "selector": "app-playlists",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "PlaylistEntryComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "playlists",
+     "paginationFrom",
+     "paginationTo",
+     "pageSizeOptions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "filterValue"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "Filterable"
+   ],
+   "base_files": [
+    "angularclient/src/app/browse/filterable.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "AddStreamComponent",
+   "file": "angularclient/src/app/browse/radio-streams/add-radio-stream/add-radio-stream.component.ts",
+   "line": 21,
+   "selector": "app-add-radio-stream",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "form-status-signal",
+     "detail": "radioStreamForm (subscribe); the template reads only the form's status, a signal since Angular 19, next to a form directive that subscribes to it",
+     "line": 53
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "radioStreamForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfirmDeleteStreamDialogComponent",
+   "file": "angularclient/src/app/browse/radio-streams/confirm-delete-stream-dialog/confirm-delete-stream-dialog.component.ts",
+   "line": 13,
+   "selector": "app-confirm-delete-stream-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "radioStream"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ImportRadioStreamsComponent",
+   "file": "angularclient/src/app/browse/radio-streams/import-radio-streams/import-radio-streams.component.ts",
+   "line": 14,
+   "selector": "app-import-radio-streams",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "requiredFileType",
+     "fileName",
+     "exampleJson"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RadioStreamListComponent",
+   "file": "angularclient/src/app/browse/radio-streams/radio-stream-list/radio-stream-list.component.ts",
+   "line": 44,
+   "selector": "app-radio-stream-list",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "dataSource written in after-view-hook",
+     "file": "angularclient/src/app/browse/radio-streams/radio-stream-list/radio-stream-list.component.ts",
+     "line": 93,
+     "snippet": "this.dataSource.paginator = this.paginator",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataSource written in subscribe (.subscribe)",
+     "file": "angularclient/src/app/browse/radio-streams/radio-stream-list/radio-stream-list.component.ts",
+     "line": 117,
+     "snippet": "this.dataSource.data = data",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 13,
+    "library_unknown": 5
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "dataSource",
+     "displayedColumns"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RadioStreamsComponent",
+   "file": "angularclient/src/app/browse/radio-streams/radio-streams.component.ts",
+   "line": 20,
+   "selector": "app-radio-streams",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "RadioStreamListComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "BrowseNavigationComponent",
+     "RadioStreamListComponent",
+     "AddStreamComponent",
+     "ImportRadioStreamsComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "exportRadioStreamsUrls"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "dataSource$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RecentlyListenedAlbumsComponent",
+   "file": "angularclient/src/app/browse/recently-listened/recently-listened-albums/recently-listened-albums.component.ts",
+   "line": 17,
+   "selector": "app-recently-listened-albums",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "pagedAlbums$ written in subscribe (.subscribe)",
+     "file": "angularclient/src/app/browse/recently-listened/recently-listened-albums/recently-listened-albums.component.ts",
+     "line": 40,
+     "snippet": "this.pagedAlbums$ = of(data)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "AlbumItemComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "AlbumItemComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "pagedAlbums$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RecentlyListenedComponent",
+   "file": "angularclient/src/app/browse/recently-listened/recently-listened.component.ts",
+   "line": 5,
+   "selector": "app-recently-listened",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "RecentlyListenedAlbumsComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "BrowseNavigationComponent",
+     "RecentlyListenedAlbumsComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TrackInfoDialogComponent",
+   "file": "angularclient/src/app/browse/tracks/track-info-dialog/track-info-dialog.component.ts",
+   "line": 21,
+   "selector": "app-track-info-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "lastFmApiKey written in rxjs-operator (tap)",
+     "file": "angularclient/src/app/browse/tracks/track-info-dialog/track-info-dialog.component.ts",
+     "line": 63,
+     "snippet": "this.lastFmApiKey = ret.apiKey",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "KeyValueTableComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 5,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "track",
+     "trackSource",
+     "tagSource",
+     "lastFmApiKey"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "similarSource"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TracksComponent",
+   "file": "angularclient/src/app/browse/tracks/tracks.component.ts",
+   "line": 24,
+   "selector": "app-tracks",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "dirQp written in subscribe (.subscribe)",
+     "file": "angularclient/src/app/browse/tracks/tracks.component.ts",
+     "line": 57,
+     "snippet": "this.dirQp = decodeURIComponent(dir)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TrackTableDataComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "dirQp",
+     "coverUrl",
+     "validCoverUrl",
+     "trackTableData",
+     "queueDuration"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConnectingOverlayComponent",
+   "file": "angularclient/src/app/connecting-overlay/connecting-overlay.component.ts",
+   "line": 17,
+   "selector": "app-connecting-overlay",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "counter$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HelpDialogComponent",
+   "file": "angularclient/src/app/navbar/help-dialog/help-dialog.component.ts",
+   "line": 15,
+   "selector": "app-help-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "categories",
+     "shortcuts"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NavbarComponent",
+   "file": "angularclient/src/app/navbar/navbar.component.ts",
+   "line": 27,
+   "selector": "app-navbar",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 10,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "connState"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ControlPanelComponent",
+   "file": "angularclient/src/app/queue/control-panel/control-panel.component.ts",
+   "line": 23,
+   "selector": "app-control-panel",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 9,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "displayJumpBtn"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "connected$",
+     "currentState",
+     "queueTrackCount",
+     "displayInfoBtn"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MpdModeComponent",
+   "file": "angularclient/src/app/queue/mpd-modes/mpd-mode.component.ts",
+   "line": 13,
+   "selector": "app-mpd-modes",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 11,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "mpdModesPanel",
+     "connected$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CoverImageComponent",
+   "file": "angularclient/src/app/queue/queue-header/cover-image/cover-image.component.ts",
+   "line": 25,
+   "selector": "app-cover-image",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "queueTrack",
+     "isDisplayCover"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "QueueHeaderComponent",
+   "file": "angularclient/src/app/queue/queue-header/queue-header.component.ts",
+   "line": 22,
+   "selector": "app-queue-header",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "currentPathLink written in method via subscribe:call",
+     "file": "angularclient/src/app/queue/queue-header/queue-header.component.ts",
+     "line": 76,
+     "snippet": "this.currentPathLink = encodeURIComponent(cp.track.dir)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "CoverImageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "radioStreamName$",
+     "currentPathLink"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "currentPlay$",
+     "isRadioStream$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "QueueComponent",
+   "file": "angularclient/src/app/queue/queue.component.ts",
+   "line": 24,
+   "selector": "app-queue",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "QueueHeaderComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "VolumeSliderComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "QueueHeaderComponent",
+     "ControlPanelComponent",
+     "MpdModeComponent",
+     "TrackProgressComponent",
+     "VolumeSliderComponent",
+     "TrackTableComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "connected$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SavePlaylistDialogComponent",
+   "file": "angularclient/src/app/queue/save-playlist-dialog/save-playlist-dialog.component.ts",
+   "line": 25,
+   "selector": "app-save-playlist-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TrackProgressComponent",
+   "file": "angularclient/src/app/queue/track-progress/track-progress.component.ts",
+   "line": 11,
+   "selector": "app-track-progress",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "track$",
+     "state$",
+     "connected$",
+     "isStream$",
+     "formatSeconds"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AddStreamDialogComponent",
+   "file": "angularclient/src/app/queue/track-table/add-stream-dialog/add-stream-dialog.component.ts",
+   "line": 17,
+   "selector": "app-add-stream-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "streamUrl"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TrackTableComponent",
+   "file": "angularclient/src/app/queue/track-table/track-table.component.ts",
+   "line": 35,
+   "selector": "app-track-table",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TrackTableDataComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 5,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "trackTableData"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "VolumeSliderComponent",
+   "file": "angularclient/src/app/queue/volume-slider/volume-slider.component.ts",
+   "line": 17,
+   "selector": "app-volume-slider",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "volume written in subscribe (.subscribe)",
+     "file": "angularclient/src/app/queue/volume-slider/volume-slider.component.ts",
+     "line": 38,
+     "snippet": "this.volume = volume",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "volume"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "state$",
+     "connected$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AdvancedSearchComponent",
+   "file": "angularclient/src/app/search/advanced-search/advanced-search.component.ts",
+   "line": 41,
+   "selector": "app-advanced-search",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "write-inside-async-piped-stream",
+     "detail": "trackTableData before isLoadingResults.next()",
+     "line": 123
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "DynamicFormInputComponent",
+     "TrackTableDataComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form",
+     "formFields",
+     "trackTableData"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "isLoadingResults"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DynamicFormInputComponent",
+   "file": "angularclient/src/app/search/advanced-search/dynamic-form-input/dynamic-form-input.component.ts",
+   "line": 8,
+   "selector": "app-dynamic-form-input",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "form",
+     "input"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SearchComponent",
+   "file": "angularclient/src/app/search/search.component.ts",
+   "line": 29,
+   "selector": "app-search",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "write-inside-async-piped-stream",
+     "detail": "trackTableData before isLoadingResults, advSearchResponse$.next()",
+     "line": 137
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TrackTableDataComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 5,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "search",
+     "trackTableData"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "advSearchResponse$",
+     "isLoadingResults"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ServerStatisticsComponent",
+   "file": "angularclient/src/app/settings/admin/server-statistics/server-statistics.component.ts",
+   "line": 9,
+   "selector": "app-server-statistics",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "serverStatistics"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UpdateDatabaseComponent",
+   "file": "angularclient/src/app/settings/admin/update-database/update-database.component.ts",
+   "line": 13,
+   "selector": "app-update-database",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LogViewComponent",
+   "file": "angularclient/src/app/settings/log-view/log-view.component.ts",
+   "line": 20,
+   "selector": "app-log-view",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 4
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "logEntries",
+     "displayedColumns"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SettingsComponent",
+   "file": "angularclient/src/app/settings/settings.component.ts",
+   "line": 38,
+   "selector": "app-settings",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "UpdateDatabaseComponent",
+     "ServerStatisticsComponent",
+     "LogViewComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 30,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "feSettings",
+     "displayLog"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "ampdSettings",
+     "mpdSettings"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AlbumCoverDialogComponent",
+   "file": "angularclient/src/app/shared/album-cover-dialog/album-cover-dialog.component.ts",
+   "line": 10,
+   "selector": "app-album-cover-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "coverUrl"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ErrorDialogComponent",
+   "file": "angularclient/src/app/shared/error/error-dialog/error-dialog.component.ts",
+   "line": 14,
+   "selector": "app-error-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "error"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "KeyValueTableComponent",
+   "file": "angularclient/src/app/shared/key-value-table/key-value-table.component.ts",
+   "line": 12,
+   "selector": "app-key-value-table",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "dataSource",
+     "displayedColumns"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TrackTableDataComponent",
+   "file": "angularclient/src/app/shared/track-table-data/track-table-data.component.ts",
+   "line": 45,
+   "selector": "app-track-data-table",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "SearchComponent mutates trackTableData.dataSource.data bound to [trackTableData]; this template does not look at that inside trackTableData"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 5,
+    "library_unknown": 9
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "trackTableDataObs"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "displayedColumns"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

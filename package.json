@@ -1,0 +1,44 @@
+{
+  "name": "onpush-census",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Is this Angular workspace ready for OnPush? One verdict per component, each traceable to a line of code. Static reading only; nothing is executed.",
+  "scripts": {
+    "census": "node scripts/census.mjs",
+    "test": "for f in test/*.test.mjs; do node --test \"$f\" || exit 1; done",
+    "analyze": "node scripts/analyze.mjs",
+    "catalog": "node scripts/patterns-catalog.mjs",
+    "spot-check": "node scripts/spot-check.mjs",
+    "spot-check:score": "node scripts/spot-check-score.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@angular/compiler": "^22.2.6",
+    "typescript": "^5.9.3"
+  },
+  "bin": {
+    "onpush-census": "bin/onpush-census.mjs"
+  },
+  "files": [
+    "bin",
+    "scripts/lib",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "keywords": [
+    "angular",
+    "onpush",
+    "change-detection",
+    "zoneless",
+    "static-analysis",
+    "migration"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MuslumYilmaz/onpush-census.git"
+  },
+  "author": "M\u00fcslim Y\u0131lmaz"
+}

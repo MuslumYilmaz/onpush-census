@@ -1,0 +1,3 @@
+All template state is signals; async writes after await use signal.set. Inputs are signal inputs bound from parent signals. Ready.
+
+{"label": "ready", "reason": "Every value the template reads is a signal, an input or a computed (trace, loading, ssr, changed, ids), and the post-await writes in fetch() go through trace.set and loading.set, so signal triggers cover them.", "evidence": "app/src/pages/analog-transform.ts:fetch", "confidence": "high"}

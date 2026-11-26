@@ -1,0 +1,1543 @@
+{
+ "F001": {
+  "class": "SubscribeWriteComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "plain field written in a subscribe callback; nothing marks the view",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: items written in subscribe (.subscribe)"
+   ]
+  }
+ },
+ "F002": {
+  "class": "TimerWriteComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "setTimeout callback writes a rendered field",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: ready written in timer (setTimeout)"
+   ]
+  }
+ },
+ "F003": {
+  "class": "IntervalWriteComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "setInterval increments a rendered field",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: seconds written in timer (setInterval)"
+   ]
+  }
+ },
+ "F004": {
+  "class": "PromiseThenWriteComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": ".then callback writes a rendered field",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: rows written in promise (.then)"
+   ]
+  }
+ },
+ "F005": {
+  "class": "AfterAwaitWriteComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "write after await runs in a microtask, outside any event",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: rows written in after-await"
+   ]
+  }
+ },
+ "F006": {
+  "class": "ForAwaitMutateComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "for await loop body mutates a rendered array",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: rows written in after-await"
+   ]
+  }
+ },
+ "F007": {
+  "class": "RxjsTapWriteComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "tap() operator callback writes a rendered field",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: x written in rxjs-operator (tap)"
+   ]
+  }
+ },
+ "F008": {
+  "class": "AddEventListenerWriteComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "a DOM listener added by hand is not an Angular event binding",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: width written in listener (window.addEventListener)"
+   ]
+  }
+ },
+ "F009": {
+  "class": "OnloadListenerWriteComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "img.onload assignment is a listener",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: loaded written in listener (img.onload)"
+   ]
+  }
+ },
+ "F010": {
+  "class": "EffectWritesPlainFieldComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "an effect writing a plain field does not mark the view (docs: avoid using effects for propagation of state changes)",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: plain written in effect (effect)"
+   ]
+  }
+ },
+ "F011": {
+  "class": "WebSocketOnMessageComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "socket onmessage listener writes a rendered field",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: last written in listener (ws.onmessage)"
+   ]
+  }
+ },
+ "F012": {
+  "class": "SubscribeViaMethodCallComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "the method called from subscribe writes the rendered field",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: items written in method via subscribe:call"
+   ]
+  }
+ },
+ "F013": {
+  "class": "SubscribeMethodRefComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "method passed by reference to subscribe writes the rendered field",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: items written in method via subscribe:ref"
+   ]
+  }
+ },
+ "F014": {
+  "class": "ZoneRunInsideTimerComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "zone.run does not mark an OnPush view; the timer context stays",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: x written in timer (setTimeout)"
+   ]
+  }
+ },
+ "F015": {
+  "class": "QueueMicrotaskWriteComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "queueMicrotask callback writes a rendered field",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: x written in timer (queueMicrotask)"
+   ]
+  }
+ },
+ "F016": {
+  "class": "RequestAnimationFrameWriteComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "rAF callback writes a rendered field",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: frame written in timer (requestAnimationFrame)"
+   ]
+  }
+ },
+ "F017": {
+  "class": "IntervalObservableComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "interval() subscription increments a rendered field",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: tick written in subscribe (.subscribe)"
+   ]
+  }
+ },
+ "F018": {
+  "class": "AfterAwaitMutateComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "array push after await",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: list written in after-await"
+   ]
+  }
+ },
+ "F019": {
+  "class": "GetterOverAsyncFieldComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "the template reads a getter whose field is written in subscribe",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: rows written in subscribe (.subscribe)"
+   ]
+  }
+ },
+ "F020": {
+  "class": "TemplateCallsMethodReadingAsyncFieldComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "the template calls a method that reads a field written in a timer",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: x written in timer (setTimeout)"
+   ]
+  }
+ },
+ "F021": {
+  "class": "StoredCallbackPassedToApiComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "a callback handed to an unknown API is treated as asynchronous (conservative policy)",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: x written in stored-callback (cb)"
+   ]
+  }
+ },
+ "F022": {
+  "class": "UnknownCallbackWriteComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "an inline callback to an unknown API is treated as asynchronous and counted in the sensitivity figure",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: x written in unknown-callback (.load)"
+   ]
+  }
+ },
+ "F023": {
+  "class": "FromEventSubscribeComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "fromEvent subscription writes a rendered field",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: clicks written in subscribe (.subscribe)"
+   ]
+  }
+ },
+ "F024": {
+  "class": "SubscribeInConstructorComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "subscribe in the constructor",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: items written in subscribe (.subscribe)"
+   ]
+  }
+ },
+ "F025": {
+  "class": "NestedSubscribeInForEachComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "subscribe nested in a synchronous forEach still runs later",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: map written in subscribe (.subscribe)"
+   ]
+  }
+ },
+ "F026": {
+  "class": "AsyncArrowPropertyAfterAwaitComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "async arrow property writes after await",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: rows written in after-await"
+   ]
+  }
+ },
+ "F027": {
+  "class": "TakeUntilSubscribeComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "pipe(takeUntil) then subscribe writing a rendered field",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: items written in subscribe (.subscribe)"
+   ]
+  }
+ },
+ "F028": {
+  "class": "StoreSelectSubscribeComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "store.select(...).subscribe writing a rendered field",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: items written in subscribe (.subscribe)"
+   ]
+  }
+ },
+ "F029": {
+  "class": "NestedPathWriteInSubscribeComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "subscribe writes state.items while the template reads state.items.length",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: state written in subscribe (.subscribe)"
+   ]
+  }
+ },
+ "F030": {
+  "class": "ElementAccessWriteInTimerComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "timer writes flags['a'] while the template reads flags",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: flags written in timer (setTimeout)"
+   ]
+  }
+ },
+ "F031": {
+  "class": "DestructuringAfterAwaitComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "array destructuring assignment to this.a and this.b after await",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: a written in after-await",
+    "R1-async-write: b written in after-await"
+   ]
+  }
+ },
+ "F032": {
+  "class": "ObjectDestructuringInSubscribeComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "object destructuring assignment into this.name inside subscribe",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: name written in subscribe (.subscribe)"
+   ]
+  }
+ },
+ "F033": {
+  "class": "ObserverNextWriteComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "observer object form; next writes a rendered field",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: value written in subscribe (.subscribe)"
+   ]
+  }
+ },
+ "F034": {
+  "class": "PromiseAllThenComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "Promise.all(...).then writes rendered fields",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: a written in promise (.then)",
+    "R1-async-write: b written in promise (.then)"
+   ]
+  }
+ },
+ "F035": {
+  "class": "AsyncIifeComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "async IIFE writes after await",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: rows written in after-await"
+   ]
+  }
+ },
+ "F036": {
+  "class": "ChainedAssignmentInSubscribeComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "chained assignment inside subscribe",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: a written in subscribe (.subscribe)",
+    "R1-async-write: b written in subscribe (.subscribe)"
+   ]
+  }
+ },
+ "F037": {
+  "class": "AssignAwaitDirectComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "this.rows = await ...: the write happens after the await resolves",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: rows written in after-await"
+   ]
+  }
+ },
+ "F038": {
+  "class": "AwaitInArgumentComponent",
+  "file": "src/app/blocked-async.ts",
+  "truth": "blocked",
+  "why": "the await sits inside the right-hand side",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: count written in after-await"
+   ]
+  }
+ },
+ "F039": {
+  "class": "InheritsAsyncBaseComponent",
+  "file": "src/app/blocked-inherit.ts",
+  "truth": "blocked",
+  "why": "the base class subscribes and writes the rendered field",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: entries written in subscribe (src.subscribe)"
+   ]
+  }
+ },
+ "F040": {
+  "class": "InheritsAsyncBaseAliasComponent",
+  "file": "src/app/blocked-inherit.ts",
+  "truth": "blocked",
+  "why": "same base class imported under an alias",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: entries written in subscribe (src.subscribe)"
+   ]
+  }
+ },
+ "F041": {
+  "class": "DetachComponent",
+  "file": "src/app/blocked-manual.ts",
+  "truth": "blocked",
+  "why": "detach() takes the view out of the tree; hand-rolled change detection",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R6-manual-cd: detach"
+   ]
+  }
+ },
+ "F042": {
+  "class": "ReattachComponent",
+  "file": "src/app/blocked-manual.ts",
+  "truth": "blocked",
+  "why": "reattach() is the other half of hand-rolled change detection",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R6-manual-cd: reattach"
+   ]
+  }
+ },
+ "F043": {
+  "class": "AppRefTickComponent",
+  "file": "src/app/blocked-manual.ts",
+  "truth": "blocked",
+  "why": "ApplicationRef.tick() from component code",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R6-manual-cd: tick"
+   ]
+  }
+ },
+ "F044": {
+  "class": "ChildOfMutatorComponent",
+  "file": "src/app/blocked-parent.ts",
+  "truth": "blocked",
+  "why": "its parent pushes into the bound array (docs edge case: \"Modifying object references\")",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R2-input-mutated-by-parent: ParentMutatesArrayComponent mutates rows bound to [rows]=\"rows\""
+   ]
+  }
+ },
+ "F045": {
+  "class": "ParentMutatesArrayComponent",
+  "file": "src/app/blocked-parent.ts",
+  "truth": "blocked",
+  "why": "ready itself; its child cannot work",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F046": {
+  "class": "ChildOfObjectMutatorComponent",
+  "file": "src/app/blocked-parent.ts",
+  "truth": "blocked",
+  "why": "parent writes user.name while binding [user]=\"user\"",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R2-input-mutated-by-parent: ParentMutatesObjectPropComponent mutates user.name bound to [user]=\"user\""
+   ]
+  }
+ },
+ "F047": {
+  "class": "ParentMutatesObjectPropComponent",
+  "file": "src/app/blocked-parent.ts",
+  "truth": "blocked",
+  "why": "ready itself; its child cannot work",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F048": {
+  "class": "ChildOfAssignComponent",
+  "file": "src/app/blocked-parent.ts",
+  "truth": "blocked",
+  "why": "parent uses Object.assign on the bound object",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R2-input-mutated-by-parent: ParentObjectAssignComponent mutates cfg bound to [cfg]=\"cfg\""
+   ]
+  }
+ },
+ "F049": {
+  "class": "ParentObjectAssignComponent",
+  "file": "src/app/blocked-parent.ts",
+  "truth": "blocked",
+  "why": "ready itself; its child cannot work",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F050": {
+  "class": "DynamicTargetComponent",
+  "file": "src/app/blocked-parent.ts",
+  "truth": "blocked",
+  "why": "a creator writes ref.instance.data after createComponent (docs edge case: \"Modifying input properties in TypeScript code\")",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R5-instance-assignment: InstanceAssignerComponent assigns ref.instance.data"
+   ]
+  }
+ },
+ "F051": {
+  "class": "InstanceAssignerComponent",
+  "file": "src/app/blocked-parent.ts",
+  "truth": "ready",
+  "why": "the creator itself renders nothing async",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F052": {
+  "class": "ParentOfBlockedChildComponent",
+  "file": "src/app/blocked-parent.ts",
+  "truth": "blocked",
+  "why": "ready itself; renders a blocked child",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F053": {
+  "class": "ViewChildTargetComponent",
+  "file": "src/app/blocked-parent.ts",
+  "truth": "blocked",
+  "why": "its parent writes into it through @ViewChild (docs edge case: \"Modifying input properties in TypeScript code\")",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R2-viewchild-write: ViewChildWriterComponent writes target.page through a view/content query of ViewChildTargetComponent"
+   ]
+  }
+ },
+ "F054": {
+  "class": "ViewChildWriterComponent",
+  "file": "src/app/blocked-parent.ts",
+  "truth": "blocked",
+  "why": "ready itself; its child cannot work",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F055": {
+  "class": "SignalQueryTargetComponent",
+  "file": "src/app/blocked-parent.ts",
+  "truth": "blocked",
+  "why": "its parent writes into it through viewChild()",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R2-viewchild-write: SignalQueryWriterComponent writes target.().page through a view/content query of SignalQueryTargetComponent"
+   ]
+  }
+ },
+ "F056": {
+  "class": "SignalQueryWriterComponent",
+  "file": "src/app/blocked-parent.ts",
+  "truth": "blocked",
+  "why": "ready itself; its child cannot work",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F057": {
+  "class": "InheritedQueryTargetComponent",
+  "file": "src/app/blocked-parent.ts",
+  "truth": "blocked",
+  "why": "the @ViewChild field is declared in a base class; the subclass writes through it",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R2-viewchild-write: InheritedQueryWriterComponent writes target.page through a view/content query of InheritedQueryTargetComponent"
+   ]
+  }
+ },
+ "F058": {
+  "class": "InheritedQueryWriterComponent",
+  "file": "src/app/blocked-parent.ts",
+  "truth": "blocked",
+  "why": "ready itself; its child cannot work",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F059": {
+  "class": "ServiceStateReadComponent",
+  "file": "src/app/probable.ts",
+  "truth": "probable",
+  "why": "template reads mutable service state; nothing marks the view when the service changes it",
+  "tool": {
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    "R4-service-state: data.current"
+   ]
+  }
+ },
+ "F060": {
+  "class": "DetectChangesAfterViewInitComponent",
+  "file": "src/app/probable.ts",
+  "truth": "probable",
+  "why": "detectChanges works under OnPush but signals hand-rolled change detection; review by hand",
+  "tool": {
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    "R6-detect-changes: detectChanges"
+   ]
+  }
+ },
+ "F061": {
+  "class": "TemplateRefToComponentInputComponent",
+  "file": "src/app/probable.ts",
+  "truth": "probable",
+  "why": "a template declared here renders inside another component's view",
+  "tool": {
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    "R6-template-moved: #row -> <app-child-immutable [rowTemplate]>"
+   ]
+  }
+ },
+ "F062": {
+  "class": "ParentOfProbableChildComponent",
+  "file": "src/app/probable.ts",
+  "truth": "probable",
+  "why": "ready itself, renders a probable child",
+  "tool": {
+   "verdict": "probable",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F063": {
+  "class": "SubscribeThenDetectChangesComponent",
+  "file": "src/app/probable.ts",
+  "truth": "probable",
+  "why": "the write is followed by detectChanges, which refreshes the view but is manual change detection",
+  "tool": {
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    "R6-detect-changes: detectChanges"
+   ]
+  }
+ },
+ "F064": {
+  "class": "ServiceStateViaGetterComponent",
+  "file": "src/app/probable.ts",
+  "truth": "probable",
+  "why": "the getter reads service state; same dependency as a direct template read",
+  "tool": {
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    "R4-service-state: data.current"
+   ]
+  }
+ },
+ "F065": {
+  "class": "ServiceObservableAsyncPipeComponent",
+  "file": "src/app/probable.ts",
+  "truth": "ready",
+  "why": "svc.items$ | async: the async pipe marks the view",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F066": {
+  "class": "GetterObservableAsyncPipeComponent",
+  "file": "src/app/probable.ts",
+  "truth": "ready",
+  "why": "a getter returning a service observable, consumed through the async pipe",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F067": {
+  "class": "DialogDataTokenComponent",
+  "file": "src/app/probable.ts",
+  "truth": "ready",
+  "why": "inject(DIALOG_DATA) hands over data once; not mutable service state",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F068": {
+  "class": "CtorInjectTokenComponent",
+  "file": "src/app/probable.ts",
+  "truth": "ready",
+  "why": "@Inject(MAT_DIALOG_DATA) in the constructor, same reasoning",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F069": {
+  "class": "GetterServiceCallComponent",
+  "file": "src/app/probable.ts",
+  "truth": "ready",
+  "why": "the getter calls data.count, an arrow function on the service that reads no service state",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F070": {
+  "class": "ChildOfTokenMutatorComponent",
+  "file": "src/app/probable.ts",
+  "truth": "blocked",
+  "why": "the dialog mutates the injected data object it binds to this child",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R2-input-mutated-by-parent: TokenDataMutatorComponent mutates data.size bound to [cfg]=\"data\""
+   ]
+  }
+ },
+ "F071": {
+  "class": "TokenDataMutatorComponent",
+  "file": "src/app/probable.ts",
+  "truth": "blocked",
+  "why": "ready itself; its child cannot work",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F072": {
+  "class": "TokenWrittenInSubscribeComponent",
+  "file": "src/app/probable.ts",
+  "truth": "blocked",
+  "why": "injected token data written in a subscribe callback while the template reads it",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: data written in subscribe (.subscribe)"
+   ]
+  }
+ },
+ "F073": {
+  "class": "MixedServiceReadsComponent",
+  "file": "src/app/probable.ts",
+  "truth": "probable",
+  "why": "svc.items$ | async is safe, but svc.current next to it is a plain state read",
+  "tool": {
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    "R4-service-state: data.current"
+   ]
+  }
+ },
+ "F074": {
+  "class": "ServiceStatefulMethodCallComponent",
+  "file": "src/app/probable.ts",
+  "truth": "probable",
+  "why": "data.size() reads the service's own list; same dependency as a plain state read",
+  "tool": {
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    "R4-service-state: data.size()"
+   ]
+  }
+ },
+ "F075": {
+  "class": "ServicePureMethodCallComponent",
+  "file": "src/app/probable.ts",
+  "truth": "ready",
+  "why": "data.upper(x) touches no service state",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F076": {
+  "class": "ExternalServiceCallComponent",
+  "file": "src/app/probable.ts",
+  "truth": "ready",
+  "why": "translate.instant() belongs to a library class we cannot see; trusted and noted",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F077": {
+  "class": "SubscribeMarkForCheckComponent",
+  "file": "src/app/ready-neutralized.ts",
+  "truth": "ready",
+  "why": "plain write in subscribe followed by markForCheck (docs: \"marked for check, for example with ChangeDetectorRef.markForCheck\")",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F078": {
+  "class": "AwaitMarkForCheckComponent",
+  "file": "src/app/ready-neutralized.ts",
+  "truth": "ready",
+  "why": "write after await followed by markForCheck in the same method",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F079": {
+  "class": "TapMarkForCheckComponent",
+  "file": "src/app/ready-neutralized.ts",
+  "truth": "ready",
+  "why": "write inside tap() followed by markForCheck",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F080": {
+  "class": "PromiseThenMarkForCheckComponent",
+  "file": "src/app/ready-neutralized.ts",
+  "truth": "ready",
+  "why": "write in .then followed by markForCheck",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F081": {
+  "class": "SubscribeSideEffectOnlyComponent",
+  "file": "src/app/ready-neutralized.ts",
+  "truth": "ready",
+  "why": "the subscribe callback writes nothing on the component",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F082": {
+  "class": "SubscribeCallsMethodUnrenderedComponent",
+  "file": "src/app/ready-neutralized.ts",
+  "truth": "ready",
+  "why": "the method called from subscribe writes a field the template never reads",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F083": {
+  "class": "OutputEmitInTimerComponent",
+  "file": "src/app/ready-neutralized.ts",
+  "truth": "ready",
+  "why": "emitting an output from a timer is not a field write",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F084": {
+  "class": "SubscribeObserverMarkForCheckComponent",
+  "file": "src/app/ready-neutralized.ts",
+  "truth": "ready",
+  "why": "observer object form with markForCheck in next",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F085": {
+  "class": "SignalsOnlyComponent",
+  "file": "src/app/ready-signals.ts",
+  "truth": "ready",
+  "why": "signal, computed and input reads; template re-renders on signal change (docs: \"A signal read in the template ... changes\")",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F086": {
+  "class": "SubscribeSetsSignalComponent",
+  "file": "src/app/ready-signals.ts",
+  "truth": "ready",
+  "why": "the subscribe callback writes a signal, which marks the view",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F087": {
+  "class": "ToSignalComponent",
+  "file": "src/app/ready-signals.ts",
+  "truth": "ready",
+  "why": "toSignal turns the stream into a signal",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F088": {
+  "class": "ModelSignalInTimerComponent",
+  "file": "src/app/ready-signals.ts",
+  "truth": "ready",
+  "why": "model() write from a timer is a signal write",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F089": {
+  "class": "EffectSetsSignalComponent",
+  "file": "src/app/ready-signals.ts",
+  "truth": "ready",
+  "why": "effect writes a signal, not a plain field",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F090": {
+  "class": "ServiceSignalCallComponent",
+  "file": "src/app/ready-signals.ts",
+  "truth": "ready",
+  "why": "the template calls a service signal; signal reads are tracked",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F091": {
+  "class": "AfterNextRenderMarkForCheckComponent",
+  "file": "src/app/ready-signals.ts",
+  "truth": "ready",
+  "why": "plain write in afterNextRender followed by markForCheck",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F092": {
+  "class": "EventHandlerWritesComponent",
+  "file": "src/app/ready-sync.ts",
+  "truth": "ready",
+  "why": "writes happen in template event handlers (docs: \"Angular handles an event ... in the subtree's root component\")",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F093": {
+  "class": "SyncInitComponent",
+  "file": "src/app/ready-sync.ts",
+  "truth": "ready",
+  "why": "fields set synchronously in the constructor and ngOnInit, before the first check",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F094": {
+  "class": "DecoratorInputComponent",
+  "file": "src/app/ready-sync.ts",
+  "truth": "ready",
+  "why": "@Input properties and an input setter; set by the parent's template binding",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F095": {
+  "class": "StaticTemplateComponent",
+  "file": "src/app/ready-sync.ts",
+  "truth": "ready",
+  "why": "no bindings at all",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F096": {
+  "class": "SyncCallbacksComponent",
+  "file": "src/app/ready-sync.ts",
+  "truth": "ready",
+  "why": "forEach/map/filter callbacks run synchronously inside the click handler",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F097": {
+  "class": "GetterOverSyncFieldComponent",
+  "file": "src/app/ready-sync.ts",
+  "truth": "ready",
+  "why": "getter over a field written only in an event handler",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F098": {
+  "class": "HostListenerComponent",
+  "file": "src/app/ready-sync.ts",
+  "truth": "ready",
+  "why": "@HostListener is an event (docs list @HostListener among the events that mark the subtree)",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F099": {
+  "class": "TimerWritesUnrenderedFieldComponent",
+  "file": "src/app/ready-sync.ts",
+  "truth": "ready",
+  "why": "the timer writes a field the template never reads",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F100": {
+  "class": "ZoneRunInHandlerComponent",
+  "file": "src/app/ready-sync.ts",
+  "truth": "ready",
+  "why": "zone.run inside a click handler is synchronous",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F101": {
+  "class": "NgOnChangesWriteComponent",
+  "file": "src/app/ready-sync.ts",
+  "truth": "ready",
+  "why": "ngOnChanges runs while the parent checks this component",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F102": {
+  "class": "ArrowPropertyHandlerComponent",
+  "file": "src/app/ready-sync.ts",
+  "truth": "ready",
+  "why": "arrow-function property used as the click handler",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F103": {
+  "class": "LocalHelperCalledSyncComponent",
+  "file": "src/app/ready-sync.ts",
+  "truth": "ready",
+  "why": "a local arrow function that is only called directly inside the handler",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F104": {
+  "class": "NewPromiseExecutorSyncComponent",
+  "file": "src/app/ready-sync.ts",
+  "truth": "ready",
+  "why": "the Promise executor body runs synchronously; no callback inside it writes",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F105": {
+  "class": "SetterInputComponent",
+  "file": "src/app/ready-sync.ts",
+  "truth": "ready",
+  "why": "@Input setter copies into a field during the parent's binding update",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F106": {
+  "class": "GetterPassedAsValueComponent",
+  "file": "src/app/ready-sync.ts",
+  "truth": "ready",
+  "why": "this.rows (a getter) handed to startWith is a value, not a callback; the setter stays synchronous",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F107": {
+  "class": "AsyncPipeComponent",
+  "file": "src/app/ready-templates.ts",
+  "truth": "ready",
+  "why": "the async pipe marks the view (docs: \"marked for check ... or by AsyncPipe\")",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F108": {
+  "class": "LibraryChildOnlyComponent",
+  "file": "src/app/ready-templates.ts",
+  "truth": "ready",
+  "why": "renders only a known-OnPush library element",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F109": {
+  "class": "NgIfElseTemplateComponent",
+  "file": "src/app/ready-templates.ts",
+  "truth": "ready",
+  "why": "the ng-template goes to ngIf's else, not to a child component",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F110": {
+  "class": "NgForLocalsComponent",
+  "file": "src/app/ready-templates.ts",
+  "truth": "ready",
+  "why": "loop variables are locals, not unknown members",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F111": {
+  "class": "ChildImmutableComponent",
+  "file": "src/app/ready-templates.ts",
+  "truth": "ready",
+  "why": "its parent replaces the bound array instead of mutating it",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F112": {
+  "class": "ParentReassignsArrayComponent",
+  "file": "src/app/ready-templates.ts",
+  "truth": "ready",
+  "why": "reassigning a bound array gives the child a new reference (docs: \"compares ... with Object.is\")",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F113": {
+  "class": "InheritsSyncBaseComponent",
+  "file": "src/app/ready-templates.ts",
+  "truth": "ready",
+  "why": "the base class writes only synchronously",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F114": {
+  "class": "CreateComponentSetInputComponent",
+  "file": "src/app/ready-templates.ts",
+  "truth": "ready",
+  "why": "setInput on a ComponentRef marks the created component",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F115": {
+  "class": "TemplateUrlReadyComponent",
+  "file": "src/app/ready-templates.ts",
+  "truth": "ready",
+  "why": "external template file read from disk",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F116": {
+  "class": "OnPushAlreadyComponent",
+  "file": "src/app/strategy.ts",
+  "truth": "onpush",
+  "why": "already OnPush; not classified",
+  "tool": {
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": []
+  }
+ },
+ "F117": {
+  "class": "OnPushWithSubscribeComponent",
+  "file": "src/app/strategy.ts",
+  "truth": "onpush",
+  "why": "already OnPush; whatever it does is the author's responsibility",
+  "tool": {
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": []
+  }
+ },
+ "F118": {
+  "class": "EagerStampedReadyComponent",
+  "file": "src/app/strategy.ts",
+  "truth": "ready",
+  "why": "the v22 migration stamp; the component itself is ready",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F119": {
+  "class": "EagerStampedBlockedComponent",
+  "file": "src/app/strategy.ts",
+  "truth": "blocked",
+  "why": "the v22 migration stamp over a subscribe write",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: items written in subscribe (.subscribe)"
+   ]
+  }
+ },
+ "F120": {
+  "class": "DefaultStampedReadyComponent",
+  "file": "src/app/strategy.ts",
+  "truth": "ready",
+  "why": "the pre-v22 explicit Default strategy",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F121": {
+  "class": "DynamicTemplateComponent",
+  "file": "src/app/unknown.ts",
+  "truth": "unknown",
+  "why": "the template is a variable; nothing to analyze",
+  "tool": {
+   "verdict": "unknown",
+   "own_verdict": "unknown",
+   "reasons": [
+    "template-dynamic: null"
+   ]
+  }
+ },
+ "F122": {
+  "class": "MissingTemplateFileComponent",
+  "file": "src/app/unknown.ts",
+  "truth": "unknown",
+  "why": "templateUrl points to a file that is not in the tree",
+  "tool": {
+   "verdict": "unknown",
+   "own_verdict": "unknown",
+   "reasons": [
+    "template-absent: src/app/nowhere.html"
+   ]
+  }
+ },
+ "F123": {
+  "class": "ExternalBaseUnknownMemberComponent",
+  "file": "src/app/unknown.ts",
+  "truth": "unknown",
+  "why": "the template reads a member declared in a library base class we cannot see",
+  "tool": {
+   "verdict": "unknown",
+   "own_verdict": "unknown",
+   "reasons": [
+    "unknown-member: to (base FieldType not found)"
+   ]
+  }
+ },
+ "F124": {
+  "class": "DupAComponent",
+  "file": "src/app/unknown.ts",
+  "truth": "ready",
+  "why": "plain component with a shared selector",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F125": {
+  "class": "DupBComponent",
+  "file": "src/app/unknown.ts",
+  "truth": "ready",
+  "why": "plain component with the same selector",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F126": {
+  "class": "ParentOfAmbiguousComponent",
+  "file": "src/app/unknown.ts",
+  "truth": "unknown",
+  "why": "two in-repo components match the child element",
+  "tool": {
+   "verdict": "unknown",
+   "own_verdict": "ready",
+   "reasons": []
+  }
+ },
+ "F127": {
+  "class": "NonLiteralMetadataComponent",
+  "file": "src/app/unknown.ts",
+  "truth": "unknown",
+  "why": "component metadata is not an object literal",
+  "tool": {
+   "verdict": "unknown",
+   "own_verdict": "unknown",
+   "reasons": [
+    "metadata: non-literal metadata"
+   ]
+  }
+ },
+ "F128": {
+  "class": "TemplateParseErrorComponent",
+  "file": "src/app/unknown.ts",
+  "truth": "unknown",
+  "why": "the template does not parse",
+  "tool": {
+   "verdict": "unknown",
+   "own_verdict": "unknown",
+   "reasons": [
+    "template-parse-error: Parser Error: Unexpected end of expression:  1 +  at the end of the expression [ 1 + ] in src/app/unknown.ts#inline@0:0"
+   ]
+  }
+ }
+}

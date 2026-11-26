@@ -1,0 +1,1 @@
+{"label": "blocked", "reason": "ngOnInit awaits the creature HTTP calls and then sets this.form and this.loaded = true (read by *ngIf=\"loaded\") without calling markForCheck, so the OnPush view would never re-render after the first pass.", "evidence": "pocket-creature-editor.component.ts:ngOnInit (this.loaded = true after await)", "confidence": "high"}

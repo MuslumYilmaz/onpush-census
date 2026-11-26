@@ -1,0 +1,2206 @@
+{
+ "full_name": "denis-martin/swadit",
+ "angular_major": 22,
+ "eager_only": false,
+ "main": true,
+ "results": [
+  {
+   "class": "AppComponent",
+   "file": "src/app/app.component.ts",
+   "line": 3,
+   "selector": "app-root",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ApiInfoEditComponent",
+   "file": "src/app/layout/api-info/api-info-edit/api-info-edit.component.ts",
+   "line": 25,
+   "selector": "app-api-info-edit",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "apis.schemas, isOas2, isOas3"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ObjectEditorComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ArrayEditorComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SecurityEditorComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "apis": "ApisService"
+   },
+   "children": {
+    "resolved": [
+     "ObjectEditorComponent",
+     "ArrayEditorComponent",
+     "SecurityEditorComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "api",
+     "securitySchemes"
+    ],
+    "service": [
+     "apis"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ApiInfoComponent",
+   "file": "src/app/layout/api-info/api-info.component.ts",
+   "line": 25,
+   "selector": "app-api-info",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "apis.config, current, isOas2, isOas3, getComponents(), resolveObj()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ExtensionsViewComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "apis": "ApisService"
+   },
+   "children": {
+    "resolved": [
+     "ExtensionsViewComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "securitySchemeProperties",
+     "oauthFlowProperties"
+    ],
+    "service": [
+     "apis"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BlankPageComponent",
+   "file": "src/app/layout/blank-page/blank-page.component.ts",
+   "line": 3,
+   "selector": "app-blank-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DefinitionsComponent",
+   "file": "src/app/layout/definitions/definitions.component.ts",
+   "line": 38,
+   "selector": "app-definitions",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "defCat written in method via subscribe:call",
+     "file": "src/app/layout/definitions/definitions.component.ts",
+     "line": 72,
+     "snippet": "this.defCat = \"definitions\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "defCat written in method via subscribe:call",
+     "file": "src/app/layout/definitions/definitions.component.ts",
+     "line": 74,
+     "snippet": "this.defCat = \"schemas\"",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "apis.getDefCategories(), getComponentsCount(), config, getComponents(), resolveObj()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "ParameterViewComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "ResponseViewComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "RequestBodyViewComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "SwaggerSchemaViewComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "this.editModal.componentInstance.key = def",
+     "line": 97
+    },
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "this.editModal.componentInstance.obj = def ? this.apis.getComponents(this.defCat)[def] : {}",
+     "line": 98
+    }
+   ],
+   "injected_types": {
+    "apis": "ApisService"
+   },
+   "children": {
+    "resolved": [
+     "ParameterViewComponent",
+     "ResponseViewComponent",
+     "RequestBodyViewComponent",
+     "SwaggerSchemaViewComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "defCat",
+     "filterText",
+     "sortItems",
+     "uncollapsedDef"
+    ],
+    "service": [
+     "apis"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LayoutComponent",
+   "file": "src/app/layout/layout.component.ts",
+   "line": 4,
+   "selector": "app-layout",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "HeaderComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "SidebarComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "HeaderComponent",
+     "SidebarComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PathComponent",
+   "file": "src/app/layout/path/path.component.ts",
+   "line": 29,
+   "selector": "app-path",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "path written in subscribe (.subscribe)",
+     "file": "src/app/layout/path/path.component.ts",
+     "line": 58,
+     "snippet": "this.path = params.get('name')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "path written in subscribe (.subscribe)",
+     "file": "src/app/layout/path/path.component.ts",
+     "line": 74,
+     "snippet": "this.path = \"\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "path written in promise (.then)",
+     "file": "src/app/layout/path/path.component.ts",
+     "line": 137,
+     "snippet": "this.path = result.path",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "method written in subscribe (.subscribe)",
+     "file": "src/app/layout/path/path.component.ts",
+     "line": 59,
+     "snippet": "this.method = params.get('method')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "method written in subscribe (.subscribe)",
+     "file": "src/app/layout/path/path.component.ts",
+     "line": 64,
+     "snippet": "this.method = methods[0]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "method written in subscribe (.subscribe)",
+     "file": "src/app/layout/path/path.component.ts",
+     "line": 66,
+     "snippet": "this.method = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "method written in subscribe (.subscribe)",
+     "file": "src/app/layout/path/path.component.ts",
+     "line": 75,
+     "snippet": "this.method = \"\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "method written in subscribe (.subscribe)",
+     "file": "src/app/layout/path/path.component.ts",
+     "line": 83,
+     "snippet": "this.method = methods[0]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "method written in subscribe (.subscribe)",
+     "file": "src/app/layout/path/path.component.ts",
+     "line": 85,
+     "snippet": "this.method = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "method written in promise (.then)",
+     "file": "src/app/layout/path/path.component.ts",
+     "line": 138,
+     "snippet": "this.method = result.method",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "apis.config, current, resolveObj(), isOas3, getMethods()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "ParameterViewComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "RequestBodyViewComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "ResponseViewComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ExtensionsViewComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "collapsedParameters, collapsedResponses, collapsedInfo, collapsedSecurity, collapsedExternalDocs"
+    },
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "this.editModal.componentInstance.pathKey = path",
+     "line": 133
+    },
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "this.editModal.componentInstance.methodKey = method",
+     "line": 134
+    },
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "this.editModal.componentInstance.obj = path && method ? this.apis.current['paths'][path][method] : {}",
+     "line": 135
+    },
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "this.editModal.componentInstance.pathMode = true",
+     "line": 152
+    },
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "this.editModal.componentInstance.parent = this.apis.current['paths'][path][method]",
+     "line": 153
+    },
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "this.editModal.componentInstance.key = respKey",
+     "line": 154
+    },
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "this.editModal.componentInstance.obj = respKey ? this.apis.current['paths'][path][method]['responses'][respKey] : {}",
+     "line": 155
+    },
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "this.editModal.componentInstance.pathMode = true",
+     "line": 171
+    },
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "this.editModal.componentInstance.parent = operation",
+     "line": 172
+    },
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "this.editModal.componentInstance.obj = operation['requestBody'] || {}",
+     "line": 173
+    },
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "this.editModal.componentInstance.pathMode = true",
+     "line": 188
+    },
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "this.editModal.componentInstance.allMethods = allMethods",
+     "line": 189
+    },
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "this.editModal.componentInstance.key = null",
+     "line": 190
+    },
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "this.editModal.componentInstance.obj = paramObj",
+     "line": 191
+    }
+   ],
+   "injected_types": {
+    "apis": "ApisService"
+   },
+   "children": {
+    "resolved": [
+     "ParameterViewComponent",
+     "RequestBodyViewComponent",
+     "ResponseViewComponent",
+     "ExtensionsViewComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "path",
+     "method",
+     "uncollapsedParameter",
+     "requestBodyMethods",
+     "uncollapsedResponse"
+    ],
+    "service": [
+     "apis"
+    ],
+    "unknown": [
+     "collapsedParameters",
+     "collapsedResponses",
+     "collapsedInfo",
+     "collapsedSecurity",
+     "collapsedExternalDocs",
+     "collapsedExtensions"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PathsComponent",
+   "file": "src/app/layout/paths/paths.component.ts",
+   "line": 26,
+   "selector": "app-paths",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "apis.config, selectedPaths, current, activePath"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "this.editModal.componentInstance.pathKey = null",
+     "line": 57
+    },
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "this.editModal.componentInstance.methodKey = null",
+     "line": 58
+    },
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "this.editModal.componentInstance.obj = {}",
+     "line": 59
+    }
+   ],
+   "injected_types": {
+    "apis": "ApisService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "filterText",
+     "sortItems",
+     "methods"
+    ],
+    "service": [
+     "apis"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SourceComponent",
+   "file": "src/app/layout/source/source.component.ts",
+   "line": 23,
+   "selector": "app-source",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "text written in method via subscribe:call",
+     "file": "src/app/layout/source/source.component.ts",
+     "line": 79,
+     "snippet": "this.text = this.apis.hasLoadingErrors ? this.apis.lastLoaded : this.apis.toYaml(this.apis.current)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "apis.config"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "apis": "ApisService"
+   },
+   "children": {
+    "resolved": [
+     "AceEditorComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "applied",
+     "validationPassed",
+     "text",
+     "options",
+     "message"
+    ],
+    "service": [
+     "apis"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SwadocComponent",
+   "file": "src/app/layout/swadoc/swadoc.component.ts",
+   "line": 86,
+   "selector": "app-swadoc",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "info written in method via subscribe:call",
+     "file": "src/app/layout/swadoc/swadoc.component.ts",
+     "line": 151,
+     "snippet": "this.info = api['info'] || {}",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "baseUrls written in method via subscribe:call",
+     "file": "src/app/layout/swadoc/swadoc.component.ts",
+     "line": 152,
+     "snippet": "this.baseUrls = this.getBaseUrls(api)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "paths written in method via subscribe:call",
+     "file": "src/app/layout/swadoc/swadoc.component.ts",
+     "line": 153,
+     "snippet": "this.paths = this.apis.filterList(this.apis.keys(api['paths']), null, true).map(path => ({ path: path, anchor: this.getP",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "apis.hasLoadingErrors, resolveObj()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "apis": "ApisService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 4
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "info",
+     "baseUrls",
+     "paths",
+     "docUrl"
+    ],
+    "service": [
+     "apis"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SwaggerUiComponent",
+   "file": "src/app/layout/swaggerui/swaggerui.component.ts",
+   "line": 10,
+   "selector": "app-swaggerui",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LoginComponent",
+   "file": "src/app/login/login.component.ts",
+   "line": 4,
+   "selector": "app-login",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NotFoundComponent",
+   "file": "src/app/not-found/not-found.component.ts",
+   "line": 3,
+   "selector": "app-not-found",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FileModalComponent",
+   "file": "src/app/shared/components/file-modal/file-modal.component.ts",
+   "line": 6,
+   "selector": "app-file-modal",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "dialogType",
+     "addSource",
+     "fileName",
+     "modalHint",
+     "validationErrors",
+     "files"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HeaderComponent",
+   "file": "src/app/shared/components/header/header.component.ts",
+   "line": 7,
+   "selector": "app-header",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "apis.config, current, specLabel, isOas3, specVersion, isOas2"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "apis": "ApisService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "apis"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SidebarComponent",
+   "file": "src/app/shared/components/sidebar/sidebar.component.ts",
+   "line": 5,
+   "selector": "app-sidebar",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "apis.config, current"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "apis": "ApisService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isActive",
+     "showMenu",
+     "filterText"
+    ],
+    "service": [
+     "apis"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AceEditorComponent",
+   "file": "src/app/shared/modules/ace-editor/ace-editor.component.ts",
+   "line": 26,
+   "selector": "ace",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfirmComponent",
+   "file": "src/app/shared/modules/editor-modals/confirm/confirm.component.ts",
+   "line": 4,
+   "selector": "app-confirm",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "modal.componentInstance.text = text",
+     "line": 36
+    },
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "modal.componentInstance.okText = okText",
+     "line": 37
+    },
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "modal.componentInstance.cancelText = cancelText",
+     "line": 38
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "cancelText",
+     "text",
+     "okText"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DefinitionEditComponent",
+   "file": "src/app/shared/modules/editor-modals/definition-edit/definition-edit.component.ts",
+   "line": 25,
+   "selector": "app-definition-edit",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "apis.schemas"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "SwaggerSchemaEditorComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "apis": "ApisService"
+   },
+   "children": {
+    "resolved": [
+     "SwaggerSchemaEditorComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "key",
+     "obj",
+     "key_orig",
+     "errorStr"
+    ],
+    "service": [
+     "apis"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ModifyComponent",
+   "file": "src/app/shared/modules/editor-modals/modify/modify.component.ts",
+   "line": 4,
+   "selector": "app-modify",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "modal.componentInstance.pathCount = pathCount",
+     "line": 37
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "pathCount",
+     "params"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ParameterEditComponent",
+   "file": "src/app/shared/modules/editor-modals/parameter-edit/parameter-edit.component.ts",
+   "line": 25,
+   "selector": "app-parameter-edit",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "apis.getComponents(), componentRef(), isOas3, schemas"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ObjectEditorComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "apis": "ApisService"
+   },
+   "children": {
+    "resolved": [
+     "ObjectEditorComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "pathMode",
+     "allMethods",
+     "obj",
+     "key",
+     "key_orig",
+     "obj_orig",
+     "errorStr"
+    ],
+    "service": [
+     "apis"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PathEditComponent",
+   "file": "src/app/shared/modules/editor-modals/path-edit/path-edit.component.ts",
+   "line": 25,
+   "selector": "app-path-edit",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "apis.methodKeys, schemas, getComponents()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SchemaEditorComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SecurityEditorComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "apis": "ApisService"
+   },
+   "children": {
+    "resolved": [
+     "SchemaEditorComponent",
+     "SecurityEditorComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "methodKey",
+     "pathKey",
+     "obj",
+     "pathKey_orig",
+     "methodKey_orig",
+     "errorStr"
+    ],
+    "service": [
+     "apis"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RequestBodyEditComponent",
+   "file": "src/app/shared/modules/editor-modals/request-body-edit/request-body-edit.component.ts",
+   "line": 26,
+   "selector": "app-request-body-edit",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "apis.getComponents(), componentRef(), schemas"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ObjectEditorComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "apis": "ApisService"
+   },
+   "children": {
+    "resolved": [
+     "ObjectEditorComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "pathMode",
+     "key",
+     "obj",
+     "parent",
+     "errorStr"
+    ],
+    "service": [
+     "apis"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ResponseEditComponent",
+   "file": "src/app/shared/modules/editor-modals/response-edit/response-edit.component.ts",
+   "line": 27,
+   "selector": "app-response-edit",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "apis.getComponents(), componentRef(), schemas"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ObjectEditorComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "apis": "ApisService"
+   },
+   "children": {
+    "resolved": [
+     "ObjectEditorComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "pathMode",
+     "key",
+     "httpStatusCodes",
+     "obj",
+     "key_orig",
+     "errorStr"
+    ],
+    "service": [
+     "apis"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PageHeaderComponent",
+   "file": "src/app/shared/modules/page-header/page-header.component.ts",
+   "line": 3,
+   "selector": "app-page-header",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "heading",
+     "icon"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ArrayEditorComponent",
+   "file": "src/app/shared/modules/schema-editor/array-editor.component.ts",
+   "line": 21,
+   "selector": "swadit-array-editor",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ObjectEditorComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "PrimitiveEditorComponent",
+     "ObjectEditorComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "itemsSchema",
+     "_obj",
+     "itemToAdd",
+     "noItemToAdd"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SecurityEditorComponent",
+   "file": "src/app/shared/modules/schema-editor/custom/security-editor.component.ts",
+   "line": 22,
+   "selector": "swadit-security-editor",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ArrayEditorComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ArrayEditorComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "_obj",
+     "collapsed",
+     "securityDefinitions",
+     "id",
+     "schema",
+     "securityScope",
+     "propertyToAdd",
+     "noItemToAdd"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SwaggerSchemaEditorComponent",
+   "file": "src/app/shared/modules/schema-editor/custom/swagger-schema-editor.component.ts",
+   "line": 22,
+   "selector": "swadit-swagger-schema-editor",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "apis.isOas3, getComponents(), schemas"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "apis": "ApisService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 3
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "_obj",
+     "schema",
+     "id",
+     "itemsVisible",
+     "uncollapsed",
+     "addPropertyError",
+     "propertyToAdd",
+     "allowComposite"
+    ],
+    "service": [
+     "apis"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ObjectEditorComponent",
+   "file": "src/app/shared/modules/schema-editor/object-editor.component.ts",
+   "line": 21,
+   "selector": "swadit-object-editor",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ApiInfoEditComponent mutates api.[] bound to [obj]=\"api\"",
+     "file": "src/app/layout/api-info/api-info-edit/api-info-edit.component.ts",
+     "line": 71,
+     "snippet": "this.api[p] = {}"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ApiInfoEditComponent mutates api.[] bound to [obj]=\"api\"",
+     "file": "src/app/layout/api-info/api-info-edit/api-info-edit.component.ts",
+     "line": 73,
+     "snippet": "this.api[p] = []"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ResponseEditComponent mutates obj.[] bound to [obj]=\"obj\"",
+     "file": "src/app/shared/modules/editor-modals/response-edit/response-edit.component.ts",
+     "line": 161,
+     "snippet": "this.obj['description'] = this.httpStatusCodes[newCode]"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SchemaEditorComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SchemaEditorComponent",
+     "PrimitiveEditorComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "card",
+     "title",
+     "header",
+     "schema",
+     "group",
+     "collapsed",
+     "_obj",
+     "propertyToAdd",
+     "noItemToAdd"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PrimitiveEditorComponent",
+   "file": "src/app/shared/modules/schema-editor/primitive-editor.component.ts",
+   "line": 20,
+   "selector": "swadit-primitive-editor",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "wrapClass",
+     "schema",
+     "id",
+     "_obj"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SchemaEditorComponent",
+   "file": "src/app/shared/modules/schema-editor/schema-editor.component.ts",
+   "line": 21,
+   "selector": "swadit-schema-editor",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "SwaggerSchemaEditorComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ArrayEditorComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ObjectEditorComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SwaggerSchemaEditorComponent",
+     "PrimitiveEditorComponent",
+     "ArrayEditorComponent",
+     "ObjectEditorComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "schema",
+     "_obj",
+     "id",
+     "group"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ContentViewComponent",
+   "file": "src/app/shared/modules/schema-view/custom/content-view.component.ts",
+   "line": 23,
+   "selector": "swadit-content-view",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "apis.resolveObj(), exampleValue(), generateExample()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "SwaggerSchemaViewComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "apis": "ApisService"
+   },
+   "children": {
+    "resolved": [
+     "SwaggerSchemaViewComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "content",
+     "label",
+     "generatedExampleToggled"
+    ],
+    "service": [
+     "apis"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ExtensionsViewComponent",
+   "file": "src/app/shared/modules/schema-view/custom/extensions-view.component.ts",
+   "line": 22,
+   "selector": "swadit-extensions-view",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "PathComponent mutates apis.current.[].[].[] bound to [obj]=\"apis.current.[].[].[]\"",
+     "file": "src/app/layout/path/path.component.ts",
+     "line": 200,
+     "snippet": "this.apis.current['paths'][this.path]['parameters'].push(result.obj)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "PathComponent mutates apis.current.[].[].[].[] bound to [obj]=\"apis.current.[].[].[]\"",
+     "file": "src/app/layout/path/path.component.ts",
+     "line": 203,
+     "snippet": "this.apis.current['paths'][this.path][this.method]['parameters'] = []"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "PathComponent mutates apis.current.[].[].[].[] bound to [obj]=\"apis.current.[].[].[]\"",
+     "file": "src/app/layout/path/path.component.ts",
+     "line": 205,
+     "snippet": "this.apis.current['paths'][this.path][this.method]['parameters'].push(result.obj)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "PathComponent mutates apis.current.[].[].[].[] bound to [obj]=\"apis.current.[].[].[]\"",
+     "file": "src/app/layout/path/path.component.ts",
+     "line": 215,
+     "snippet": "this.apis.current['paths'][this.path][this.method]['parameters'].splice(i, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "PathComponent mutates apis.current.[].[].[] bound to [obj]=\"apis.current.[].[].[]\"",
+     "file": "src/app/layout/path/path.component.ts",
+     "line": 226,
+     "snippet": "this.apis.current['paths'][this.path]['parameters'].splice(i, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "PathComponent mutates apis.current.[].[].[].[] bound to [obj]=\"apis.current.[].[].[]\"",
+     "file": "src/app/layout/path/path.component.ts",
+     "line": 236,
+     "snippet": "this.apis.current['paths'][this.path][this.method]['parameters'].splice(mi, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "PathComponent mutates apis.current.[].[].[] bound to [obj]=\"apis.current.[].[].[]\"",
+     "file": "src/app/layout/path/path.component.ts",
+     "line": 240,
+     "snippet": "this.apis.current['paths'][this.path]['parameters'].push(result.obj)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "PathComponent mutates apis.current.[].[].[] bound to [obj]=\"apis.current.[].[].[]\"",
+     "file": "src/app/layout/path/path.component.ts",
+     "line": 242,
+     "snippet": "this.apis.current['paths'][this.path]['parameters'].splice(pi, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "PathComponent mutates apis.current.[].[].[].[] bound to [obj]=\"apis.current.[].[].[]\"",
+     "file": "src/app/layout/path/path.component.ts",
+     "line": 244,
+     "snippet": "this.apis.current['paths'][this.path][this.method]['parameters'] = []"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "PathComponent mutates apis.current.[].[].[].[] bound to [obj]=\"apis.current.[].[].[]\"",
+     "file": "src/app/layout/path/path.component.ts",
+     "line": 246,
+     "snippet": "this.apis.current['paths'][this.path][this.method]['parameters'].push(result.obj)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "PathComponent mutates apis.current.[].[].[] bound to [obj]=\"apis.current.[].[].[]\"",
+     "file": "src/app/layout/path/path.component.ts",
+     "line": 251,
+     "snippet": "delete this.apis.current['paths'][this.path]['parameters']"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "PathComponent mutates apis.current.[].[].[].[] bound to [obj]=\"apis.current.[].[].[]\"",
+     "file": "src/app/layout/path/path.component.ts",
+     "line": 254,
+     "snippet": "delete this.apis.current['paths'][this.path][this.method]['parameters']"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "obj"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ParameterViewComponent",
+   "file": "src/app/shared/modules/schema-view/custom/parameter-view.component.ts",
+   "line": 24,
+   "selector": "swadit-parameter-view",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "apis.isOas2, schemas, isOas3, exampleValue(), generateExample()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "SchemaViewComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "ContentViewComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "apis": "ApisService"
+   },
+   "children": {
+    "resolved": [
+     "SchemaViewComponent",
+     "ContentViewComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "obj",
+     "showGeneratedExample"
+    ],
+    "service": [
+     "apis"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RequestBodyViewComponent",
+   "file": "src/app/shared/modules/schema-view/custom/request-body-view.component.ts",
+   "line": 23,
+   "selector": "swadit-request-body-view",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "ContentViewComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ContentViewComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "obj"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ResponseViewComponent",
+   "file": "src/app/shared/modules/schema-view/custom/response-view.component.ts",
+   "line": 24,
+   "selector": "swadit-response-view",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "apis.isOas2, resolveObj(), isOas3, generateExample()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "SwaggerSchemaViewComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "ContentViewComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "apis": "ApisService"
+   },
+   "children": {
+    "resolved": [
+     "SwaggerSchemaViewComponent",
+     "ContentViewComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "obj",
+     "showGeneratedExample"
+    ],
+    "service": [
+     "apis"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SwaggerSchemaViewComponent",
+   "file": "src/app/shared/modules/schema-view/custom/swagger-schema-view.component.ts",
+   "line": 22,
+   "selector": "swadit-swagger-schema-view",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "apis.resolveObj(), resolveRef(), generateExample()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "showGeneratedExample"
+    }
+   ],
+   "injected_types": {
+    "apis": "ApisService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 7
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "obj",
+     "uncollapsed",
+     "generateExample"
+    ],
+    "service": [
+     "apis"
+    ],
+    "unknown": [
+     "showGeneratedExample"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SchemaViewComponent",
+   "file": "src/app/shared/modules/schema-view/schema-view.component.ts",
+   "line": 33,
+   "selector": "swadit-schema-view",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "apis.resolveObj()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "SwaggerSchemaViewComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "apis": "ApisService"
+   },
+   "children": {
+    "resolved": [
+     "SwaggerSchemaViewComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "schema",
+     "obj",
+     "skip"
+    ],
+    "service": [
+     "apis"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "StatComponent",
+   "file": "src/app/shared/modules/stat/stat.component.ts",
+   "line": 3,
+   "selector": "app-stat",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "bgClass",
+     "icon",
+     "count",
+     "label",
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SignupComponent",
+   "file": "src/app/signup/signup.component.ts",
+   "line": 3,
+   "selector": "app-signup",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

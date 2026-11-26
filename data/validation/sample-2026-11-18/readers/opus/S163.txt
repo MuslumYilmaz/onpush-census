@@ -1,0 +1,3 @@
+Blocked: newTab sets dropdownVisible = false inside a setTimeout without markForCheck. The template reads dropdownVisible. Also, the parent calls tabsComponent.openDatabaseExportTab() through @ViewChild inside a subscription.
+
+{"label": "blocked", "reason": "Template-read fields are written in setTimeout callbacks without markForCheck (e.g. newTab/loadTab set dropdownVisible = false after 100ms, scheduleTabAnimation clears tab.opening/closing), and the parent drives the component via @ViewChild (tabsComponent.openDatabaseExportTab() inside a subscription).", "evidence": "src/app/components/tabs/tabs.component.ts:newTab", "confidence": "high"}

@@ -1,0 +1,6596 @@
+{
+ "full_name": "momentum-mod/website",
+ "angular_major": 20,
+ "eager_only": false,
+ "main": true,
+ "results": [
+  {
+   "class": "AppComponent",
+   "file": "apps/frontend/src/app/app.component.ts",
+   "line": 10,
+   "selector": "m-app",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "customBackgroundImage written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/app.component.ts",
+     "line": 38,
+     "snippet": "this.customBackgroundImage = `url(${url})`",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "customBackgroundOpacity written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/app.component.ts",
+     "line": 40,
+     "snippet": "this.customBackgroundOpacity = 1",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "customBackgroundOpacity written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/app.component.ts",
+     "line": 44,
+     "snippet": "this.customBackgroundOpacity = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "customBackgroundOpacity written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/app.component.ts",
+     "line": 49,
+     "snippet": "this.customBackgroundOpacity = enable ? 1 : 0",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "HeaderComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "HeaderComponent",
+     "SidenavComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 3
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "customBackgroundImage",
+     "customBackgroundOpacity"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AccordionItemComponent",
+   "file": "apps/frontend/src/app/components/accordion/accordion-item.component.ts",
+   "line": 21,
+   "selector": "m-accordion-item",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AccordionComponent",
+   "file": "apps/frontend/src/app/components/accordion/accordion.component.ts",
+   "line": 17,
+   "selector": "m-accordion",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ActivityContentComponent",
+   "file": "apps/frontend/src/app/components/activity/activity-content.component.ts",
+   "line": 9,
+   "selector": "m-activity-content",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "AvatarComponent",
+     "IconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "dateNone",
+     "activity",
+     "actionText",
+     "eventLink",
+     "eventColor",
+     "eventText",
+     "activityIcon"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ActivityComponent",
+   "file": "apps/frontend/src/app/components/activity/activity.component.ts",
+   "line": 36,
+   "selector": "m-activity",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in rxjs-operator (switchMap)",
+     "file": "apps/frontend/src/app/components/activity/activity.component.ts",
+     "line": 142,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/components/activity/activity.component.ts",
+     "line": 153,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/components/activity/activity.component.ts",
+     "line": 160,
+     "snippet": "this.loading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/components/activity/activity.component.ts",
+     "line": 172,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/components/activity/activity.component.ts",
+     "line": 181,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredActivities written in method via subscribe:call",
+     "file": "apps/frontend/src/app/components/activity/activity.component.ts",
+     "line": 192,
+     "snippet": "this.filteredActivities = this.filterValue === ActivityType.ALL ? this.activities : this.activities.filter((value) => va",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredActivities written in method via rxjs-operator:call",
+     "file": "apps/frontend/src/app/components/activity/activity.component.ts",
+     "line": 200,
+     "snippet": "this.filteredActivities = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "activities written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/components/activity/activity.component.ts",
+     "line": 169,
+     "snippet": "this.activities.push(...res.data)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "activities written in method via rxjs-operator:call",
+     "file": "apps/frontend/src/app/components/activity/activity.component.ts",
+     "line": 199,
+     "snippet": "this.activities = []",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "CardComponent",
+     "ActivityContentComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "headerTitle",
+     "Types",
+     "filterValue",
+     "loading",
+     "height",
+     "filteredActivities",
+     "activities"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AlertComponent",
+   "file": "apps/frontend/src/app/components/alert/alert.component.ts",
+   "line": 4,
+   "selector": "m-alert",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AvatarComponent",
+   "file": "apps/frontend/src/app/components/avatar/avatar.component.ts",
+   "line": 9,
+   "selector": "m-avatar",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "url"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CardBodyComponent",
+   "file": "apps/frontend/src/app/components/card/card-body.component.ts",
+   "line": 3,
+   "selector": "m-card-body",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CardHeaderComponent",
+   "file": "apps/frontend/src/app/components/card/card-header.component.ts",
+   "line": 4,
+   "selector": "m-card-header",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "title",
+     "titleSize"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CardComponent",
+   "file": "apps/frontend/src/app/components/card/card.component.ts",
+   "line": 7,
+   "selector": "m-card",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "CardHeaderComponent",
+     "CardBodyComponent",
+     "SpinnerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "title",
+     "titleSize",
+     "cardClass",
+     "loading"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChipsComponent",
+   "file": "apps/frontend/src/app/components/chips/chips.component.ts",
+   "line": 15,
+   "selector": "m-chips",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "selected written in cva-callback",
+     "file": "apps/frontend/src/app/components/chips/chips.component.ts",
+     "line": 138,
+     "snippet": "this.selected = value ?? []",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IconComponent",
+     "PopoverComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "anchorName",
+     "_chips",
+     "selected",
+     "includesFn",
+     "typeName",
+     "hoverNames",
+     "nameFn",
+     "imageFn",
+     "appendEachSelectedTemplate"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CodeVerifyDialogComponent",
+   "file": "apps/frontend/src/app/components/dialogs/code-verify-dialog.component.ts",
+   "line": 11,
+   "selector": "m-code-verify-dialog",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "message",
+     "randomCode",
+     "isCodeValid",
+     "actionText"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfirmDialogComponent",
+   "file": "apps/frontend/src/app/components/dialogs/confirm-dialog.component.ts",
+   "line": 11,
+   "selector": "m-confirm-dialog",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "message",
+     "abortMessage",
+     "proceedMessage"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfirmWithReasonDialogComponent",
+   "file": "apps/frontend/src/app/components/dialogs/confirm-with-reason-dialog.component.ts",
+   "line": 16,
+   "selector": "m-confirm-with-reason-dialog",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "message",
+     "reason",
+     "abortMessage",
+     "proceedMessage"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TosDialogComponent",
+   "file": "apps/frontend/src/app/components/dialogs/tos-dialog.component.ts",
+   "line": 5,
+   "selector": "m-tos-dialog",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "config.data"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "config": "DynamicDialogConfig"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "config"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DropdownComponent",
+   "file": "apps/frontend/src/app/components/dropdown/dropdown.component.ts",
+   "line": 6,
+   "selector": "m-dropdown",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "disabled written in cva-callback",
+     "file": "apps/frontend/src/app/components/dropdown/dropdown.component.ts",
+     "line": 40,
+     "snippet": "this.disabled = setDisabled",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedEntry written in cva-callback",
+     "file": "apps/frontend/src/app/components/dropdown/dropdown.component.ts",
+     "line": 44,
+     "snippet": "this.selectedEntry = entry",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "id",
+     "disabled",
+     "nameFn",
+     "selectedEntry",
+     "entries"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FileUploadComponent",
+   "file": "apps/frontend/src/app/components/file-upload/file-upload.component.ts",
+   "line": 10,
+   "selector": "m-file-upload",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "value written in after-await",
+     "file": "apps/frontend/src/app/components/file-upload/file-upload.component.ts",
+     "line": 89,
+     "snippet": "this.value = new File( [blob], `ClipboardItem.${matchingType.split('/').at(-1)}` )",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "value written in cva-callback",
+     "file": "apps/frontend/src/app/components/file-upload/file-upload.component.ts",
+     "line": 100,
+     "snippet": "this.value = value == null || (value as any) === '' ? null : value",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "disabled written in cva-callback",
+     "file": "apps/frontend/src/app/components/file-upload/abstract-file-upload.component.ts",
+     "line": 148,
+     "snippet": "this.disabled = isDisabled",
+     "inherited": "AbstractFileUploadComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "disabledBecauseReachedMax written in cva-callback",
+     "file": "apps/frontend/src/app/components/file-upload/abstract-file-upload.component.ts",
+     "line": 151,
+     "snippet": "this.disabledBecauseReachedMax = false",
+     "inherited": "AbstractFileUploadComponent"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "acceptExtensions",
+     "showSelected",
+     "value",
+     "icon",
+     "disabled",
+     "enableClipboard",
+     "typeName",
+     "disabledBecauseReachedMax"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "multiple"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "AbstractFileUploadComponent"
+   ],
+   "base_files": [
+    "apps/frontend/src/app/components/file-upload/abstract-file-upload.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "MultiFileUploadComponent",
+   "file": "apps/frontend/src/app/components/file-upload/multi-file-upload.component.ts",
+   "line": 10,
+   "selector": "m-multi-file-upload",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "value written in after-await",
+     "file": "apps/frontend/src/app/components/file-upload/multi-file-upload.component.ts",
+     "line": 117,
+     "snippet": "this.value.push( new File([blob], `ClipboardItem.${matchingType.split('/').at(-1)}`) )",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "value written in cva-callback",
+     "file": "apps/frontend/src/app/components/file-upload/multi-file-upload.component.ts",
+     "line": 129,
+     "snippet": "this.value = value == null || (value as any) === '' ? [] : value",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "disabled written in cva-callback",
+     "file": "apps/frontend/src/app/components/file-upload/multi-file-upload.component.ts",
+     "line": 132,
+     "snippet": "this.disabled = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "disabled written in cva-callback",
+     "file": "apps/frontend/src/app/components/file-upload/abstract-file-upload.component.ts",
+     "line": 148,
+     "snippet": "this.disabled = isDisabled",
+     "inherited": "AbstractFileUploadComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "disabledBecauseReachedMax written in cva-callback",
+     "file": "apps/frontend/src/app/components/file-upload/multi-file-upload.component.ts",
+     "line": 131,
+     "snippet": "this.disabledBecauseReachedMax = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "disabledBecauseReachedMax written in cva-callback",
+     "file": "apps/frontend/src/app/components/file-upload/abstract-file-upload.component.ts",
+     "line": 151,
+     "snippet": "this.disabledBecauseReachedMax = false",
+     "inherited": "AbstractFileUploadComponent"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "MapImageSelectionComponent writes uploadComponent.disabledBecauseReachedMax through a view/content query of MultiFileUploadComponent",
+     "file": "apps/frontend/src/app/components/map-forms/map-image-selection/map-image-selection.component.ts",
+     "line": 93,
+     "snippet": "this.uploadComponent.disabledBecauseReachedMax = true"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "MapImageSelectionComponent mutates formControlPassthrough bound to [formControl]; this template does not look at that inside formControl"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "acceptExtensions",
+     "showSelected",
+     "value",
+     "icon",
+     "disabled",
+     "enableClipboard",
+     "typeName",
+     "disabledBecauseReachedMax"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "multiple"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "AbstractFileUploadComponent"
+   ],
+   "base_files": [
+    "apps/frontend/src/app/components/file-upload/abstract-file-upload.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "GalleryComponent",
+   "file": "apps/frontend/src/app/components/gallery/gallery.component.ts",
+   "line": 33,
+   "selector": "m-gallery",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "selectedItem",
+     "items",
+     "selectedItemIndex"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HeaderComponent",
+   "file": "apps/frontend/src/app/components/layout/header.component.ts",
+   "line": 14,
+   "selector": "m-header",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "profileDropdownMenu written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/components/layout/header.component.ts",
+     "line": 42,
+     "snippet": "this.profileDropdownMenu = [ { label: 'Profile', // If `user` hasn't been fetched yet, just navigate to ProfileRedirect ",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PlayerCardComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MultiSearchComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "NotificationsMenuComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "localUserService": "LocalUserService"
+   },
+   "children": {
+    "resolved": [
+     "IconComponent",
+     "PlayerCardComponent",
+     "PopoverComponent",
+     "MultiSearchComponent",
+     "NotificationsMenuComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "unreadNotificationsCount",
+     "profileDropdownMenu",
+     "markingAsReadEnabled"
+    ],
+    "service": [
+     "localUserService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SidenavComponent",
+   "file": "apps/frontend/src/app/components/layout/sidenav.component.ts",
+   "line": 13,
+   "selector": "m-sidenav",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "collapsed",
+     "menuItems",
+     "showTooltips"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LevelIndicatorComponent",
+   "file": "apps/frontend/src/app/components/level-indicator/level-indicator.component.ts",
+   "line": 6,
+   "selector": "m-level-indicator",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "levelColor",
+     "textColor",
+     "prestige",
+     "level",
+     "imageClass",
+     "prestigeIcon"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MapCreditsSelectionComponent",
+   "file": "apps/frontend/src/app/components/map-forms/map-credits-selection/map-credits-selection.component.ts",
+   "line": 29,
+   "selector": "m-map-credits-selection",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "value written in cva-callback",
+     "file": "apps/frontend/src/app/components/map-forms/map-credits-selection/map-credits-selection.component.ts",
+     "line": 145,
+     "snippet": "this.value = value ?? new GroupedMapCredits()",
+     "inherited": null
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#createPlaceholder -> <m-user-search [appendTemplate]>"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#creditsInfo -> <m-icon [mTooltip]>"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "UserSearchComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IconComponent",
+     "AvatarComponent",
+     "UserSearchComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "MapCreditNames",
+     "MapCreditType",
+     "value",
+     "connectedTo"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MapDetailsFormComponent",
+   "file": "apps/frontend/src/app/components/map-forms/map-details-form/map-details-form.component.ts",
+   "line": 41,
+   "selector": "m-map-details-form",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R6-template-moved",
+     "detail": "#mapNameInfo -> <m-icon [mTooltip]>"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#subType -> <m-icon [mTooltip]>"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#mapCreationDateInfo -> <m-icon [mTooltip]>"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#youtubeIDInfo -> <m-icon [mTooltip]>"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#requiredGamesInfo -> <m-icon [mTooltip]>"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#descriptionInfo -> <m-icon [mTooltip]>"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#changelogInfo -> <m-icon [mTooltip]>"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ChipsComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IconComponent",
+     "SubmissionTypeInfoComponent",
+     "ChipsComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "formGroup",
+     "mapSubmissionTypeOptions",
+     "maxDate",
+     "SteamGames",
+     "MAX_MAP_DESCRIPTION_LENGTH",
+     "MIN_MAP_DESCRIPTION_LENGTH",
+     "MapSubmissionType",
+     "MAX_CHANGELOG_LENGTH"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "steamGameName",
+     "steamGameImage"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MapImageSelectionComponent",
+   "file": "apps/frontend/src/app/components/map-forms/map-image-selection/map-image-selection.component.ts",
+   "line": 41,
+   "selector": "m-map-image-selection",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "formControlPassthrough written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "apps/frontend/src/app/components/map-forms/map-image-selection/map-image-selection.component.ts",
+     "line": 92,
+     "snippet": "this.formControlPassthrough.disable({ emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "items written in after-await",
+     "file": "apps/frontend/src/app/components/map-forms/map-image-selection/map-image-selection.component.ts",
+     "line": 108,
+     "snippet": "this.items[ImageSelectionType.THUMBNAIL].push(item)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "items written in after-await",
+     "file": "apps/frontend/src/app/components/map-forms/map-image-selection/map-image-selection.component.ts",
+     "line": 113,
+     "snippet": "this.items[ImageSelectionType.EXTRA] = await Promise.all( newFiles.map((file) => ImageSelectionItem.create(file)).filter",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "items written in after-await",
+     "file": "apps/frontend/src/app/components/map-forms/map-image-selection/map-image-selection.component.ts",
+     "line": 119,
+     "snippet": "this.items[ImageSelectionType.EXTRA] = [ ...this.items[ImageSelectionType.EXTRA], ...(await Promise.all( newFiles .filte",
+     "inherited": null
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "MapEditComponent writes imageSelection.items.[] through a view/content query of MapImageSelectionComponent",
+     "file": "apps/frontend/src/app/pages/maps/map-edit/map-edit.component.ts",
+     "line": 317,
+     "snippet": "this.imageSelection.items[ImageSelectionType.THUMBNAIL] = [ await ImageSelectionItem.create( this.map.images[0]?.large, "
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "MapEditComponent writes imageSelection.items.[] through a view/content query of MapImageSelectionComponent",
+     "file": "apps/frontend/src/app/pages/maps/map-edit/map-edit.component.ts",
+     "line": 323,
+     "snippet": "this.imageSelection.items[ImageSelectionType.EXTRA] = await Promise.all( this.map.images .slice(1) .map(({ id, large }) "
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "MapEditComponent calls imageSelection.onFileSelectionChanged() through a view/content query of MapImageSelectionComponent; onFileSelectionChanged writes formControlPassthrough",
+     "file": "apps/frontend/src/app/pages/maps/map-edit/map-edit.component.ts",
+     "line": 330,
+     "snippet": "this.imageSelection.onFileSelectionChanged()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MultiFileUploadComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "MultiFileUploadComponent",
+     "IconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "formControlPassthrough",
+     "items",
+     "ImageSelectionType"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MapLeaderboardSelectionComponent",
+   "file": "apps/frontend/src/app/components/map-forms/map-leaderboard-selection/map-leaderboard-selection.component.ts",
+   "line": 28,
+   "selector": "m-map-leaderboards-selection",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "disabled written in cva-callback",
+     "file": "apps/frontend/src/app/components/map-forms/map-leaderboard-selection/map-leaderboard-selection.component.ts",
+     "line": 146,
+     "snippet": "this.disabled = isDisabled",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "value written in cva-callback",
+     "file": "apps/frontend/src/app/components/map-forms/map-leaderboard-selection/map-leaderboard-selection.component.ts",
+     "line": 139,
+     "snippet": "this.value = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "value written in cva-callback",
+     "file": "apps/frontend/src/app/components/map-forms/map-leaderboard-selection/map-leaderboard-selection.component.ts",
+     "line": 141,
+     "snippet": "this.value = value",
+     "inherited": null
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "MapEditComponent writes lbSelection.zones through a view/content query of MapLeaderboardSelectionComponent",
+     "file": "apps/frontend/src/app/pages/maps/map-edit/map-edit.component.ts",
+     "line": 340,
+     "snippet": "this.lbSelection.zones = this.map?.currentVersion?.zones"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "MapSubmissionFormComponent writes lbSelection.zones through a view/content query of MapLeaderboardSelectionComponent",
+     "file": "apps/frontend/src/app/pages/maps/submission-form/map-submission-form.component.ts",
+     "line": 258,
+     "snippet": "this.lbSelection.zones = this.zones"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ChipsComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ChipsComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 4
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "disabled",
+     "wasApproved",
+     "value",
+     "mapLeaderboards",
+     "Gamemodes",
+     "TrackTypes",
+     "TrackType",
+     "availableBonusTracks",
+     "LeaderboardType",
+     "MAX_MAP_SUGGESTION_COMMENT_LENGTH",
+     "MapTags",
+     "mapTagEnglishName"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MapFinalApprovalFormComponent",
+   "file": "apps/frontend/src/app/components/map-forms/map-status-form/map-final-approval-form.component.ts",
+   "line": 31,
+   "selector": "m-map-final-approval-form",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "disabled written in cva-callback",
+     "file": "apps/frontend/src/app/components/map-forms/map-status-form/map-final-approval-form.component.ts",
+     "line": 113,
+     "snippet": "this.disabled = isDisabled",
+     "inherited": null
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "MapStatusFormComponent mutates groupedLeaderboards bound to [groupedLeaderboards]=\"groupedLeaderboards\"",
+     "file": "apps/frontend/src/app/components/map-forms/map-status-form/map-status-form.component.ts",
+     "line": 299,
+     "snippet": "this.groupedLeaderboards.clear()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "MapStatusFormComponent mutates groupedLeaderboards.[] bound to [groupedLeaderboards]=\"groupedLeaderboards\"",
+     "file": "apps/frontend/src/app/components/map-forms/map-status-form/map-status-form.component.ts",
+     "line": 307,
+     "snippet": "group = { leaderboards: [], totalRuns: 0 }"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "MapStatusFormComponent mutates groupedLeaderboards bound to [groupedLeaderboards]=\"groupedLeaderboards\"",
+     "file": "apps/frontend/src/app/components/map-forms/map-status-form/map-status-form.component.ts",
+     "line": 308,
+     "snippet": "this.groupedLeaderboards.set(lb.gamemode, group)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "MapStatusFormComponent mutates groupedLeaderboards.[].leaderboards bound to [groupedLeaderboards]=\"groupedLeaderboards\"",
+     "file": "apps/frontend/src/app/components/map-forms/map-status-form/map-status-form.component.ts",
+     "line": 310,
+     "snippet": "group.leaderboards.push(lb)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "MapStatusFormComponent mutates groupedLeaderboards.[].totalRuns bound to [groupedLeaderboards]=\"groupedLeaderboards\"",
+     "file": "apps/frontend/src/app/components/map-forms/map-status-form/map-status-form.component.ts",
+     "line": 314,
+     "snippet": "group.totalRuns += lb.totalRuns"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ChipsComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "AccordionComponent",
+     "AccordionItemComponent",
+     "IconComponent",
+     "ChipsComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 3
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "groupedLeaderboards",
+     "GamemodeInfo",
+     "TrackType",
+     "TTName",
+     "LeaderboardType",
+     "mapTagEnglishName",
+     "LeaderboardTypeDropdown",
+     "disabled",
+     "MapTags",
+     "TierChartOptions",
+     "RatingChartOptions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "groupLbSortFn"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MapStatusFormComponent",
+   "file": "apps/frontend/src/app/components/map-forms/map-status-form/map-status-form.component.ts",
+   "line": 64,
+   "selector": "m-map-status-form",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "possibleStatuses written in after-await",
+     "file": "apps/frontend/src/app/components/map-forms/map-status-form/map-status-form.component.ts",
+     "line": 173,
+     "snippet": "this.possibleStatuses.splice( this.possibleStatuses.findIndex( ({ value }) => value === MapStatus.FINAL_APPROVAL ), 1 )",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isBlockedForUnresolvedReviews written in after-await",
+     "file": "apps/frontend/src/app/components/map-forms/map-status-form/map-status-form.component.ts",
+     "line": 162,
+     "snippet": "this.isBlockedForUnresolvedReviews = reviews.data.some( ({ resolved }) => resolved === false )",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isBlockedForSubmissionTimeGate written in after-await",
+     "file": "apps/frontend/src/app/components/map-forms/map-status-form/map-status-form.component.ts",
+     "line": 156,
+     "snippet": "this.isBlockedForSubmissionTimeGate = !(this.mod || this.adm) && Date.now() - this.firstEnteredPublicTesting < MIN_PUBLI",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isBlockedForNoApprovingReview written in after-await",
+     "file": "apps/frontend/src/app/components/map-forms/map-status-form/map-status-form.component.ts",
+     "line": 166,
+     "snippet": "this.isBlockedForNoApprovingReview = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "firstEnteredPublicTesting written in after-await",
+     "file": "apps/frontend/src/app/components/map-forms/map-status-form/map-status-form.component.ts",
+     "line": 151,
+     "snippet": "this.firstEnteredPublicTesting = new Date( this.map.submission.dates.findLast( ({ status }) => status === MapStatus.PUBL",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "hasBeenApprovedBefore written in after-await",
+     "file": "apps/frontend/src/app/components/map-forms/map-status-form/map-status-form.component.ts",
+     "line": 149,
+     "snippet": "this.hasBeenApprovedBefore = Boolean(this.map.info.approvedDate)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "localUserService.isMod, isAdmin"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MapFinalApprovalFormComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "localUserService": "LocalUserService"
+   },
+   "children": {
+    "resolved": [
+     "MapFinalApprovalFormComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "MapStatusName",
+     "status",
+     "MapStatus",
+     "sub",
+     "possibleStatuses",
+     "isBlockedForUnresolvedReviews",
+     "isBlockedForSubmissionTimeGate",
+     "isBlockedForNoApprovingReview",
+     "firstEnteredPublicTesting",
+     "MIN_PUBLIC_TESTING_DURATION",
+     "formGroup",
+     "hasBeenApprovedBefore",
+     "groupedLeaderboards"
+    ],
+    "service": [
+     "localUserService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MapTestInviteSelectionComponent",
+   "file": "apps/frontend/src/app/components/map-forms/map-test-invite-selection/map-test-invite-selection.component.ts",
+   "line": 9,
+   "selector": "m-map-test-invite-selection",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "disabled written in cva-callback",
+     "file": "apps/frontend/src/app/components/map-forms/map-test-invite-selection/map-test-invite-selection.component.ts",
+     "line": 58,
+     "snippet": "this.disabled = isDisabled",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "users written in cva-callback",
+     "file": "apps/frontend/src/app/components/map-forms/map-test-invite-selection/map-test-invite-selection.component.ts",
+     "line": 54,
+     "snippet": "this.users = value ?? []",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "UserSearchComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "MapEditComponent mutates testInviteForm bound to [formControl]; this template does not look at that inside formControl"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "UserSearchComponent",
+     "UserComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "disabled",
+     "users",
+     "MAX_TESTING_REQUESTS"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MapListItemComponent",
+   "file": "apps/frontend/src/app/components/map-list/map-list-item.component.ts",
+   "line": 34,
+   "selector": "m-map-list-item",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "inFavorites written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/components/map-list/map-list-item.component.ts",
+     "line": 107,
+     "snippet": "this.inFavorites = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "inFavorites written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/components/map-list/map-list-item.component.ts",
+     "line": 123,
+     "snippet": "this.inFavorites = true",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "localUserService": "LocalUserService"
+   },
+   "children": {
+    "resolved": [
+     "IconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "map",
+     "inFavorites",
+     "isAdminPage",
+     "LeaderboardType",
+     "mapTagEnglishName",
+     "GamemodeInfo",
+     "name",
+     "prefix",
+     "authors",
+     "isSubmission",
+     "MapStatus",
+     "MapStatusName",
+     "showApprovedDate"
+    ],
+    "service": [
+     "localUserService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MapListComponent",
+   "file": "apps/frontend/src/app/components/map-list/map-list.component.ts",
+   "line": 8,
+   "selector": "m-map-list",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "AdminMapsBrowserComponent mutates maps bound to [maps]=\"maps\"",
+     "file": "apps/frontend/src/app/pages/maps/browsers/admin-maps-browser.component.ts",
+     "line": 152,
+     "snippet": "this.maps.push(...res.data)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "MapBrowserComponent mutates maps bound to [maps]=\"maps\"",
+     "file": "apps/frontend/src/app/pages/maps/browsers/map-browser.component.ts",
+     "line": 253,
+     "snippet": "this.maps.push( ...res.data.map((map) => { const ret = map as MapWithSpecificLeaderboard; ret.groupedLeaderboards = grou"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "MapSubmissionBrowserComponent mutates maps bound to [maps]=\"maps\"",
+     "file": "apps/frontend/src/app/pages/maps/browsers/map-submission-browser.component.ts",
+     "line": 188,
+     "snippet": "this.maps.push(...res.data)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "UserMapsBrowserComponent mutates maps bound to [maps]=\"maps\"",
+     "file": "apps/frontend/src/app/pages/maps/browsers/user-maps-browser.component.ts",
+     "line": 163,
+     "snippet": "this.maps.push(...res.data)"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MapListItemComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "MapListItemComponent",
+     "SpinnerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "maps",
+     "isSubmissionPage",
+     "isAdminPage",
+     "showApprovedDate",
+     "loading"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MapReviewFormComponent",
+   "file": "apps/frontend/src/app/components/map-review/map-review-form.component.ts",
+   "line": 34,
+   "selector": "m-map-review-form",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/components/map-review/map-review-form.component.ts",
+     "line": 186,
+     "snippet": "this.form.reset({ suggestions: [], images: [] })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in rxjs-operator (finalize)",
+     "file": "apps/frontend/src/app/components/map-review/map-review-form.component.ts",
+     "line": 175,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "localUserService.hasRole(), user"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#suggestionInfo -> <m-icon [mTooltip]>"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "MapReviewComponent writes editForm.mainText through a view/content query of MapReviewFormComponent",
+     "file": "apps/frontend/src/app/components/map-review/map-review.component.ts",
+     "line": 177,
+     "snippet": "this.editForm.mainText.setValue(this._review.mainText)"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "MapReviewComponent writes editForm.suggestions through a view/content query of MapReviewFormComponent",
+     "file": "apps/frontend/src/app/components/map-review/map-review.component.ts",
+     "line": 178,
+     "snippet": "this.editForm.suggestions.setValue(this._review.suggestions)"
+    },
+    {
+     "rule": "R2-viewchild-write",
+     "detail": "MapReviewComponent writes editForm.form through a view/content query of MapReviewFormComponent",
+     "file": "apps/frontend/src/app/components/map-review/map-review.component.ts",
+     "line": 179,
+     "snippet": "this.editForm.form.markAsPristine()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MultiFileUploadComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MapReviewSuggestionsFormComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "MapReviewListComponent mutates map.reviewStats bound to [map]; this template does not look at that inside map"
+    }
+   ],
+   "injected_types": {
+    "localUserService": "LocalUserService"
+   },
+   "children": {
+    "resolved": [
+     "MultiFileUploadComponent",
+     "MapReviewSuggestionsFormComponent",
+     "IconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form",
+     "editing",
+     "MAX_REVIEW_IMAGES",
+     "MAX_REVIEW_LENGTH",
+     "map",
+     "loading"
+    ],
+    "service": [
+     "localUserService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MapReviewListComponent",
+   "file": "apps/frontend/src/app/components/map-review/map-review-list.component.ts",
+   "line": 23,
+   "selector": "m-map-review-list",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "map written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/components/map-review/map-review-list.component.ts",
+     "line": 99,
+     "snippet": "this.map.reviewStats = statsRes",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/components/map-review/map-review-list.component.ts",
+     "line": 70,
+     "snippet": "this.loading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/components/map-review/map-review-list.component.ts",
+     "line": 100,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/components/map-review/map-review-list.component.ts",
+     "line": 108,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "reviews written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/components/map-review/map-review-list.component.ts",
+     "line": 95,
+     "snippet": "this.reviews = pagedRes.data",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "first written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/components/map-review/map-review-list.component.ts",
+     "line": 63,
+     "snippet": "this.first = first",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "rows written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/components/map-review/map-review-list.component.ts",
+     "line": 64,
+     "snippet": "this.rows = rows",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "totalRecords written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/components/map-review/map-review-list.component.ts",
+     "line": 96,
+     "snippet": "this.totalRecords = pagedRes.totalCount",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "localUserService.isLimited"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MapReviewFormComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MapReviewComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "localUserService": "LocalUserService"
+   },
+   "children": {
+    "resolved": [
+     "MapReviewFormComponent",
+     "MapReviewComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "map",
+     "filter",
+     "Filters",
+     "loading",
+     "reviews",
+     "first",
+     "rows",
+     "totalRecords"
+    ],
+    "service": [
+     "localUserService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MapReviewSuggestionsFormComponent",
+   "file": "apps/frontend/src/app/components/map-review/map-review-suggestions-form.component.ts",
+   "line": 26,
+   "selector": "m-map-review-suggestions-form",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "value written in cva-callback",
+     "file": "apps/frontend/src/app/components/map-review/map-review-suggestions-form.component.ts",
+     "line": 139,
+     "snippet": "this.value = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "value written in cva-callback",
+     "file": "apps/frontend/src/app/components/map-review/map-review-suggestions-form.component.ts",
+     "line": 141,
+     "snippet": "this.value = value",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "disabled written in cva-callback",
+     "file": "apps/frontend/src/app/components/map-review/map-review-suggestions-form.component.ts",
+     "line": 146,
+     "snippet": "this.disabled = isDisabled",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ChipsComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IconComponent",
+     "ChipsComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 3
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "value",
+     "disabled",
+     "availableGamemodes",
+     "TrackTypes",
+     "TrackType",
+     "availableBonusTracks",
+     "MapTags",
+     "mapTagEnglishName"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MapReviewComponent",
+   "file": "apps/frontend/src/app/components/map-review/map-review.component.ts",
+   "line": 57,
+   "selector": "m-map-review",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "apps/frontend/src/app/components/map-review/map-review.component.ts",
+     "line": 175,
+     "snippet": "this.cdRef.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "_review written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/components/map-review/map-review.component.ts",
+     "line": 154,
+     "snippet": "this._review.comments.push(...res.data)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "_review written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/components/map-review/map-review.component.ts",
+     "line": 194,
+     "snippet": "this._review.resolver = res.resolver",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "_review written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/components/map-review/map-review.component.ts",
+     "line": 195,
+     "snippet": "this._review.resolverID = res.resolverID",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "_review written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/components/map-review/map-review.component.ts",
+     "line": 196,
+     "snippet": "this._review.resolved = res.resolved",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "_review written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/components/map-review/map-review.component.ts",
+     "line": 243,
+     "snippet": "this._review.comments.unshift(res)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "_review written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/components/map-review/map-review.component.ts",
+     "line": 244,
+     "snippet": "this._review.numComments++",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "_review written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/components/map-review/map-review.component.ts",
+     "line": 320,
+     "snippet": "this._review.comments.splice( this._review.comments.findIndex(({ id }) => id === commentID), 1 )",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "_review written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/components/map-review/map-review.component.ts",
+     "line": 324,
+     "snippet": "this._review.numComments--",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingComments written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/components/map-review/map-review.component.ts",
+     "line": 142,
+     "snippet": "this.loadingComments = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingComments written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/components/map-review/map-review.component.ts",
+     "line": 149,
+     "snippet": "this.loadingComments = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingComments written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/components/map-review/map-review.component.ts",
+     "line": 153,
+     "snippet": "this.loadingComments = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingComments written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/components/map-review/map-review.component.ts",
+     "line": 239,
+     "snippet": "this.loadingComments = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingComments written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/components/map-review/map-review.component.ts",
+     "line": 252,
+     "snippet": "this.loadingComments = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingComments written in rxjs-operator (finalize)",
+     "file": "apps/frontend/src/app/components/map-review/map-review.component.ts",
+     "line": 289,
+     "snippet": "this.loadingComments = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingComments written in unknown-callback (.confirm)",
+     "file": "apps/frontend/src/app/components/map-review/map-review.component.ts",
+     "line": 311,
+     "snippet": "this.loadingComments = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingComments written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/components/map-review/map-review.component.ts",
+     "line": 316,
+     "snippet": "this.loadingComments = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "editModeComments written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/components/map-review/map-review.component.ts",
+     "line": 293,
+     "snippet": "this.editModeComments.delete(commentID)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "localUserService.user, hasRole()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MapReviewFormComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "MapReviewListComponent mutates map.reviewStats bound to [map]; this template does not look at that inside map"
+    }
+   ],
+   "injected_types": {
+    "localUserService": "LocalUserService"
+   },
+   "children": {
+    "resolved": [
+     "UserComponent",
+     "IconComponent",
+     "GalleryComponent",
+     "MapReviewFormComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "_review",
+     "editing",
+     "suggestions",
+     "TrackType",
+     "GamemodeInfo",
+     "mapTagEnglishName",
+     "images",
+     "map",
+     "loadingComments",
+     "editModeComments",
+     "MAX_REVIEW_COMMENT_LENGTH",
+     "commentInput"
+    ],
+    "service": [
+     "localUserService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": true,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NStateButtonComponent",
+   "file": "apps/frontend/src/app/components/n-state-button/n-state-button.component.ts",
+   "line": 32,
+   "selector": "m-n-state-button",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NotificationsMenuComponent",
+   "file": "apps/frontend/src/app/components/notifications/notifications-menu.component.ts",
+   "line": 27,
+   "selector": "m-notifications-menu",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "totalExisting written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/components/notifications/notifications-menu.component.ts",
+     "line": 97,
+     "snippet": "this.totalExisting = pagedResponse.totalCount",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/components/notifications/notifications-menu.component.ts",
+     "line": 79,
+     "snippet": "this.loading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/components/notifications/notifications-menu.component.ts",
+     "line": 100,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/components/notifications/notifications-menu.component.ts",
+     "line": 102,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/components/notifications/notifications-menu.component.ts",
+     "line": 125,
+     "snippet": "this.loading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/components/notifications/notifications-menu.component.ts",
+     "line": 130,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "notifications written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/components/notifications/notifications-menu.component.ts",
+     "line": 91,
+     "snippet": "this.notifications = pagedResponse.data.sort((a, b) => { return a.type === NotificationType.MAP_TESTING_INVITE ? -1 : Da",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "notifications written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/components/notifications/notifications-menu.component.ts",
+     "line": 168,
+     "snippet": "notification.isRead = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "first written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/components/notifications/notifications-menu.component.ts",
+     "line": 76,
+     "snippet": "this.first = first",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "AnnouncementNotificationComponent",
+     "MapStatusChangeNotificationComponent",
+     "MapTestingInviteNotificationComponent",
+     "MapReviewPostedNotificationComponent",
+     "MapReviewCommentPostedNotificationComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "totalExisting",
+     "loading",
+     "notifications",
+     "NotificationType",
+     "first",
+     "rows"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AnnouncementNotificationComponent",
+   "file": "apps/frontend/src/app/components/notifications/types/announcement-notification.component.ts",
+   "line": 5,
+   "selector": "m-announcement-notification",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "notification"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MapReviewCommentPostedNotificationComponent",
+   "file": "apps/frontend/src/app/components/notifications/types/map-review-comment-posted-notification.component.ts",
+   "line": 7,
+   "selector": "m-map-review-comment-posted-notification",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "notification"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MapReviewPostedNotificationComponent",
+   "file": "apps/frontend/src/app/components/notifications/types/map-review-posted-notification.component.ts",
+   "line": 6,
+   "selector": "m-map-review-posted-notification",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "notification"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MapStatusChangeNotificationComponent",
+   "file": "apps/frontend/src/app/components/notifications/types/map-status-change-notification.component.ts",
+   "line": 11,
+   "selector": "m-map-status-change-notification",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "MapStatusName"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "notification"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MapTestingInviteNotificationComponent",
+   "file": "apps/frontend/src/app/components/notifications/types/map-testing-invite-notification.component.ts",
+   "line": 10,
+   "selector": "m-map-testing-invite-notification",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "notification"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PlayerCardComponent",
+   "file": "apps/frontend/src/app/components/player-card/player-card.component.ts",
+   "line": 11,
+   "selector": "m-player-card",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "user written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/components/player-card/player-card.component.ts",
+     "line": 33,
+     "snippet": "this.user = user",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "xp written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/components/player-card/player-card.component.ts",
+     "line": 35,
+     "snippet": "this.xp = user.userStats.cosXP",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "currLevelXp written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/components/player-card/player-card.component.ts",
+     "line": 36,
+     "snippet": "this.currLevelXp = this.xpService.getCosmeticXpForLevel(this.level)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nextLevelXp written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/components/player-card/player-card.component.ts",
+     "line": 37,
+     "snippet": "this.nextLevelXp = this.xpService.getCosmeticXpForLevel(this.level + 1)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "level written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/components/player-card/player-card.component.ts",
+     "line": 34,
+     "snippet": "this.level = user.userStats.level",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LevelIndicatorComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "user",
+     "xp",
+     "currLevelXp",
+     "nextLevelXp",
+     "level"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PopoverComponent",
+   "file": "apps/frontend/src/app/components/popover/popover.component.ts",
+   "line": 10,
+   "selector": "m-popover",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "anchorName"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CreateReportDialogComponent",
+   "file": "apps/frontend/src/app/components/report/create-report-dialog/create-report-dialog.component.ts",
+   "line": 19,
+   "selector": "m-create-report-dialog",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "form-status-signal",
+     "detail": "createReportForm (subscribe); the template reads only the form's status, a signal since Angular 19, next to a form directive that subscribes to it",
+     "line": 78
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "createReportForm",
+     "Categories",
+     "MAX_REPORT_MESSAGE_LENGTH"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ReportButtonComponent",
+   "file": "apps/frontend/src/app/components/report/report-button/report-button.component.ts",
+   "line": 13,
+   "selector": "m-report-button",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RoleBadgesComponent",
+   "file": "apps/frontend/src/app/components/role-badges/role-badges.component.ts",
+   "line": 12,
+   "selector": "m-role-badges",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "heldRoleStrings",
+     "classes"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MapSearchComponent",
+   "file": "apps/frontend/src/app/components/search/map-search.component.ts",
+   "line": 10,
+   "selector": "m-map-search",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "search written in stored-callback ({ next: fn })",
+     "file": "apps/frontend/src/app/components/search/abstract-search.component.ts",
+     "line": 61,
+     "snippet": "this.search.setErrors(null)",
+     "inherited": "AbstractSearchComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "search written in stored-callback ({ next: fn })",
+     "file": "apps/frontend/src/app/components/search/abstract-search.component.ts",
+     "line": 64,
+     "snippet": "this.search.setErrors({ error: `No ${this.itemsName} found!` })",
+     "inherited": "AbstractSearchComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "search written in stored-callback ({ error: fn })",
+     "file": "apps/frontend/src/app/components/search/abstract-search.component.ts",
+     "line": 69,
+     "snippet": "this.search.setErrors({ error: `Error fetching ${this.itemsName}!` })",
+     "inherited": "AbstractSearchComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "found written in stored-callback ({ next: fn })",
+     "file": "apps/frontend/src/app/components/search/abstract-search.component.ts",
+     "line": 59,
+     "snippet": "this.found = response.data",
+     "inherited": "AbstractSearchComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "found written in method via rxjs-operator:call",
+     "file": "apps/frontend/src/app/components/search/abstract-search.component.ts",
+     "line": 83,
+     "snippet": "this.found = []",
+     "inherited": "AbstractSearchComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "first written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/components/search/abstract-search.component.ts",
+     "line": 33,
+     "snippet": "this.first = first",
+     "inherited": "AbstractSearchComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "first written in method via rxjs-operator:call",
+     "file": "apps/frontend/src/app/components/search/abstract-search.component.ts",
+     "line": 84,
+     "snippet": "this.first = 0",
+     "inherited": "AbstractSearchComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "totalRecords written in stored-callback ({ next: fn })",
+     "file": "apps/frontend/src/app/components/search/abstract-search.component.ts",
+     "line": 60,
+     "snippet": "this.totalRecords = response.totalCount",
+     "inherited": "AbstractSearchComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "totalRecords written in method via rxjs-operator:call",
+     "file": "apps/frontend/src/app/components/search/abstract-search.component.ts",
+     "line": 85,
+     "snippet": "this.totalRecords = 0",
+     "inherited": "AbstractSearchComponent"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "search",
+     "found",
+     "selectedIdx",
+     "first",
+     "totalRecords"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "rows"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "AbstractSearchComponent"
+   ],
+   "base_files": [
+    "apps/frontend/src/app/components/search/abstract-search.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "MultiSearchComponent",
+   "file": "apps/frontend/src/app/components/search/multi-search.component.ts",
+   "line": 14,
+   "selector": "m-multisearch",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "UserSearchComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MapSearchComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "UserSearchComponent",
+     "MapSearchComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "SearchType",
+     "activeType"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UserSearchComponent",
+   "file": "apps/frontend/src/app/components/search/user-search.component.ts",
+   "line": 28,
+   "selector": "m-user-search",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "search written in stored-callback ({ next: fn })",
+     "file": "apps/frontend/src/app/components/search/abstract-search.component.ts",
+     "line": 61,
+     "snippet": "this.search.setErrors(null)",
+     "inherited": "AbstractSearchComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "search written in stored-callback ({ next: fn })",
+     "file": "apps/frontend/src/app/components/search/abstract-search.component.ts",
+     "line": 64,
+     "snippet": "this.search.setErrors({ error: `No ${this.itemsName} found!` })",
+     "inherited": "AbstractSearchComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "search written in stored-callback ({ error: fn })",
+     "file": "apps/frontend/src/app/components/search/abstract-search.component.ts",
+     "line": 69,
+     "snippet": "this.search.setErrors({ error: `Error fetching ${this.itemsName}!` })",
+     "inherited": "AbstractSearchComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "found written in stored-callback ({ next: fn })",
+     "file": "apps/frontend/src/app/components/search/abstract-search.component.ts",
+     "line": 59,
+     "snippet": "this.found = response.data",
+     "inherited": "AbstractSearchComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "found written in method via rxjs-operator:call",
+     "file": "apps/frontend/src/app/components/search/abstract-search.component.ts",
+     "line": 83,
+     "snippet": "this.found = []",
+     "inherited": "AbstractSearchComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "first written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/components/search/abstract-search.component.ts",
+     "line": 33,
+     "snippet": "this.first = first",
+     "inherited": "AbstractSearchComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "first written in method via rxjs-operator:call",
+     "file": "apps/frontend/src/app/components/search/abstract-search.component.ts",
+     "line": 84,
+     "snippet": "this.first = 0",
+     "inherited": "AbstractSearchComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "totalRecords written in stored-callback ({ next: fn })",
+     "file": "apps/frontend/src/app/components/search/abstract-search.component.ts",
+     "line": 60,
+     "snippet": "this.totalRecords = response.totalCount",
+     "inherited": "AbstractSearchComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "totalRecords written in method via rxjs-operator:call",
+     "file": "apps/frontend/src/app/components/search/abstract-search.component.ts",
+     "line": 85,
+     "snippet": "this.totalRecords = 0",
+     "inherited": "AbstractSearchComponent"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "localUserService.hasRole()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "localUserService": "LocalUserService"
+   },
+   "children": {
+    "resolved": [
+     "IconComponent",
+     "PopoverComponent",
+     "RoleBadgesComponent",
+     "SpinnerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 5
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "anchorName",
+     "search",
+     "searchBySteam",
+     "useOverlay",
+     "found",
+     "appendTemplate",
+     "selectedIdx",
+     "showProfileButton",
+     "Role",
+     "first",
+     "totalRecords"
+    ],
+    "service": [
+     "localUserService"
+    ],
+    "unknown": [],
+    "safe": [
+     "rows"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "AbstractSearchComponent"
+   ],
+   "base_files": [
+    "apps/frontend/src/app/components/search/abstract-search.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "SliderComponent",
+   "file": "apps/frontend/src/app/components/slider/slider.component.ts",
+   "line": 43,
+   "selector": "m-slider",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "dragging written in unknown-callback (.listen)",
+     "file": "apps/frontend/src/app/components/slider/slider.component.ts",
+     "line": 340,
+     "snippet": "this.dragging = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "markers",
+     "range",
+     "offset",
+     "handleValues",
+     "diff",
+     "handleValue",
+     "dragging",
+     "handleIndex",
+     "disabled",
+     "tabindex",
+     "min",
+     "value",
+     "max",
+     "ariaLabelledBy",
+     "ariaLabel"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": true,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SpinnerComponent",
+   "file": "apps/frontend/src/app/components/spinner/spinner.component.ts",
+   "line": 4,
+   "selector": "m-spinner",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "spinnerClass"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TabComponent",
+   "file": "apps/frontend/src/app/components/tabs/tab.component.ts",
+   "line": 14,
+   "selector": "m-tab",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TabsComponent",
+   "file": "apps/frontend/src/app/components/tabs/tabs.component.ts",
+   "line": 11,
+   "selector": "m-tabs",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "tabs",
+     "activeIndex",
+     "headerFontSize"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HiddenLeaderboardsInfoComponent",
+   "file": "apps/frontend/src/app/components/tooltips/hidden-leaderboards-info.component.ts",
+   "line": 3,
+   "selector": "m-hidden-leaderboards-info",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "title"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SubmissionTypeInfoComponent",
+   "file": "apps/frontend/src/app/components/tooltips/submission-type-info.component.ts",
+   "line": 3,
+   "selector": "m-submission-type-info",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UnrankedLeaderboardsInfoComponent",
+   "file": "apps/frontend/src/app/components/tooltips/unranked-leaderboards-info.component.ts",
+   "line": 3,
+   "selector": "m-unranked-leaderboards-info",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UserComponent",
+   "file": "apps/frontend/src/app/components/user/user.component.ts",
+   "line": 15,
+   "selector": "m-user",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "AvatarComponent",
+     "RoleBadgesComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "user",
+     "avatarClass",
+     "aliasClass",
+     "badges",
+     "badgesClass"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UserSelectComponent",
+   "file": "apps/frontend/src/app/components/user-select/user-select.component.ts",
+   "line": 8,
+   "selector": "m-user-select",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "value written in cva-callback",
+     "file": "apps/frontend/src/app/components/user-select/user-select.component.ts",
+     "line": 42,
+     "snippet": "this.value = value",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "UserSearchComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "UserComponent",
+     "IconComponent",
+     "UserSearchComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "value"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconComponent",
+   "file": "apps/frontend/src/app/icons/icon.component.ts",
+   "line": 13,
+   "selector": "m-icon",
+   "strategy": "OnPush",
+   "angular_major": 20,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AdminActivityEntryHeaderComponent",
+   "file": "apps/frontend/src/app/pages/admin/admin-activity/admin-activity-entry/admin-activity-entry-header.component.ts",
+   "line": 10,
+   "selector": "m-admin-activity-entry-header",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "AvatarComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "activity",
+     "activityData"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AdminActivityEntryComponent",
+   "file": "apps/frontend/src/app/pages/admin/admin-activity/admin-activity-entry/admin-activity-entry.component.ts",
+   "line": 15,
+   "selector": "m-admin-activity-entry",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "diffEntries"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AdminActivityComponent",
+   "file": "apps/frontend/src/app/pages/admin/admin-activity/admin-activity.component.ts",
+   "line": 26,
+   "selector": "m-admin-activity",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/admin/admin-activity/admin-activity.component.ts",
+     "line": 90,
+     "snippet": "this.loading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "loading written in a valueChanges/statusChanges subscription",
+     "file": "apps/frontend/src/app/pages/admin/admin-activity/admin-activity.component.ts",
+     "line": 118,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "loading written in a valueChanges/statusChanges subscription",
+     "file": "apps/frontend/src/app/pages/admin/admin-activity/admin-activity.component.ts",
+     "line": 128,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "compositeActivities written in a valueChanges/statusChanges subscription",
+     "file": "apps/frontend/src/app/pages/admin/admin-activity/admin-activity.component.ts",
+     "line": 114,
+     "snippet": "this.compositeActivities = response.data.map((activity) => ({ activity, entry: AdminActivityEntryComponent.getActivityDa",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "compositeActivities written in a valueChanges/statusChanges subscription",
+     "file": "apps/frontend/src/app/pages/admin/admin-activity/admin-activity.component.ts",
+     "line": 126,
+     "snippet": "this.compositeActivities = []",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "totalRecords written in a valueChanges/statusChanges subscription",
+     "file": "apps/frontend/src/app/pages/admin/admin-activity/admin-activity.component.ts",
+     "line": 113,
+     "snippet": "this.totalRecords = response.totalCount",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "totalRecords written in a valueChanges/statusChanges subscription",
+     "file": "apps/frontend/src/app/pages/admin/admin-activity/admin-activity.component.ts",
+     "line": 127,
+     "snippet": "this.totalRecords = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "first written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/admin/admin-activity/admin-activity.component.ts",
+     "line": 87,
+     "snippet": "this.first = first",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "UserSelectComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "CardComponent",
+     "UserSelectComponent",
+     "AccordionComponent",
+     "AccordionItemComponent",
+     "AdminActivityEntryHeaderComponent",
+     "AdminActivityEntryComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "filters",
+     "AdminActivitiesFilters",
+     "loading",
+     "compositeActivities",
+     "totalRecords",
+     "first"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "rows"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "QueuedReportComponent",
+   "file": "apps/frontend/src/app/pages/admin/report-queue/queued-report/queued-report.component.ts",
+   "line": 21,
+   "selector": "m-queued-report",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "messageOverflows written in timer (setTimeout)",
+     "file": "apps/frontend/src/app/pages/admin/report-queue/queued-report/queued-report.component.ts",
+     "line": 92,
+     "snippet": "this.messageOverflows = this.isOverflowing(this.messageText)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "resolutionMessageOverflows written in timer (setTimeout)",
+     "file": "apps/frontend/src/app/pages/admin/report-queue/queued-report/queued-report.component.ts",
+     "line": 93,
+     "snippet": "this.resolutionMessageOverflows = this.isOverflowing( this.resolutionMessageText )",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "AvatarComponent",
+     "IconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "report",
+     "typeText",
+     "categoryText",
+     "messageExpanded",
+     "messageOverflows",
+     "resolutionMessageExpanded",
+     "resolutionMessageOverflows",
+     "reportedResourceURL"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ReportQueueComponent",
+   "file": "apps/frontend/src/app/pages/admin/report-queue/report-queue.component.ts",
+   "line": 14,
+   "selector": "m-report-queue",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/admin/report-queue/report-queue.component.ts",
+     "line": 56,
+     "snippet": "this.loading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/admin/report-queue/report-queue.component.ts",
+     "line": 70,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/admin/report-queue/report-queue.component.ts",
+     "line": 79,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "reportQueue written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/admin/report-queue/report-queue.component.ts",
+     "line": 69,
+     "snippet": "this.reportQueue = response.data",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "first written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/admin/report-queue/report-queue.component.ts",
+     "line": 49,
+     "snippet": "this.first = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "first written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/admin/report-queue/report-queue.component.ts",
+     "line": 53,
+     "snippet": "this.first = first",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "totalRecords written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/admin/report-queue/report-queue.component.ts",
+     "line": 50,
+     "snippet": "this.totalRecords = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "totalRecords written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/admin/report-queue/report-queue.component.ts",
+     "line": 68,
+     "snippet": "this.totalRecords = response.totalCount",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "QueuedReportComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "CardComponent",
+     "QueuedReportComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "filters",
+     "loading",
+     "reportQueue",
+     "first",
+     "totalRecords"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "rows"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UpdateReportDialogComponent",
+   "file": "apps/frontend/src/app/pages/admin/report-queue/update-report-dialog/update-report-dialog.component.ts",
+   "line": 23,
+   "selector": "m-update-report-dialog",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "form-status-signal",
+     "detail": "updateReportForm (subscribe); the template reads only the form's status, a signal since Angular 19, next to a form directive that subscribes to it",
+     "line": 137
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "updateReportForm",
+     "report",
+     "Durations",
+     "MAX_REPORT_MESSAGE_LENGTH"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UtilitiesComponent",
+   "file": "apps/frontend/src/app/pages/admin/utilities/utilities.component.ts",
+   "line": 23,
+   "selector": "m-utilities",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "userForm written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/admin/utilities/utilities.component.ts",
+     "line": 152,
+     "snippet": "this.userForm.reset()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "announcementForm written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/admin/utilities/utilities.component.ts",
+     "line": 186,
+     "snippet": "this.announcementForm.reset()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "killswitchForm (subscribe); the template only binds killswitchForm",
+     "line": 67
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "CardComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "userForm",
+     "announcementForm",
+     "MAX_ADMIN_ANNOUNCEMENT_LENGTH",
+     "killswitchForm",
+     "KillswitchTypes"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CommunityNewsComponent",
+   "file": "apps/frontend/src/app/pages/community/community-news/community-news.component.ts",
+   "line": 7,
+   "selector": "m-community-news",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "feed written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/community/community-news/community-news.component.ts",
+     "line": 31,
+     "snippet": "this.feed = response.rss.channel",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loaded written in rxjs-operator (finalize)",
+     "file": "apps/frontend/src/app/pages/community/community-news/community-news.component.ts",
+     "line": 28,
+     "snippet": "this.loaded = true",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "feed.item.[].[] (subscribe); the same function just assigned feed",
+     "line": 34
+    },
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "feed.item.[].pubDate (subscribe); the same function just assigned feed",
+     "line": 36
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "CardComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "feed",
+     "loaded"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "POSTS_DISPLAYED"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CommunityTwitchStreamComponent",
+   "file": "apps/frontend/src/app/pages/community/community-twitch-stream/community-twitch-stream.component.ts",
+   "line": 9,
+   "selector": "m-community-twitch-stream",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "queriedStreams written in rxjs-operator (finalize)",
+     "file": "apps/frontend/src/app/pages/community/community-twitch-stream/community-twitch-stream.component.ts",
+     "line": 23,
+     "snippet": "this.queriedStreams = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "streams written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/community/community-twitch-stream/community-twitch-stream.component.ts",
+     "line": 24,
+     "snippet": "this.streams = response?.data ?? []",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "CardComponent",
+     "IconComponent",
+     "TwitchDataComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "queriedStreams",
+     "streams"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TwitchDataComponent",
+   "file": "apps/frontend/src/app/pages/community/community-twitch-stream/twitch-data/twitch-data.component.ts",
+   "line": 8,
+   "selector": "m-twitch-data",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "stream"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HomeComponent",
+   "file": "apps/frontend/src/app/pages/home/home.component.ts",
+   "line": 9,
+   "selector": "m-home",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "user written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/home/home.component.ts",
+     "line": 28,
+     "snippet": "this.user = user",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "HomeUserMapsComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ActivityComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "HomeStatsComponent",
+     "HomeUserMapsComponent",
+     "ActivityComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "user"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HomeStatsComponent",
+   "file": "apps/frontend/src/app/pages/home/stats/home-stats.component.ts",
+   "line": 5,
+   "selector": "m-home-stats",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "CardComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "userStats"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HomeUserMapsComponent",
+   "file": "apps/frontend/src/app/pages/home/user-maps/home-user-maps.component.ts",
+   "line": 8,
+   "selector": "m-home-user-maps",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/home/user-maps/home-user-maps.component.ts",
+     "line": 32,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/home/user-maps/home-user-maps.component.ts",
+     "line": 45,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "approved written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/home/user-maps/home-user-maps.component.ts",
+     "line": 33,
+     "snippet": "this.approved = response.find(({ status }) => status === MapStatus.APPROVED) ?.statusCount ?? 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "submission written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/home/user-maps/home-user-maps.component.ts",
+     "line": 36,
+     "snippet": "this.submission = response .filter(({ status }) => MapStatuses.IN_SUBMISSION.includes(status) ) .map(({ statusCount }) =",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "CardComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "loading",
+     "approved",
+     "submission"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AdminMapsBrowserComponent",
+   "file": "apps/frontend/src/app/pages/maps/browsers/admin-maps-browser.component.ts",
+   "line": 35,
+   "selector": null,
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "maps written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/maps/browsers/admin-maps-browser.component.ts",
+     "line": 117,
+     "snippet": "this.maps = []",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "maps written in a valueChanges/statusChanges subscription",
+     "file": "apps/frontend/src/app/pages/maps/browsers/admin-maps-browser.component.ts",
+     "line": 152,
+     "snippet": "this.maps.push(...res.data)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/maps/browsers/admin-maps-browser.component.ts",
+     "line": 125,
+     "snippet": "this.loading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "loading written in a valueChanges/statusChanges subscription",
+     "file": "apps/frontend/src/app/pages/maps/browsers/admin-maps-browser.component.ts",
+     "line": 154,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "loading written in a valueChanges/statusChanges subscription",
+     "file": "apps/frontend/src/app/pages/maps/browsers/admin-maps-browser.component.ts",
+     "line": 162,
+     "snippet": "this.loading = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "UserSelectComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DropdownComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MapListComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "UserSelectComponent",
+     "DropdownComponent",
+     "IconComponent",
+     "MapListComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "filters",
+     "MapCreditOptions",
+     "StatusDropdown",
+     "MapSortOptions",
+     "maps",
+     "loadMore",
+     "loading"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "MapCreditNameFn",
+     "MapSortNameFn"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MapBrowserComponent",
+   "file": "apps/frontend/src/app/pages/maps/browsers/map-browser.component.ts",
+   "line": 52,
+   "selector": null,
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "currentAllowedTAndQs written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "apps/frontend/src/app/pages/maps/browsers/map-browser.component.ts",
+     "line": 299,
+     "snippet": "this.currentAllowedTAndQs = (gamemode ? MapTags.get(gamemode) : []).map( (tag: MapTag) => [ tag, TagQualifier.INCLUDE //",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "maps written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/maps/browsers/map-browser.component.ts",
+     "line": 176,
+     "snippet": "this.maps = []",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "maps written in a valueChanges/statusChanges subscription",
+     "file": "apps/frontend/src/app/pages/maps/browsers/map-browser.component.ts",
+     "line": 253,
+     "snippet": "this.maps.push( ...res.data.map((map) => { const ret = map as MapWithSpecificLeaderboard; ret.groupedLeaderboards = grou",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/maps/browsers/map-browser.component.ts",
+     "line": 184,
+     "snippet": "this.loading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "loading written in a valueChanges/statusChanges subscription",
+     "file": "apps/frontend/src/app/pages/maps/browsers/map-browser.component.ts",
+     "line": 267,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "loading written in a valueChanges/statusChanges subscription",
+     "file": "apps/frontend/src/app/pages/maps/browsers/map-browser.component.ts",
+     "line": 275,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#toggleQualifierBtn -> <m-chips [appendEachSelectedTemplate]>"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "UserSelectComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DropdownComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SliderComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ChipsComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MapListComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "localUserService": "LocalUserService"
+   },
+   "children": {
+    "resolved": [
+     "UserSelectComponent",
+     "DropdownComponent",
+     "IconComponent",
+     "SliderComponent",
+     "NStateButtonComponent",
+     "ChipsComponent",
+     "MapListComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 13
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "filters",
+     "Gamemode",
+     "MapCreditOptions",
+     "MapSortOptions",
+     "currentAllowedTAndQs",
+     "TagQualifier",
+     "maps",
+     "loadMore",
+     "loading"
+    ],
+    "service": [
+     "localUserService"
+    ],
+    "unknown": [],
+    "safe": [
+     "MapCreditNameFn",
+     "MapSortNameFn",
+     "MapTagNameFn",
+     "MapTagIncludesFn"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MapSubmissionBrowserComponent",
+   "file": "apps/frontend/src/app/pages/maps/browsers/map-submission-browser.component.ts",
+   "line": 39,
+   "selector": null,
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "maps written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/maps/browsers/map-submission-browser.component.ts",
+     "line": 135,
+     "snippet": "this.maps = []",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "maps written in a valueChanges/statusChanges subscription",
+     "file": "apps/frontend/src/app/pages/maps/browsers/map-submission-browser.component.ts",
+     "line": 188,
+     "snippet": "this.maps.push(...res.data)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/maps/browsers/map-submission-browser.component.ts",
+     "line": 143,
+     "snippet": "this.loading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "loading written in a valueChanges/statusChanges subscription",
+     "file": "apps/frontend/src/app/pages/maps/browsers/map-submission-browser.component.ts",
+     "line": 190,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "loading written in a valueChanges/statusChanges subscription",
+     "file": "apps/frontend/src/app/pages/maps/browsers/map-submission-browser.component.ts",
+     "line": 198,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#infoTooltip -> <m-icon [mTooltip]>"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "UserSelectComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DropdownComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MapListComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IconComponent",
+     "UserSelectComponent",
+     "DropdownComponent",
+     "NStateButtonComponent",
+     "MapListComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "filters",
+     "MapCreditOptions",
+     "StatusDropdown",
+     "MapSortOptions",
+     "maps",
+     "loadMore",
+     "loading"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "MapCreditNameFn",
+     "MapSortNameFn"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UserMapsBrowserComponent",
+   "file": "apps/frontend/src/app/pages/maps/browsers/user-maps-browser.component.ts",
+   "line": 41,
+   "selector": null,
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "summaryLoading written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/maps/browsers/user-maps-browser.component.ts",
+     "line": 118,
+     "snippet": "this.summaryLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "summary written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/maps/browsers/user-maps-browser.component.ts",
+     "line": 119,
+     "snippet": "this.summary = res",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "maps written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/maps/browsers/user-maps-browser.component.ts",
+     "line": 131,
+     "snippet": "this.maps = []",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "maps written in a valueChanges/statusChanges subscription",
+     "file": "apps/frontend/src/app/pages/maps/browsers/user-maps-browser.component.ts",
+     "line": 163,
+     "snippet": "this.maps.push(...res.data)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/maps/browsers/user-maps-browser.component.ts",
+     "line": 139,
+     "snippet": "this.loading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "loading written in a valueChanges/statusChanges subscription",
+     "file": "apps/frontend/src/app/pages/maps/browsers/user-maps-browser.component.ts",
+     "line": 165,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "loading written in a valueChanges/statusChanges subscription",
+     "file": "apps/frontend/src/app/pages/maps/browsers/user-maps-browser.component.ts",
+     "line": 173,
+     "snippet": "this.loading = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "UserSelectComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DropdownComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MapListComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "CardComponent",
+     "UserSelectComponent",
+     "DropdownComponent",
+     "IconComponent",
+     "MapListComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "hasSubmissionBan",
+     "summaryLoading",
+     "summary",
+     "MapStatusName",
+     "filters",
+     "MapCreditOptions",
+     "StatusDropdown",
+     "MapSortOptions",
+     "maps",
+     "loadMore",
+     "loading"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "MapCreditNameFn",
+     "MapSortNameFn"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MapEditComponent",
+   "file": "apps/frontend/src/app/pages/maps/map-edit/map-edit.component.ts",
+   "line": 97,
+   "selector": "m-map-edit",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "map written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/maps/map-edit/map-edit.component.ts",
+     "line": 293,
+     "snippet": "this.map = map",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "versionForm written in method via subscribe:call",
+     "file": "apps/frontend/src/app/pages/maps/map-edit/map-edit.component.ts",
+     "line": 609,
+     "snippet": "this.versionForm.reset()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "versionForm written in method via subscribe:call",
+     "file": "apps/frontend/src/app/pages/maps/map-edit/map-edit.component.ts",
+     "line": 705,
+     "snippet": "this.versionForm.reset()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/maps/map-edit/map-edit.component.ts",
+     "line": 265,
+     "snippet": "this.loading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/maps/map-edit/map-edit.component.ts",
+     "line": 299,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in after-await",
+     "file": "apps/frontend/src/app/pages/maps/map-edit/map-edit.component.ts",
+     "line": 493,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in after-await",
+     "file": "apps/frontend/src/app/pages/maps/map-edit/map-edit.component.ts",
+     "line": 567,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in after-await",
+     "file": "apps/frontend/src/app/pages/maps/map-edit/map-edit.component.ts",
+     "line": 597,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in after-await",
+     "file": "apps/frontend/src/app/pages/maps/map-edit/map-edit.component.ts",
+     "line": 605,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isSubmitter written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/maps/map-edit/map-edit.component.ts",
+     "line": 282,
+     "snippet": "this.isSubmitter = map.submitterID === this.localUserService.user.value?.id",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isSubmittingVersionForm written in after-await",
+     "file": "apps/frontend/src/app/pages/maps/map-edit/map-edit.component.ts",
+     "line": 688,
+     "snippet": "this.isSubmittingVersionForm = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isSubmittingVersionForm written in after-await",
+     "file": "apps/frontend/src/app/pages/maps/map-edit/map-edit.component.ts",
+     "line": 701,
+     "snippet": "this.isSubmittingVersionForm = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isUploading written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/maps/map-edit/map-edit.component.ts",
+     "line": 632,
+     "snippet": "this.isUploading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isUploading written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/maps/map-edit/map-edit.component.ts",
+     "line": 664,
+     "snippet": "this.isUploading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isUploading written in after-await",
+     "file": "apps/frontend/src/app/pages/maps/map-edit/map-edit.component.ts",
+     "line": 685,
+     "snippet": "this.isUploading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isUploading written in timer (setTimeout)",
+     "file": "apps/frontend/src/app/pages/maps/map-edit/map-edit.component.ts",
+     "line": 693,
+     "snippet": "this.isUploading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "uploadPercentage written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/maps/map-edit/map-edit.component.ts",
+     "line": 636,
+     "snippet": "this.uploadPercentage = Math.round( (event['loaded'] / event['total']) * 85 )",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "uploadPercentage written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/maps/map-edit/map-edit.component.ts",
+     "line": 668,
+     "snippet": "this.uploadPercentage = 85 + Math.round((event['loaded'] / event['total']) * 15)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "uploadPercentage written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/maps/map-edit/map-edit.component.ts",
+     "line": 673,
+     "snippet": "this.uploadPercentage = 100",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "uploadPercentage written in after-await",
+     "file": "apps/frontend/src/app/pages/maps/map-edit/map-edit.component.ts",
+     "line": 686,
+     "snippet": "this.uploadPercentage = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "uploadStatusDescription written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/maps/map-edit/map-edit.component.ts",
+     "line": 633,
+     "snippet": "this.uploadStatusDescription = 'Uploading BSP file...'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "uploadStatusDescription written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/maps/map-edit/map-edit.component.ts",
+     "line": 665,
+     "snippet": "this.uploadStatusDescription = 'Submitting map version...'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "uploadStatusDescription written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/maps/map-edit/map-edit.component.ts",
+     "line": 672,
+     "snippet": "this.uploadStatusDescription = 'Upload complete!'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "uploadStatusDescription written in after-await",
+     "file": "apps/frontend/src/app/pages/maps/map-edit/map-edit.component.ts",
+     "line": 687,
+     "snippet": "this.uploadStatusDescription = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isSubmittingTestInviteForm written in after-await",
+     "file": "apps/frontend/src/app/pages/maps/map-edit/map-edit.component.ts",
+     "line": 733,
+     "snippet": "this.isSubmittingTestInviteForm = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isSubmittingTestInviteForm written in after-await",
+     "file": "apps/frontend/src/app/pages/maps/map-edit/map-edit.component.ts",
+     "line": 744,
+     "snippet": "this.isSubmittingTestInviteForm = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "mainForm written in after-await",
+     "file": "apps/frontend/src/app/pages/maps/map-edit/map-edit.component.ts",
+     "line": 398,
+     "snippet": "this.mainForm.markAsUntouched()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "mainForm written in after-await",
+     "file": "apps/frontend/src/app/pages/maps/map-edit/map-edit.component.ts",
+     "line": 399,
+     "snippet": "this.mainForm.markAsPristine()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "wasApproved written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/maps/map-edit/map-edit.component.ts",
+     "line": 285,
+     "snippet": "this.wasApproved = Boolean(map.info.approvedDate)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "inSubmission written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/maps/map-edit/map-edit.component.ts",
+     "line": 284,
+     "snippet": "this.inSubmission = MapStatuses.IN_SUBMISSION.includes(map.status)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "localUserService.isMod, isAdmin, hasRole()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FileUploadComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MultiFileUploadComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MapTestInviteSelectionComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MapDetailsFormComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "UserSelectComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MapImageSelectionComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MapCreditsSelectionComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MapLeaderboardSelectionComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MapStatusFormComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "form-status-signal",
+     "detail": "testInviteForm (method); the template reads only the form's status, a signal since Angular 19, next to a form directive that subscribes to it",
+     "line": 709
+    },
+    {
+     "note": "form-status-signal",
+     "detail": "testInviteForm (after-await); the template reads only the form's status, a signal since Angular 19, next to a form directive that subscribes to it",
+     "line": 742
+    },
+    {
+     "note": "form-status-signal",
+     "detail": "testInviteForm (after-await); the template reads only the form's status, a signal since Angular 19, next to a form directive that subscribes to it",
+     "line": 743
+    }
+   ],
+   "injected_types": {
+    "localUserService": "LocalUserService"
+   },
+   "children": {
+    "resolved": [
+     "CardHeaderComponent",
+     "FileUploadComponent",
+     "MultiFileUploadComponent",
+     "MapTestInviteSelectionComponent",
+     "MapDetailsFormComponent",
+     "UserSelectComponent",
+     "MapImageSelectionComponent",
+     "MapCreditsSelectionComponent",
+     "MapLeaderboardSelectionComponent",
+     "MapStatusFormComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "map",
+     "versionForm",
+     "loading",
+     "isSubmitter",
+     "isSubmittingVersionForm",
+     "FormUtils",
+     "isUploading",
+     "uploadPercentage",
+     "uploadStatusDescription",
+     "MapStatus",
+     "testInviteForm",
+     "isSubmittingTestInviteForm",
+     "mainForm",
+     "MAX_MAP_IMAGE_SIZE",
+     "wasApproved",
+     "inSubmission"
+    ],
+    "service": [
+     "localUserService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MapNotifyEditComponent",
+   "file": "apps/frontend/src/app/pages/maps/map-info/map-info-notify-edit/map-info-notify-edit.component.ts",
+   "line": 7,
+   "selector": "m-map-info-notify-edit-modal",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "checkboxFlags"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MapInfoComponent",
+   "file": "apps/frontend/src/app/pages/maps/map-info/map-info.component.ts",
+   "line": 57,
+   "selector": "m-map-info",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "map written in method via subscribe:call",
+     "file": "apps/frontend/src/app/pages/maps/map-info/map-info.component.ts",
+     "line": 180,
+     "snippet": "this.map = map",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "map written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/maps/map-info/map-info.component.ts",
+     "line": 263,
+     "snippet": "this.map.stats.favorites--",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "map written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/maps/map-info/map-info.component.ts",
+     "line": 269,
+     "snippet": "this.map.stats.favorites++",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "prefix written in method via subscribe:call",
+     "file": "apps/frontend/src/app/pages/maps/map-info/map-info.component.ts",
+     "line": 188,
+     "snippet": "this.prefix = prefix",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "name written in method via subscribe:call",
+     "file": "apps/frontend/src/app/pages/maps/map-info/map-info.component.ts",
+     "line": 187,
+     "snippet": "this.name = name",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "currentSection written in method via subscribe:call",
+     "file": "apps/frontend/src/app/pages/maps/map-info/map-info.component.ts",
+     "line": 195,
+     "snippet": "this.currentSection = this.map.status === MapStatus.APPROVED ? MapInfoSection.LEADERBOARDS : MapInfoSection.SUBMISSION",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isSubmitter written in method via subscribe:call",
+     "file": "apps/frontend/src/app/pages/maps/map-info/map-info.component.ts",
+     "line": 231,
+     "snippet": "this.isSubmitter = this.map.submitterID === this.localUserService.user.value?.id",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "inSubmission written in method via subscribe:call",
+     "file": "apps/frontend/src/app/pages/maps/map-info/map-info.component.ts",
+     "line": 193,
+     "snippet": "this.inSubmission = MapStatuses.IN_SUBMISSION.includes(map.status)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "inFavorites written in method via subscribe:call",
+     "file": "apps/frontend/src/app/pages/maps/map-info/map-info.component.ts",
+     "line": 229,
+     "snippet": "this.inFavorites = this.map.favorites?.length > 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "inFavorites written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/maps/map-info/map-info.component.ts",
+     "line": 262,
+     "snippet": "this.inFavorites = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "inFavorites written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/maps/map-info/map-info.component.ts",
+     "line": 268,
+     "snippet": "this.inFavorites = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "notifications written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/maps/map-info/map-info.component.ts",
+     "line": 208,
+     "snippet": "this.notifications = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "notifications written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/maps/map-info/map-info.component.ts",
+     "line": 296,
+     "snippet": "this.notifications = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "notifications written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/maps/map-info/map-info.component.ts",
+     "line": 310,
+     "snippet": "this.notifications = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/maps/map-info/map-info.component.ts",
+     "line": 146,
+     "snippet": "this.loading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/maps/map-info/map-info.component.ts",
+     "line": 173,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "images written in method via subscribe:call",
+     "file": "apps/frontend/src/app/pages/maps/map-info/map-info.component.ts",
+     "line": 236,
+     "snippet": "this.images = images.map(({ small, large }) => ({ type: 'image', full: large, thumbnail: small }))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedImage written in method via subscribe:call",
+     "file": "apps/frontend/src/app/pages/maps/map-info/map-info.component.ts",
+     "line": 254,
+     "snippet": "this.selectedImage = this.images[0]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "requiredGamesImages written in method via subscribe:call",
+     "file": "apps/frontend/src/app/pages/maps/map-info/map-info.component.ts",
+     "line": 224,
+     "snippet": "this.requiredGamesImages = this.map.info.requiredGames .map((app) => SteamGamesImages.get(app) ?? null) .filter((url) =>",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "requiredGamesNames written in method via subscribe:call",
+     "file": "apps/frontend/src/app/pages/maps/map-info/map-info.component.ts",
+     "line": 221,
+     "snippet": "this.requiredGamesNames = this.map.info.requiredGames.map( (app) => SteamGamesNames.get(app) ?? app.toString() )",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "credits written in method via subscribe:call",
+     "file": "apps/frontend/src/app/pages/maps/map-info/map-info.component.ts",
+     "line": 189,
+     "snippet": "this.credits = new GroupedMapCredits( this.map.credits ?? [], this.map.submission?.placeholders ?? [] )",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "localUserService.isModOrAdmin, isReviewerOrAbove, isLimited"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MapSubmissionComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MapLeaderboardComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "images (method); the same function just assigned images",
+     "line": 243
+    }
+   ],
+   "injected_types": {
+    "localUserService": "LocalUserService"
+   },
+   "children": {
+    "resolved": [
+     "IconComponent",
+     "PopoverComponent",
+     "ReportButtonComponent",
+     "GalleryComponent",
+     "AvatarComponent",
+     "MapSubmissionComponent",
+     "MapLeaderboardComponent",
+     "SpinnerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 4
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "map",
+     "prefix",
+     "name",
+     "sections",
+     "currentSection",
+     "MapInfoSection",
+     "isSubmitter",
+     "inSubmission",
+     "inFavorites",
+     "notifications",
+     "ReportType",
+     "loading",
+     "images",
+     "selectedImage",
+     "requiredGamesImages",
+     "requiredGamesNames",
+     "MapStatusName",
+     "MapStatus",
+     "credits",
+     "MapCreditNames",
+     "MapCreditType"
+    ],
+    "service": [
+     "localUserService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MapLeaderboardComponent",
+   "file": "apps/frontend/src/app/pages/maps/map-info/map-leaderboard/map-leaderboard.component.ts",
+   "line": 63,
+   "selector": "m-map-leaderboard",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/maps/map-info/map-leaderboard/map-leaderboard.component.ts",
+     "line": 165,
+     "snippet": "this.loading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/maps/map-info/map-leaderboard/map-leaderboard.component.ts",
+     "line": 172,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/maps/map-info/map-leaderboard/map-leaderboard.component.ts",
+     "line": 180,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "runs written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/maps/map-info/map-leaderboard/map-leaderboard.component.ts",
+     "line": 171,
+     "snippet": "this.runs = response.data",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "localUserService.isMod, isAdmin"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#unrankedLbInfo -> <m-icon [mTooltip]>"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#hiddenLbInfo -> <m-icon [mTooltip]>"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#unrankedLbInfo -> <m-icon [mTooltip]>"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#hiddenLbInfo -> <m-icon [mTooltip]>"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "MapInfoComponent mutates map.stats.favorites bound to [map]; this template does not look at that inside map"
+    }
+   ],
+   "injected_types": {
+    "localUserService": "LocalUserService"
+   },
+   "children": {
+    "resolved": [
+     "IconComponent",
+     "HiddenLeaderboardsInfoComponent",
+     "UnrankedLeaderboardsInfoComponent",
+     "SpinnerComponent",
+     "UserComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "map",
+     "leaderboards",
+     "showHiddenLeaderboards",
+     "activeModeIndex",
+     "GamemodeInfo",
+     "activeTrack",
+     "TrackType",
+     "activeMode",
+     "LeaderboardType",
+     "activeStyle",
+     "styleEnglishName",
+     "activeType",
+     "LeaderboardFilterTypeDropdown",
+     "loading",
+     "MapStatus",
+     "activeTags",
+     "mapTagEnglishName",
+     "runs"
+    ],
+    "service": [
+     "localUserService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MapSubmissionComponent",
+   "file": "apps/frontend/src/app/pages/maps/map-info/map-submission/map-submission.component.ts",
+   "line": 28,
+   "selector": "m-map-submission",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R6-template-moved",
+     "detail": "#subType -> <m-icon [mTooltip]>"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MapReviewListComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "MapInfoComponent mutates map.stats.favorites bound to [map]; this template does not look at that inside map"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "UserComponent",
+     "IconComponent",
+     "SubmissionTypeInfoComponent",
+     "MapReviewListComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "_map",
+     "MapSubmissionType",
+     "MapStatusName",
+     "hasComments",
+     "suggestions",
+     "TrackType",
+     "GamemodeInfo",
+     "LeaderboardType",
+     "mapTagEnglishName",
+     "versions",
+     "visibleVersions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MapSubmissionFormComponent",
+   "file": "apps/frontend/src/app/pages/maps/submission-form/map-submission-form.component.ts",
+   "line": 75,
+   "selector": "m-map-submission-form",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isMapperOrPorter written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/maps/submission-form/map-submission-form.component.ts",
+     "line": 225,
+     "snippet": "this.isMapperOrPorter = this.localUserService.hasRole( CombinedRoles.MAPPER_AND_ABOVE )",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "hasMapInSubmission written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/maps/submission-form/map-submission-form.component.ts",
+     "line": 243,
+     "snippet": "this.hasMapInSubmission = value.totalCount > 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in timer (setTimeout)",
+     "file": "apps/frontend/src/app/pages/maps/submission-form/map-submission-form.component.ts",
+     "line": 433,
+     "snippet": "this.form.reset()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in timer (setTimeout)",
+     "file": "apps/frontend/src/app/pages/maps/submission-form/map-submission-form.component.ts",
+     "line": 434,
+     "snippet": "this.form.markAsPristine()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isModOrAdmin written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/maps/submission-form/map-submission-form.component.ts",
+     "line": 228,
+     "snippet": "this.isModOrAdmin = this.localUserService.hasRole( CombinedRoles.MOD_OR_ADMIN )",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isUploading written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/maps/submission-form/map-submission-form.component.ts",
+     "line": 330,
+     "snippet": "this.isUploading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isUploading written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/maps/submission-form/map-submission-form.component.ts",
+     "line": 373,
+     "snippet": "this.isUploading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isUploading written in method via timer:call",
+     "file": "apps/frontend/src/app/pages/maps/submission-form/map-submission-form.component.ts",
+     "line": 442,
+     "snippet": "this.isUploading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "uploadPercentage written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/maps/submission-form/map-submission-form.component.ts",
+     "line": 334,
+     "snippet": "this.uploadPercentage = Math.round( (event['loaded'] / event['total']) * 80 )",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "uploadPercentage written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/maps/submission-form/map-submission-form.component.ts",
+     "line": 377,
+     "snippet": "this.uploadPercentage = 80 + Math.round((event['loaded'] / event['total']) * 10)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "uploadPercentage written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/maps/submission-form/map-submission-form.component.ts",
+     "line": 385,
+     "snippet": "this.uploadPercentage = 90",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "uploadPercentage written in after-await",
+     "file": "apps/frontend/src/app/pages/maps/submission-form/map-submission-form.component.ts",
+     "line": 423,
+     "snippet": "this.uploadPercentage = 100",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "uploadPercentage written in method via timer:call",
+     "file": "apps/frontend/src/app/pages/maps/submission-form/map-submission-form.component.ts",
+     "line": 441,
+     "snippet": "this.uploadPercentage = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "uploadStatusDescription written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/maps/submission-form/map-submission-form.component.ts",
+     "line": 331,
+     "snippet": "this.uploadStatusDescription = 'Uploading BSP file...'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "uploadStatusDescription written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/maps/submission-form/map-submission-form.component.ts",
+     "line": 374,
+     "snippet": "this.uploadStatusDescription = 'Submitting map...'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "uploadStatusDescription written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/maps/submission-form/map-submission-form.component.ts",
+     "line": 384,
+     "snippet": "this.uploadStatusDescription = 'Uploading images...'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "uploadStatusDescription written in after-await",
+     "file": "apps/frontend/src/app/pages/maps/submission-form/map-submission-form.component.ts",
+     "line": 424,
+     "snippet": "this.uploadStatusDescription = 'Upload completed!'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "uploadStatusDescription written in method via timer:call",
+     "file": "apps/frontend/src/app/pages/maps/submission-form/map-submission-form.component.ts",
+     "line": 440,
+     "snippet": "this.uploadStatusDescription = ''",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FileUploadComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MultiFileUploadComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MapDetailsFormComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MapImageSelectionComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MapCreditsSelectionComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MapLeaderboardSelectionComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MapTestInviteSelectionComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "AlertComponent",
+     "IconComponent",
+     "FileUploadComponent",
+     "MultiFileUploadComponent",
+     "MapDetailsFormComponent",
+     "MapImageSelectionComponent",
+     "MapCreditsSelectionComponent",
+     "MapLeaderboardSelectionComponent",
+     "MapTestInviteSelectionComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isMapperOrPorter",
+     "hasMapInSubmission",
+     "form",
+     "FormUtils",
+     "MAX_BSP_SIZE",
+     "MAX_VMF_SIZE",
+     "isModOrAdmin",
+     "MAX_MAP_IMAGE_SIZE",
+     "isUploading",
+     "uploadPercentage",
+     "uploadStatusDescription"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NotFoundComponent",
+   "file": "apps/frontend/src/app/pages/not-found/not-found.component.ts",
+   "line": 5,
+   "selector": "m-not-found",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "CardComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ProfileAdminSettingsComponent",
+   "file": "apps/frontend/src/app/pages/profile/profile-admin-settings/profile-admin-settings.component.ts",
+   "line": 44,
+   "selector": "m-profile-admin-settings",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingChatBans written in method via subscribe:call",
+     "file": "apps/frontend/src/app/pages/profile/profile-admin-settings/profile-admin-settings.component.ts",
+     "line": 182,
+     "snippet": "this.loadingChatBans = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingChatBans written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/profile/profile-admin-settings/profile-admin-settings.component.ts",
+     "line": 192,
+     "snippet": "this.loadingChatBans = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingChatBans written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/profile/profile-admin-settings/profile-admin-settings.component.ts",
+     "line": 199,
+     "snippet": "this.loadingChatBans = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "chatBans written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/profile/profile-admin-settings/profile-admin-settings.component.ts",
+     "line": 193,
+     "snippet": "this.chatBans = response.data.map((ban) => ({ ...ban, expiryEdit: ban.expiresAt ? new Date(ban.expiresAt) : null }))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "mergeUser written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/profile/profile-admin-settings/profile-admin-settings.component.ts",
+     "line": 304,
+     "snippet": "this.mergeUser = null",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "UserSearchComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "UserSearchComponent",
+     "AvatarComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "loadingChatBans",
+     "chatBans",
+     "ChatBanTypeNames",
+     "adminEditForm",
+     "isAdmin",
+     "pendingRoles",
+     "Role",
+     "mergeUser",
+     "mergeErr"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ProfileChatBansComponent",
+   "file": "apps/frontend/src/app/pages/profile/profile-chat-bans/profile-chat-bans.component.ts",
+   "line": 13,
+   "selector": "m-profile-chat-bans",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "bans written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/profile/profile-chat-bans/profile-chat-bans.component.ts",
+     "line": 73,
+     "snippet": "this.bans = response.data",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "bans written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/profile/profile-chat-bans/profile-chat-bans.component.ts",
+     "line": 74,
+     "snippet": "this.bans = []",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "bans",
+     "ChatBanTypeNames"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ProfileEditComponent",
+   "file": "apps/frontend/src/app/pages/profile/profile-edit/profile-edit.component.ts",
+   "line": 42,
+   "selector": "m-profile-edit",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "user written in method via subscribe:call",
+     "file": "apps/frontend/src/app/pages/profile/profile-edit/profile-edit.component.ts",
+     "line": 159,
+     "snippet": "this.user = user",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in method via subscribe:call",
+     "file": "apps/frontend/src/app/pages/profile/profile-edit/profile-edit.component.ts",
+     "line": 165,
+     "snippet": "this.form.patchValue({ ...omit(user, 'profile'), ...user.profile })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isModOrAdmin written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/profile/profile-edit/profile-edit.component.ts",
+     "line": 131,
+     "snippet": "this.isModOrAdmin = this.localUserService.isModOrAdmin",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "localUserService.hasBan(), hasRole()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "localUserService": "LocalUserService"
+   },
+   "children": {
+    "resolved": [
+     "CardComponent",
+     "IconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "user",
+     "form",
+     "Ban",
+     "isModOrAdmin",
+     "AlphabeticalCountryCodes",
+     "MAX_BIO_LENGTH",
+     "SocialsData",
+     "Role"
+    ],
+    "service": [
+     "localUserService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ProfileNotifyEditComponent",
+   "file": "apps/frontend/src/app/pages/profile/profile-notify-edit/profile-notify-edit.component.ts",
+   "line": 7,
+   "selector": "m-profile-notify-edit-modal",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "checkboxFlags"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ProfileRedirectComponent",
+   "file": "apps/frontend/src/app/pages/profile/profile-redirect.component.ts",
+   "line": 9,
+   "selector": "m-profile-redirect-local",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ProfileRunHistoryComponent",
+   "file": "apps/frontend/src/app/pages/profile/profile-run-history/profile-run-history.component.ts",
+   "line": 24,
+   "selector": "m-profile-run-history",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/profile/profile-run-history/profile-run-history.component.ts",
+     "line": 101,
+     "snippet": "this.loading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/profile/profile-run-history/profile-run-history.component.ts",
+     "line": 119,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/profile/profile-run-history/profile-run-history.component.ts",
+     "line": 127,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "runs written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/profile/profile-run-history/profile-run-history.component.ts",
+     "line": 118,
+     "snippet": "this.runs = response.data",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "first written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/profile/profile-run-history/profile-run-history.component.ts",
+     "line": 98,
+     "snippet": "this.first = first",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "totalRecords written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/profile/profile-run-history/profile-run-history.component.ts",
+     "line": 117,
+     "snippet": "this.totalRecords = response.totalCount",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 3
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "showFilters",
+     "filterFG",
+     "OrderByDropdown",
+     "OrderDropdown",
+     "loading",
+     "runs",
+     "first",
+     "totalRecords"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "rows"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ProfileComponent",
+   "file": "apps/frontend/src/app/pages/profile/profile.component.ts",
+   "line": 50,
+   "selector": "m-user-profile",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "user written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/profile/profile.component.ts",
+     "line": 149,
+     "snippet": "this.user = user",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "user written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/profile/profile.component.ts",
+     "line": 261,
+     "snippet": "this.user = user",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "avatarLoaded written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/profile/profile.component.ts",
+     "line": 156,
+     "snippet": "this.avatarLoaded = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "avatarUrl written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/profile/profile.component.ts",
+     "line": 154,
+     "snippet": "this.avatarUrl = this.user.avatarURL",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "countryDisplayName written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/profile/profile.component.ts",
+     "line": 157,
+     "snippet": "this.countryDisplayName = ISOCountryCode[this.user.country]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLocal written in rxjs-operator (switchMap)",
+     "file": "apps/frontend/src/app/pages/profile/profile.component.ts",
+     "line": 135,
+     "snippet": "this.isLocal = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLocal written in rxjs-operator (switchMap)",
+     "file": "apps/frontend/src/app/pages/profile/profile.component.ts",
+     "line": 141,
+     "snippet": "this.isLocal = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "xp written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/profile/profile.component.ts",
+     "line": 160,
+     "snippet": "this.xp = user.userStats.cosXP",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "currLevelXp written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/profile/profile.component.ts",
+     "line": 161,
+     "snippet": "this.currLevelXp = this.xpService.getCosmeticXpForLevel(this.level)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nextLevelXp written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/profile/profile.component.ts",
+     "line": 162,
+     "snippet": "this.nextLevelXp = this.xpService.getCosmeticXpForLevel( this.level + 1 )",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "followedByUsers written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/profile/profile.component.ts",
+     "line": 207,
+     "snippet": "this.followedByUsers = response.data",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "followingUsers written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/profile/profile.component.ts",
+     "line": 167,
+     "snippet": "this.followingUsers = response.data",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "followingUsers written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/profile/profile.component.ts",
+     "line": 365,
+     "snippet": "this.followingUsers = response.data",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "steamFriends written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/profile/profile.component.ts",
+     "line": 327,
+     "snippet": "this.steamFriends = response",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "steamFriends written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/profile/profile.component.ts",
+     "line": 359,
+     "snippet": "this.steamFriends = this.steamFriends.filter( (user) => !this.steamFriendsToAdd.has(user.id) )",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "importSteamFriendsModalVisible written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/profile/profile.component.ts",
+     "line": 358,
+     "snippet": "this.importSteamFriendsModalVisible = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "steamFriendsToAdd written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/profile/profile.component.ts",
+     "line": 362,
+     "snippet": "this.steamFriendsToAdd.clear()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingSteamFriends written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/profile/profile.component.ts",
+     "line": 321,
+     "snippet": "this.loadingSteamFriends = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingSteamFriends written in rxjs-operator (tap)",
+     "file": "apps/frontend/src/app/pages/profile/profile.component.ts",
+     "line": 322,
+     "snippet": "this.loadingSteamFriends = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "credits written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/profile/profile.component.ts",
+     "line": 183,
+     "snippet": "this.credits = response.data",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "creditMap written in subscribe (.subscribe)",
+     "file": "apps/frontend/src/app/pages/profile/profile.component.ts",
+     "line": 184,
+     "snippet": "this.creditMap = Object.groupBy<MapCreditType, MapCredit>( response.data, (credit) => credit.type )",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "localUserService.hasRole(), isLimited, isModOrAdmin"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ProfileChatBansComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ActivityComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "localUserService": "LocalUserService"
+   },
+   "children": {
+    "resolved": [
+     "IconComponent",
+     "ReportButtonComponent",
+     "RoleBadgesComponent",
+     "ProfileChatBansComponent",
+     "LevelIndicatorComponent",
+     "AvatarComponent",
+     "SpinnerComponent",
+     "ActivityComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "user",
+     "avatarLoaded",
+     "avatarUrl",
+     "countryDisplayName",
+     "Role",
+     "isLocal",
+     "ReportType",
+     "xp",
+     "currLevelXp",
+     "nextLevelXp",
+     "SocialsData",
+     "followedByUsers",
+     "followingUsers",
+     "steamFriends",
+     "importSteamFriendsModalVisible",
+     "steamFriendsToAdd",
+     "loadingSteamFriends",
+     "credits",
+     "MapCreditType",
+     "creditMap",
+     "MapCreditNames",
+     "userSubject"
+    ],
+    "service": [
+     "localUserService"
+    ],
+    "unknown": [],
+    "safe": [
+     "localFollowStatus"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

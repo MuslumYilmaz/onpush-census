@@ -1,0 +1,1954 @@
+{
+  "meta": {
+    "generatedAt": "2026-11-18T15:22:49.546Z",
+    "workspace": "angularclient",
+    "angularVersion": "22.1.0",
+    "gitCommit": "756ffee520f0dba97a0766acfa94afba0170479d",
+    "counts": {
+      "total": 47,
+      "eager": 46,
+      "onpush": 1,
+      "ready": 27,
+      "perWave": {
+        "0": 27,
+        "1": 15,
+        "2": 3,
+        "3": 1
+      },
+      "cycles": 0
+    }
+  },
+  "components": [
+    {
+      "id": "src/app/app.component.ts#AppComponent",
+      "name": "AppComponent",
+      "file": "src/app/app.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-root",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/app.component.html",
+        "line": 1
+      },
+      "dependencies": [
+        {
+          "to": "src/app/navbar/navbar.component.ts#NavbarComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "dependents": [],
+      "transitiveDependencies": 1,
+      "transitiveDependents": 0,
+      "cycleId": null,
+      "ready": false,
+      "wave": 1,
+      "unmatchedElements": [],
+      "warnings": []
+    },
+    {
+      "id": "src/app/browse/albums/album-dialog/album-dialog.component.ts#AlbumDialogComponent",
+      "name": "AlbumDialogComponent",
+      "file": "src/app/browse/albums/album-dialog/album-dialog.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-album-dialog",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/browse/albums/album-dialog/album-dialog.component.html",
+        "line": 1
+      },
+      "dependencies": [
+        {
+          "to": "src/app/shared/track-table-data/track-table-data.component.ts#TrackTableDataComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "dependents": [],
+      "transitiveDependencies": 1,
+      "transitiveDependents": 0,
+      "cycleId": null,
+      "ready": false,
+      "wave": 1,
+      "unmatchedElements": [
+        "mat-icon",
+        "mat-spinner"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "src/app/browse/albums/album-item/album-item.component.ts#AlbumItemComponent",
+      "name": "AlbumItemComponent",
+      "file": "src/app/browse/albums/album-item/album-item.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-album-item",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/browse/albums/album-item/album-item.component.html",
+        "line": 1
+      },
+      "dependencies": [],
+      "dependents": [
+        {
+          "from": "src/app/browse/albums/albums.component.ts#AlbumsComponent",
+          "kind": "template",
+          "ambiguous": false
+        },
+        {
+          "from": "src/app/browse/genres/genres.component.ts#GenresComponent",
+          "kind": "template",
+          "ambiguous": false
+        },
+        {
+          "from": "src/app/browse/recently-listened/recently-listened-albums/recently-listened-albums.component.ts#RecentlyListenedAlbumsComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "transitiveDependencies": 0,
+      "transitiveDependents": 4,
+      "cycleId": null,
+      "ready": true,
+      "wave": 0,
+      "unmatchedElements": [],
+      "warnings": [
+        {
+          "kind": "input-mutation",
+          "message": "input album mutated in place; assign a new value instead",
+          "line": 67,
+          "file": "src/app/browse/albums/album-item/album-item.component.ts"
+        }
+      ]
+    },
+    {
+      "id": "src/app/browse/albums/albums.component.ts#AlbumsComponent",
+      "name": "AlbumsComponent",
+      "file": "src/app/browse/albums/albums.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-albums",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/browse/albums/albums.component.html",
+        "line": 1
+      },
+      "dependencies": [
+        {
+          "to": "src/app/browse/albums/album-item/album-item.component.ts#AlbumItemComponent",
+          "kind": "template",
+          "ambiguous": false
+        },
+        {
+          "to": "src/app/browse/navigation/browse-navigation.component.ts#BrowseNavigationComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "dependents": [],
+      "transitiveDependencies": 2,
+      "transitiveDependents": 0,
+      "cycleId": null,
+      "ready": false,
+      "wave": 1,
+      "unmatchedElements": [
+        "mat-form-field",
+        "mat-icon",
+        "mat-label",
+        "mat-option",
+        "mat-paginator",
+        "mat-select",
+        "mat-spinner"
+      ],
+      "warnings": [
+        {
+          "kind": "async-assignment",
+          "message": "this.pagedAlbums$ assigned inside subscribe() callback without markForCheck",
+          "line": 127,
+          "file": "src/app/browse/albums/albums.component.ts"
+        }
+      ]
+    },
+    {
+      "id": "src/app/browse/browse.component.ts#BrowseComponent",
+      "name": "BrowseComponent",
+      "file": "src/app/browse/browse.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-browse",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/browse/browse.component.html",
+        "line": 1
+      },
+      "dependencies": [
+        {
+          "to": "src/app/browse/directories/directories.component.ts#DirectoriesComponent",
+          "kind": "template",
+          "ambiguous": false
+        },
+        {
+          "to": "src/app/browse/navigation/browse-navigation.component.ts#BrowseNavigationComponent",
+          "kind": "template",
+          "ambiguous": false
+        },
+        {
+          "to": "src/app/browse/playlists/playlists.component.ts#PlaylistsComponent",
+          "kind": "template",
+          "ambiguous": false
+        },
+        {
+          "to": "src/app/browse/tracks/tracks.component.ts#TracksComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "dependents": [],
+      "transitiveDependencies": 9,
+      "transitiveDependents": 0,
+      "cycleId": null,
+      "ready": false,
+      "wave": 3,
+      "unmatchedElements": [
+        "mat-spinner"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "src/app/browse/directories/cover-grid/cover-grid-entry/cover-grid-entry.component.ts#CoverGridEntryComponent",
+      "name": "CoverGridEntryComponent",
+      "file": "src/app/browse/directories/cover-grid/cover-grid-entry/cover-grid-entry.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-cover-grid-entry",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/browse/directories/cover-grid/cover-grid-entry/cover-grid-entry.component.html",
+        "line": 1
+      },
+      "dependencies": [],
+      "dependents": [
+        {
+          "from": "src/app/browse/directories/cover-grid/cover-grid.component.ts#CoverGridComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "transitiveDependencies": 0,
+      "transitiveDependents": 3,
+      "cycleId": null,
+      "ready": true,
+      "wave": 0,
+      "unmatchedElements": [],
+      "warnings": []
+    },
+    {
+      "id": "src/app/browse/directories/cover-grid/cover-grid.component.ts#CoverGridComponent",
+      "name": "CoverGridComponent",
+      "file": "src/app/browse/directories/cover-grid/cover-grid.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-cover-grid",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/browse/directories/cover-grid/cover-grid.component.html",
+        "line": 1
+      },
+      "dependencies": [
+        {
+          "to": "src/app/browse/directories/cover-grid/cover-grid-entry/cover-grid-entry.component.ts#CoverGridEntryComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "dependents": [
+        {
+          "from": "src/app/browse/directories/directories.component.ts#DirectoriesComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "transitiveDependencies": 1,
+      "transitiveDependents": 2,
+      "cycleId": null,
+      "ready": false,
+      "wave": 1,
+      "unmatchedElements": [],
+      "warnings": []
+    },
+    {
+      "id": "src/app/browse/directories/directories.component.ts#DirectoriesComponent",
+      "name": "DirectoriesComponent",
+      "file": "src/app/browse/directories/directories.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-directories",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/browse/directories/directories.component.html",
+        "line": 1
+      },
+      "dependencies": [
+        {
+          "to": "src/app/browse/directories/cover-grid/cover-grid.component.ts#CoverGridComponent",
+          "kind": "template",
+          "ambiguous": false
+        },
+        {
+          "to": "src/app/browse/directories/directory-entry/directory-entry.component.ts#DirectoryEntryComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "dependents": [
+        {
+          "from": "src/app/browse/browse.component.ts#BrowseComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "transitiveDependencies": 3,
+      "transitiveDependents": 1,
+      "cycleId": null,
+      "ready": false,
+      "wave": 2,
+      "unmatchedElements": [
+        "mat-divider",
+        "mat-icon",
+        "mat-paginator"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "src/app/browse/directories/directory-entry/directory-entry.component.ts#DirectoryEntryComponent",
+      "name": "DirectoryEntryComponent",
+      "file": "src/app/browse/directories/directory-entry/directory-entry.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-directory-entry",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/browse/directories/directory-entry/directory-entry.component.html",
+        "line": 1
+      },
+      "dependencies": [],
+      "dependents": [
+        {
+          "from": "src/app/browse/directories/directories.component.ts#DirectoriesComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "transitiveDependencies": 0,
+      "transitiveDependents": 2,
+      "cycleId": null,
+      "ready": true,
+      "wave": 0,
+      "unmatchedElements": [
+        "mat-icon"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "src/app/browse/genres/genres.component.ts#GenresComponent",
+      "name": "GenresComponent",
+      "file": "src/app/browse/genres/genres.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-genres",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/browse/genres/genres.component.html",
+        "line": 1
+      },
+      "dependencies": [
+        {
+          "to": "src/app/browse/albums/album-item/album-item.component.ts#AlbumItemComponent",
+          "kind": "template",
+          "ambiguous": false
+        },
+        {
+          "to": "src/app/browse/navigation/browse-navigation.component.ts#BrowseNavigationComponent",
+          "kind": "template",
+          "ambiguous": false
+        },
+        {
+          "to": "src/app/shared/track-table-data/track-table-data.component.ts#TrackTableDataComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "dependents": [],
+      "transitiveDependencies": 3,
+      "transitiveDependents": 0,
+      "cycleId": null,
+      "ready": false,
+      "wave": 1,
+      "unmatchedElements": [
+        "mat-paginator",
+        "mat-tab",
+        "mat-tab-group"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "src/app/browse/navigation/browse-navigation.component.ts#BrowseNavigationComponent",
+      "name": "BrowseNavigationComponent",
+      "file": "src/app/browse/navigation/browse-navigation.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-browse-navigation",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/browse/navigation/browse.navigation.component.html",
+        "line": 1
+      },
+      "dependencies": [],
+      "dependents": [
+        {
+          "from": "src/app/browse/albums/albums.component.ts#AlbumsComponent",
+          "kind": "template",
+          "ambiguous": false
+        },
+        {
+          "from": "src/app/browse/browse.component.ts#BrowseComponent",
+          "kind": "template",
+          "ambiguous": false
+        },
+        {
+          "from": "src/app/browse/genres/genres.component.ts#GenresComponent",
+          "kind": "template",
+          "ambiguous": false
+        },
+        {
+          "from": "src/app/browse/radio-streams/radio-streams.component.ts#RadioStreamsComponent",
+          "kind": "template",
+          "ambiguous": false
+        },
+        {
+          "from": "src/app/browse/recently-listened/recently-listened.component.ts#RecentlyListenedComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "transitiveDependencies": 0,
+      "transitiveDependents": 5,
+      "cycleId": null,
+      "ready": true,
+      "wave": 0,
+      "unmatchedElements": [
+        "mat-divider",
+        "mat-form-field",
+        "mat-icon",
+        "mat-label"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "src/app/browse/playlists/playlist-entry/playlist-entry.component.ts#PlaylistEntryComponent",
+      "name": "PlaylistEntryComponent",
+      "file": "src/app/browse/playlists/playlist-entry/playlist-entry.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-playlist-entry",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/browse/playlists/playlist-entry/playlist-entry.component.html",
+        "line": 1
+      },
+      "dependencies": [],
+      "dependents": [
+        {
+          "from": "src/app/browse/playlists/playlists.component.ts#PlaylistsComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "transitiveDependencies": 0,
+      "transitiveDependents": 2,
+      "cycleId": null,
+      "ready": true,
+      "wave": 0,
+      "unmatchedElements": [
+        "mat-icon"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "src/app/browse/playlists/playlist-info-dialog/playlist-info-dialog.component.ts#PlaylistInfoDialogComponent",
+      "name": "PlaylistInfoDialogComponent",
+      "file": "src/app/browse/playlists/playlist-info-dialog/playlist-info-dialog.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-playlist-info-dialog",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/browse/playlists/playlist-info-dialog/playlist-info-dialog.component.html",
+        "line": 1
+      },
+      "dependencies": [
+        {
+          "to": "src/app/shared/track-table-data/track-table-data.component.ts#TrackTableDataComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "dependents": [],
+      "transitiveDependencies": 1,
+      "transitiveDependents": 0,
+      "cycleId": null,
+      "ready": false,
+      "wave": 1,
+      "unmatchedElements": [
+        "mat-icon",
+        "mat-spinner"
+      ],
+      "warnings": [
+        {
+          "kind": "async-assignment",
+          "message": "this.trackTableData assigned inside subscribe() callback without markForCheck",
+          "line": 86,
+          "file": "src/app/browse/playlists/playlist-info-dialog/playlist-info-dialog.component.ts"
+        }
+      ]
+    },
+    {
+      "id": "src/app/browse/playlists/playlists.component.ts#PlaylistsComponent",
+      "name": "PlaylistsComponent",
+      "file": "src/app/browse/playlists/playlists.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-playlists",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/browse/playlists/playlists.component.html",
+        "line": 1
+      },
+      "dependencies": [
+        {
+          "to": "src/app/browse/playlists/playlist-entry/playlist-entry.component.ts#PlaylistEntryComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "dependents": [
+        {
+          "from": "src/app/browse/browse.component.ts#BrowseComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "transitiveDependencies": 1,
+      "transitiveDependents": 1,
+      "cycleId": null,
+      "ready": false,
+      "wave": 1,
+      "unmatchedElements": [
+        "mat-paginator"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "src/app/browse/radio-streams/add-radio-stream/add-radio-stream.component.ts#AddStreamComponent",
+      "name": "AddStreamComponent",
+      "file": "src/app/browse/radio-streams/add-radio-stream/add-radio-stream.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-add-radio-stream",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/browse/radio-streams/add-radio-stream/add-radio-stream.component.html",
+        "line": 1
+      },
+      "dependencies": [],
+      "dependents": [
+        {
+          "from": "src/app/browse/radio-streams/radio-streams.component.ts#RadioStreamsComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "transitiveDependencies": 0,
+      "transitiveDependents": 1,
+      "cycleId": null,
+      "ready": true,
+      "wave": 0,
+      "unmatchedElements": [
+        "mat-form-field",
+        "mat-label"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "src/app/browse/radio-streams/confirm-delete-stream-dialog/confirm-delete-stream-dialog.component.ts#ConfirmDeleteStreamDialogComponent",
+      "name": "ConfirmDeleteStreamDialogComponent",
+      "file": "src/app/browse/radio-streams/confirm-delete-stream-dialog/confirm-delete-stream-dialog.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-confirm-delete-stream-dialog",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/browse/radio-streams/confirm-delete-stream-dialog/confirm-delete-stream-dialog.component.html",
+        "line": 1
+      },
+      "dependencies": [],
+      "dependents": [],
+      "transitiveDependencies": 0,
+      "transitiveDependents": 0,
+      "cycleId": null,
+      "ready": true,
+      "wave": 0,
+      "unmatchedElements": [],
+      "warnings": []
+    },
+    {
+      "id": "src/app/browse/radio-streams/import-radio-streams/import-radio-streams.component.ts#ImportRadioStreamsComponent",
+      "name": "ImportRadioStreamsComponent",
+      "file": "src/app/browse/radio-streams/import-radio-streams/import-radio-streams.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-import-radio-streams",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/browse/radio-streams/import-radio-streams/import-radio-streams.component.html",
+        "line": 1
+      },
+      "dependencies": [],
+      "dependents": [
+        {
+          "from": "src/app/browse/radio-streams/radio-streams.component.ts#RadioStreamsComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "transitiveDependencies": 0,
+      "transitiveDependents": 1,
+      "cycleId": null,
+      "ready": true,
+      "wave": 0,
+      "unmatchedElements": [
+        "mat-icon"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "src/app/browse/radio-streams/radio-stream-list/radio-stream-list.component.ts#RadioStreamListComponent",
+      "name": "RadioStreamListComponent",
+      "file": "src/app/browse/radio-streams/radio-stream-list/radio-stream-list.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-radio-stream-list",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/browse/radio-streams/radio-stream-list/radio-stream-list.component.html",
+        "line": 1
+      },
+      "dependencies": [],
+      "dependents": [
+        {
+          "from": "src/app/browse/radio-streams/radio-streams.component.ts#RadioStreamsComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "transitiveDependencies": 0,
+      "transitiveDependents": 1,
+      "cycleId": null,
+      "ready": true,
+      "wave": 0,
+      "unmatchedElements": [
+        "mat-card",
+        "mat-card-actions",
+        "mat-card-content",
+        "mat-card-title",
+        "mat-form-field",
+        "mat-icon",
+        "mat-paginator"
+      ],
+      "warnings": [
+        {
+          "kind": "input-mutation",
+          "message": "input dataSource mutated in place; assign a new value instead (also lines 117, 132, 136)",
+          "line": 93,
+          "file": "src/app/browse/radio-streams/radio-stream-list/radio-stream-list.component.ts"
+        }
+      ]
+    },
+    {
+      "id": "src/app/browse/radio-streams/radio-streams.component.ts#RadioStreamsComponent",
+      "name": "RadioStreamsComponent",
+      "file": "src/app/browse/radio-streams/radio-streams.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-radio-streams",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/browse/radio-streams/radio-streams.component.html",
+        "line": 1
+      },
+      "dependencies": [
+        {
+          "to": "src/app/browse/navigation/browse-navigation.component.ts#BrowseNavigationComponent",
+          "kind": "template",
+          "ambiguous": false
+        },
+        {
+          "to": "src/app/browse/radio-streams/add-radio-stream/add-radio-stream.component.ts#AddStreamComponent",
+          "kind": "template",
+          "ambiguous": false
+        },
+        {
+          "to": "src/app/browse/radio-streams/import-radio-streams/import-radio-streams.component.ts#ImportRadioStreamsComponent",
+          "kind": "template",
+          "ambiguous": false
+        },
+        {
+          "to": "src/app/browse/radio-streams/radio-stream-list/radio-stream-list.component.ts#RadioStreamListComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "dependents": [],
+      "transitiveDependencies": 4,
+      "transitiveDependents": 0,
+      "cycleId": null,
+      "ready": false,
+      "wave": 1,
+      "unmatchedElements": [
+        "mat-divider"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "src/app/browse/recently-listened/recently-listened-albums/recently-listened-albums.component.ts#RecentlyListenedAlbumsComponent",
+      "name": "RecentlyListenedAlbumsComponent",
+      "file": "src/app/browse/recently-listened/recently-listened-albums/recently-listened-albums.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-recently-listened-albums",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/browse/recently-listened/recently-listened-albums/recently-listened-albums.component.html",
+        "line": 1
+      },
+      "dependencies": [
+        {
+          "to": "src/app/browse/albums/album-item/album-item.component.ts#AlbumItemComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "dependents": [
+        {
+          "from": "src/app/browse/recently-listened/recently-listened.component.ts#RecentlyListenedComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "transitiveDependencies": 1,
+      "transitiveDependents": 1,
+      "cycleId": null,
+      "ready": false,
+      "wave": 1,
+      "unmatchedElements": [
+        "mat-paginator",
+        "mat-spinner"
+      ],
+      "warnings": [
+        {
+          "kind": "async-assignment",
+          "message": "this.pagedAlbums$ assigned inside subscribe() callback without markForCheck",
+          "line": 40,
+          "file": "src/app/browse/recently-listened/recently-listened-albums/recently-listened-albums.component.ts"
+        }
+      ]
+    },
+    {
+      "id": "src/app/browse/recently-listened/recently-listened.component.ts#RecentlyListenedComponent",
+      "name": "RecentlyListenedComponent",
+      "file": "src/app/browse/recently-listened/recently-listened.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-recently-listened",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/browse/recently-listened/recently-listened.component.html",
+        "line": 1
+      },
+      "dependencies": [
+        {
+          "to": "src/app/browse/navigation/browse-navigation.component.ts#BrowseNavigationComponent",
+          "kind": "template",
+          "ambiguous": false
+        },
+        {
+          "to": "src/app/browse/recently-listened/recently-listened-albums/recently-listened-albums.component.ts#RecentlyListenedAlbumsComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "dependents": [],
+      "transitiveDependencies": 3,
+      "transitiveDependents": 0,
+      "cycleId": null,
+      "ready": false,
+      "wave": 2,
+      "unmatchedElements": [],
+      "warnings": []
+    },
+    {
+      "id": "src/app/browse/tracks/track-info-dialog/track-info-dialog.component.ts#TrackInfoDialogComponent",
+      "name": "TrackInfoDialogComponent",
+      "file": "src/app/browse/tracks/track-info-dialog/track-info-dialog.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-track-info-dialog",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/browse/tracks/track-info-dialog/track-info-dialog.component.html",
+        "line": 1
+      },
+      "dependencies": [
+        {
+          "to": "src/app/shared/key-value-table/key-value-table.component.ts#KeyValueTableComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "dependents": [],
+      "transitiveDependencies": 1,
+      "transitiveDependents": 0,
+      "cycleId": null,
+      "ready": false,
+      "wave": 1,
+      "unmatchedElements": [
+        "mat-spinner",
+        "mat-tab",
+        "mat-tab-group"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "src/app/browse/tracks/tracks.component.ts#TracksComponent",
+      "name": "TracksComponent",
+      "file": "src/app/browse/tracks/tracks.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-tracks",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/browse/tracks/tracks.component.html",
+        "line": 1
+      },
+      "dependencies": [
+        {
+          "to": "src/app/shared/track-table-data/track-table-data.component.ts#TrackTableDataComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "dependents": [
+        {
+          "from": "src/app/browse/browse.component.ts#BrowseComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "transitiveDependencies": 1,
+      "transitiveDependents": 1,
+      "cycleId": null,
+      "ready": false,
+      "wave": 1,
+      "unmatchedElements": [
+        "mat-divider"
+      ],
+      "warnings": [
+        {
+          "kind": "async-assignment",
+          "message": "this.dirQp assigned inside subscribe() callback without markForCheck",
+          "line": 57,
+          "file": "src/app/browse/tracks/tracks.component.ts"
+        }
+      ]
+    },
+    {
+      "id": "src/app/connecting-overlay/connecting-overlay.component.ts#ConnectingOverlayComponent",
+      "name": "ConnectingOverlayComponent",
+      "file": "src/app/connecting-overlay/connecting-overlay.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-connecting-overlay",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/connecting-overlay/connecting-overlay.component.html",
+        "line": 1
+      },
+      "dependencies": [],
+      "dependents": [],
+      "transitiveDependencies": 0,
+      "transitiveDependents": 0,
+      "cycleId": null,
+      "ready": true,
+      "wave": 0,
+      "unmatchedElements": [
+        "mat-dialog-actions",
+        "mat-dialog-content",
+        "mat-spinner"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "src/app/navbar/help-dialog/help-dialog.component.ts#HelpDialogComponent",
+      "name": "HelpDialogComponent",
+      "file": "src/app/navbar/help-dialog/help-dialog.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-help-dialog",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/navbar/help-dialog/help-dialog.component.html",
+        "line": 1
+      },
+      "dependencies": [],
+      "dependents": [],
+      "transitiveDependencies": 0,
+      "transitiveDependents": 0,
+      "cycleId": null,
+      "ready": true,
+      "wave": 0,
+      "unmatchedElements": [],
+      "warnings": []
+    },
+    {
+      "id": "src/app/navbar/navbar.component.ts#NavbarComponent",
+      "name": "NavbarComponent",
+      "file": "src/app/navbar/navbar.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-navbar",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/navbar/navbar.component.html",
+        "line": 1
+      },
+      "dependencies": [],
+      "dependents": [
+        {
+          "from": "src/app/app.component.ts#AppComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "transitiveDependencies": 0,
+      "transitiveDependents": 1,
+      "cycleId": null,
+      "ready": true,
+      "wave": 0,
+      "unmatchedElements": [
+        "mat-icon",
+        "mat-spinner",
+        "mat-toolbar",
+        "router-outlet"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "src/app/queue/control-panel/control-panel.component.ts#ControlPanelComponent",
+      "name": "ControlPanelComponent",
+      "file": "src/app/queue/control-panel/control-panel.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-control-panel",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/queue/control-panel/control-panel.component.html",
+        "line": 1
+      },
+      "dependencies": [],
+      "dependents": [
+        {
+          "from": "src/app/queue/queue.component.ts#QueueComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "transitiveDependencies": 0,
+      "transitiveDependents": 1,
+      "cycleId": null,
+      "ready": true,
+      "wave": 0,
+      "unmatchedElements": [
+        "mat-icon"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "src/app/queue/mpd-modes/mpd-mode.component.ts#MpdModeComponent",
+      "name": "MpdModeComponent",
+      "file": "src/app/queue/mpd-modes/mpd-mode.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-mpd-modes",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/queue/mpd-modes/mpd-mode.component.html",
+        "line": 1
+      },
+      "dependencies": [],
+      "dependents": [
+        {
+          "from": "src/app/queue/queue.component.ts#QueueComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "transitiveDependencies": 0,
+      "transitiveDependents": 1,
+      "cycleId": null,
+      "ready": true,
+      "wave": 0,
+      "unmatchedElements": [
+        "mat-button-toggle",
+        "mat-button-toggle-group",
+        "mat-icon"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "src/app/queue/queue-header/cover-image/cover-image.component.ts#CoverImageComponent",
+      "name": "CoverImageComponent",
+      "file": "src/app/queue/queue-header/cover-image/cover-image.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-cover-image",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/queue/queue-header/cover-image/cover-image.component.html",
+        "line": 1
+      },
+      "dependencies": [],
+      "dependents": [
+        {
+          "from": "src/app/queue/queue-header/queue-header.component.ts#QueueHeaderComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "transitiveDependencies": 0,
+      "transitiveDependents": 2,
+      "cycleId": null,
+      "ready": true,
+      "wave": 0,
+      "unmatchedElements": [],
+      "warnings": []
+    },
+    {
+      "id": "src/app/queue/queue-header/queue-header.component.ts#QueueHeaderComponent",
+      "name": "QueueHeaderComponent",
+      "file": "src/app/queue/queue-header/queue-header.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-queue-header",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/queue/queue-header/queue-header.component.html",
+        "line": 1
+      },
+      "dependencies": [
+        {
+          "to": "src/app/queue/queue-header/cover-image/cover-image.component.ts#CoverImageComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "dependents": [
+        {
+          "from": "src/app/queue/queue.component.ts#QueueComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "transitiveDependencies": 1,
+      "transitiveDependents": 1,
+      "cycleId": null,
+      "ready": false,
+      "wave": 1,
+      "unmatchedElements": [
+        "mat-divider"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "src/app/queue/queue.component.ts#QueueComponent",
+      "name": "QueueComponent",
+      "file": "src/app/queue/queue.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-queue",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/queue/queue.component.html",
+        "line": 1
+      },
+      "dependencies": [
+        {
+          "to": "src/app/queue/control-panel/control-panel.component.ts#ControlPanelComponent",
+          "kind": "template",
+          "ambiguous": false
+        },
+        {
+          "to": "src/app/queue/mpd-modes/mpd-mode.component.ts#MpdModeComponent",
+          "kind": "template",
+          "ambiguous": false
+        },
+        {
+          "to": "src/app/queue/queue-header/queue-header.component.ts#QueueHeaderComponent",
+          "kind": "template",
+          "ambiguous": false
+        },
+        {
+          "to": "src/app/queue/track-progress/track-progress.component.ts#TrackProgressComponent",
+          "kind": "template",
+          "ambiguous": false
+        },
+        {
+          "to": "src/app/queue/track-table/track-table.component.ts#TrackTableComponent",
+          "kind": "template",
+          "ambiguous": false
+        },
+        {
+          "to": "src/app/queue/volume-slider/volume-slider.component.ts#VolumeSliderComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "dependents": [],
+      "transitiveDependencies": 8,
+      "transitiveDependents": 0,
+      "cycleId": null,
+      "ready": false,
+      "wave": 2,
+      "unmatchedElements": [
+        "mat-divider"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "src/app/queue/save-playlist-dialog/save-playlist-dialog.component.ts#SavePlaylistDialogComponent",
+      "name": "SavePlaylistDialogComponent",
+      "file": "src/app/queue/save-playlist-dialog/save-playlist-dialog.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-save-playlist-dialog",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/queue/save-playlist-dialog/save-playlist-dialog.component.html",
+        "line": 1
+      },
+      "dependencies": [],
+      "dependents": [],
+      "transitiveDependencies": 0,
+      "transitiveDependents": 0,
+      "cycleId": null,
+      "ready": true,
+      "wave": 0,
+      "unmatchedElements": [
+        "mat-form-field",
+        "mat-label"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "src/app/queue/track-progress/track-progress.component.ts#TrackProgressComponent",
+      "name": "TrackProgressComponent",
+      "file": "src/app/queue/track-progress/track-progress.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-track-progress",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/queue/track-progress/track-progress.component.html",
+        "line": 1
+      },
+      "dependencies": [],
+      "dependents": [
+        {
+          "from": "src/app/queue/queue.component.ts#QueueComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "transitiveDependencies": 0,
+      "transitiveDependents": 1,
+      "cycleId": null,
+      "ready": true,
+      "wave": 0,
+      "unmatchedElements": [
+        "mat-slider"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "src/app/queue/track-table/add-stream-dialog/add-stream-dialog.component.ts#AddStreamDialogComponent",
+      "name": "AddStreamDialogComponent",
+      "file": "src/app/queue/track-table/add-stream-dialog/add-stream-dialog.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-add-stream-dialog",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/queue/track-table/add-stream-dialog/add-stream-dialog.component.html",
+        "line": 1
+      },
+      "dependencies": [],
+      "dependents": [],
+      "transitiveDependencies": 0,
+      "transitiveDependents": 0,
+      "cycleId": null,
+      "ready": true,
+      "wave": 0,
+      "unmatchedElements": [
+        "mat-form-field",
+        "mat-label"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "src/app/queue/track-table/track-table.component.ts#TrackTableComponent",
+      "name": "TrackTableComponent",
+      "file": "src/app/queue/track-table/track-table.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-track-table",
+      "standalone": true,
+      "changeDetection": "onpush",
+      "changeDetectionExplicit": false,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/queue/track-table/track-table.component.html",
+        "line": 1
+      },
+      "dependencies": [
+        {
+          "to": "src/app/shared/track-table-data/track-table-data.component.ts#TrackTableDataComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "dependents": [
+        {
+          "from": "src/app/queue/queue.component.ts#QueueComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "transitiveDependencies": 1,
+      "transitiveDependents": 1,
+      "cycleId": null,
+      "ready": false,
+      "wave": null,
+      "unmatchedElements": [
+        "mat-divider",
+        "mat-form-field",
+        "mat-icon"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "src/app/queue/volume-slider/volume-slider.component.ts#VolumeSliderComponent",
+      "name": "VolumeSliderComponent",
+      "file": "src/app/queue/volume-slider/volume-slider.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-volume-slider",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/queue/volume-slider/volume-slider.component.html",
+        "line": 1
+      },
+      "dependencies": [],
+      "dependents": [
+        {
+          "from": "src/app/queue/queue.component.ts#QueueComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "transitiveDependencies": 0,
+      "transitiveDependents": 1,
+      "cycleId": null,
+      "ready": true,
+      "wave": 0,
+      "unmatchedElements": [
+        "mat-icon",
+        "mat-slider"
+      ],
+      "warnings": [
+        {
+          "kind": "async-assignment",
+          "message": "this.volume assigned inside subscribe() callback without markForCheck",
+          "line": 38,
+          "file": "src/app/queue/volume-slider/volume-slider.component.ts"
+        }
+      ]
+    },
+    {
+      "id": "src/app/search/advanced-search/advanced-search.component.ts#AdvancedSearchComponent",
+      "name": "AdvancedSearchComponent",
+      "file": "src/app/search/advanced-search/advanced-search.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-advanced-search",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/search/advanced-search/advanced-search.component.html",
+        "line": 1
+      },
+      "dependencies": [
+        {
+          "to": "src/app/search/advanced-search/dynamic-form-input/dynamic-form-input.component.ts#DynamicFormInputComponent",
+          "kind": "template",
+          "ambiguous": false
+        },
+        {
+          "to": "src/app/shared/track-table-data/track-table-data.component.ts#TrackTableDataComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "dependents": [],
+      "transitiveDependencies": 2,
+      "transitiveDependents": 0,
+      "cycleId": null,
+      "ready": false,
+      "wave": 1,
+      "unmatchedElements": [
+        "mat-icon"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "src/app/search/advanced-search/dynamic-form-input/dynamic-form-input.component.ts#DynamicFormInputComponent",
+      "name": "DynamicFormInputComponent",
+      "file": "src/app/search/advanced-search/dynamic-form-input/dynamic-form-input.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-dynamic-form-input",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/search/advanced-search/dynamic-form-input/dynamic-form-input.component.html",
+        "line": 1
+      },
+      "dependencies": [],
+      "dependents": [
+        {
+          "from": "src/app/search/advanced-search/advanced-search.component.ts#AdvancedSearchComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "transitiveDependencies": 0,
+      "transitiveDependents": 1,
+      "cycleId": null,
+      "ready": true,
+      "wave": 0,
+      "unmatchedElements": [
+        "mat-form-field",
+        "mat-label"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "src/app/search/search.component.ts#SearchComponent",
+      "name": "SearchComponent",
+      "file": "src/app/search/search.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-search",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/search/search.component.html",
+        "line": 1
+      },
+      "dependencies": [
+        {
+          "to": "src/app/shared/track-table-data/track-table-data.component.ts#TrackTableDataComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "dependents": [],
+      "transitiveDependencies": 1,
+      "transitiveDependents": 0,
+      "cycleId": null,
+      "ready": false,
+      "wave": 1,
+      "unmatchedElements": [
+        "mat-form-field",
+        "mat-icon",
+        "mat-spinner"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "src/app/settings/admin/server-statistics/server-statistics.component.ts#ServerStatisticsComponent",
+      "name": "ServerStatisticsComponent",
+      "file": "src/app/settings/admin/server-statistics/server-statistics.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-server-statistics",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/settings/admin/server-statistics/server-statistics.component.html",
+        "line": 1
+      },
+      "dependencies": [],
+      "dependents": [
+        {
+          "from": "src/app/settings/settings.component.ts#SettingsComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "transitiveDependencies": 0,
+      "transitiveDependents": 1,
+      "cycleId": null,
+      "ready": true,
+      "wave": 0,
+      "unmatchedElements": [
+        "mat-card",
+        "mat-card-content"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "src/app/settings/admin/update-database/update-database.component.ts#UpdateDatabaseComponent",
+      "name": "UpdateDatabaseComponent",
+      "file": "src/app/settings/admin/update-database/update-database.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-update-database",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/settings/admin/update-database/update-database.component.html",
+        "line": 1
+      },
+      "dependencies": [],
+      "dependents": [
+        {
+          "from": "src/app/settings/settings.component.ts#SettingsComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "transitiveDependencies": 0,
+      "transitiveDependents": 1,
+      "cycleId": null,
+      "ready": true,
+      "wave": 0,
+      "unmatchedElements": [
+        "mat-card",
+        "mat-card-content"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "src/app/settings/log-view/log-view.component.ts#LogViewComponent",
+      "name": "LogViewComponent",
+      "file": "src/app/settings/log-view/log-view.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-log-view",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/settings/log-view/log-view.component.html",
+        "line": 1
+      },
+      "dependencies": [],
+      "dependents": [
+        {
+          "from": "src/app/settings/settings.component.ts#SettingsComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "transitiveDependencies": 0,
+      "transitiveDependents": 1,
+      "cycleId": null,
+      "ready": true,
+      "wave": 0,
+      "unmatchedElements": [],
+      "warnings": []
+    },
+    {
+      "id": "src/app/settings/settings.component.ts#SettingsComponent",
+      "name": "SettingsComponent",
+      "file": "src/app/settings/settings.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-settings",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/settings/settings.component.html",
+        "line": 1
+      },
+      "dependencies": [
+        {
+          "to": "src/app/settings/admin/server-statistics/server-statistics.component.ts#ServerStatisticsComponent",
+          "kind": "template",
+          "ambiguous": false
+        },
+        {
+          "to": "src/app/settings/admin/update-database/update-database.component.ts#UpdateDatabaseComponent",
+          "kind": "template",
+          "ambiguous": false
+        },
+        {
+          "to": "src/app/settings/log-view/log-view.component.ts#LogViewComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "dependents": [],
+      "transitiveDependencies": 3,
+      "transitiveDependents": 0,
+      "cycleId": null,
+      "ready": false,
+      "wave": 1,
+      "unmatchedElements": [
+        "mat-card",
+        "mat-card-actions",
+        "mat-card-content",
+        "mat-card-footer",
+        "mat-card-header",
+        "mat-card-title",
+        "mat-form-field",
+        "mat-hint",
+        "mat-label",
+        "mat-slide-toggle",
+        "mat-tab",
+        "mat-tab-group"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "src/app/shared/album-cover-dialog/album-cover-dialog.component.ts#AlbumCoverDialogComponent",
+      "name": "AlbumCoverDialogComponent",
+      "file": "src/app/shared/album-cover-dialog/album-cover-dialog.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-album-cover-dialog",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/shared/album-cover-dialog/album-cover-dialog.component.html",
+        "line": 1
+      },
+      "dependencies": [],
+      "dependents": [],
+      "transitiveDependencies": 0,
+      "transitiveDependents": 0,
+      "cycleId": null,
+      "ready": true,
+      "wave": 0,
+      "unmatchedElements": [
+        "mat-dialog-actions"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "src/app/shared/error/error-dialog/error-dialog.component.ts#ErrorDialogComponent",
+      "name": "ErrorDialogComponent",
+      "file": "src/app/shared/error/error-dialog/error-dialog.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-error-dialog",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/shared/error/error-dialog/error-dialog.component.html",
+        "line": 1
+      },
+      "dependencies": [],
+      "dependents": [],
+      "transitiveDependencies": 0,
+      "transitiveDependents": 0,
+      "cycleId": null,
+      "ready": true,
+      "wave": 0,
+      "unmatchedElements": [
+        "mat-divider"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "src/app/shared/key-value-table/key-value-table.component.ts#KeyValueTableComponent",
+      "name": "KeyValueTableComponent",
+      "file": "src/app/shared/key-value-table/key-value-table.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-key-value-table",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/shared/key-value-table/key-value-table.component.html",
+        "line": 1
+      },
+      "dependencies": [],
+      "dependents": [
+        {
+          "from": "src/app/browse/tracks/track-info-dialog/track-info-dialog.component.ts#TrackInfoDialogComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "transitiveDependencies": 0,
+      "transitiveDependents": 1,
+      "cycleId": null,
+      "ready": true,
+      "wave": 0,
+      "unmatchedElements": [],
+      "warnings": []
+    },
+    {
+      "id": "src/app/shared/track-table-data/track-table-data.component.ts#TrackTableDataComponent",
+      "name": "TrackTableDataComponent",
+      "file": "src/app/shared/track-table-data/track-table-data.component.ts",
+      "project": "ampd",
+      "projectAssigned": true,
+      "selector": "app-track-data-table",
+      "standalone": true,
+      "changeDetection": "eager",
+      "changeDetectionExplicit": true,
+      "heritage": {
+        "extends": null,
+        "implements": []
+      },
+      "template": {
+        "file": "src/app/shared/track-table-data/track-table-data.component.html",
+        "line": 1
+      },
+      "dependencies": [],
+      "dependents": [
+        {
+          "from": "src/app/browse/albums/album-dialog/album-dialog.component.ts#AlbumDialogComponent",
+          "kind": "template",
+          "ambiguous": false
+        },
+        {
+          "from": "src/app/browse/genres/genres.component.ts#GenresComponent",
+          "kind": "template",
+          "ambiguous": false
+        },
+        {
+          "from": "src/app/browse/playlists/playlist-info-dialog/playlist-info-dialog.component.ts#PlaylistInfoDialogComponent",
+          "kind": "template",
+          "ambiguous": false
+        },
+        {
+          "from": "src/app/browse/tracks/tracks.component.ts#TracksComponent",
+          "kind": "template",
+          "ambiguous": false
+        },
+        {
+          "from": "src/app/queue/track-table/track-table.component.ts#TrackTableComponent",
+          "kind": "template",
+          "ambiguous": false
+        },
+        {
+          "from": "src/app/search/advanced-search/advanced-search.component.ts#AdvancedSearchComponent",
+          "kind": "template",
+          "ambiguous": false
+        },
+        {
+          "from": "src/app/search/search.component.ts#SearchComponent",
+          "kind": "template",
+          "ambiguous": false
+        }
+      ],
+      "transitiveDependencies": 0,
+      "transitiveDependents": 9,
+      "cycleId": null,
+      "ready": true,
+      "wave": 0,
+      "unmatchedElements": [
+        "mat-icon",
+        "mat-paginator"
+      ],
+      "warnings": []
+    }
+  ],
+  "cycles": []
+}

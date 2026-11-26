@@ -1,0 +1,1383 @@
+{
+ "full_name": "legumeinfo/gcv",
+ "angular_major": 22,
+ "eager_only": false,
+ "main": true,
+ "results": [
+  {
+   "class": "HeaderComponent",
+   "file": "src/app/core/components/header.component.ts",
+   "line": 15,
+   "selector": "gcv-header",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ExpandSearchWidgetComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ExpandSearchWidgetComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 3
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "brand"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AppComponent",
+   "file": "src/app/core/containers/app.component.ts",
+   "line": 17,
+   "selector": "gcv-root",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "HeaderComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "HeaderComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FamilyDetailComponent",
+   "file": "src/app/gene/components/details/family/family-detail.component.ts",
+   "line": 16,
+   "selector": "gcv-family-detail",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "geneMatrix written in method via subscribe:call",
+     "file": "src/app/gene/components/details/family/family-detail.component.ts",
+     "line": 89,
+     "snippet": "this.geneMatrix = {}",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "familyTreeLinks written in method via subscribe:call",
+     "file": "src/app/gene/components/details/family/family-detail.component.ts",
+     "line": 109,
+     "snippet": "this.familyTreeLinks = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "familyTreeLinks written in method via subscribe:call",
+     "file": "src/app/gene/components/details/family/family-detail.component.ts",
+     "line": 122,
+     "snippet": "this.familyTreeLinks.push(familyTreeLink)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "genes written in method via subscribe:call",
+     "file": "src/app/gene/components/details/family/family-detail.component.ts",
+     "line": 90,
+     "snippet": "this.genes = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "genes written in method via subscribe:call",
+     "file": "src/app/gene/components/details/family/family-detail.component.ts",
+     "line": 103,
+     "snippet": "this.genes.push(...familyGenes)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "geneMatrix.[] (method); the template only binds geneMatrix",
+     "line": 100
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "geneMatrix.[] (method); the template only binds geneMatrix",
+     "line": 102
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "family",
+     "geneMatrix",
+     "familyTreeLinks",
+     "genes"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GeneDetailComponent",
+   "file": "src/app/gene/components/details/gene/gene-detail.component.ts",
+   "line": 16,
+   "selector": "gcv-gene-detail",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "geneLinks written in method via subscribe:call",
+     "file": "src/app/gene/components/details/gene/gene-detail.component.ts",
+     "line": 121,
+     "snippet": "this.geneLinks = links",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "regionLinks written in method via subscribe:call",
+     "file": "src/app/gene/components/details/gene/gene-detail.component.ts",
+     "line": 125,
+     "snippet": "this.regionLinks = links",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "gene",
+     "singleGeneMatrix",
+     "familyTreeLink",
+     "family",
+     "geneLinks",
+     "regionLinks"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TrackDetailComponent",
+   "file": "src/app/gene/components/details/track/track-detail.component.ts",
+   "line": 17,
+   "selector": "gcv-track-detail",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "regionLinks written in method via subscribe:call",
+     "file": "src/app/gene/components/details/track/track-detail.component.ts",
+     "line": 124,
+     "snippet": "this.regionLinks = links",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "track",
+     "focus",
+     "regionLinks",
+     "familyTreeLink"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FiltersComponent",
+   "file": "src/app/gene/components/forms/filters/filters.component.ts",
+   "line": 21,
+   "selector": "gcv-filters",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "badMacroRegexp",
+     "macroHelp",
+     "macroOrderAlgorithms",
+     "badMicroRegexp",
+     "microHelp",
+     "microOrderAlgorithms"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "currentMacroRegexp",
+     "selectedMacroOrderAlgorithm",
+     "currentMicroRegexp",
+     "selectedMicroOrderAlgorithm"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ParamsComponent",
+   "file": "src/app/gene/components/forms/params/params.component.ts",
+   "line": 38,
+   "selector": "gcv-params",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "blockGroup",
+     "blockHelp",
+     "queryGroup",
+     "queryHelp",
+     "clusteringGroup",
+     "linkages",
+     "clusteringHelp",
+     "alignmentGroup",
+     "algorithms",
+     "alignmentHelp",
+     "sourcesGroup",
+     "sources",
+     "sourcesHelp"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GeneComponent",
+   "file": "src/app/gene/components/gene.component.ts",
+   "line": 23,
+   "selector": "gcv-gene",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LeftSliderComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "layoutComponents",
+     "layoutConfig",
+     "tooltipComponents"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HeaderCenterComponent",
+   "file": "src/app/gene/components/header/header-center.component.ts",
+   "line": 7,
+   "selector": "gcv-header-center",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "PipelineComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "info",
+     "pipeline"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HeaderLeftComponent",
+   "file": "src/app/gene/components/header/header-left.component.ts",
+   "line": 7,
+   "selector": "gcv-header-left",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "visible",
+     "content"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HeaderRightComponent",
+   "file": "src/app/gene/components/header/header-right.component.ts",
+   "line": 15,
+   "selector": "gcv-header-right",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InterAppCommunicationComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InterAppCommunicationComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "communicate"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InterAppCommunicationComponent",
+   "file": "src/app/gene/components/inter-app-communication.component.ts",
+   "line": 6,
+   "selector": "gcv-inter-app-communication",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "alert written in method via timer:call",
+     "file": "src/app/gene/components/inter-app-communication.component.ts",
+     "line": 51,
+     "snippet": "this.alert.class = `rounded-0 alert alert-${type}`",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "alert written in method via timer:call",
+     "file": "src/app/gene/components/inter-app-communication.component.ts",
+     "line": 52,
+     "snippet": "this.alert.message = message",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "alert written in method via timer:call",
+     "file": "src/app/gene/components/inter-app-communication.component.ts",
+     "line": 53,
+     "snippet": "this.alert.working = working",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "_communicationService.getCommunicate(), getChannel()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "_communicationService": "InterAppCommunicationService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "alert"
+    ],
+    "service": [
+     "_communicationService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LeftSliderComponent",
+   "file": "src/app/gene/components/left-slider.component.ts",
+   "line": 9,
+   "selector": "gcv-left-slider",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ParamsComponent",
+     "FiltersComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "state",
+     "content"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PipelineComponent",
+   "file": "src/app/gene/components/pipeline.component.ts",
+   "line": 24,
+   "selector": "gcv-pipeline",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "info",
+     "pipeline",
+     "tooltipComponents"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GeneTooltipComponent",
+   "file": "src/app/gene/components/tooltips/gene/gene-tooltip.component.ts",
+   "line": 15,
+   "selector": "gcv-gene-tooltip",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "gene",
+     "source"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "instance"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HtmlTooltipComponent",
+   "file": "src/app/gene/components/tooltips/html/html-tooltip.component.ts",
+   "line": 4,
+   "selector": "gcv-html-tooltip",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "html"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MacroBlockTooltipComponent",
+   "file": "src/app/gene/components/tooltips/macro-block/macro-block-tooltip.component.ts",
+   "line": 17,
+   "selector": "gcv-macro-block-tooltip",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "pairwiseBlocks",
+     "block"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PlotTooltipComponent",
+   "file": "src/app/gene/components/tooltips/plot/plot-tooltip.component.ts",
+   "line": 9,
+   "selector": "gcv-plot-tooltip",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ProcessTooltipComponent",
+   "file": "src/app/gene/components/tooltips/process/process-tooltip.component.ts",
+   "line": 12,
+   "selector": "gcv-process-tooltip",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "process"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ContextMenuComponent",
+   "file": "src/app/gene/components/viewers/context-menu/context-menu.component.ts",
+   "line": 14,
+   "selector": "gcv-context-menu",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/gene/components/viewers/context-menu/context-menu.component.ts",
+     "line": 32,
+     "snippet": "this.changeDetector.detectChanges()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "el"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "saveData",
+     "saveImage"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MacroComponent",
+   "file": "src/app/gene/components/viewers/macro/macro.component.ts",
+   "line": 45,
+   "selector": "gcv-macro",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "ContextMenuComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ContextMenuComponent",
+     "PipelineComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "info",
+     "pipeline"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MacroCircosComponent",
+   "file": "src/app/gene/components/viewers/macro-circos/macro-circos.component.ts",
+   "line": 36,
+   "selector": "gcv-macro-circos",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "ContextMenuComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ContextMenuComponent",
+     "PipelineComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "info",
+     "pipeline"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MacroLegendComponent",
+   "file": "src/app/gene/components/viewers/macro-legend/macro-legend.component.ts",
+   "line": 22,
+   "selector": "gcv-macro-legend",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "ContextMenuComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ContextMenuComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MicroComponent",
+   "file": "src/app/gene/components/viewers/micro/micro.component.ts",
+   "line": 31,
+   "selector": "gcv-micro",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "ContextMenuComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ContextMenuComponent",
+     "PipelineComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "info",
+     "pipeline"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "circos",
+     "reference",
+     "queryTracks"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MicroLegendComponent",
+   "file": "src/app/gene/components/viewers/micro-legend/micro-legend.component.ts",
+   "line": 27,
+   "selector": "gcv-micro-legend",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "ContextMenuComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ContextMenuComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PlotComponent",
+   "file": "src/app/gene/components/viewers/plot/plot.component.ts",
+   "line": 25,
+   "selector": "gcv-plot",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "ContextMenuComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ContextMenuComponent",
+     "PipelineComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "info",
+     "pipeline"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InstructionsComponent",
+   "file": "src/app/instructions/components/instructions.component.ts",
+   "line": 6,
+   "selector": "gcv-instructions",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SearchWidgetComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ScreenshotComponent",
+     "SearchWidgetComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "brand",
+     "dashboard",
+     "copyrightYear"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ScreenshotComponent",
+   "file": "src/app/instructions/components/screenshot.component.ts",
+   "line": 21,
+   "selector": "gcv-screenshot",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "screenshot",
+     "_breakpoints",
+     "alt"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SearchComponent",
+   "file": "src/app/search/components/search.component.ts",
+   "line": 14,
+   "selector": "gcv-search",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "model",
+     "sources",
+     "_sourceNameMap"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "query",
+     "resultGenes",
+     "resultRegions"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AbstractSearchWidgetComponent",
+   "file": "src/app/widgets/components/search/abstract-search-widget.component.ts",
+   "line": 14,
+   "selector": null,
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ExpandSearchWidgetComponent",
+   "file": "src/app/widgets/components/search/expand-search-widget.component.ts",
+   "line": 11,
+   "selector": "gcv-expand-search-widget",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "model written in subscribe (.subscribe)",
+     "file": "src/app/widgets/components/search/abstract-search-widget.component.ts",
+     "line": 48,
+     "snippet": "this.model.query = query",
+     "inherited": "AbstractSearchWidgetComponent"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "active",
+     "model",
+     "sources"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "AbstractSearchWidgetComponent"
+   ],
+   "base_files": [
+    "src/app/widgets/components/search/abstract-search-widget.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "SearchWidgetComponent",
+   "file": "src/app/widgets/components/search/search-widget.component.ts",
+   "line": 7,
+   "selector": "gcv-search-widget",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "model written in subscribe (.subscribe)",
+     "file": "src/app/widgets/components/search/abstract-search-widget.component.ts",
+     "line": 48,
+     "snippet": "this.model.query = query",
+     "inherited": "AbstractSearchWidgetComponent"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "model",
+     "sources",
+     "helpText"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "AbstractSearchWidgetComponent"
+   ],
+   "base_files": [
+    "src/app/widgets/components/search/abstract-search-widget.component.ts"
+   ],
+   "base_unresolved": null
+  }
+ ]
+}

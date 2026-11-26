@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>OnPush migration report</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #f6f7f9;
+  --text: #1c2128;
+  --muted: #5f6b7a;
+  --border: #dde1e6;
+  --accent: #2457c5;
+  --row-hover: #f0f4fb;
+  --eager-bg: #fdf0d5;
+  --eager-text: #8a4b00;
+  --onpush-bg: #dcf3e3;
+  --onpush-text: #1a6b3a;
+  --ready-bg: #dde8fd;
+  --ready-text: #1f4fa8;
+  --ambiguous-bg: #f1e4fb;
+  --ambiguous-text: #6c2c96;
+  --bar: #4f7fd9;
+  --shadow: 0 6px 24px rgb(15 23 42 / 0.16);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171c;
+    --surface: #1c2027;
+    --text: #e3e7ec;
+    --muted: #97a1ad;
+    --border: #2f3540;
+    --accent: #8ab4ff;
+    --row-hover: #1f2631;
+    --eager-bg: #47320d;
+    --eager-text: #f7c96b;
+    --onpush-bg: #173a25;
+    --onpush-text: #7fdc9f;
+    --ready-bg: #1d3157;
+    --ready-text: #a9c6ff;
+    --ambiguous-bg: #3b2450;
+    --ambiguous-text: #d7b0f5;
+    --bar: #5d8ee8;
+    --shadow: 0 6px 24px rgb(0 0 0 / 0.5);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+code {
+  font: 12.5px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+h1 .muted {
+  font-weight: 400;
+}
+
+h2 {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+
+h3 {
+  font-size: 14px;
+  margin: 24px 0 8px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.page-header,
+main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.page-header {
+  padding-top: 20px;
+  padding-bottom: 12px;
+}
+
+main {
+  padding-bottom: 48px;
+}
+
+.page-header p {
+  margin: 4px 0 0;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+  align-content: start;
+}
+
+.stat,
+.waves {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+button.stat {
+  display: flex;
+  flex-direction: column;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+button.stat:hover {
+  border-color: var(--accent);
+}
+
+button.stat:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button.stat[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  background: var(--row-hover);
+}
+
+.stat-value,
+.stat-label {
+  display: block;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  color: var(--muted);
+}
+
+.meter,
+.wave-bar {
+  display: block;
+  height: 6px;
+  margin-top: 6px;
+  border-radius: 3px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.meter span,
+.wave-bar span {
+  display: block;
+  height: 100%;
+  background: var(--bar);
+}
+
+.meter span {
+  background: var(--onpush-text);
+}
+
+.wave-row {
+  display: grid;
+  grid-template-columns: 56px 1fr 40px;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wave-row .wave-bar {
+  height: 10px;
+  margin: 0;
+}
+
+.filters td {
+  background: var(--surface);
+  vertical-align: middle;
+}
+
+.filters input,
+.filters select {
+  font: inherit;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.name-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.name-filters input {
+  flex: 1 1 160px;
+}
+
+.name-filters select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+#match-count {
+  white-space: nowrap;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 6px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.components {
+  min-width: 860px;
+}
+
+.components thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.components thead th {
+  background: var(--surface);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+th.group {
+  text-align: center;
+  color: var(--muted);
+  font-weight: 500;
+  border-bottom: none;
+}
+
+th button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+th[aria-sort] button {
+  color: var(--accent);
+}
+
+th[aria-sort="ascending"] button::after {
+  content: " \25B2";
+  font-size: 10px;
+}
+
+th[aria-sort="descending"] button::after {
+  content: " \25BC";
+  font-size: 10px;
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.components tbody tr:hover {
+  background: var(--row-hover);
+}
+
+.name .sub,
+.edges .sub {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.badge,
+.tag {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.badge.eager {
+  background: var(--eager-bg);
+  color: var(--eager-text);
+}
+
+.badge.onpush {
+  background: var(--onpush-bg);
+  color: var(--onpush-text);
+}
+
+.badge.ready {
+  background: var(--ready-bg);
+  color: var(--ready-text);
+}
+
+.tag {
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.tag.ambiguous {
+  border-color: transparent;
+  background: var(--ambiguous-bg);
+  color: var(--ambiguous-text);
+}
+
+button.count {
+  font: inherit;
+  color: var(--accent);
+  background: none;
+  border: none;
+  border-bottom: 1px dotted var(--accent);
+  padding: 0;
+  cursor: pointer;
+}
+
+.popover {
+  position: fixed;
+  z-index: 10;
+  width: 400px;
+  max-width: calc(100vw - 16px);
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 8px 0;
+  text-align: left;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.popover-title {
+  padding: 0 12px 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.popover ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.popover li {
+  padding: 2px 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.popover .more {
+  display: block;
+  padding: 4px 12px 0;
+}
+
+.empty {
+  padding: 24px 0;
+  text-align: center;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.detail-title {
+  font-size: 20px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+  margin: 12px 0 0;
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 0 32px;
+}
+
+.edges {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.edges li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.warnings th {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+@media (max-width: 760px) {
+  .summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+<body>
+<header class="page-header">
+  <h1><span id="workspace"></span> <span class="muted">OnPush migration</span></h1>
+  <p id="meta" class="muted"></p>
+</header>
+<main>
+  <section id="list-view">
+    <div id="summary" class="summary"></div>
+    <table class="components">
+      <thead>
+        <tr>
+          <th rowspan="2"><button type="button" data-sort="name">Component</button></th>
+          <th rowspan="2"><button type="button" data-sort="state">State</button></th>
+          <th rowspan="2"><button type="button" data-sort="ready">Ready</button></th>
+          <th rowspan="2" class="num"><button type="button" data-sort="wave">Wave</button></th>
+          <th colspan="2" class="group">Dependents</th>
+          <th colspan="2" class="group">Dependencies</th>
+          <th rowspan="2" class="num"><button type="button" data-sort="warnings">Warnings</button></th>
+        </tr>
+        <tr>
+          <th class="num"><button type="button" data-sort="dependents">direct</button></th>
+          <th class="num"><button type="button" data-sort="transitiveDependents">transitive</button></th>
+          <th class="num"><button type="button" data-sort="dependencies">direct</button></th>
+          <th class="num"><button type="button" data-sort="transitiveDependencies">transitive</button></th>
+        </tr>
+        <tr id="filters" class="filters">
+          <td>
+            <div class="name-filters">
+              <input id="query" type="search" placeholder="Search name, selector or file" aria-label="Search name, selector or file">
+              <select id="project" aria-label="Project">
+                <option value="">All projects</option>
+              </select>
+            </div>
+          </td>
+          <td>
+            <select id="state" aria-label="Change detection">
+              <option value="">All states</option>
+              <option value="eager">Eager</option>
+              <option value="onpush">OnPush</option>
+            </select>
+          </td>
+          <td>
+            <select id="ready" aria-label="Ready to migrate">
+              <option value="">All</option>
+              <option value="ready">Ready</option>
+              <option value="not-ready">Not ready</option>
+            </select>
+          </td>
+          <td colspan="6" class="num"><output id="match-count" class="muted"></output></td>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="empty" class="empty muted" hidden>No components match the filters.</p>
+  </section>
+  <section id="detail-view" hidden></section>
+</main>
+<script id="report-data" type="application/json">{"meta":{"generatedAt":"2026-11-18T15:24:28.841Z","workspace":"easyfinance.client","angularVersion":"22.2.6","gitCommit":"9c9cb730313c2e181ea0e0c4b817e0eb39d58482","counts":{"total":59,"eager":59,"onpush":0,"ready":42,"perWave":{"0":42,"1":15,"2":2},"cycles":0}},"components":[{"id":"src/app/core/components/accept-invite/accept-invite.component.ts#AcceptInviteComponent","name":"AcceptInviteComponent","file":"src/app/core/components/accept-invite/accept-invite.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-accept-invite","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/core/components/accept-invite/accept-invite.component.ts","line":7},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/core/components/add-button/add-button.component.ts#AddButtonComponent","name":"AddButtonComponent","file":"src/app/core/components/add-button/add-button.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-add-button","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/core/components/add-button/add-button.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/features/app.component.ts#AppComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/core/components/budget-bar/budget-bar.component.ts#BudgetBarComponent","name":"BudgetBarComponent","file":"src/app/core/components/budget-bar/budget-bar.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-budget-bar","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/core/components/budget-bar/budget-bar.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/features/expense/list-expenses/list-expenses.component.ts#ListExpensesComponent","kind":"template","ambiguous":false},{"from":"src/app/features/project/detail-project/detail-project.component.ts#DetailProjectComponent","kind":"template","ambiguous":false},{"from":"src/app/features/project/project-overview/overview-annual-chart-card/overview-annual-chart-card.component.ts#OverviewAnnualChartCardComponent","kind":"template","ambiguous":false},{"from":"src/app/features/project/project-overview/overview-monthly-chart-card/overview-monthly-chart-card.component.ts#OverviewMonthlyChartCardComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":5,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[{"kind":"async-assignment","message":"this.currentLanguage assigned inside subscribe() callback without markForCheck","line":49,"file":"src/app/core/components/budget-bar/budget-bar.component.ts"}]},{"id":"src/app/core/components/configure-tax-year-rule-dialog/configure-tax-year-rule-dialog.component.ts#ConfigureTaxYearRuleDialogComponent","name":"ConfigureTaxYearRuleDialogComponent","file":"src/app/core/components/configure-tax-year-rule-dialog/configure-tax-year-rule-dialog.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-configure-tax-year-rule-dialog","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/core/components/configure-tax-year-rule-dialog/configure-tax-year-rule-dialog.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-error","mat-form-field","mat-label","mat-option","mat-select"],"warnings":[{"kind":"async-assignment","message":"this.isSaving assigned after await without markForCheck","line":110,"file":"src/app/core/components/configure-tax-year-rule-dialog/configure-tax-year-rule-dialog.component.ts"}]},{"id":"src/app/core/components/confirm-dialog/confirm-dialog.component.ts#ConfirmDialogComponent","name":"ConfirmDialogComponent","file":"src/app/core/components/confirm-dialog/confirm-dialog.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-confirm-dialog","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/core/components/confirm-dialog/confirm-dialog.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-dialog-content","mat-icon"],"warnings":[]},{"id":"src/app/core/components/current-date/current-date.component.ts#CurrentDateComponent","name":"CurrentDateComponent","file":"src/app/core/components/current-date/current-date.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-current-date","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/core/components/current-date/current-date.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/features/expense/list-expenses/list-expenses.component.ts#ListExpensesComponent","kind":"template","ambiguous":false},{"from":"src/app/features/income/list-incomes/list-incomes.component.ts#ListIncomesComponent","kind":"template","ambiguous":false},{"from":"src/app/features/project/annual-overview/annual-overview.component.ts#AnnualOverviewComponent","kind":"template","ambiguous":false},{"from":"src/app/features/project/detail-project/detail-project.component.ts#DetailProjectComponent","kind":"template","ambiguous":false},{"from":"src/app/features/project/monthly-overview/monthly-overview.component.ts#MonthlyOverviewComponent","kind":"template","ambiguous":false},{"from":"src/app/features/project/project-overview/project-overview.component.ts#ProjectOverviewComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":6,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-datepicker","mat-datepicker-toggle"],"warnings":[{"kind":"async-assignment","message":"this.currentLanguage assigned inside subscribe() callback without markForCheck","line":41,"file":"src/app/core/components/current-date/current-date.component.ts"}]},{"id":"src/app/core/components/nav-bar/nav-bar.component.ts#NavBarComponent","name":"NavBarComponent","file":"src/app/core/components/nav-bar/nav-bar.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-nav-bar","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/core/components/nav-bar/nav-bar.component.html","line":1},"dependencies":[{"to":"src/app/core/components/notifications/notifications.component.ts#NotificationsComponent","kind":"template","ambiguous":false},{"to":"src/app/core/components/sticky-notifications/sticky-notifications.component.ts#StickyNotificationsComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/features/app.component.ts#AppComponent","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/core/components/notifications/notifications.component.ts#NotificationsComponent","name":"NotificationsComponent","file":"src/app/core/components/notifications/notifications.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-notifications","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/core/components/notifications/notifications.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/core/components/nav-bar/nav-bar.component.ts#NavBarComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/core/components/page-modal/page-modal.component.ts#PageModalComponent","name":"PageModalComponent","file":"src/app/core/components/page-modal/page-modal.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-page-modal","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/core/components/page-modal/page-modal.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-dialog-content","mat-icon","router-outlet"],"warnings":[{"kind":"async-assignment","message":"this.title assigned inside subscribe() callback without markForCheck","line":62,"file":"src/app/core/components/page-modal/page-modal.component.ts"},{"kind":"async-assignment","message":"this.hasClose assigned inside subscribe() callback without markForCheck","line":63,"file":"src/app/core/components/page-modal/page-modal.component.ts"}]},{"id":"src/app/core/components/pwa-install-ios-guide-dialog/pwa-install-ios-guide-dialog.component.ts#PwaInstallIosGuideDialogComponent","name":"PwaInstallIosGuideDialogComponent","file":"src/app/core/components/pwa-install-ios-guide-dialog/pwa-install-ios-guide-dialog.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-pwa-install-ios-guide-dialog","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/core/components/pwa-install-ios-guide-dialog/pwa-install-ios-guide-dialog.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/core/components/return-button/return-button.component.ts#ReturnButtonComponent","name":"ReturnButtonComponent","file":"src/app/core/components/return-button/return-button.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-return-button","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/core/components/return-button/return-button.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/features/authentication/recovery/recovery.component.ts#RecoveryComponent","kind":"template","ambiguous":false},{"from":"src/app/features/expense/list-expenses/list-expenses.component.ts#ListExpensesComponent","kind":"template","ambiguous":false},{"from":"src/app/features/income/income-plan-mode/income-plan-mode.component.ts#IncomePlanModeComponent","kind":"template","ambiguous":false},{"from":"src/app/features/income/list-incomes/list-incomes.component.ts#ListIncomesComponent","kind":"template","ambiguous":false},{"from":"src/app/features/project/annual-overview/annual-overview.component.ts#AnnualOverviewComponent","kind":"template","ambiguous":false},{"from":"src/app/features/project/deductions/deductions.component.ts#DeductionsComponent","kind":"template","ambiguous":false},{"from":"src/app/features/project/detail-project/detail-project.component.ts#DetailProjectComponent","kind":"template","ambiguous":false},{"from":"src/app/features/project/monthly-overview/monthly-overview.component.ts#MonthlyOverviewComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":8,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/core/components/snackbar/snackbar.component.ts#SnackbarComponent","name":"SnackbarComponent","file":"src/app/core/components/snackbar/snackbar.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-snackbar","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/core/components/snackbar/snackbar.component.ts","line":8},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/core/components/spinner/spinner.component.ts#SpinnerComponent","name":"SpinnerComponent","file":"src/app/core/components/spinner/spinner.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-spinner","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/core/components/spinner/spinner.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/features/app.component.ts#AppComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/core/components/sticky-notifications/sticky-notifications.component.ts#StickyNotificationsComponent","name":"StickyNotificationsComponent","file":"src/app/core/components/sticky-notifications/sticky-notifications.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-sticky-notifications","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/core/components/sticky-notifications/sticky-notifications.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/core/components/nav-bar/nav-bar.component.ts#NavBarComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/core/components/swipe-delete-row/swipe-delete-row.component.ts#SwipeDeleteRowComponent","name":"SwipeDeleteRowComponent","file":"src/app/core/components/swipe-delete-row/swipe-delete-row.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-swipe-delete-row","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/core/components/swipe-delete-row/swipe-delete-row.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/features/category/list-categories/list-categories.component.ts#ListCategoriesComponent","kind":"template","ambiguous":false},{"from":"src/app/features/expense/list-expenses/list-expenses.component.ts#ListExpensesComponent","kind":"template","ambiguous":false},{"from":"src/app/features/income/list-incomes/list-incomes.component.ts#ListIncomesComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":3,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/core/components/turnstile-widget/turnstile-widget.component.ts#TurnstileWidgetComponent","name":"TurnstileWidgetComponent","file":"src/app/core/components/turnstile-widget/turnstile-widget.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-turnstile-widget","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/core/components/turnstile-widget/turnstile-widget.component.ts","line":33},"dependencies":[],"dependents":[{"from":"src/app/features/authentication/login/login.component.ts#LoginComponent","kind":"template","ambiguous":false},{"from":"src/app/features/authentication/recovery/recovery.component.ts#RecoveryComponent","kind":"template","ambiguous":false},{"from":"src/app/features/authentication/register/register.component.ts#RegisterComponent","kind":"template","ambiguous":false},{"from":"src/app/features/not-authenticated-area/contact-us/contact-us.component.ts#ContactUsComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":4,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/core/components/web-push-blocked-dialog/web-push-blocked-dialog.component.ts#WebPushBlockedDialogComponent","name":"WebPushBlockedDialogComponent","file":"src/app/core/components/web-push-blocked-dialog/web-push-blocked-dialog.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-web-push-blocked-dialog","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/core/components/web-push-blocked-dialog/web-push-blocked-dialog.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/core/components/web-push-permission-dialog/web-push-permission-dialog.component.ts#WebPushPermissionDialogComponent","name":"WebPushPermissionDialogComponent","file":"src/app/core/components/web-push-permission-dialog/web-push-permission-dialog.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-web-push-permission-dialog","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/core/components/web-push-permission-dialog/web-push-permission-dialog.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/features/app.component.ts#AppComponent","name":"AppComponent","file":"src/app/features/app.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-root","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/app.component.html","line":1},"dependencies":[{"to":"src/app/core/components/add-button/add-button.component.ts#AddButtonComponent","kind":"template","ambiguous":false},{"to":"src/app/core/components/nav-bar/nav-bar.component.ts#NavBarComponent","kind":"template","ambiguous":false},{"to":"src/app/core/components/spinner/spinner.component.ts#SpinnerComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["router-outlet"],"warnings":[{"kind":"async-assignment","message":"this.selectedProjectId assigned inside subscribe() callback without markForCheck","line":122,"file":"src/app/features/app.component.ts"},{"kind":"async-assignment","message":"this.selectedProjectRole assigned inside subscribe() callback without markForCheck","line":124,"file":"src/app/features/app.component.ts"},{"kind":"async-assignment","message":"this.selectedLanguage assigned inside then() callback without markForCheck (also lines 154)","line":141,"file":"src/app/features/app.component.ts"},{"kind":"async-assignment","message":"this.selectedLanguage assigned after await without markForCheck","line":191,"file":"src/app/features/app.component.ts"}]},{"id":"src/app/features/authentication/first-sign-in/first-sign-in.component.ts#FirstSignInComponent","name":"FirstSignInComponent","file":"src/app/features/authentication/first-sign-in/first-sign-in.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-first-sign-in","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/authentication/first-sign-in/first-sign-in.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-error","mat-form-field","mat-label","mat-option","mat-select"],"warnings":[{"kind":"async-assignment","message":"this.httpErrors assigned inside subscribe() callback without markForCheck","line":92,"file":"src/app/features/authentication/first-sign-in/first-sign-in.component.ts"},{"kind":"async-assignment","message":"this.errors assigned inside subscribe() callback without markForCheck","line":93,"file":"src/app/features/authentication/first-sign-in/first-sign-in.component.ts"}]},{"id":"src/app/features/authentication/login/login.component.ts#LoginComponent","name":"LoginComponent","file":"src/app/features/authentication/login/login.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-login","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/authentication/login/login.component.html","line":1},"dependencies":[{"to":"src/app/core/components/turnstile-widget/turnstile-widget.component.ts#TurnstileWidgetComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-error","mat-form-field","mat-icon","mat-label"],"warnings":[]},{"id":"src/app/features/authentication/logout/logout.component.ts#LogoutComponent","name":"LogoutComponent","file":"src/app/features/authentication/logout/logout.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-logout","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/authentication/logout/logout.component.ts","line":10},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/features/authentication/recovery/recovery.component.ts#RecoveryComponent","name":"RecoveryComponent","file":"src/app/features/authentication/recovery/recovery.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-recovery","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/authentication/recovery/recovery.component.html","line":1},"dependencies":[{"to":"src/app/core/components/return-button/return-button.component.ts#ReturnButtonComponent","kind":"template","ambiguous":false},{"to":"src/app/core/components/turnstile-widget/turnstile-widget.component.ts#TurnstileWidgetComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-error","mat-form-field","mat-icon","mat-label"],"warnings":[{"kind":"async-assignment","message":"this.hasLowerCase assigned inside subscribe() callback without markForCheck","line":80,"file":"src/app/features/authentication/recovery/recovery.component.ts"},{"kind":"async-assignment","message":"this.hasUpperCase assigned inside subscribe() callback without markForCheck","line":81,"file":"src/app/features/authentication/recovery/recovery.component.ts"},{"kind":"async-assignment","message":"this.hasOneNumber assigned inside subscribe() callback without markForCheck","line":82,"file":"src/app/features/authentication/recovery/recovery.component.ts"},{"kind":"async-assignment","message":"this.hasOneSpecial assigned inside subscribe() callback without markForCheck","line":83,"file":"src/app/features/authentication/recovery/recovery.component.ts"},{"kind":"async-assignment","message":"this.hasMinCharacteres assigned inside subscribe() callback without markForCheck","line":84,"file":"src/app/features/authentication/recovery/recovery.component.ts"},{"kind":"async-assignment","message":"this.sent assigned inside subscribe() callback without markForCheck","line":97,"file":"src/app/features/authentication/recovery/recovery.component.ts"},{"kind":"async-assignment","message":"this.httpErrors assigned inside subscribe() callback without markForCheck (also lines 118)","line":100,"file":"src/app/features/authentication/recovery/recovery.component.ts"},{"kind":"async-assignment","message":"this.errors assigned inside subscribe() callback without markForCheck (also lines 119)","line":101,"file":"src/app/features/authentication/recovery/recovery.component.ts"}]},{"id":"src/app/features/authentication/register/register.component.ts#RegisterComponent","name":"RegisterComponent","file":"src/app/features/authentication/register/register.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-register","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/authentication/register/register.component.html","line":1},"dependencies":[{"to":"src/app/core/components/turnstile-widget/turnstile-widget.component.ts#TurnstileWidgetComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-error","mat-form-field","mat-icon","mat-label"],"warnings":[{"kind":"async-assignment","message":"this.hasLowerCase assigned inside subscribe() callback without markForCheck","line":83,"file":"src/app/features/authentication/register/register.component.ts"},{"kind":"async-assignment","message":"this.hasUpperCase assigned inside subscribe() callback without markForCheck","line":84,"file":"src/app/features/authentication/register/register.component.ts"},{"kind":"async-assignment","message":"this.hasOneNumber assigned inside subscribe() callback without markForCheck","line":85,"file":"src/app/features/authentication/register/register.component.ts"},{"kind":"async-assignment","message":"this.hasOneSpecial assigned inside subscribe() callback without markForCheck","line":86,"file":"src/app/features/authentication/register/register.component.ts"},{"kind":"async-assignment","message":"this.hasMinCharacteres assigned inside subscribe() callback without markForCheck","line":87,"file":"src/app/features/authentication/register/register.component.ts"},{"kind":"async-assignment","message":"this.httpErrors assigned inside subscribe() callback without markForCheck","line":116,"file":"src/app/features/authentication/register/register.component.ts"},{"kind":"async-assignment","message":"this.errors assigned inside subscribe() callback without markForCheck","line":117,"file":"src/app/features/authentication/register/register.component.ts"}]},{"id":"src/app/features/category/add-category/add-category.component.ts#AddCategoryComponent","name":"AddCategoryComponent","file":"src/app/features/category/add-category/add-category.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-add-category","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/category/add-category/add-category.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-autocomplete","mat-error","mat-form-field","mat-label","mat-option"],"warnings":[{"kind":"async-assignment","message":"this.isSaving assigned inside subscribe() callback without markForCheck (also lines 106)","line":102,"file":"src/app/features/category/add-category/add-category.component.ts"},{"kind":"async-assignment","message":"this.httpErrors assigned inside subscribe() callback without markForCheck","line":107,"file":"src/app/features/category/add-category/add-category.component.ts"},{"kind":"async-assignment","message":"this.errors assigned inside subscribe() callback without markForCheck","line":108,"file":"src/app/features/category/add-category/add-category.component.ts"}]},{"id":"src/app/features/category/list-categories/list-categories.component.ts#ListCategoriesComponent","name":"ListCategoriesComponent","file":"src/app/features/category/list-categories/list-categories.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-list-categories","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/category/list-categories/list-categories.component.html","line":1},"dependencies":[{"to":"src/app/core/components/swipe-delete-row/swipe-delete-row.component.ts#SwipeDeleteRowComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-autocomplete","mat-error","mat-form-field","mat-label","mat-option"],"warnings":[{"kind":"async-assignment","message":"this.userProject assigned inside subscribe() callback without markForCheck (also lines 82)","line":77,"file":"src/app/features/category/list-categories/list-categories.component.ts"},{"kind":"async-assignment","message":"this.isSaving assigned inside subscribe() callback without markForCheck (also lines 147)","line":142,"file":"src/app/features/category/list-categories/list-categories.component.ts"},{"kind":"async-assignment","message":"this.editingCategory assigned inside subscribe() callback without markForCheck","line":144,"file":"src/app/features/category/list-categories/list-categories.component.ts"},{"kind":"async-assignment","message":"this.httpErrors assigned inside subscribe() callback without markForCheck","line":148,"file":"src/app/features/category/list-categories/list-categories.component.ts"},{"kind":"async-assignment","message":"this.errors assigned inside subscribe() callback without markForCheck","line":149,"file":"src/app/features/category/list-categories/list-categories.component.ts"},{"kind":"async-assignment","message":"this.isSavingOrder assigned inside subscribe() callback without markForCheck (also lines 243)","line":239,"file":"src/app/features/category/list-categories/list-categories.component.ts"}]},{"id":"src/app/features/expense/add-expense-item/add-expense-item.component.ts#AddExpenseItemComponent","name":"AddExpenseItemComponent","file":"src/app/features/expense/add-expense-item/add-expense-item.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-expense-item","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/expense/add-expense-item/add-expense-item.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/features/expense/list-expenses/list-expenses.component.ts#ListExpensesComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-datepicker","mat-datepicker-toggle","mat-error","mat-form-field","mat-label","mat-option","mat-select","mat-slide-toggle"],"warnings":[]},{"id":"src/app/features/expense/add-expense/add-expense.component.ts#AddExpenseComponent","name":"AddExpenseComponent","file":"src/app/features/expense/add-expense/add-expense.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-expense","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/expense/add-expense/add-expense.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/features/expense/list-expenses/list-expenses.component.ts#ListExpensesComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-datepicker","mat-datepicker-toggle","mat-error","mat-form-field","mat-label","mat-option","mat-select","mat-slide-toggle"],"warnings":[]},{"id":"src/app/features/expense/list-expenses/list-expenses.component.ts#ListExpensesComponent","name":"ListExpensesComponent","file":"src/app/features/expense/list-expenses/list-expenses.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-list-expenses","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/expense/list-expenses/list-expenses.component.html","line":1},"dependencies":[{"to":"src/app/core/components/budget-bar/budget-bar.component.ts#BudgetBarComponent","kind":"template","ambiguous":false},{"to":"src/app/core/components/current-date/current-date.component.ts#CurrentDateComponent","kind":"template","ambiguous":false},{"to":"src/app/core/components/return-button/return-button.component.ts#ReturnButtonComponent","kind":"template","ambiguous":false},{"to":"src/app/core/components/swipe-delete-row/swipe-delete-row.component.ts#SwipeDeleteRowComponent","kind":"template","ambiguous":false},{"to":"src/app/features/expense/add-expense-item/add-expense-item.component.ts#AddExpenseItemComponent","kind":"template","ambiguous":false},{"to":"src/app/features/expense/add-expense/add-expense.component.ts#AddExpenseComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":6,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-card","mat-card-content"],"warnings":[{"kind":"async-assignment","message":"this.currentLanguage assigned inside subscribe() callback without markForCheck","line":99,"file":"src/app/features/expense/list-expenses/list-expenses.component.ts"},{"kind":"async-assignment","message":"this.userProject assigned inside subscribe() callback without markForCheck (also lines 129)","line":122,"file":"src/app/features/expense/list-expenses/list-expenses.component.ts"},{"kind":"async-assignment","message":"this.isArchived assigned inside subscribe() callback without markForCheck","line":139,"file":"src/app/features/expense/list-expenses/list-expenses.component.ts"}]},{"id":"src/app/features/income/add-edit-plan/add-edit-plan.component.ts#AddEditPlanComponent","name":"AddEditPlanComponent","file":"src/app/features/income/add-edit-plan/add-edit-plan.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-add-edit-plan","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/income/add-edit-plan/add-edit-plan.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/features/income/income-plan-mode/income-plan-mode.component.ts#IncomePlanModeComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-error","mat-form-field","mat-label","mat-option","mat-select"],"warnings":[{"kind":"async-assignment","message":"this.isSaving assigned inside subscribe() callback without markForCheck (also lines 142, 157, 161)","line":138,"file":"src/app/features/income/add-edit-plan/add-edit-plan.component.ts"},{"kind":"async-assignment","message":"this.showEmergencyReserveOption assigned inside subscribe() callback without markForCheck (also lines 248)","line":244,"file":"src/app/features/income/add-edit-plan/add-edit-plan.component.ts"}]},{"id":"src/app/features/income/add-income/add-income.component.ts#AddIncomeComponent","name":"AddIncomeComponent","file":"src/app/features/income/add-income/add-income.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-add-income","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/income/add-income/add-income.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/features/income/list-incomes/list-incomes.component.ts#ListIncomesComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-datepicker","mat-datepicker-toggle","mat-error","mat-form-field","mat-label"],"warnings":[]},{"id":"src/app/features/income/add-plan-entry/add-plan-entry.component.ts#AddPlanEntryComponent","name":"AddPlanEntryComponent","file":"src/app/features/income/add-plan-entry/add-plan-entry.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-add-plan-entry","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/income/add-plan-entry/add-plan-entry.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/features/income/income-plan-mode/income-plan-mode.component.ts#IncomePlanModeComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-datepicker","mat-datepicker-toggle","mat-error","mat-form-field","mat-label","mat-option","mat-select"],"warnings":[{"kind":"async-assignment","message":"this.isSaving assigned inside subscribe() callback without markForCheck (also lines 135)","line":130,"file":"src/app/features/income/add-plan-entry/add-plan-entry.component.ts"}]},{"id":"src/app/features/income/income-plan-mode/income-plan-mode.component.ts#IncomePlanModeComponent","name":"IncomePlanModeComponent","file":"src/app/features/income/income-plan-mode/income-plan-mode.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-income-plan-mode","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/income/income-plan-mode/income-plan-mode.component.html","line":1},"dependencies":[{"to":"src/app/core/components/return-button/return-button.component.ts#ReturnButtonComponent","kind":"template","ambiguous":false},{"to":"src/app/features/income/add-edit-plan/add-edit-plan.component.ts#AddEditPlanComponent","kind":"template","ambiguous":false},{"to":"src/app/features/income/add-plan-entry/add-plan-entry.component.ts#AddPlanEntryComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":3,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-card","mat-card-content"],"warnings":[{"kind":"async-assignment","message":"this.currentLanguage assigned inside subscribe() callback without markForCheck","line":77,"file":"src/app/features/income/income-plan-mode/income-plan-mode.component.ts"},{"kind":"async-assignment","message":"this.userProject assigned inside subscribe() callback without markForCheck (also lines 107)","line":100,"file":"src/app/features/income/income-plan-mode/income-plan-mode.component.ts"},{"kind":"async-assignment","message":"this.selectedPlanId assigned inside subscribe() callback without markForCheck (also lines 216, 222, 227)","line":166,"file":"src/app/features/income/income-plan-mode/income-plan-mode.component.ts"}]},{"id":"src/app/features/income/list-incomes/list-incomes.component.ts#ListIncomesComponent","name":"ListIncomesComponent","file":"src/app/features/income/list-incomes/list-incomes.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-list-incomes","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/income/list-incomes/list-incomes.component.html","line":1},"dependencies":[{"to":"src/app/core/components/current-date/current-date.component.ts#CurrentDateComponent","kind":"template","ambiguous":false},{"to":"src/app/core/components/return-button/return-button.component.ts#ReturnButtonComponent","kind":"template","ambiguous":false},{"to":"src/app/core/components/swipe-delete-row/swipe-delete-row.component.ts#SwipeDeleteRowComponent","kind":"template","ambiguous":false},{"to":"src/app/features/income/add-income/add-income.component.ts#AddIncomeComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-card","mat-card-content","mat-menu"],"warnings":[{"kind":"async-assignment","message":"this.currentLanguage assigned inside subscribe() callback without markForCheck","line":83,"file":"src/app/features/income/list-incomes/list-incomes.component.ts"},{"kind":"async-assignment","message":"this.userProject assigned inside subscribe() callback without markForCheck (also lines 113)","line":106,"file":"src/app/features/income/list-incomes/list-incomes.component.ts"}]},{"id":"src/app/features/income/plan-allocation-dialog/plan-allocation-dialog.component.ts#PlanAllocationDialogComponent","name":"PlanAllocationDialogComponent","file":"src/app/features/income/plan-allocation-dialog/plan-allocation-dialog.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-plan-allocation-dialog","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/income/plan-allocation-dialog/plan-allocation-dialog.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-form-field","mat-label","mat-option","mat-select","mat-slider"],"warnings":[{"kind":"async-assignment","message":"this.isAllocating assigned inside subscribe() callback without markForCheck (also lines 105)","line":100,"file":"src/app/features/income/plan-allocation-dialog/plan-allocation-dialog.component.ts"}]},{"id":"src/app/features/not-authenticated-area/contact-us/contact-us.component.ts#ContactUsComponent","name":"ContactUsComponent","file":"src/app/features/not-authenticated-area/contact-us/contact-us.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-contact-us","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/not-authenticated-area/contact-us/contact-us.component.html","line":1},"dependencies":[{"to":"src/app/core/components/turnstile-widget/turnstile-widget.component.ts#TurnstileWidgetComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-error"],"warnings":[]},{"id":"src/app/features/not-authenticated-area/how-to/how-to.component.ts#HowToComponent","name":"HowToComponent","file":"src/app/features/not-authenticated-area/how-to/how-to.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-how-to","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/not-authenticated-area/how-to/how-to.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[{"kind":"async-assignment","message":"this.content assigned inside subscribe() callback without markForCheck","line":27,"file":"src/app/features/not-authenticated-area/how-to/how-to.component.ts"}]},{"id":"src/app/features/not-authenticated-area/index/index.component.ts#IndexComponent","name":"IndexComponent","file":"src/app/features/not-authenticated-area/index/index.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-index","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/not-authenticated-area/index/index.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/features/not-authenticated-area/offline/offline.component.ts#OfflineComponent","name":"OfflineComponent","file":"src/app/features/not-authenticated-area/offline/offline.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-offline","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/not-authenticated-area/offline/offline.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/features/not-authenticated-area/privacy-policy/privacy-policy.component.ts#PrivacyPolicyComponent","name":"PrivacyPolicyComponent","file":"src/app/features/not-authenticated-area/privacy-policy/privacy-policy.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-privacy-policy","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/not-authenticated-area/privacy-policy/privacy-policy.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/features/not-authenticated-area/security/security.component.ts#SecurityComponent","name":"SecurityComponent","file":"src/app/features/not-authenticated-area/security/security.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-security","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/not-authenticated-area/security/security.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/features/not-authenticated-area/use-terms/use-terms.component.ts#UseTermsComponent","name":"UseTermsComponent","file":"src/app/features/not-authenticated-area/use-terms/use-terms.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-use-terms","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/not-authenticated-area/use-terms/use-terms.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/features/project/access-control-project/access-control-project.component.ts#AccessControlProjectComponent","name":"AccessControlProjectComponent","file":"src/app/features/project/access-control-project/access-control-project.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-access-control-project","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/project/access-control-project/access-control-project.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-autocomplete","mat-error","mat-form-field","mat-icon","mat-label","mat-option","mat-select"],"warnings":[{"kind":"async-assignment","message":"this.httpErrors assigned inside subscribe() callback without markForCheck (also lines 164)","line":139,"file":"src/app/features/project/access-control-project/access-control-project.component.ts"},{"kind":"async-assignment","message":"this.errors assigned inside subscribe() callback without markForCheck (also lines 165)","line":140,"file":"src/app/features/project/access-control-project/access-control-project.component.ts"}]},{"id":"src/app/features/project/add-edit-project/add-edit-project.component.ts#AddEditProjectComponent","name":"AddEditProjectComponent","file":"src/app/features/project/add-edit-project/add-edit-project.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-add-edit-project","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/project/add-edit-project/add-edit-project.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-error","mat-form-field","mat-label","mat-option","mat-select"],"warnings":[]},{"id":"src/app/features/project/annual-overview/annual-overview.component.ts#AnnualOverviewComponent","name":"AnnualOverviewComponent","file":"src/app/features/project/annual-overview/annual-overview.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-annual-overview","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/project/annual-overview/annual-overview.component.html","line":1},"dependencies":[{"to":"src/app/core/components/current-date/current-date.component.ts#CurrentDateComponent","kind":"template","ambiguous":false},{"to":"src/app/core/components/return-button/return-button.component.ts#ReturnButtonComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[{"kind":"async-assignment","message":"this.userProject assigned inside subscribe() callback without markForCheck (also lines 138)","line":134,"file":"src/app/features/project/annual-overview/annual-overview.component.ts"},{"kind":"async-assignment","message":"this.chartsReady assigned inside setTimeout() callback without markForCheck","line":175,"file":"src/app/features/project/annual-overview/annual-overview.component.ts"},{"kind":"async-assignment","message":"this.totalExpenses assigned inside subscribe() callback without markForCheck (also lines 231)","line":217,"file":"src/app/features/project/annual-overview/annual-overview.component.ts"},{"kind":"async-assignment","message":"this.totalIncomes assigned inside subscribe() callback without markForCheck (also lines 232)","line":218,"file":"src/app/features/project/annual-overview/annual-overview.component.ts"},{"kind":"async-assignment","message":"this.balance assigned inside subscribe() callback without markForCheck (also lines 233)","line":219,"file":"src/app/features/project/annual-overview/annual-overview.component.ts"},{"kind":"async-assignment","message":"this.expenseChartData assigned inside subscribe() callback without markForCheck (also lines 234)","line":221,"file":"src/app/features/project/annual-overview/annual-overview.component.ts"},{"kind":"async-assignment","message":"this.expenseInsights assigned inside subscribe() callback without markForCheck (also lines 235)","line":222,"file":"src/app/features/project/annual-overview/annual-overview.component.ts"},{"kind":"async-assignment","message":"this.monthlyIncomeExpenseChartData assigned inside subscribe() callback without markForCheck (also lines 236)","line":223,"file":"src/app/features/project/annual-overview/annual-overview.component.ts"},{"kind":"async-assignment","message":"this.totalDeductibleAmount assigned inside subscribe() callback without markForCheck (also lines 237)","line":228,"file":"src/app/features/project/annual-overview/annual-overview.component.ts"},{"kind":"async-assignment","message":"this.deductibleLoadFailed assigned inside subscribe() callback without markForCheck","line":238,"file":"src/app/features/project/annual-overview/annual-overview.component.ts"}]},{"id":"src/app/features/project/deductions/deductions.component.ts#DeductionsComponent","name":"DeductionsComponent","file":"src/app/features/project/deductions/deductions.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-deductions","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/project/deductions/deductions.component.html","line":1},"dependencies":[{"to":"src/app/core/components/return-button/return-button.component.ts#ReturnButtonComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-form-field","mat-label","mat-option","mat-select"],"warnings":[{"kind":"async-assignment","message":"this.canManageGroups assigned inside subscribe() callback without markForCheck (also lines 125)","line":119,"file":"src/app/features/project/deductions/deductions.component.ts"},{"kind":"async-assignment","message":"this.selectedProjectName assigned inside subscribe() callback without markForCheck (also lines 126)","line":120,"file":"src/app/features/project/deductions/deductions.component.ts"},{"kind":"async-assignment","message":"this.taxYearNotConfigured assigned after await without markForCheck","line":203,"file":"src/app/features/project/deductions/deductions.component.ts"},{"kind":"async-assignment","message":"this.newGroupName assigned after await without markForCheck","line":218,"file":"src/app/features/project/deductions/deductions.component.ts"},{"kind":"async-assignment","message":"this.isCreatingGroup assigned after await without markForCheck","line":223,"file":"src/app/features/project/deductions/deductions.component.ts"},{"kind":"async-assignment","message":"this.taxYearNotConfigured assigned inside subscribe() callback without markForCheck (also lines 529)","line":515,"file":"src/app/features/project/deductions/deductions.component.ts"},{"kind":"async-assignment","message":"this.taxYears assigned inside subscribe() callback without markForCheck (also lines 524)","line":516,"file":"src/app/features/project/deductions/deductions.component.ts"},{"kind":"async-assignment","message":"this.groups assigned inside subscribe() callback without markForCheck","line":525,"file":"src/app/features/project/deductions/deductions.component.ts"},{"kind":"async-assignment","message":"this.deductibleEntries assigned inside subscribe() callback without markForCheck","line":526,"file":"src/app/features/project/deductions/deductions.component.ts"},{"kind":"async-assignment","message":"this.isLoadingTaxYears assigned inside subscribe() callback without markForCheck","line":535,"file":"src/app/features/project/deductions/deductions.component.ts"},{"kind":"async-assignment","message":"this.groups assigned after await without markForCheck (also lines 575)","line":570,"file":"src/app/features/project/deductions/deductions.component.ts"},{"kind":"async-assignment","message":"this.deductibleEntries assigned after await without markForCheck (also lines 576)","line":572,"file":"src/app/features/project/deductions/deductions.component.ts"},{"kind":"async-assignment","message":"this.isLoadingData assigned after await without markForCheck","line":581,"file":"src/app/features/project/deductions/deductions.component.ts"}]},{"id":"src/app/features/project/detail-project/annual-income-expense-chart/annual-income-expense-chart.component.ts#AnnualIncomeExpenseChartComponent","name":"AnnualIncomeExpenseChartComponent","file":"src/app/features/project/detail-project/annual-income-expense-chart/annual-income-expense-chart.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-annual-income-expense-chart","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/project/detail-project/annual-income-expense-chart/annual-income-expense-chart.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/features/project/project-overview/overview-annual-chart-card/overview-annual-chart-card.component.ts#OverviewAnnualChartCardComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[{"kind":"async-assignment","message":"this.chartsReady assigned inside setTimeout() callback without markForCheck","line":26,"file":"src/app/features/project/detail-project/annual-income-expense-chart/annual-income-expense-chart.component.ts"}]},{"id":"src/app/features/project/detail-project/detail-project.component.ts#DetailProjectComponent","name":"DetailProjectComponent","file":"src/app/features/project/detail-project/detail-project.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-detail-project","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/project/detail-project/detail-project.component.html","line":1},"dependencies":[{"to":"src/app/core/components/budget-bar/budget-bar.component.ts#BudgetBarComponent","kind":"template","ambiguous":false},{"to":"src/app/core/components/current-date/current-date.component.ts#CurrentDateComponent","kind":"template","ambiguous":false},{"to":"src/app/core/components/return-button/return-button.component.ts#ReturnButtonComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":3,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[{"kind":"async-assignment","message":"this.currentLanguage assigned inside subscribe() callback without markForCheck","line":88,"file":"src/app/features/project/detail-project/detail-project.component.ts"},{"kind":"async-assignment","message":"this.userProject assigned inside subscribe() callback without markForCheck (also lines 116)","line":110,"file":"src/app/features/project/detail-project/detail-project.component.ts"},{"kind":"async-assignment","message":"this.month assigned inside subscribe() callback without markForCheck","line":137,"file":"src/app/features/project/detail-project/detail-project.component.ts"},{"kind":"async-assignment","message":"this.showCopyPreviousButton assigned inside subscribe() callback without markForCheck","line":138,"file":"src/app/features/project/detail-project/detail-project.component.ts"},{"kind":"async-assignment","message":"this.setHeight assigned inside setTimeout() callback without markForCheck","line":159,"file":"src/app/features/project/detail-project/detail-project.component.ts"}]},{"id":"src/app/features/project/detail-project/monthly-expenses-chart/monthly-expenses-chart.component.ts#MonthlyExpensesChartComponent","name":"MonthlyExpensesChartComponent","file":"src/app/features/project/detail-project/monthly-expenses-chart/monthly-expenses-chart.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-monthly-expenses-chart","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/project/detail-project/monthly-expenses-chart/monthly-expenses-chart.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/features/project/project-overview/overview-monthly-chart-card/overview-monthly-chart-card.component.ts#OverviewMonthlyChartCardComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/features/project/list-projects/list-projects.component.ts#ListProjectsComponent","name":"ListProjectsComponent","file":"src/app/features/project/list-projects/list-projects.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-list-projects","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/project/list-projects/list-projects.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-grid-list","mat-grid-tile"],"warnings":[]},{"id":"src/app/features/project/monthly-overview/monthly-overview.component.ts#MonthlyOverviewComponent","name":"MonthlyOverviewComponent","file":"src/app/features/project/monthly-overview/monthly-overview.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-monthly-overview","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/project/monthly-overview/monthly-overview.component.html","line":1},"dependencies":[{"to":"src/app/core/components/current-date/current-date.component.ts#CurrentDateComponent","kind":"template","ambiguous":false},{"to":"src/app/core/components/return-button/return-button.component.ts#ReturnButtonComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[{"kind":"async-assignment","message":"this.userProject assigned inside subscribe() callback without markForCheck (also lines 141)","line":137,"file":"src/app/features/project/monthly-overview/monthly-overview.component.ts"},{"kind":"async-assignment","message":"this.chartsReady assigned inside setTimeout() callback without markForCheck","line":170,"file":"src/app/features/project/monthly-overview/monthly-overview.component.ts"},{"kind":"async-assignment","message":"this.totalIncomes assigned inside subscribe() callback without markForCheck (also lines 214)","line":202,"file":"src/app/features/project/monthly-overview/monthly-overview.component.ts"},{"kind":"async-assignment","message":"this.totalExpenses assigned inside subscribe() callback without markForCheck (also lines 213)","line":203,"file":"src/app/features/project/monthly-overview/monthly-overview.component.ts"},{"kind":"async-assignment","message":"this.balance assigned inside subscribe() callback without markForCheck (also lines 216)","line":206,"file":"src/app/features/project/monthly-overview/monthly-overview.component.ts"},{"kind":"async-assignment","message":"this.dailyIncomeExpenseChartData assigned inside subscribe() callback without markForCheck (also lines 217)","line":208,"file":"src/app/features/project/monthly-overview/monthly-overview.component.ts"},{"kind":"async-assignment","message":"this.expenseChartData assigned inside subscribe() callback without markForCheck (also lines 218)","line":209,"file":"src/app/features/project/monthly-overview/monthly-overview.component.ts"},{"kind":"async-assignment","message":"this.expenseInsights assigned inside subscribe() callback without markForCheck (also lines 219)","line":210,"file":"src/app/features/project/monthly-overview/monthly-overview.component.ts"}]},{"id":"src/app/features/project/project-overview/overview-annual-chart-card/overview-annual-chart-card.component.ts#OverviewAnnualChartCardComponent","name":"OverviewAnnualChartCardComponent","file":"src/app/features/project/project-overview/overview-annual-chart-card/overview-annual-chart-card.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-overview-annual-chart-card","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/project/project-overview/overview-annual-chart-card/overview-annual-chart-card.component.html","line":1},"dependencies":[{"to":"src/app/core/components/budget-bar/budget-bar.component.ts#BudgetBarComponent","kind":"template","ambiguous":false},{"to":"src/app/features/project/detail-project/annual-income-expense-chart/annual-income-expense-chart.component.ts#AnnualIncomeExpenseChartComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/features/project/project-overview/project-overview.component.ts#ProjectOverviewComponent","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/features/project/project-overview/overview-monthly-chart-card/overview-monthly-chart-card.component.ts#OverviewMonthlyChartCardComponent","name":"OverviewMonthlyChartCardComponent","file":"src/app/features/project/project-overview/overview-monthly-chart-card/overview-monthly-chart-card.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-overview-monthly-chart-card","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/project/project-overview/overview-monthly-chart-card/overview-monthly-chart-card.component.html","line":1},"dependencies":[{"to":"src/app/core/components/budget-bar/budget-bar.component.ts#BudgetBarComponent","kind":"template","ambiguous":false},{"to":"src/app/features/project/detail-project/monthly-expenses-chart/monthly-expenses-chart.component.ts#MonthlyExpensesChartComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/features/project/project-overview/project-overview.component.ts#ProjectOverviewComponent","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/features/project/project-overview/project-overview.component.ts#ProjectOverviewComponent","name":"ProjectOverviewComponent","file":"src/app/features/project/project-overview/project-overview.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-project-overview","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/project/project-overview/project-overview.component.html","line":1},"dependencies":[{"to":"src/app/core/components/current-date/current-date.component.ts#CurrentDateComponent","kind":"template","ambiguous":false},{"to":"src/app/features/project/project-overview/overview-annual-chart-card/overview-annual-chart-card.component.ts#OverviewAnnualChartCardComponent","kind":"template","ambiguous":false},{"to":"src/app/features/project/project-overview/overview-monthly-chart-card/overview-monthly-chart-card.component.ts#OverviewMonthlyChartCardComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":6,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":[],"warnings":[{"kind":"async-assignment","message":"this.currentLanguage assigned inside subscribe() callback without markForCheck","line":105,"file":"src/app/features/project/project-overview/project-overview.component.ts"},{"kind":"async-assignment","message":"this.userProject assigned inside subscribe() callback without markForCheck (also lines 117)","line":113,"file":"src/app/features/project/project-overview/project-overview.component.ts"},{"kind":"async-assignment","message":"this.totalIncome assigned inside subscribe() callback without markForCheck (also lines 186)","line":182,"file":"src/app/features/project/project-overview/project-overview.component.ts"},{"kind":"async-assignment","message":"this.currentMonthIncomes assigned inside subscribe() callback without markForCheck (also lines 187)","line":183,"file":"src/app/features/project/project-overview/project-overview.component.ts"},{"kind":"async-assignment","message":"this.totalSaved assigned inside subscribe() callback without markForCheck","line":218,"file":"src/app/features/project/project-overview/project-overview.component.ts"},{"kind":"async-assignment","message":"this.year assigned inside subscribe() callback without markForCheck (also lines 232)","line":224,"file":"src/app/features/project/project-overview/project-overview.component.ts"},{"kind":"async-assignment","message":"this.totalExpense assigned inside subscribe() callback without markForCheck","line":243,"file":"src/app/features/project/project-overview/project-overview.component.ts"},{"kind":"async-assignment","message":"this.month assigned inside subscribe() callback without markForCheck","line":244,"file":"src/app/features/project/project-overview/project-overview.component.ts"},{"kind":"async-assignment","message":"this.currentMonthExpenses assigned inside subscribe() callback without markForCheck","line":245,"file":"src/app/features/project/project-overview/project-overview.component.ts"},{"kind":"async-assignment","message":"this.yearIncomeExpenseChartData assigned inside subscribe() callback without markForCheck (also lines 319, 326)","line":246,"file":"src/app/features/project/project-overview/project-overview.component.ts"}]},{"id":"src/app/features/project/smart-setup/smart-setup.component.ts#SmartSetupComponent","name":"SmartSetupComponent","file":"src/app/features/project/smart-setup/smart-setup.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-smart-setup","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/project/smart-setup/smart-setup.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-form-field","mat-icon","mat-label","mat-slider"],"warnings":[{"kind":"async-assignment","message":"this.httpErrors assigned inside subscribe() callback without markForCheck","line":111,"file":"src/app/features/project/smart-setup/smart-setup.component.ts"},{"kind":"async-assignment","message":"this.errors assigned inside subscribe() callback without markForCheck","line":112,"file":"src/app/features/project/smart-setup/smart-setup.component.ts"}]},{"id":"src/app/features/user/account/account.component.ts#AccountComponent","name":"AccountComponent","file":"src/app/features/user/account/account.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-account","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/user/account/account.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-error","mat-form-field","mat-label","mat-option","mat-select","mat-slide-toggle"],"warnings":[]},{"id":"src/app/features/user/emails/emails.component.ts#EmailsComponent","name":"EmailsComponent","file":"src/app/features/user/emails/emails.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-emails","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/user/emails/emails.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-error","mat-form-field","mat-label"],"warnings":[{"kind":"async-assignment","message":"this.userForm assigned inside subscribe() callback without markForCheck","line":59,"file":"src/app/features/user/emails/emails.component.ts"},{"kind":"async-assignment","message":"this.currentEmail assigned inside subscribe() callback without markForCheck","line":63,"file":"src/app/features/user/emails/emails.component.ts"},{"kind":"async-assignment","message":"this.isEmailUpdated assigned inside subscribe() callback without markForCheck","line":73,"file":"src/app/features/user/emails/emails.component.ts"},{"kind":"async-assignment","message":"this.httpErrors assigned inside subscribe() callback without markForCheck","line":75,"file":"src/app/features/user/emails/emails.component.ts"},{"kind":"async-assignment","message":"this.errors assigned inside subscribe() callback without markForCheck","line":76,"file":"src/app/features/user/emails/emails.component.ts"}]},{"id":"src/app/features/user/password-authentication/password-authentication.component.ts#PasswordAuthenticationComponent","name":"PasswordAuthenticationComponent","file":"src/app/features/user/password-authentication/password-authentication.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-password-authentication","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/user/password-authentication/password-authentication.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-error","mat-form-field","mat-icon","mat-label"],"warnings":[{"kind":"async-assignment","message":"this.hasLowerCase assigned inside subscribe() callback without markForCheck","line":113,"file":"src/app/features/user/password-authentication/password-authentication.component.ts"},{"kind":"async-assignment","message":"this.hasUpperCase assigned inside subscribe() callback without markForCheck","line":114,"file":"src/app/features/user/password-authentication/password-authentication.component.ts"},{"kind":"async-assignment","message":"this.hasOneNumber assigned inside subscribe() callback without markForCheck","line":115,"file":"src/app/features/user/password-authentication/password-authentication.component.ts"},{"kind":"async-assignment","message":"this.hasOneSpecial assigned inside subscribe() callback without markForCheck","line":116,"file":"src/app/features/user/password-authentication/password-authentication.component.ts"},{"kind":"async-assignment","message":"this.hasMinCharacteres assigned inside subscribe() callback without markForCheck","line":117,"file":"src/app/features/user/password-authentication/password-authentication.component.ts"},{"kind":"async-assignment","message":"this.isPasswordUpdated assigned inside subscribe() callback without markForCheck","line":127,"file":"src/app/features/user/password-authentication/password-authentication.component.ts"},{"kind":"async-assignment","message":"this.httpErrors assigned inside subscribe() callback without markForCheck","line":129,"file":"src/app/features/user/password-authentication/password-authentication.component.ts"},{"kind":"async-assignment","message":"this.errors assigned inside subscribe() callback without markForCheck","line":130,"file":"src/app/features/user/password-authentication/password-authentication.component.ts"},{"kind":"async-assignment","message":"this.isLoadingTwoFactorSetup assigned inside subscribe() callback without markForCheck (also lines 163)","line":155,"file":"src/app/features/user/password-authentication/password-authentication.component.ts"},{"kind":"async-assignment","message":"this.isTwoFactorEnabled assigned inside subscribe() callback without markForCheck (also lines 186, 268, 363)","line":156,"file":"src/app/features/user/password-authentication/password-authentication.component.ts"},{"kind":"async-assignment","message":"this.sharedKey assigned inside subscribe() callback without markForCheck (also lines 192, 273)","line":157,"file":"src/app/features/user/password-authentication/password-authentication.component.ts"},{"kind":"async-assignment","message":"this.isTwoFactorSetupVisible assigned inside subscribe() callback without markForCheck (also lines 165, 187, 272)","line":159,"file":"src/app/features/user/password-authentication/password-authentication.component.ts"},{"kind":"async-assignment","message":"this.isLoadingQrCode assigned inside subscribe() callback without markForCheck (also lines 189, 276)","line":164,"file":"src/app/features/user/password-authentication/password-authentication.component.ts"},{"kind":"async-assignment","message":"this.isTwoFactorActionRunning assigned inside subscribe() callback without markForCheck (also lines 199, 267, 283, 292, 298)","line":185,"file":"src/app/features/user/password-authentication/password-authentication.component.ts"},{"kind":"async-assignment","message":"this.twoFactorQrCodeSvg assigned inside subscribe() callback without markForCheck (also lines 275)","line":188,"file":"src/app/features/user/password-authentication/password-authentication.component.ts"},{"kind":"async-assignment","message":"this.manualKeyCopied assigned inside subscribe() callback without markForCheck (also lines 277)","line":190,"file":"src/app/features/user/password-authentication/password-authentication.component.ts"},{"kind":"async-assignment","message":"this.showRecoveryCodes assigned inside subscribe() callback without markForCheck (also lines 270, 295)","line":195,"file":"src/app/features/user/password-authentication/password-authentication.component.ts"},{"kind":"async-assignment","message":"this.recoveryCodes assigned inside subscribe() callback without markForCheck (also lines 271, 294)","line":196,"file":"src/app/features/user/password-authentication/password-authentication.component.ts"},{"kind":"async-assignment","message":"this.secureAction assigned inside subscribe() callback without markForCheck (also lines 293)","line":269,"file":"src/app/features/user/password-authentication/password-authentication.component.ts"},{"kind":"async-assignment","message":"this.twoFactorQrCodeSvg assigned inside then() callback without markForCheck","line":413,"file":"src/app/features/user/password-authentication/password-authentication.component.ts"},{"kind":"async-assignment","message":"this.isLoadingQrCode assigned inside then() callback without markForCheck","line":414,"file":"src/app/features/user/password-authentication/password-authentication.component.ts"},{"kind":"async-assignment","message":"this.manualKeyCopied assigned inside setTimeout() callback without markForCheck","line":446,"file":"src/app/features/user/password-authentication/password-authentication.component.ts"}]},{"id":"src/app/features/user/user-layout/user-layout.component.ts#UserLayoutComponent","name":"UserLayoutComponent","file":"src/app/features/user/user-layout/user-layout.component.ts","project":"easyfinance.client","projectAssigned":true,"selector":"app-user-layout","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/features/user/user-layout/user-layout.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["router-outlet"],"warnings":[]}],"cycles":[]}</script>
+<script type="module">
+const report = JSON.parse(document.getElementById("report-data").textContent);
+const { components } = report;
+const byId = new Map(components.map((component) => [component.id, component]));
+
+const POPOVER_LIMIT = 50;
+const STATE_LABELS = { eager: "Eager", onpush: "OnPush" };
+const STATE_ORDER = { eager: 0, onpush: 1 };
+
+const $ = (selector) => document.querySelector(selector);
+const listView = $("#list-view");
+const detailView = $("#detail-view");
+const tbody = $("#rows");
+const filters = {
+  query: $("#query"),
+  project: $("#project"),
+  state: $("#state"),
+  ready: $("#ready"),
+};
+
+/** Filter values set by the summary boxes; "all" resets every filter. */
+const PRESETS = {
+  all: { query: "", project: "", state: "", ready: "" },
+  onpush: { state: "onpush", ready: "" },
+  eager: { state: "eager", ready: "" },
+  ready: { state: "", ready: "ready" },
+};
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
+}
+
+function detailHref(id) {
+  return `#/c/${encodeURIComponent(id)}`;
+}
+
+function stateBadge(component) {
+  return `<span class="badge ${component.changeDetection}">${STATE_LABELS[component.changeDetection]}</span>`;
+}
+
+function componentLink(component) {
+  return `<a href="${detailHref(component.id)}" title="${escapeHtml(component.file)}">${escapeHtml(component.name)}</a>`;
+}
+
+function byStateThenName(a, b) {
+  return STATE_ORDER[a.changeDetection] - STATE_ORDER[b.changeDetection] || compareValues(a.name, b.name) || compareValues(a.id, b.id);
+}
+
+function compareValues(a, b) {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
+function distinctComponents(ids) {
+  return [...new Set(ids)].map((id) => byId.get(id)).sort(byStateThenName);
+}
+
+/** Neighbour components, eager first; edges to one component with several kinds count once. */
+const neighbours = new Map(
+  components.map((component) => [
+    component.id,
+    {
+      dependents: distinctComponents(component.dependents.map(({ from }) => from)),
+      dependencies: distinctComponents(component.dependencies.map(({ to }) => to)),
+    },
+  ]),
+);
+
+const searchText = new Map(
+  components.map((component) => [
+    component.id,
+    `${component.name}\n${component.selector ?? ""}\n${component.file}`.toLowerCase(),
+  ]),
+);
+
+function renderHeader() {
+  const { meta } = report;
+  document.title = `${meta.workspace} - OnPush migration`;
+  $("#workspace").textContent = meta.workspace;
+  const commit = meta.gitCommit === null
+    ? "not a git repository"
+    : `commit <code title="${escapeHtml(meta.gitCommit)}">${escapeHtml(meta.gitCommit.slice(0, 10))}</code>`;
+  $("#meta").innerHTML = [
+    `Angular ${escapeHtml(meta.angularVersion)}`,
+    commit,
+    `generated ${escapeHtml(new Date(meta.generatedAt).toLocaleString())}`,
+  ].join(" &middot; ");
+}
+
+function renderSummary() {
+  const { total, eager, onpush, ready, perWave, cycles } = report.meta.counts;
+  const percent = total === 0 ? 0 : Math.round((onpush / total) * 100);
+  const statContent = (label, value, note) =>
+    `<span class="stat-value">${value}</span><span class="stat-label">${label}</span>${note}`;
+  const stat = (label, value) => `<div class="stat">${statContent(label, value, "")}</div>`;
+  const presetStat = (preset, label, value, note = "") =>
+    `<button type="button" class="stat" data-preset="${preset}">${statContent(label, value, note)}</button>`;
+  const waves = Object.entries(perWave).sort(([a], [b]) => Number(a) - Number(b));
+  const largestWave = Math.max(1, ...waves.map(([, count]) => count));
+  const waveRows = waves
+    .map(
+      ([wave, count]) =>
+        `<div class="wave-row"><span>Wave ${wave}</span><span class="wave-bar"><span style="width:${(count / largestWave) * 100}%"></span></span><span class="num">${count}</span></div>`,
+    )
+    .join("");
+  $("#summary").innerHTML = `
+    <div class="stats">
+      ${presetStat("all", "components", total)}
+      ${presetStat("onpush", "OnPush", `${percent}%`, `<span class="meter" title="${onpush} of ${total} OnPush"><span style="width:${percent}%"></span></span>`)}
+      ${presetStat("eager", "eager", eager)}
+      ${presetStat("ready", "ready now", ready)}
+      ${stat("cycle groups", cycles)}
+    </div>
+    <div class="waves">
+      <h2>Eager components per migration wave</h2>
+      ${waveRows || '<p class="muted">No eager components left.</p>'}
+    </div>`;
+}
+
+function countCell(component, list) {
+  const count = neighbours.get(component.id)[list].length;
+  const content = count === 0
+    ? '<span class="muted">0</span>'
+    : `<button type="button" class="count" data-list="${list}" aria-haspopup="true">${count}</button>`;
+  return `<td class="num">${content}</td>`;
+}
+
+function rowHtml(component) {
+  return `<tr data-id="${escapeHtml(component.id)}">
+    <td class="name">${componentLink(component)}<span class="sub">${escapeHtml(component.project)}</span></td>
+    <td>${stateBadge(component)}</td>
+    <td>${component.ready ? '<span class="badge ready">ready</span>' : ""}</td>
+    <td class="num">${component.wave ?? ""}</td>
+    ${countCell(component, "dependents")}
+    <td class="num">${component.transitiveDependents}</td>
+    ${countCell(component, "dependencies")}
+    <td class="num">${component.transitiveDependencies}</td>
+    <td class="num">${component.warnings.length || ""}</td>
+  </tr>`;
+}
+
+const rows = (() => {
+  const template = document.createElement("template");
+  template.innerHTML = components.map(rowHtml).join("");
+  return new Map([...template.content.children].map((row) => [row.dataset.id, row]));
+})();
+
+/** `value` may return null for "not applicable", which sorts last in both directions. */
+const SORTS = {
+  name: { value: (c) => c.name, firstDirection: 1 },
+  state: { value: (c) => STATE_ORDER[c.changeDetection], firstDirection: 1 },
+  ready: { value: (c) => (c.ready ? 1 : 0), firstDirection: -1 },
+  wave: { value: (c) => c.wave, firstDirection: 1 },
+  dependents: { value: (c) => neighbours.get(c.id).dependents.length, firstDirection: -1 },
+  transitiveDependents: { value: (c) => c.transitiveDependents, firstDirection: -1 },
+  dependencies: { value: (c) => neighbours.get(c.id).dependencies.length, firstDirection: -1 },
+  transitiveDependencies: { value: (c) => c.transitiveDependencies, firstDirection: -1 },
+  warnings: { value: (c) => c.warnings.length, firstDirection: -1 },
+};
+
+const sort = { key: "ready", direction: -1 };
+
+function comparator({ key, direction }) {
+  const { value } = SORTS[key];
+  return (a, b) => {
+    const va = value(a);
+    const vb = value(b);
+    if (va !== vb) {
+      if (va === null) return 1;
+      if (vb === null) return -1;
+      return compareValues(va, vb) * direction;
+    }
+    // Among equals, the components that unblock the most others come first.
+    return b.transitiveDependents - a.transitiveDependents || compareValues(a.name, b.name) || compareValues(a.id, b.id);
+  };
+}
+
+// Already-migrated components are neither ready nor blocked, so "not ready" means eager and blocked.
+function matchesReadiness(component) {
+  switch (filters.ready.value) {
+    case "ready":
+      return component.ready;
+    case "not-ready":
+      return component.changeDetection === "eager" && !component.ready;
+    default:
+      return true;
+  }
+}
+
+function matchesFilters(component) {
+  const query = filters.query.value.trim().toLowerCase();
+  return (
+    (filters.state.value === "" || component.changeDetection === filters.state.value) &&
+    (filters.project.value === "" || component.project === filters.project.value) &&
+    matchesReadiness(component) &&
+    (query === "" || searchText.get(component.id).includes(query))
+  );
+}
+
+function renderRows() {
+  hidePopover();
+  const shown = components.filter(matchesFilters).sort(comparator(sort));
+  tbody.replaceChildren(...shown.map((component) => rows.get(component.id)));
+  $("#match-count").textContent = `${shown.length} of ${components.length} components`;
+  $("#empty").hidden = shown.length > 0;
+  for (const button of document.querySelectorAll("thead [data-sort]")) {
+    const th = button.parentElement;
+    if (button.dataset.sort === sort.key) {
+      th.setAttribute("aria-sort", sort.direction === 1 ? "ascending" : "descending");
+    } else {
+      th.removeAttribute("aria-sort");
+    }
+  }
+  for (const box of document.querySelectorAll("[data-preset]")) {
+    const preset = Object.entries(PRESETS[box.dataset.preset]);
+    box.setAttribute("aria-pressed", String(preset.every(([filter, value]) => filters[filter].value === value)));
+  }
+}
+
+function renderProjectOptions() {
+  const counts = new Map();
+  for (const { project } of components) {
+    counts.set(project, (counts.get(project) ?? 0) + 1);
+  }
+  const options = [...counts].sort(([a], [b]) => compareValues(a, b)).map(([project, count]) => {
+    const option = document.createElement("option");
+    option.value = project;
+    option.textContent = `${project} (${count})`;
+    return option;
+  });
+  filters.project.append(...options);
+}
+
+const popover = document.createElement("div");
+popover.className = "popover";
+popover.hidden = true;
+let popoverAnchor = null;
+let hideTimer;
+
+function showPopover(button) {
+  clearTimeout(hideTimer);
+  if (popoverAnchor === button && !popover.hidden) return;
+  const component = byId.get(button.closest("tr").dataset.id);
+  const list = button.dataset.list;
+  const related = neighbours.get(component.id)[list];
+  const items = related
+    .slice(0, POPOVER_LIMIT)
+    .map((other) => `<li>${stateBadge(other)} ${componentLink(other)} <span class="muted">${escapeHtml(other.project)}</span></li>`)
+    .join("");
+  const more = related.length > POPOVER_LIMIT
+    ? `<a class="more" href="${detailHref(component.id)}">+${related.length - POPOVER_LIMIT} more in the details</a>`
+    : "";
+  const title = `${list === "dependents" ? "Used by" : "Uses"} ${related.length} ${related.length === 1 ? "component" : "components"}`;
+  popover.innerHTML = `<div class="popover-title">${title}</div><ul>${items}</ul>${more}`;
+  popoverAnchor = button;
+  // Inside the cell so that Tab moves from the count into the list.
+  button.after(popover);
+  popover.hidden = false;
+  placePopover(button);
+}
+
+function placePopover(button) {
+  const anchor = button.getBoundingClientRect();
+  const margin = 8;
+  const { offsetWidth: width, offsetHeight: height } = popover;
+  const left = Math.max(margin, Math.min(anchor.right - width, window.innerWidth - width - margin));
+  const fitsBelow = anchor.bottom + height + margin <= window.innerHeight;
+  popover.style.left = `${left}px`;
+  popover.style.top = `${fitsBelow ? anchor.bottom + 4 : Math.max(margin, anchor.top - height - 4)}px`;
+}
+
+function hidePopover() {
+  clearTimeout(hideTimer);
+  popover.hidden = true;
+  popoverAnchor = null;
+}
+
+function scheduleHidePopover() {
+  clearTimeout(hideTimer);
+  hideTimer = setTimeout(hidePopover, 200);
+}
+
+function onPopoverTarget(event, handler) {
+  const button = event.target.closest(".count");
+  if (button !== null) {
+    handler(button);
+  } else if (event.target.closest(".popover") !== null) {
+    clearTimeout(hideTimer);
+  }
+}
+
+function attachListListeners() {
+  $("#filters").addEventListener("input", renderRows);
+  $("#summary").addEventListener("click", (event) => {
+    const preset = event.target.closest("[data-preset]")?.dataset.preset;
+    if (preset === undefined) return;
+    for (const [filter, value] of Object.entries(PRESETS[preset])) {
+      filters[filter].value = value;
+    }
+    renderRows();
+  });
+  $("thead").addEventListener("click", (event) => {
+    const key = event.target.closest("[data-sort]")?.dataset.sort;
+    if (key === undefined) return;
+    sort.direction = sort.key === key ? -sort.direction : SORTS[key].firstDirection;
+    sort.key = key;
+    renderRows();
+  });
+  tbody.addEventListener("mouseover", (event) => onPopoverTarget(event, showPopover));
+  tbody.addEventListener("focusin", (event) => onPopoverTarget(event, showPopover));
+  tbody.addEventListener("click", (event) => onPopoverTarget(event, showPopover));
+  tbody.addEventListener("mouseout", (event) => {
+    if (event.target.closest(".count, .popover") !== null) scheduleHidePopover();
+  });
+  tbody.addEventListener("focusout", scheduleHidePopover);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && popoverAnchor !== null) {
+      // Focus first: focusing the anchor while the popover is hidden would show it again.
+      popoverAnchor.focus();
+      hidePopover();
+    }
+  });
+  const followAnchor = () => {
+    if (popoverAnchor !== null) placePopover(popoverAnchor);
+  };
+  window.addEventListener("scroll", followAnchor, { passive: true });
+  window.addEventListener("resize", followAnchor);
+}
+
+function edgeList(edges, otherId, emptyText) {
+  if (edges.length === 0) return `<p class="muted">${emptyText}</p>`;
+  const items = edges
+    .map((edge) => ({ edge, other: byId.get(otherId(edge)) }))
+    .sort((a, b) => byStateThenName(a.other, b.other) || compareValues(a.edge.kind, b.edge.kind))
+    .map(({ edge, other }) => {
+      const ambiguous = edge.ambiguous
+        ? ' <span class="tag ambiguous" title="The template element also matches other components\' selectors">ambiguous</span>'
+        : "";
+      return `<li>${stateBadge(other)} ${componentLink(other)} <span class="tag">${edge.kind}</span>${ambiguous}<span class="sub">${escapeHtml(other.project)}</span></li>`;
+    })
+    .join("");
+  return `<ul class="edges">${items}</ul>`;
+}
+
+function readiness(component) {
+  if (component.changeDetection === "onpush") return "already OnPush";
+  if (component.ready) {
+    return component.cycleId === null
+      ? "yes, all dependencies are OnPush"
+      : "yes, together with its cycle group: all dependencies outside the group are OnPush";
+  }
+  const blockers = component.dependencies
+    .map(({ to }) => byId.get(to))
+    .filter((other) => other.changeDetection === "eager" && (component.cycleId === null || other.cycleId !== component.cycleId));
+  const count = new Set(blockers).size;
+  return count === 0 ? "no" : `no, waiting for ${count} eager ${count === 1 ? "dependency" : "dependencies"}`;
+}
+
+function detailHtml(component) {
+  const fact = (label, value) => `<dt>${label}</dt><dd>${value}</dd>`;
+  const code = (text) => `<code>${escapeHtml(text)}</code>`;
+  const { dependents, dependencies } = neighbours.get(component.id);
+  const cycle = component.cycleId === null
+    ? ""
+    : `<h3>Cycle group ${component.cycleId}</h3><p class="muted">Members migrate together.</p><ul class="edges">${report.cycles[component.cycleId]
+        .map((id) => byId.get(id))
+        .map((member) => `<li>${stateBadge(member)} ${componentLink(member)}</li>`)
+        .join("")}</ul>`;
+  const warnings = component.warnings.length === 0
+    ? '<p class="muted">None.</p>'
+    : `<table class="warnings"><thead><tr><th>Kind</th><th>Message</th><th>Location</th></tr></thead><tbody>${component.warnings
+        .map((w) => `<tr><td><span class="tag">${escapeHtml(w.kind)}</span></td><td>${escapeHtml(w.message)}</td><td>${code(`${w.file}:${w.line}`)}</td></tr>`)
+        .join("")}</tbody></table>`;
+  const unmatched = component.unmatchedElements.length === 0
+    ? ""
+    : `<h3>Unmatched elements</h3><p class="muted">Custom elements in the template that match no component selector.</p><p>${component.unmatchedElements.map(code).join(" ")}</p>`;
+  const explicit = component.changeDetectionExplicit ? "explicit" : "implicit default";
+  return `
+    <a class="back" href="#/">&larr; All components</a>
+    <h2 class="detail-title">${escapeHtml(component.name)} ${stateBadge(component)}${component.ready ? ' <span class="badge ready">ready</span>' : ""}</h2>
+    <dl class="facts">
+      ${fact("Change detection", `${STATE_LABELS[component.changeDetection]} (${explicit})`)}
+      ${fact("Ready to migrate", readiness(component))}
+      ${fact("Wave", component.wave ?? "-")}
+      ${fact("Project", `${escapeHtml(component.project)}${component.projectAssigned ? "" : ' <span class="muted">(not in angular.json)</span>'}`)}
+      ${fact("File", code(component.file))}
+      ${fact("Selector", component.selector === null ? '<span class="muted">none</span>' : code(component.selector))}
+      ${fact("Template", code(`${component.template.file}:${component.template.line}`))}
+      ${fact("Standalone", component.standalone ? "yes" : "no")}
+      ${fact("Dependents", `${dependents.length} direct, ${component.transitiveDependents} transitive`)}
+      ${fact("Dependencies", `${dependencies.length} direct, ${component.transitiveDependencies} transitive`)}
+    </dl>
+    ${cycle}
+    <h3>Warnings (${component.warnings.length})</h3>
+    ${warnings}
+    ${unmatched}
+    <div class="columns">
+      <div><h3>Dependencies (${dependencies.length})</h3>${edgeList(component.dependencies, (edge) => edge.to, "Uses no other components.")}</div>
+      <div><h3>Dependents (${dependents.length})</h3>${edgeList(component.dependents, (edge) => edge.from, "Not used by other components.")}</div>
+    </div>`;
+}
+
+let listScrollY = 0;
+
+function route() {
+  hidePopover();
+  const match = /^#\/c\/(.+)$/.exec(location.hash);
+  if (match === null) {
+    detailView.hidden = true;
+    listView.hidden = false;
+    window.scrollTo(0, listScrollY);
+    return;
+  }
+  if (!listView.hidden) listScrollY = window.scrollY;
+  const id = decodeURIComponent(match[1]);
+  const component = byId.get(id);
+  detailView.innerHTML = component === undefined
+    ? `<a class="back" href="#/">&larr; All components</a><p>No component with id ${escapeHtml(id)} in this report.</p>`
+    : detailHtml(component);
+  listView.hidden = true;
+  detailView.hidden = false;
+  window.scrollTo(0, 0);
+}
+
+history.scrollRestoration = "manual";
+renderHeader();
+renderSummary();
+renderProjectOptions();
+renderRows();
+attachListListeners();
+window.addEventListener("hashchange", route);
+route();
+
+</script>
+</body>
+</html>

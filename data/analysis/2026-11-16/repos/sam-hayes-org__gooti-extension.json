@@ -1,0 +1,2439 @@
+{
+ "full_name": "sam-hayes-org/gooti-extension",
+ "angular_major": 22,
+ "eager_only": true,
+ "main": true,
+ "results": [
+  {
+   "class": "AppComponent",
+   "file": "projects/chrome/src/app/app.component.ts",
+   "line": 22,
+   "selector": "app-root",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "#router.url"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "BackupNoticeComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "#router": "Router"
+   },
+   "children": {
+    "resolved": [
+     "BackupNoticeComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "message"
+    ],
+    "service": [
+     "#router"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChooseIdentityComponent",
+   "file": "projects/chrome/src/app/components/choose-identity/choose-identity.component.ts",
+   "line": 18,
+   "selector": "app-choose-identity",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "storage.getBrowserSessionHandler()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    }
+   ],
+   "injected_types": {
+    "storage": "StorageService"
+   },
+   "children": {
+    "resolved": [
+     "IdentityRowComponent",
+     "ToastComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "host"
+    ],
+    "service": [
+     "storage"
+    ],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EditIdentityComponent",
+   "file": "projects/chrome/src/app/components/edit-identity/edit-identity.component.ts",
+   "line": 19,
+   "selector": "app-edit-identity",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isEditingNick written in after-await",
+     "file": "projects/chrome/src/app/components/edit-identity/edit-identity.component.ts",
+     "line": 82,
+     "snippet": "this.isEditingNick = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IconButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isEditingNick",
+     "identity"
+    ],
+    "service": [],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HomeComponent",
+   "file": "projects/chrome/src/app/components/edit-identity/home/home.component.ts",
+   "line": 15,
+   "selector": "app-home",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "NavItemComponent",
+     "ConfirmComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "KeysComponent",
+   "file": "projects/chrome/src/app/components/edit-identity/keys/keys.component.ts",
+   "line": 36,
+   "selector": "app-keys",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "busy written in after-await",
+     "file": "projects/chrome/src/app/components/edit-identity/keys/keys.component.ts",
+     "line": 170,
+     "snippet": "this.busy = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "waiting written in after-await",
+     "file": "projects/chrome/src/app/components/edit-identity/keys/keys.component.ts",
+     "line": 115,
+     "snippet": "this.waiting = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "refreshing written in after-await",
+     "file": "projects/chrome/src/app/components/edit-identity/keys/keys.component.ts",
+     "line": 144,
+     "snippet": "this.refreshing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "relayStatus written in unknown-callback (.#run)",
+     "file": "projects/chrome/src/app/components/edit-identity/keys/keys.component.ts",
+     "line": 138,
+     "snippet": "this.relayStatus = 'The bunker is using these relays now.'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "relayStatus written in unknown-callback (.#run)",
+     "file": "projects/chrome/src/app/components/edit-identity/keys/keys.component.ts",
+     "line": 140,
+     "snippet": "this.relayStatus = 'The bunker kept the same relays.'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "link written in unknown-callback (.#run)",
+     "file": "projects/chrome/src/app/components/edit-identity/keys/keys.component.ts",
+     "line": 112,
+     "snippet": "this.link = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "alertMessage written in after-await",
+     "file": "projects/chrome/src/app/components/edit-identity/keys/keys.component.ts",
+     "line": 167,
+     "snippet": "this.alertMessage = error instanceof Error ? error.message : 'The bunker did not connect.'",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ConfirmComponent",
+     "ToastComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "identity",
+     "busy",
+     "waiting",
+     "refreshing",
+     "relayStatus",
+     "link",
+     "alertMessage"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": true,
+   "bases": [
+    "NavComponent"
+   ],
+   "base_files": [
+    "projects/common/src/lib/common/nav-component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "PermissionsComponent",
+   "file": "projects/chrome/src/app/components/edit-identity/permissions/permissions.component.ts",
+   "line": 22,
+   "selector": "app-permissions",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "hostsPermissions written in method via unknown-callback:call",
+     "file": "projects/chrome/src/app/components/edit-identity/permissions/permissions.component.ts",
+     "line": 90,
+     "snippet": "this.hostsPermissions = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "hostsPermissions written in method via unknown-callback:call",
+     "file": "projects/chrome/src/app/components/edit-identity/permissions/permissions.component.ts",
+     "line": 117,
+     "snippet": "this.hostsPermissions.push({ host: host, permissions: permissions.sortBy((x) => x.method), })",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IconButtonComponent",
+     "ConfirmComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "hostsPermissions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": true,
+   "bases": [
+    "NavComponent"
+   ],
+   "base_files": [
+    "projects/common/src/lib/common/nav-component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "HomeComponent",
+   "file": "projects/chrome/src/app/components/home/home.component.ts",
+   "line": 4,
+   "selector": "app-home",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IdentitiesComponent",
+   "file": "projects/chrome/src/app/components/home/identities/identities.component.ts",
+   "line": 24,
+   "selector": "app-identities",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "host written in after-await",
+     "file": "projects/chrome/src/app/components/home/identities/identities.component.ts",
+     "line": 62,
+     "snippet": "this.host = await activeTabHost()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "hostReady written in after-await",
+     "file": "projects/chrome/src/app/components/home/identities/identities.component.ts",
+     "line": 63,
+     "snippet": "this.hostReady = true",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "storage.getBrowserSessionHandler()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "#startup.startupDetails"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    }
+   ],
+   "injected_types": {
+    "storage": "StorageService",
+    "#startup": "StartupService"
+   },
+   "children": {
+    "resolved": [
+     "IdentityCurrentComponent",
+     "IdentityRowComponent",
+     "ConfirmComponent",
+     "ToastComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "host",
+     "hostReady"
+    ],
+    "service": [
+     "storage",
+     "#startup"
+    ],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InfoComponent",
+   "file": "projects/chrome/src/app/components/home/info/info.component.ts",
+   "line": 6,
+   "selector": "app-info",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "PubkeyComponent",
+     "ToastComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "version"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SettingsComponent",
+   "file": "projects/chrome/src/app/components/home/settings/settings.component.ts",
+   "line": 13,
+   "selector": "app-settings",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "BackupPanelComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "BackupPanelComponent",
+     "ConfirmComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "backupPanel"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "NavComponent"
+   ],
+   "base_files": [
+    "projects/common/src/lib/common/nav-component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "SitesComponent",
+   "file": "projects/chrome/src/app/components/home/sites/sites.component.ts",
+   "line": 15,
+   "selector": "app-sites",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IdentityRowComponent",
+     "ConfirmComponent",
+     "ToastComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NewIdentityComponent",
+   "file": "projects/chrome/src/app/components/new-identity/new-identity.component.ts",
+   "line": 22,
+   "selector": "app-new-identity",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "pendingBunker written in after-await",
+     "file": "projects/chrome/src/app/components/new-identity/new-identity.component.ts",
+     "line": 165,
+     "snippet": "this.pendingBunker = connected",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nip05Check written in after-await",
+     "file": "projects/chrome/src/app/components/new-identity/new-identity.component.ts",
+     "line": 162,
+     "snippet": "this.nip05Check = address ? await checkNip05(address, connected.pubkey) : undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "checkedAddress written in after-await",
+     "file": "projects/chrome/src/app/components/new-identity/new-identity.component.ts",
+     "line": 161,
+     "snippet": "this.checkedAddress = address",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "busy written in after-await",
+     "file": "projects/chrome/src/app/components/new-identity/new-identity.component.ts",
+     "line": 150,
+     "snippet": "this.busy = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "busy written in after-await",
+     "file": "projects/chrome/src/app/components/new-identity/new-identity.component.ts",
+     "line": 169,
+     "snippet": "this.busy = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "alertMessage written in timer (setTimeout)",
+     "file": "projects/chrome/src/app/components/new-identity/new-identity.component.ts",
+     "line": 176,
+     "snippet": "this.alertMessage = undefined",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "pendingBunker",
+     "nip05Check",
+     "checkedAddress",
+     "identity",
+     "bunkerMode",
+     "busy",
+     "alertMessage",
+     "canSave"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "NavComponent"
+   ],
+   "base_files": [
+    "projects/common/src/lib/common/nav-component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "HomeComponent",
+   "file": "projects/chrome/src/app/components/vault-create/home/home.component.ts",
+   "line": 5,
+   "selector": "app-home",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "NavComponent"
+   ],
+   "base_files": [
+    "projects/common/src/lib/common/nav-component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "NewComponent",
+   "file": "projects/chrome/src/app/components/vault-create/new/new.component.ts",
+   "line": 6,
+   "selector": "app-new",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "password",
+     "minPasswordLength"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "NavComponent"
+   ],
+   "base_files": [
+    "projects/common/src/lib/common/nav-component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "RestoreComponent",
+   "file": "projects/chrome/src/app/components/vault-create/restore/restore.component.ts",
+   "line": 11,
+   "selector": "app-restore",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "projects/chrome/src/app/components/vault-create/restore/restore.component.ts",
+     "line": 51,
+     "snippet": "this.#changes.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "projects/chrome/src/app/components/vault-create/restore/restore.component.ts",
+     "line": 64,
+     "snippet": "this.#changes.detectChanges()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "phrase",
+     "busy",
+     "relays",
+     "password",
+     "error",
+     "minPasswordLength"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "NavComponent"
+   ],
+   "base_files": [
+    "projects/common/src/lib/common/nav-component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "VaultCreateComponent",
+   "file": "projects/chrome/src/app/components/vault-create/vault-create.component.ts",
+   "line": 4,
+   "selector": "app-vault-create",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "VaultImportComponent",
+   "file": "projects/chrome/src/app/components/vault-import/vault-import.component.ts",
+   "line": 17,
+   "selector": "app-vault-import",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "selectedSnapshot",
+     "snapshots"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "NavComponent"
+   ],
+   "base_files": [
+    "projects/common/src/lib/common/nav-component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "VaultLoginComponent",
+   "file": "projects/chrome/src/app/components/vault-login/vault-login.component.ts",
+   "line": 7,
+   "selector": "app-vault-login",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "showInvalidPasswordAlert written in after-await",
+     "file": "projects/chrome/src/app/components/vault-login/vault-login.component.ts",
+     "line": 56,
+     "snippet": "this.showInvalidPasswordAlert = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showInvalidPasswordAlert written in timer (window.setTimeout)",
+     "file": "projects/chrome/src/app/components/vault-login/vault-login.component.ts",
+     "line": 58,
+     "snippet": "this.showInvalidPasswordAlert = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "#startup.startupDetails"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "#startup": "StartupService"
+   },
+   "children": {
+    "resolved": [
+     "ConfirmComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "loginPassword",
+     "showInvalidPasswordAlert"
+    ],
+    "service": [
+     "#startup"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ActivityComponent",
+   "file": "projects/common/src/lib/components/activity/activity.component.ts",
+   "line": 22,
+   "selector": "lib-activity",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "projects/common/src/lib/components/activity/activity.component.ts",
+     "line": 63,
+     "snippet": "this.#changes.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "projects/common/src/lib/components/activity/activity.component.ts",
+     "line": 79,
+     "snippet": "this.#changes.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "projects/common/src/lib/components/activity/activity.component.ts",
+     "line": 89,
+     "snippet": "this.#changes.detectChanges()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ConfirmComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "entries",
+     "backupModeLabel",
+     "backupResultLabel",
+     "outcomeLabel"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BackupNoticeComponent",
+   "file": "projects/common/src/lib/components/backup-notice/backup-notice.component.ts",
+   "line": 12,
+   "selector": "lib-backup-notice",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "projects/common/src/lib/components/backup-notice/backup-notice.component.ts",
+     "line": 36,
+     "snippet": "this.#changes.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "#startup.startupDetails"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "#startup": "StartupService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "running",
+     "error",
+     "took",
+     "sent"
+    ],
+    "service": [
+     "#startup"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BackupPanelComponent",
+   "file": "projects/common/src/lib/components/backup-panel/backup-panel.component.ts",
+   "line": 39,
+   "selector": "lib-backup-panel",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "projects/common/src/lib/components/backup-panel/backup-panel.component.ts",
+     "line": 212,
+     "snippet": "this.#changes.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "projects/common/src/lib/components/backup-panel/backup-panel.component.ts",
+     "line": 249,
+     "snippet": "this.#changes.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "projects/common/src/lib/components/backup-panel/backup-panel.component.ts",
+     "line": 266,
+     "snippet": "this.#changes.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "busy written in after-await",
+     "file": "projects/common/src/lib/components/backup-panel/backup-panel.component.ts",
+     "line": 300,
+     "snippet": "this.busy = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in after-await",
+     "file": "projects/common/src/lib/components/backup-panel/backup-panel.component.ts",
+     "line": 298,
+     "snippet": "this.error = error instanceof Error ? error.message : 'Backup failed.'",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "leave.phrase"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "signal-written-in-same-callback",
+     "detail": "vaultChars with phase",
+     "line": 314
+    },
+    {
+     "note": "signal-written-in-same-callback",
+     "detail": "vaultChars with phase",
+     "line": 321
+    },
+    {
+     "note": "signal-written-in-same-callback",
+     "detail": "autoBackup with phase",
+     "line": 313
+    },
+    {
+     "note": "signal-written-in-same-callback",
+     "detail": "autoBackup with phase",
+     "line": 320
+    },
+    {
+     "note": "signal-written-in-same-callback",
+     "detail": "relays with phase",
+     "line": 312
+    },
+    {
+     "note": "signal-written-in-same-callback",
+     "detail": "relays with phase",
+     "line": 331
+    }
+   ],
+   "injected_types": {
+    "leave": "BackupLeave"
+   },
+   "children": {
+    "resolved": [
+     "ToastComponent",
+     "IconButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "busy",
+     "vaultChars",
+     "vaultLimit",
+     "autoBackup",
+     "autoTipId",
+     "relays",
+     "error",
+     "phraseDialogId",
+     "savedWords",
+     "restoreDialogId",
+     "phraseInput",
+     "backupDialogId",
+     "backupLines",
+     "backupError",
+     "backupFailures",
+     "backupDone"
+    ],
+    "service": [
+     "leave"
+    ],
+    "unknown": [],
+    "safe": [
+     "phase"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfirmComponent",
+   "file": "projects/common/src/lib/components/confirm/confirm.component.ts",
+   "line": 10,
+   "selector": "lib-confirm",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "idString",
+     "title",
+     "message",
+     "showNo",
+     "yesLabel"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconButtonComponent",
+   "file": "projects/common/src/lib/components/icon-button/icon-button.component.ts",
+   "line": 3,
+   "selector": "lib-icon-button",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "icon"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IdentityAvatarComponent",
+   "file": "projects/common/src/lib/components/identity-avatar/identity-avatar.component.ts",
+   "line": 8,
+   "selector": "lib-identity-avatar",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "pubkey",
+     "color"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IdentityCurrentComponent",
+   "file": "projects/common/src/lib/components/identity-current/identity-current.component.ts",
+   "line": 5,
+   "selector": "lib-identity-current",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IdentityAvatarComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "pubkey",
+     "color",
+     "nick",
+     "bunker",
+     "unlinked"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IdentityRowComponent",
+   "file": "projects/common/src/lib/components/identity-row/identity-row.component.ts",
+   "line": 5,
+   "selector": "lib-identity-row",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IdentityAvatarComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "pubkey",
+     "color",
+     "nick",
+     "bunker",
+     "unlinked"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NavItemComponent",
+   "file": "projects/common/src/lib/components/nav-item/nav-item.component.ts",
+   "line": 4,
+   "selector": "lib-nav-item",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IconButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "text"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PubkeyComponent",
+   "file": "projects/common/src/lib/components/pubkey/pubkey.component.ts",
+   "line": 10,
+   "selector": "lib-pubkey",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IconButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "color",
+     "npubString"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ToastComponent",
+   "file": "projects/common/src/lib/components/toast/toast.component.ts",
+   "line": 10,
+   "selector": "lib-toast",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "idString",
+     "message"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AppComponent",
+   "file": "projects/firefox/src/app/app.component.ts",
+   "line": 22,
+   "selector": "app-root",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "#router.url"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "BackupNoticeComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "#router": "Router"
+   },
+   "children": {
+    "resolved": [
+     "BackupNoticeComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "message"
+    ],
+    "service": [
+     "#router"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChooseIdentityComponent",
+   "file": "projects/firefox/src/app/components/choose-identity/choose-identity.component.ts",
+   "line": 18,
+   "selector": "app-choose-identity",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "storage.getBrowserSessionHandler()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    }
+   ],
+   "injected_types": {
+    "storage": "StorageService"
+   },
+   "children": {
+    "resolved": [
+     "IdentityRowComponent",
+     "ToastComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "host"
+    ],
+    "service": [
+     "storage"
+    ],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EditIdentityComponent",
+   "file": "projects/firefox/src/app/components/edit-identity/edit-identity.component.ts",
+   "line": 19,
+   "selector": "app-edit-identity",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isEditingNick written in after-await",
+     "file": "projects/firefox/src/app/components/edit-identity/edit-identity.component.ts",
+     "line": 82,
+     "snippet": "this.isEditingNick = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IconButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isEditingNick",
+     "identity"
+    ],
+    "service": [],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HomeComponent",
+   "file": "projects/firefox/src/app/components/edit-identity/home/home.component.ts",
+   "line": 15,
+   "selector": "app-edit-identity-home",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "NavItemComponent",
+     "ConfirmComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "KeysComponent",
+   "file": "projects/firefox/src/app/components/edit-identity/keys/keys.component.ts",
+   "line": 36,
+   "selector": "app-keys",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "busy written in after-await",
+     "file": "projects/firefox/src/app/components/edit-identity/keys/keys.component.ts",
+     "line": 170,
+     "snippet": "this.busy = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "waiting written in after-await",
+     "file": "projects/firefox/src/app/components/edit-identity/keys/keys.component.ts",
+     "line": 115,
+     "snippet": "this.waiting = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "refreshing written in after-await",
+     "file": "projects/firefox/src/app/components/edit-identity/keys/keys.component.ts",
+     "line": 144,
+     "snippet": "this.refreshing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "relayStatus written in unknown-callback (.#run)",
+     "file": "projects/firefox/src/app/components/edit-identity/keys/keys.component.ts",
+     "line": 138,
+     "snippet": "this.relayStatus = 'The bunker is using these relays now.'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "relayStatus written in unknown-callback (.#run)",
+     "file": "projects/firefox/src/app/components/edit-identity/keys/keys.component.ts",
+     "line": 140,
+     "snippet": "this.relayStatus = 'The bunker kept the same relays.'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "link written in unknown-callback (.#run)",
+     "file": "projects/firefox/src/app/components/edit-identity/keys/keys.component.ts",
+     "line": 112,
+     "snippet": "this.link = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "alertMessage written in after-await",
+     "file": "projects/firefox/src/app/components/edit-identity/keys/keys.component.ts",
+     "line": 167,
+     "snippet": "this.alertMessage = error instanceof Error ? error.message : 'The bunker did not connect.'",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ConfirmComponent",
+     "ToastComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "identity",
+     "busy",
+     "waiting",
+     "refreshing",
+     "relayStatus",
+     "link",
+     "alertMessage"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": true,
+   "bases": [
+    "NavComponent"
+   ],
+   "base_files": [
+    "projects/common/src/lib/common/nav-component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "PermissionsComponent",
+   "file": "projects/firefox/src/app/components/edit-identity/permissions/permissions.component.ts",
+   "line": 22,
+   "selector": "app-permissions",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "hostsPermissions written in method via unknown-callback:call",
+     "file": "projects/firefox/src/app/components/edit-identity/permissions/permissions.component.ts",
+     "line": 90,
+     "snippet": "this.hostsPermissions = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "hostsPermissions written in method via unknown-callback:call",
+     "file": "projects/firefox/src/app/components/edit-identity/permissions/permissions.component.ts",
+     "line": 117,
+     "snippet": "this.hostsPermissions.push({ host: host, permissions: permissions.sortBy((x) => x.method), })",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IconButtonComponent",
+     "ConfirmComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "hostsPermissions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": true,
+   "bases": [
+    "NavComponent"
+   ],
+   "base_files": [
+    "projects/common/src/lib/common/nav-component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "HomeComponent",
+   "file": "projects/firefox/src/app/components/home/home.component.ts",
+   "line": 4,
+   "selector": "app-home",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IdentitiesComponent",
+   "file": "projects/firefox/src/app/components/home/identities/identities.component.ts",
+   "line": 24,
+   "selector": "app-identities",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "host written in after-await",
+     "file": "projects/firefox/src/app/components/home/identities/identities.component.ts",
+     "line": 62,
+     "snippet": "this.host = await activeTabHost()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "hostReady written in after-await",
+     "file": "projects/firefox/src/app/components/home/identities/identities.component.ts",
+     "line": 63,
+     "snippet": "this.hostReady = true",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "storage.getBrowserSessionHandler()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "#startup.startupDetails"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    }
+   ],
+   "injected_types": {
+    "storage": "StorageService",
+    "#startup": "StartupService"
+   },
+   "children": {
+    "resolved": [
+     "IdentityCurrentComponent",
+     "IdentityRowComponent",
+     "ConfirmComponent",
+     "ToastComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "host",
+     "hostReady"
+    ],
+    "service": [
+     "storage",
+     "#startup"
+    ],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InfoComponent",
+   "file": "projects/firefox/src/app/components/home/info/info.component.ts",
+   "line": 6,
+   "selector": "app-info",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "PubkeyComponent",
+     "ToastComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "version"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SettingsComponent",
+   "file": "projects/firefox/src/app/components/home/settings/settings.component.ts",
+   "line": 13,
+   "selector": "app-settings",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "BackupPanelComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "BackupPanelComponent",
+     "ConfirmComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "backupPanel"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "NavComponent"
+   ],
+   "base_files": [
+    "projects/common/src/lib/common/nav-component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "SitesComponent",
+   "file": "projects/firefox/src/app/components/home/sites/sites.component.ts",
+   "line": 15,
+   "selector": "app-sites",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IdentityRowComponent",
+     "ConfirmComponent",
+     "ToastComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NewIdentityComponent",
+   "file": "projects/firefox/src/app/components/new-identity/new-identity.component.ts",
+   "line": 22,
+   "selector": "app-new-identity",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "pendingBunker written in after-await",
+     "file": "projects/firefox/src/app/components/new-identity/new-identity.component.ts",
+     "line": 165,
+     "snippet": "this.pendingBunker = connected",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nip05Check written in after-await",
+     "file": "projects/firefox/src/app/components/new-identity/new-identity.component.ts",
+     "line": 162,
+     "snippet": "this.nip05Check = address ? await checkNip05(address, connected.pubkey) : undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "checkedAddress written in after-await",
+     "file": "projects/firefox/src/app/components/new-identity/new-identity.component.ts",
+     "line": 161,
+     "snippet": "this.checkedAddress = address",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "busy written in after-await",
+     "file": "projects/firefox/src/app/components/new-identity/new-identity.component.ts",
+     "line": 150,
+     "snippet": "this.busy = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "busy written in after-await",
+     "file": "projects/firefox/src/app/components/new-identity/new-identity.component.ts",
+     "line": 169,
+     "snippet": "this.busy = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "alertMessage written in timer (setTimeout)",
+     "file": "projects/firefox/src/app/components/new-identity/new-identity.component.ts",
+     "line": 176,
+     "snippet": "this.alertMessage = undefined",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "pendingBunker",
+     "nip05Check",
+     "checkedAddress",
+     "identity",
+     "bunkerMode",
+     "busy",
+     "alertMessage",
+     "canSave"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "NavComponent"
+   ],
+   "base_files": [
+    "projects/common/src/lib/common/nav-component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "HomeComponent",
+   "file": "projects/firefox/src/app/components/vault-create/home/home.component.ts",
+   "line": 4,
+   "selector": "app-vault-create-home",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NewComponent",
+   "file": "projects/firefox/src/app/components/vault-create/new/new.component.ts",
+   "line": 6,
+   "selector": "app-new",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "password",
+     "minPasswordLength"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "NavComponent"
+   ],
+   "base_files": [
+    "projects/common/src/lib/common/nav-component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "RestoreComponent",
+   "file": "projects/firefox/src/app/components/vault-create/restore/restore.component.ts",
+   "line": 11,
+   "selector": "app-restore",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "projects/firefox/src/app/components/vault-create/restore/restore.component.ts",
+     "line": 51,
+     "snippet": "this.#changes.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "projects/firefox/src/app/components/vault-create/restore/restore.component.ts",
+     "line": 64,
+     "snippet": "this.#changes.detectChanges()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "phrase",
+     "busy",
+     "relays",
+     "password",
+     "error",
+     "minPasswordLength"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "NavComponent"
+   ],
+   "base_files": [
+    "projects/common/src/lib/common/nav-component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "VaultCreateComponent",
+   "file": "projects/firefox/src/app/components/vault-create/vault-create.component.ts",
+   "line": 4,
+   "selector": "app-vault-create",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "VaultImportComponent",
+   "file": "projects/firefox/src/app/components/vault-import/vault-import.component.ts",
+   "line": 17,
+   "selector": "app-vault-import",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "selectedSnapshot",
+     "snapshots"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "NavComponent"
+   ],
+   "base_files": [
+    "projects/common/src/lib/common/nav-component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "VaultLoginComponent",
+   "file": "projects/firefox/src/app/components/vault-login/vault-login.component.ts",
+   "line": 7,
+   "selector": "app-vault-login",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "showInvalidPasswordAlert written in after-await",
+     "file": "projects/firefox/src/app/components/vault-login/vault-login.component.ts",
+     "line": 56,
+     "snippet": "this.showInvalidPasswordAlert = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showInvalidPasswordAlert written in timer (window.setTimeout)",
+     "file": "projects/firefox/src/app/components/vault-login/vault-login.component.ts",
+     "line": 58,
+     "snippet": "this.showInvalidPasswordAlert = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "#startup.startupDetails"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "#startup": "StartupService"
+   },
+   "children": {
+    "resolved": [
+     "ConfirmComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "loginPassword",
+     "showInvalidPasswordAlert"
+    ],
+    "service": [
+     "#startup"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

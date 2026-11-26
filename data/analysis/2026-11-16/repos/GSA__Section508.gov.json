@@ -1,0 +1,1381 @@
+{
+ "full_name": "GSA/Section508.gov",
+ "angular_major": 22,
+ "eager_only": true,
+ "main": false,
+ "results": [
+  {
+   "class": "AppComponent",
+   "file": "src/app/app.component.ts",
+   "line": 7,
+   "selector": "app-root",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "router.url"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "artContentDataService": "ArtContentDataService",
+    "router": "Router"
+   },
+   "children": {
+    "resolved": [
+     "Section508BannerComponent",
+     "Section508HeaderComponent",
+     "BannerComponent",
+     "ArtGenericTextComponent",
+     "Section508FooterComponent",
+     "BackToTopComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "url"
+    ],
+    "service": [
+     "artContentDataService",
+     "router"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ArtDocxDownloadComponent",
+   "file": "src/app/features/art-docx-download/art-docx-download.component.ts",
+   "line": 5,
+   "selector": "art-docx-download",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "params"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FormPageComponent",
+   "file": "src/app/pages/form-page/form-page.component.ts",
+   "line": 13,
+   "selector": "app-form-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/pages/form-page/form-page.component.ts",
+     "line": 125,
+     "snippet": "this.changeDetectorRef.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in timer (setTimeout)",
+     "file": "src/app/pages/form-page/form-page.component.ts",
+     "line": 108,
+     "snippet": "this.loading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "ictItemService.get()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "StepIndicatorComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ArtFormTemplateComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "formQConfig (timer); the template only binds formQConfig",
+     "line": 106
+    }
+   ],
+   "injected_types": {
+    "artIctLpAddService": "ArtIctLpAddService",
+    "ictItemService": "IctItemService"
+   },
+   "children": {
+    "resolved": [
+     "StepIndicatorComponent",
+     "ArtGenericTextComponent",
+     "ArtFormTemplateComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "stepsData",
+     "updateStep",
+     "formConfig",
+     "scanChange",
+     "index",
+     "maxLength",
+     "loading",
+     "formQConfig",
+     "formList",
+     "pageNumber"
+    ],
+    "service": [
+     "artIctLpAddService",
+     "ictItemService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IctListingPageComponent",
+   "file": "src/app/pages/ict-listing-page/ict-listing-page.component.ts",
+   "line": 11,
+   "selector": "app-ict-listing-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "artIctLpService.getMaxLength()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "landingPageService.getNextPage()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ArtFormTemplateComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FileUploadComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "artIctLpService": "ArtIctLpService",
+    "landingPageService": "LandingPageService"
+   },
+   "children": {
+    "resolved": [
+     "ArtGenericTextComponent",
+     "ArtFormTemplateComponent",
+     "FileUploadComponent",
+     "ICTItemComponent",
+     "ArtButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "nameFormConfig",
+     "scanChange",
+     "formList",
+     "nextPage",
+     "maxItems",
+     "ictItems",
+     "formConfig"
+    ],
+    "service": [
+     "artIctLpService",
+     "landingPageService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LandingPageComponent",
+   "file": "src/app/pages/landing-page/landing-page.component.ts",
+   "line": 10,
+   "selector": "art-landing-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "videoFooterHtml"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SummaryPageComponent",
+   "file": "src/app/pages/summary-page/summary-page.component.ts",
+   "line": 10,
+   "selector": "app-summary-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "StepIndicatorComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "StepIndicatorComponent",
+     "ArtSaveZipComponent",
+     "ArtDocxDownloadComponent",
+     "ArtSaveJsonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "stepsData",
+     "currentIndex",
+     "ictItems",
+     "languageGeneratedDoc",
+     "languageGeneratedUI",
+     "maxIndex"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ArtButtonComponent",
+   "file": "src/app/shared/components/art-button/art-button.component.ts",
+   "line": 6,
+   "selector": "art-button",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "disabled",
+     "btnTile",
+     "buttonData"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ArtCheckboxGroupComponent",
+   "file": "src/app/shared/components/art-checkbox-group/art-checkbox-group.component.ts",
+   "line": 6,
+   "selector": "art-checkbox-group",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    }
+   ],
+   "injected_types": {
+    "formPageService": "FormPageService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "hidden",
+     "formData",
+     "formGroup"
+    ],
+    "service": [
+     "formPageService"
+    ],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ArtGenericTextComponent",
+   "file": "src/app/shared/components/art-generic-text/art-generic-text.component.ts",
+   "line": 4,
+   "selector": "art-generic-text",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "title"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ICTItemComponent",
+   "file": "src/app/shared/components/art-ict-item/art-ict-item.component.ts",
+   "line": 4,
+   "selector": "art-ict-item",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "index",
+     "ictItem"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RadiobuttonGroupComponent",
+   "file": "src/app/shared/components/art-radiobutton-group/art-radiobutton-group.component.ts",
+   "line": 6,
+   "selector": "art-radiobutton-group",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "formPageService": "FormPageService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "formGroup",
+     "hidden",
+     "formData"
+    ],
+    "service": [
+     "formPageService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ArtSaveJsonComponent",
+   "file": "src/app/shared/components/art-save-json/art-save-json.component.ts",
+   "line": 5,
+   "selector": "art-save-json",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "buttonIsEnabled",
+     "saveAsInfo",
+     "ictItem"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ArtSaveZipComponent",
+   "file": "src/app/shared/components/art-save-zip/art-save-zip.component.ts",
+   "line": 7,
+   "selector": "art-save-zip",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "buttonIsEnabled",
+     "saveAsInfo"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ArtSideNavigationComponent",
+   "file": "src/app/shared/components/art-side-navigation/art-side-navigation.component.ts",
+   "line": 4,
+   "selector": "art-side-navigation",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ArtFormTemplateComponent mutates sideMenu.sideNavItems bound to [sideMenu]=\"sideMenu\"",
+     "file": "src/app/shared/templates/art-form-template/art-form-template.component.ts",
+     "line": 691,
+     "snippet": "this.sideMenu.sideNavItems = []"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ArtFormTemplateComponent mutates sideMenu.sideNavItems bound to [sideMenu]=\"sideMenu\"",
+     "file": "src/app/shared/templates/art-form-template/art-form-template.component.ts",
+     "line": 695,
+     "snippet": "this.sideMenu.sideNavItems.push({ id: this.formConfig[this.pageIndex].formElements.length * this.pageIndex + index, name"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ArtFormTemplateComponent mutates sideMenu.activeId bound to [sideMenu]=\"sideMenu\"",
+     "file": "src/app/shared/templates/art-form-template/art-form-template.component.ts",
+     "line": 756,
+     "snippet": "this.sideMenu.activeId = index - 1"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "sideMenu"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ArtTextFieldComponent",
+   "file": "src/app/shared/components/art-text-field/art-text-field.component.ts",
+   "line": 5,
+   "selector": "art-text-field",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "control",
+     "formData",
+     "hidden",
+     "maxLength",
+     "fromControl"
+    ],
+    "service": [],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BackToTopComponent",
+   "file": "src/app/shared/components/back-to-top/back-to-top.component.ts",
+   "line": 3,
+   "selector": "back-to-top",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BannerComponent",
+   "file": "src/app/shared/components/banner/banner.component.ts",
+   "line": 3,
+   "selector": "art-banner",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "header",
+     "title"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FileUploadComponent",
+   "file": "src/app/shared/components/file-upload/file-upload.component.ts",
+   "line": 5,
+   "selector": "art-file-upload",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "result written in promise (.then)",
+     "file": "src/app/shared/components/file-upload/file-upload.component.ts",
+     "line": 100,
+     "snippet": "this.result = fileData",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "successMessage written in promise (.then)",
+     "file": "src/app/shared/components/file-upload/file-upload.component.ts",
+     "line": 103,
+     "snippet": "this.successMessage = \"File uploaded\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isReadyToUpload written in promise (.then)",
+     "file": "src/app/shared/components/file-upload/file-upload.component.ts",
+     "line": 102,
+     "snippet": "this.isReadyToUpload = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "fileInputRequired",
+     "selectErrors",
+     "result",
+     "successMessage",
+     "isReadyToUpload",
+     "files"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "Section508BannerComponent",
+   "file": "src/app/shared/components/section508-banner/section508-banner.component.ts",
+   "line": 3,
+   "selector": "art-section508-banner",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "url"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "Section508FooterComponent",
+   "file": "src/app/shared/components/section508-footer/section508-footer.component.ts",
+   "line": 3,
+   "selector": "art-section508-footer",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "url"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "Section508HeaderComponent",
+   "file": "src/app/shared/components/section508-header/section508-header.component.ts",
+   "line": 3,
+   "selector": "art-section508-header",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "url"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "StepIndicatorComponent",
+   "file": "src/app/shared/components/step-indicator/step-indicator.component.ts",
+   "line": 3,
+   "selector": "atr-step-indicator",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "FormPageComponent mutates stepsData.tabs bound to [stepsData]=\"stepsData\"",
+     "file": "src/app/pages/form-page/form-page.component.ts",
+     "line": 112,
+     "snippet": "this.stepsData.tabs.push({ name: eachIctItem.name, id: index.toString() })"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "FormPageComponent mutates stepsData.tabs bound to [stepsData]=\"stepsData\"",
+     "file": "src/app/pages/form-page/form-page.component.ts",
+     "line": 180,
+     "snippet": "this.stepsData.tabs.push({ name: ictItem.name, id: (this.stepsData.tabs.length).toString() })"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "FormPageComponent mutates stepsData.tabs bound to [stepsData]=\"stepsData\"",
+     "file": "src/app/pages/form-page/form-page.component.ts",
+     "line": 234,
+     "snippet": "this.stepsData.tabs.splice(deleteIndex, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "FormPageComponent mutates stepsData.tabs.[].id bound to [stepsData]=\"stepsData\"",
+     "file": "src/app/pages/form-page/form-page.component.ts",
+     "line": 240,
+     "snippet": "tab.id = newId.toString()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "SummaryPageComponent mutates stepsData.tabs bound to [stepsData]=\"stepsData\"",
+     "file": "src/app/pages/summary-page/summary-page.component.ts",
+     "line": 87,
+     "snippet": "this.stepsData.tabs.push({id: \"0\"+index, name:item.name})"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "stepsData",
+     "activeTab",
+     "currentIndex"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ArtFormTemplateComponent",
+   "file": "src/app/shared/templates/art-form-template/art-form-template.component.ts",
+   "line": 43,
+   "selector": "art-form-template",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "sideMenu written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/shared/templates/art-form-template/art-form-template.component.ts",
+     "line": 691,
+     "snippet": "this.sideMenu.sideNavItems = []",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "sideMenu written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/shared/templates/art-form-template/art-form-template.component.ts",
+     "line": 695,
+     "snippet": "this.sideMenu.sideNavItems.push({ id: this.formConfig[this.pageIndex].formElements.length * this.pageIndex + index, name",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "formConfig written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/shared/templates/art-form-template/art-form-template.component.ts",
+     "line": 527,
+     "snippet": "elt.hidden = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "formConfig written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/shared/templates/art-form-template/art-form-template.component.ts",
+     "line": 542,
+     "snippet": "elt.hidden = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "formConfig written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/shared/templates/art-form-template/art-form-template.component.ts",
+     "line": 565,
+     "snippet": "elt.hidden = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "formConfig written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/shared/templates/art-form-template/art-form-template.component.ts",
+     "line": 812,
+     "snippet": "formElements = formElements.filter( (el) => !el.hidden && el.controlName != \"sol-type\" )",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "formConfig written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/shared/templates/art-form-template/art-form-template.component.ts",
+     "line": 852,
+     "snippet": "formElements = formElements.filter( (el) => !el.hidden && el.controlName != \"sol-type\" )",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "formList written in method via subscribe:call",
+     "file": "src/app/shared/templates/art-form-template/art-form-template.component.ts",
+     "line": 718,
+     "snippet": "control.reset()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "formList written in method via subscribe:call",
+     "file": "src/app/shared/templates/art-form-template/art-form-template.component.ts",
+     "line": 719,
+     "snippet": "control.markAsUntouched()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "formList written in method via subscribe:call",
+     "file": "src/app/shared/templates/art-form-template/art-form-template.component.ts",
+     "line": 720,
+     "snippet": "control.setErrors(null)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "allControlList written in method via subscribe:call",
+     "file": "src/app/shared/templates/art-form-template/art-form-template.component.ts",
+     "line": 714,
+     "snippet": "this.allControlList.push([])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "allControlList written in method via subscribe:call",
+     "file": "src/app/shared/templates/art-form-template/art-form-template.component.ts",
+     "line": 721,
+     "snippet": "this.allControlList[this.allControlList.length - 1].push(control)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "eltUpdated written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/shared/templates/art-form-template/art-form-template.component.ts",
+     "line": 654,
+     "snippet": "this.eltUpdated = !this.eltUpdated",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in timer (setTimeout)",
+     "file": "src/app/shared/templates/art-form-template/art-form-template.component.ts",
+     "line": 210,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "formCompletetion written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/shared/templates/art-form-template/art-form-template.component.ts",
+     "line": 548,
+     "snippet": "this.formCompletetion[outerIndex] = this.autoValidation(outerIndex)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "formCompletetion written in method via subscribe:call",
+     "file": "src/app/shared/templates/art-form-template/art-form-template.component.ts",
+     "line": 710,
+     "snippet": "this.formCompletetion.push(false)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "currentFormData written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/shared/templates/art-form-template/art-form-template.component.ts",
+     "line": 661,
+     "snippet": "this.currentFormData = { name: this.ictItemService.get()[this.navIndex].name, timeStamp: Date.now().toString(), langKeyW",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "errorSummary written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/shared/templates/art-form-template/art-form-template.component.ts",
+     "line": 798,
+     "snippet": "this.errorSummary = []",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "errorSummary written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/shared/templates/art-form-template/art-form-template.component.ts",
+     "line": 896,
+     "snippet": "this.errorSummary.push({ section: element.formSection ? element.formSection : element.controlName, message: element.erro",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "errorSummary written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/shared/templates/art-form-template/art-form-template.component.ts",
+     "line": 977,
+     "snippet": "this.errorSummary.push({ section: element.formSection ? element.formSection : element.controlName, message: element.erro",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "router.url"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "FormPageComponent mutates formConfig.[].disable bound to [formConfig]=\"formConfig\"",
+     "file": "src/app/pages/form-page/form-page.component.ts",
+     "line": 204,
+     "snippet": "this.formConfig[0].disable = true"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "FormPageComponent mutates formConfig.[].formElements.[].placeholder bound to [formConfig]=\"formConfig\"",
+     "file": "src/app/pages/form-page/form-page.component.ts",
+     "line": 205,
+     "snippet": "this.formConfig[0].formElements[0].placeholder = \"\""
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "FormPageComponent mutates formConfig.[].disable bound to [formConfig]=\"formConfig\"",
+     "file": "src/app/pages/form-page/form-page.component.ts",
+     "line": 218,
+     "snippet": "this.formConfig[0].disable = false"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "FormPageComponent mutates formConfig.[].formElements.[].placeholder bound to [formConfig]=\"formConfig\"",
+     "file": "src/app/pages/form-page/form-page.component.ts",
+     "line": 219,
+     "snippet": "this.formConfig[0].formElements[0].placeholder = this.tempPlaceHolder"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "FormPageComponent mutates formConfig.[].disable bound to [formConfig]=\"formConfig\"",
+     "file": "src/app/pages/form-page/form-page.component.ts",
+     "line": 244,
+     "snippet": "this.formConfig[0].disable = false"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "FormPageComponent mutates formConfig.[].formElements.[].placeholder bound to [formConfig]=\"formConfig\"",
+     "file": "src/app/pages/form-page/form-page.component.ts",
+     "line": 245,
+     "snippet": "this.formConfig[0].formElements[0].placeholder = \"\""
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "FormPageComponent mutates formQConfig bound to [formConfig]=\"formQConfig\"",
+     "file": "src/app/pages/form-page/form-page.component.ts",
+     "line": 106,
+     "snippet": "this.formQConfig.splice(0, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "FormPageComponent mutates formQConfig bound to [formConfig]=\"formQConfig\"",
+     "file": "src/app/pages/form-page/form-page.component.ts",
+     "line": 118,
+     "snippet": "this.formQConfig.push(tempConfig)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "FormPageComponent mutates formQConfig bound to [formConfig]=\"formQConfig\"",
+     "file": "src/app/pages/form-page/form-page.component.ts",
+     "line": 189,
+     "snippet": "this.formQConfig.push(formTemplateInterface)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "FormPageComponent mutates formQConfig bound to [formConfig]=\"formQConfig\"",
+     "file": "src/app/pages/form-page/form-page.component.ts",
+     "line": 233,
+     "snippet": "this.formQConfig.splice(deleteIndex, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "FormPageComponent mutates formList bound to [formList]=\"formList\"",
+     "file": "src/app/pages/form-page/form-page.component.ts",
+     "line": 188,
+     "snippet": "this.formList.push(new FormGroup({}))"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "FormPageComponent mutates formList.[] bound to [formList]=\"formList\"",
+     "file": "src/app/pages/form-page/form-page.component.ts",
+     "line": 193,
+     "snippet": "this.formList[outerIndex].addControl(eachFormElement.controlName, new FormControl(eachFormElement.value, eachFormElement"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "FormPageComponent mutates formList.[] bound to [formList]=\"formList\"",
+     "file": "src/app/pages/form-page/form-page.component.ts",
+     "line": 195,
+     "snippet": "this.formList[outerIndex].addControl(eachFormElement.controlName, new FormGroup({}))"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "FormPageComponent mutates formList.[] bound to [formList]=\"formList\"",
+     "file": "src/app/pages/form-page/form-page.component.ts",
+     "line": 230,
+     "snippet": "this.formList[deleteIndex].reset(eachFormElement.controlName)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "FormPageComponent mutates formList bound to [formList]=\"formList\"",
+     "file": "src/app/pages/form-page/form-page.component.ts",
+     "line": 232,
+     "snippet": "this.formList.splice(deleteIndex, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "IctListingPageComponent mutates formConfig.[].disable bound to [formConfig]=\"formConfig\"",
+     "file": "src/app/pages/ict-listing-page/ict-listing-page.component.ts",
+     "line": 105,
+     "snippet": "this.formConfig[0].disable = false"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "IctListingPageComponent mutates formConfig.[].formElements.[].placeholder bound to [formConfig]=\"formConfig\"",
+     "file": "src/app/pages/ict-listing-page/ict-listing-page.component.ts",
+     "line": 106,
+     "snippet": "this.formConfig[0].formElements[0].placeholder = this.tempPlaceHolder"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "IctListingPageComponent mutates formConfig.[].disable bound to [formConfig]=\"formConfig\"",
+     "file": "src/app/pages/ict-listing-page/ict-listing-page.component.ts",
+     "line": 150,
+     "snippet": "this.formConfig[0].disable = false"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "IctListingPageComponent mutates formConfig.[].formElements.[].placeholder bound to [formConfig]=\"formConfig\"",
+     "file": "src/app/pages/ict-listing-page/ict-listing-page.component.ts",
+     "line": 151,
+     "snippet": "this.formConfig[0].formElements[0].placeholder = this.tempPlaceHolder"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "IctListingPageComponent mutates formConfig.[].disable bound to [formConfig]=\"formConfig\"",
+     "file": "src/app/pages/ict-listing-page/ict-listing-page.component.ts",
+     "line": 179,
+     "snippet": "this.formConfig[0].disable = true"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "IctListingPageComponent mutates formConfig.[].formElements.[].placeholder bound to [formConfig]=\"formConfig\"",
+     "file": "src/app/pages/ict-listing-page/ict-listing-page.component.ts",
+     "line": 180,
+     "snippet": "this.formConfig[0].formElements[0].placeholder = \"\""
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ArtSideNavigationComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "router": "Router"
+   },
+   "children": {
+    "resolved": [
+     "ArtSideNavigationComponent",
+     "ArtTextFieldComponent",
+     "RadiobuttonGroupComponent",
+     "ArtCheckboxGroupComponent",
+     "ArtButtonComponent",
+     "ArtSaveJsonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "sideMenu",
+     "formConfig",
+     "navIndex",
+     "formList",
+     "allControlList",
+     "formControlIndex",
+     "eltUpdated",
+     "loading",
+     "formCompletetion",
+     "showButtonControls",
+     "backButton",
+     "nextButton",
+     "currentFormData",
+     "errorSummary",
+     "sectionLabelMapping"
+    ],
+    "service": [
+     "router"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

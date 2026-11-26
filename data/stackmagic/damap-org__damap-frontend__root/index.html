@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>OnPush migration report</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #f6f7f9;
+  --text: #1c2128;
+  --muted: #5f6b7a;
+  --border: #dde1e6;
+  --accent: #2457c5;
+  --row-hover: #f0f4fb;
+  --eager-bg: #fdf0d5;
+  --eager-text: #8a4b00;
+  --onpush-bg: #dcf3e3;
+  --onpush-text: #1a6b3a;
+  --ready-bg: #dde8fd;
+  --ready-text: #1f4fa8;
+  --ambiguous-bg: #f1e4fb;
+  --ambiguous-text: #6c2c96;
+  --bar: #4f7fd9;
+  --shadow: 0 6px 24px rgb(15 23 42 / 0.16);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171c;
+    --surface: #1c2027;
+    --text: #e3e7ec;
+    --muted: #97a1ad;
+    --border: #2f3540;
+    --accent: #8ab4ff;
+    --row-hover: #1f2631;
+    --eager-bg: #47320d;
+    --eager-text: #f7c96b;
+    --onpush-bg: #173a25;
+    --onpush-text: #7fdc9f;
+    --ready-bg: #1d3157;
+    --ready-text: #a9c6ff;
+    --ambiguous-bg: #3b2450;
+    --ambiguous-text: #d7b0f5;
+    --bar: #5d8ee8;
+    --shadow: 0 6px 24px rgb(0 0 0 / 0.5);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+code {
+  font: 12.5px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+h1 .muted {
+  font-weight: 400;
+}
+
+h2 {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+
+h3 {
+  font-size: 14px;
+  margin: 24px 0 8px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.page-header,
+main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.page-header {
+  padding-top: 20px;
+  padding-bottom: 12px;
+}
+
+main {
+  padding-bottom: 48px;
+}
+
+.page-header p {
+  margin: 4px 0 0;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+  align-content: start;
+}
+
+.stat,
+.waves {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+button.stat {
+  display: flex;
+  flex-direction: column;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+button.stat:hover {
+  border-color: var(--accent);
+}
+
+button.stat:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button.stat[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  background: var(--row-hover);
+}
+
+.stat-value,
+.stat-label {
+  display: block;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  color: var(--muted);
+}
+
+.meter,
+.wave-bar {
+  display: block;
+  height: 6px;
+  margin-top: 6px;
+  border-radius: 3px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.meter span,
+.wave-bar span {
+  display: block;
+  height: 100%;
+  background: var(--bar);
+}
+
+.meter span {
+  background: var(--onpush-text);
+}
+
+.wave-row {
+  display: grid;
+  grid-template-columns: 56px 1fr 40px;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wave-row .wave-bar {
+  height: 10px;
+  margin: 0;
+}
+
+.filters td {
+  background: var(--surface);
+  vertical-align: middle;
+}
+
+.filters input,
+.filters select {
+  font: inherit;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.name-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.name-filters input {
+  flex: 1 1 160px;
+}
+
+.name-filters select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+#match-count {
+  white-space: nowrap;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 6px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.components {
+  min-width: 860px;
+}
+
+.components thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.components thead th {
+  background: var(--surface);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+th.group {
+  text-align: center;
+  color: var(--muted);
+  font-weight: 500;
+  border-bottom: none;
+}
+
+th button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+th[aria-sort] button {
+  color: var(--accent);
+}
+
+th[aria-sort="ascending"] button::after {
+  content: " \25B2";
+  font-size: 10px;
+}
+
+th[aria-sort="descending"] button::after {
+  content: " \25BC";
+  font-size: 10px;
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.components tbody tr:hover {
+  background: var(--row-hover);
+}
+
+.name .sub,
+.edges .sub {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.badge,
+.tag {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.badge.eager {
+  background: var(--eager-bg);
+  color: var(--eager-text);
+}
+
+.badge.onpush {
+  background: var(--onpush-bg);
+  color: var(--onpush-text);
+}
+
+.badge.ready {
+  background: var(--ready-bg);
+  color: var(--ready-text);
+}
+
+.tag {
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.tag.ambiguous {
+  border-color: transparent;
+  background: var(--ambiguous-bg);
+  color: var(--ambiguous-text);
+}
+
+button.count {
+  font: inherit;
+  color: var(--accent);
+  background: none;
+  border: none;
+  border-bottom: 1px dotted var(--accent);
+  padding: 0;
+  cursor: pointer;
+}
+
+.popover {
+  position: fixed;
+  z-index: 10;
+  width: 400px;
+  max-width: calc(100vw - 16px);
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 8px 0;
+  text-align: left;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.popover-title {
+  padding: 0 12px 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.popover ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.popover li {
+  padding: 2px 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.popover .more {
+  display: block;
+  padding: 4px 12px 0;
+}
+
+.empty {
+  padding: 24px 0;
+  text-align: center;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.detail-title {
+  font-size: 20px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+  margin: 12px 0 0;
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 0 32px;
+}
+
+.edges {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.edges li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.warnings th {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+@media (max-width: 760px) {
+  .summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+<body>
+<header class="page-header">
+  <h1><span id="workspace"></span> <span class="muted">OnPush migration</span></h1>
+  <p id="meta" class="muted"></p>
+</header>
+<main>
+  <section id="list-view">
+    <div id="summary" class="summary"></div>
+    <table class="components">
+      <thead>
+        <tr>
+          <th rowspan="2"><button type="button" data-sort="name">Component</button></th>
+          <th rowspan="2"><button type="button" data-sort="state">State</button></th>
+          <th rowspan="2"><button type="button" data-sort="ready">Ready</button></th>
+          <th rowspan="2" class="num"><button type="button" data-sort="wave">Wave</button></th>
+          <th colspan="2" class="group">Dependents</th>
+          <th colspan="2" class="group">Dependencies</th>
+          <th rowspan="2" class="num"><button type="button" data-sort="warnings">Warnings</button></th>
+        </tr>
+        <tr>
+          <th class="num"><button type="button" data-sort="dependents">direct</button></th>
+          <th class="num"><button type="button" data-sort="transitiveDependents">transitive</button></th>
+          <th class="num"><button type="button" data-sort="dependencies">direct</button></th>
+          <th class="num"><button type="button" data-sort="transitiveDependencies">transitive</button></th>
+        </tr>
+        <tr id="filters" class="filters">
+          <td>
+            <div class="name-filters">
+              <input id="query" type="search" placeholder="Search name, selector or file" aria-label="Search name, selector or file">
+              <select id="project" aria-label="Project">
+                <option value="">All projects</option>
+              </select>
+            </div>
+          </td>
+          <td>
+            <select id="state" aria-label="Change detection">
+              <option value="">All states</option>
+              <option value="eager">Eager</option>
+              <option value="onpush">OnPush</option>
+            </select>
+          </td>
+          <td>
+            <select id="ready" aria-label="Ready to migrate">
+              <option value="">All</option>
+              <option value="ready">Ready</option>
+              <option value="not-ready">Not ready</option>
+            </select>
+          </td>
+          <td colspan="6" class="num"><output id="match-count" class="muted"></output></td>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="empty" class="empty muted" hidden>No components match the filters.</p>
+  </section>
+  <section id="detail-view" hidden></section>
+</main>
+<script id="report-data" type="application/json">{"meta":{"generatedAt":"2026-11-18T15:24:02.110Z","workspace":"damap-org__damap-frontend","angularVersion":"22.0.1","gitCommit":"61d58bd98ebc254e9fe85bc226ca698f2c5972ec","counts":{"total":115,"eager":110,"onpush":5,"ready":52,"perWave":{"0":52,"1":35,"2":18,"3":4,"4":1},"cycles":0}},"components":[{"id":"apps/damap-core/src/app/components/access/access.component.ts#AccessComponent","name":"AccessComponent","file":"apps/damap-core/src/app/components/access/access.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"damap-access","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/access/access.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/shared/search-field/search-field.component.ts#SearchFieldComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/widgets/info-message/info-message.component.ts#InfoMessageComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/widgets/person-card/person-card.component.ts#PersonCardComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/widgets/tooltip/tooltip.component.ts#TooltipComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["mat-autocomplete","mat-icon","mat-option","mat-radio-button","mat-radio-group"],"warnings":[]},{"id":"apps/damap-core/src/app/components/admin/admin.component.ts#AdminComponent","name":"AdminComponent","file":"apps/damap-core/src/app/components/admin/admin.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"damap-admin","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/admin/admin.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/shared/input-wrapper/input-wrapper.component.ts#InputWrapperComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/widgets/internal-storage-table/internal-storage-table.component.ts#InternalStorageTableComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/widgets/internal-storage-translation-table/internal-storage-translation-table.component.ts#InternalStorageTranslationTableComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["mat-icon","mat-slide-toggle"],"warnings":[{"kind":"async-assignment","message":"this.internalStorages assigned inside subscribe() callback without markForCheck (also lines 107, 240, 257)","line":67,"file":"apps/damap-core/src/app/components/admin/admin.component.ts"},{"kind":"async-assignment","message":"this.appBanner assigned inside subscribe() callback without markForCheck (also lines 134, 149, 177)","line":71,"file":"apps/damap-core/src/app/components/admin/admin.component.ts"},{"kind":"async-assignment","message":"this.instanceConfig assigned inside subscribe() callback without markForCheck (also lines 281, 291, 311, 321, 352, 371)","line":76,"file":"apps/damap-core/src/app/components/admin/admin.component.ts"},{"kind":"async-assignment","message":"this.footerAccessibilityEnabled assigned inside subscribe() callback without markForCheck (also lines 353, 372, 378)","line":77,"file":"apps/damap-core/src/app/components/admin/admin.component.ts"},{"kind":"async-assignment","message":"this.internalStorageTranslations assigned inside subscribe() callback without markForCheck (also lines 245)","line":218,"file":"apps/damap-core/src/app/components/admin/admin.component.ts"},{"kind":"async-assignment","message":"this.selectedInternalStorageId assigned inside subscribe() callback without markForCheck","line":244,"file":"apps/damap-core/src/app/components/admin/admin.component.ts"},{"kind":"async-assignment","message":"this.selectedInternalStorageUrl assigned inside subscribe() callback without markForCheck","line":246,"file":"apps/damap-core/src/app/components/admin/admin.component.ts"}]},{"id":"apps/damap-core/src/app/components/admin/banner-dialog/banner-dialog.component.ts#BannerDialogComponent","name":"BannerDialogComponent","file":"apps/damap-core/src/app/components/admin/banner-dialog/banner-dialog.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"damap-banner-dialog","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/admin/banner-dialog/banner-dialog.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/shared/input-wrapper/input-wrapper.component.ts#InputWrapperComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["mat-checkbox","mat-dialog-actions","mat-dialog-content"],"warnings":[]},{"id":"apps/damap-core/src/app/components/admin/banner-dialog/delete-banner-warning-dialog.component.ts#DeleteBannerWarningDialogComponent","name":"DeleteBannerWarningDialogComponent","file":"apps/damap-core/src/app/components/admin/banner-dialog/delete-banner-warning-dialog.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"damap-delete-banner-warning-dialog","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"apps/damap-core/src/app/widgets/delete-warning-dialog/delete-warning-dialog.component.ts#DeleteWarningDialogComponent","implements":[]},"template":{"file":"apps/damap-core/src/app/components/admin/banner-dialog/delete-banner-warning-dialog.component.ts","line":11},"dependencies":[{"to":"apps/damap-core/src/app/widgets/delete-warning-dialog/delete-warning-dialog.component.ts#DeleteWarningDialogComponent","kind":"extends","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-dialog-actions","mat-dialog-content"],"warnings":[]},{"id":"apps/damap-core/src/app/components/admin/edit-images-page/delete-image-warning-dialog.component.ts#DeleteImageWarningDialogComponent","name":"DeleteImageWarningDialogComponent","file":"apps/damap-core/src/app/components/admin/edit-images-page/delete-image-warning-dialog.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"damap-delete-image-warning-dialog","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"apps/damap-core/src/app/widgets/delete-warning-dialog/delete-warning-dialog.component.ts#DeleteWarningDialogComponent","implements":[]},"template":{"file":"apps/damap-core/src/app/components/admin/edit-images-page/delete-image-warning-dialog.component.ts","line":11},"dependencies":[{"to":"apps/damap-core/src/app/widgets/delete-warning-dialog/delete-warning-dialog.component.ts#DeleteWarningDialogComponent","kind":"extends","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-dialog-actions","mat-dialog-content"],"warnings":[]},{"id":"apps/damap-core/src/app/components/admin/edit-images-page/edit-images-page.component.ts#EditImagesPageComponent","name":"EditImagesPageComponent","file":"apps/damap-core/src/app/components/admin/edit-images-page/edit-images-page.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-admin-images","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/admin/edit-images-page/edit-images-page.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-card","mat-card-header","mat-card-title","mat-form-field","mat-hint","mat-icon","mat-label","mat-option","mat-select"],"warnings":[]},{"id":"apps/damap-core/src/app/components/admin/edit-repositories-page/delete-repository-warning-dialog.component.ts#DeleteRepositoryWarningDialogComponent","name":"DeleteRepositoryWarningDialogComponent","file":"apps/damap-core/src/app/components/admin/edit-repositories-page/delete-repository-warning-dialog.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-delete-repository-warning-dialog","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"apps/damap-core/src/app/widgets/delete-warning-dialog/delete-warning-dialog.component.ts#DeleteWarningDialogComponent","implements":[]},"template":{"file":"apps/damap-core/src/app/components/admin/edit-repositories-page/delete-repository-warning-dialog.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/widgets/delete-warning-dialog/delete-warning-dialog.component.ts#DeleteWarningDialogComponent","kind":"extends","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-dialog-actions","mat-dialog-content"],"warnings":[]},{"id":"apps/damap-core/src/app/components/admin/edit-repositories-page/edit-repositories-page.component.ts#EditRepositoriesPageComponent","name":"EditRepositoriesPageComponent","file":"apps/damap-core/src/app/components/admin/edit-repositories-page/edit-repositories-page.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-edit-repositories-page","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/admin/edit-repositories-page/edit-repositories-page.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/components/dmp/repo/repo-table/repo-table.component.ts#RepoTableComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":6,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-card","mat-card-header","mat-card-title","mat-icon"],"warnings":[]},{"id":"apps/damap-core/src/app/components/admin/edit-templates-page/edit-templates-page.component.ts#EditTemplatesPageComponent","name":"EditTemplatesPageComponent","file":"apps/damap-core/src/app/components/admin/edit-templates-page/edit-templates-page.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-admin-templates","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/admin/edit-templates-page/edit-templates-page.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-card","mat-card-header","mat-card-title","mat-form-field","mat-icon","mat-label","mat-slide-toggle"],"warnings":[]},{"id":"apps/damap-core/src/app/components/admin/edit-theme-page/color-picker/color-picker.component.ts#ColorPickerComponent","name":"ColorPickerComponent","file":"apps/damap-core/src/app/components/admin/edit-theme-page/color-picker/color-picker.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-color-picker","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/admin/edit-theme-page/color-picker/color-picker.component.html","line":1},"dependencies":[],"dependents":[{"from":"apps/damap-core/src/app/components/admin/edit-theme-page/edit-theme-page.component.ts#EditThemePageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-checkbox"],"warnings":[]},{"id":"apps/damap-core/src/app/components/admin/edit-theme-page/edit-theme-page.component.ts#EditThemePageComponent","name":"EditThemePageComponent","file":"apps/damap-core/src/app/components/admin/edit-theme-page/edit-theme-page.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-admin-color-picker","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/admin/edit-theme-page/edit-theme-page.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/components/admin/edit-theme-page/color-picker/color-picker.component.ts#ColorPickerComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-checkbox","mat-icon"],"warnings":[]},{"id":"apps/damap-core/src/app/components/admin/edit-translations-page/edit-translations-page.component.ts#EditTranslationsPageComponent","name":"EditTranslationsPageComponent","file":"apps/damap-core/src/app/components/admin/edit-translations-page/edit-translations-page.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-admin-translations","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/admin/edit-translations-page/edit-translations-page.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/components/admin/translation-management/translation-management.component.ts#TranslationManagementComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"apps/damap-core/src/app/components/admin/internal-storage-dialog/internal-storage-dialog.component.ts#InternalStorageDialogComponent","name":"InternalStorageDialogComponent","file":"apps/damap-core/src/app/components/admin/internal-storage-dialog/internal-storage-dialog.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"damap-internal-storage-dialog","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/admin/internal-storage-dialog/internal-storage-dialog.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/shared/input-wrapper/input-wrapper.component.ts#InputWrapperComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/shared/language-code-input/language-code-input.component.ts#LanguageCodeInputComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/shared/textarea-wrapper/textarea-wrapper.component.ts#TextareaWrapperComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["mat-checkbox","mat-dialog-actions","mat-dialog-content"],"warnings":[]},{"id":"apps/damap-core/src/app/components/admin/internal-storage-translation-dialog/internal-storage-translation-dialog.component.ts#InternalStorageTranslationDialogComponent","name":"InternalStorageTranslationDialogComponent","file":"apps/damap-core/src/app/components/admin/internal-storage-translation-dialog/internal-storage-translation-dialog.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"internal-storage-translation-dialog","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/admin/internal-storage-translation-dialog/internal-storage-translation-dialog.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/shared/input-wrapper/input-wrapper.component.ts#InputWrapperComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/shared/language-code-input/language-code-input.component.ts#LanguageCodeInputComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/shared/textarea-wrapper/textarea-wrapper.component.ts#TextareaWrapperComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["mat-dialog-actions","mat-dialog-content"],"warnings":[]},{"id":"apps/damap-core/src/app/components/admin/translation-management/dialogs/add-language-dialog.component.ts#AddLanguageDialogComponent","name":"AddLanguageDialogComponent","file":"apps/damap-core/src/app/components/admin/translation-management/dialogs/add-language-dialog.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"damap-add-language-dialog","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/admin/translation-management/dialogs/add-language-dialog.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/shared/language-code-input/language-code-input.component.ts#LanguageCodeInputComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-dialog-actions","mat-dialog-content"],"warnings":[]},{"id":"apps/damap-core/src/app/components/admin/translation-management/dialogs/delete-language-dialog.component.ts#DeleteLanguageDialogComponent","name":"DeleteLanguageDialogComponent","file":"apps/damap-core/src/app/components/admin/translation-management/dialogs/delete-language-dialog.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"damap-delete-language-dialog","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"apps/damap-core/src/app/widgets/delete-warning-dialog/delete-warning-dialog.component.ts#DeleteWarningDialogComponent","implements":[]},"template":{"file":"apps/damap-core/src/app/components/admin/translation-management/dialogs/delete-language-dialog.component.ts","line":11},"dependencies":[{"to":"apps/damap-core/src/app/widgets/delete-warning-dialog/delete-warning-dialog.component.ts#DeleteWarningDialogComponent","kind":"extends","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-dialog-actions","mat-dialog-content"],"warnings":[]},{"id":"apps/damap-core/src/app/components/admin/translation-management/translation-management.component.ts#TranslationManagementComponent","name":"TranslationManagementComponent","file":"apps/damap-core/src/app/components/admin/translation-management/translation-management.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"damap-translation-management","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/admin/translation-management/translation-management.component.html","line":1},"dependencies":[],"dependents":[{"from":"apps/damap-core/src/app/components/admin/edit-translations-page/edit-translations-page.component.ts#EditTranslationsPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-form-field","mat-label","mat-option","mat-paginator","mat-select"],"warnings":[{"kind":"async-assignment","message":"this.selectedLanguage assigned inside subscribe() callback without markForCheck","line":92,"file":"apps/damap-core/src/app/components/admin/translation-management/translation-management.component.ts"},{"kind":"async-assignment","message":"this.languages assigned inside subscribe() callback without markForCheck","line":210,"file":"apps/damap-core/src/app/components/admin/translation-management/translation-management.component.ts"},{"kind":"async-assignment","message":"this.sections assigned inside subscribe() callback without markForCheck (also lines 220)","line":213,"file":"apps/damap-core/src/app/components/admin/translation-management/translation-management.component.ts"},{"kind":"async-assignment","message":"this.selectedTranslation assigned inside subscribe() callback without markForCheck","line":309,"file":"apps/damap-core/src/app/components/admin/translation-management/translation-management.component.ts"},{"kind":"async-assignment","message":"this.customValue assigned inside subscribe() callback without markForCheck","line":310,"file":"apps/damap-core/src/app/components/admin/translation-management/translation-management.component.ts"},{"kind":"async-assignment","message":"this.originalCustomValue assigned inside subscribe() callback without markForCheck","line":311,"file":"apps/damap-core/src/app/components/admin/translation-management/translation-management.component.ts"},{"kind":"async-assignment","message":"this.languageLoading assigned inside subscribe() callback without markForCheck (also lines 341, 365, 368)","line":338,"file":"apps/damap-core/src/app/components/admin/translation-management/translation-management.component.ts"}]},{"id":"apps/damap-core/src/app/components/damap-info/damap-info.component.ts#DamapInfoComponent","name":"DamapInfoComponent","file":"apps/damap-core/src/app/components/damap-info/damap-info.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"damap-damap-info","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/damap-info/damap-info.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-card","mat-card-content","mat-icon"],"warnings":[]},{"id":"apps/damap-core/src/app/components/dashboard/dashboard.component.ts#DashboardComponent","name":"DashboardComponent","file":"apps/damap-core/src/app/components/dashboard/dashboard.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-dashboard","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dashboard/dashboard.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/widgets/flip-card/flip-card.component.ts#FlipCardComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/widgets/info-card/info-card.component.ts#InfoCardComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-card","mat-card-content"],"warnings":[{"kind":"async-assignment","message":"this.isSmallScreen assigned inside subscribe() callback without markForCheck","line":24,"file":"apps/damap-core/src/app/components/dashboard/dashboard.component.ts"}]},{"id":"apps/damap-core/src/app/components/dmp-instructions/dmp-instructions.component.ts#DmpInstructionsComponent","name":"DmpInstructionsComponent","file":"apps/damap-core/src/app/components/dmp-instructions/dmp-instructions.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"damap-dmp-instructions","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp-instructions/dmp-instructions.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-accordion","mat-action-row","mat-card","mat-card-content","mat-card-header","mat-card-subtitle","mat-card-title","mat-expansion-panel","mat-expansion-panel-header","mat-icon","mat-panel-title"],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/costs/costs.component.ts#CostsComponent","name":"CostsComponent","file":"apps/damap-core/src/app/components/dmp/costs/costs.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-dmp-costs","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/costs/costs.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/shared/input-wrapper/input-wrapper.component.ts#InputWrapperComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/shared/textarea-wrapper/textarea-wrapper.component.ts#TextareaWrapperComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/widgets/cris-tag/cris-tag.component.ts#CrisTagComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/widgets/info-message/info-message.component.ts#InfoMessageComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/dmp.component.ts#DmpComponent","kind":"template","ambiguous":false}],"transitiveDependencies":5,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["mat-accordion","mat-card","mat-card-content","mat-expansion-panel","mat-expansion-panel-header","mat-form-field","mat-icon","mat-label","mat-option","mat-panel-description","mat-panel-title","mat-radio-button","mat-radio-group","mat-select"],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/data-deletion/data-deletion.component.ts#DataDeletionComponent","name":"DataDeletionComponent","file":"apps/damap-core/src/app/components/dmp/data-deletion/data-deletion.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-data-deletion","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/data-deletion/data-deletion.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/shared/textarea-wrapper/textarea-wrapper.component.ts#TextareaWrapperComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/licenses/licenses.component.ts#LicensesComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-datepicker","mat-datepicker-toggle","mat-form-field","mat-label","mat-option","mat-select","mat-slide-toggle"],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/data-storage/data-access/data-access.component.ts#DataAccessComponent","name":"DataAccessComponent","file":"apps/damap-core/src/app/components/dmp/data-storage/data-access/data-access.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-data-access","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/data-storage/data-access/data-access.component.html","line":1},"dependencies":[],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/dmp.component.ts#DmpComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-card","mat-card-content","mat-form-field","mat-label","mat-option","mat-select"],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/data-storage/data-storage-instruction/data-storage-instruction.component.ts#DataStorageInstructionComponent","name":"DataStorageInstructionComponent","file":"apps/damap-core/src/app/components/dmp/data-storage/data-storage-instruction/data-storage-instruction.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-data-storage-instruction","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/data-storage/data-storage-instruction/data-storage-instruction.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/widgets/toggle-buttons/toggle-buttons.component.ts#ToggleButtonsComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/dmp.component.ts#DmpComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/data-storage/external-storage/external-storage.component.ts#ExternalStorageComponent","name":"ExternalStorageComponent","file":"apps/damap-core/src/app/components/dmp/data-storage/external-storage/external-storage.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-dmp-external-storage","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/data-storage/external-storage/external-storage.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/shared/input-wrapper/input-wrapper.component.ts#InputWrapperComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/shared/textarea-wrapper/textarea-wrapper.component.ts#TextareaWrapperComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/dmp.component.ts#DmpComponent","kind":"template","ambiguous":false}],"transitiveDependencies":3,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["mat-card","mat-card-actions","mat-card-content","mat-card-header","mat-card-title","mat-form-field","mat-icon","mat-label","mat-option","mat-select","mat-slide-toggle"],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/data-storage/storage-dialog/storage-info-dialog.component.ts#StorageInfoDialogComponent","name":"StorageInfoDialogComponent","file":"apps/damap-core/src/app/components/dmp/data-storage/storage-dialog/storage-info-dialog.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-storage-info-dialog","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/data-storage/storage-dialog/storage-info-dialog.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-dialog-actions","mat-dialog-content"],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/data-storage/storage/storage.component.ts#StorageComponent","name":"StorageComponent","file":"apps/damap-core/src/app/components/dmp/data-storage/storage/storage.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-dmp-storage","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/data-storage/storage/storage.component.html","line":1},"dependencies":[],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/dmp.component.ts#DmpComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-card","mat-card-content","mat-card-header","mat-card-subtitle","mat-card-title","mat-card-title-group","mat-form-field","mat-icon","mat-label","mat-option","mat-select"],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/dmp-actions/dmp-actions.component.ts#DmpActionsComponent","name":"DmpActionsComponent","file":"apps/damap-core/src/app/components/dmp/dmp-actions/dmp-actions.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-actions","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/dmp-actions/dmp-actions.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/widgets/save-status/save-status.component.ts#SaveStatusComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/dmp.component.ts#DmpComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-accordion","mat-expansion-panel","mat-expansion-panel-header","mat-panel-title"],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/dmp-actions/dmp-actions.component.ts#SaveVersionDialogComponent","name":"SaveVersionDialogComponent","file":"apps/damap-core/src/app/components/dmp/dmp-actions/dmp-actions.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-save-version-dialog","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/dmp-actions/save-version-dialog.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/shared/input-wrapper/input-wrapper.component.ts#InputWrapperComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["mat-dialog-actions","mat-dialog-content"],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/dmp.component.ts#DmpComponent","name":"DmpComponent","file":"apps/damap-core/src/app/components/dmp/dmp.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-dmp","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/dmp.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/components/dmp/costs/costs.component.ts#CostsComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/components/dmp/data-storage/data-access/data-access.component.ts#DataAccessComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/components/dmp/data-storage/data-storage-instruction/data-storage-instruction.component.ts#DataStorageInstructionComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/components/dmp/data-storage/external-storage/external-storage.component.ts#ExternalStorageComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/components/dmp/data-storage/storage/storage.component.ts#StorageComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/components/dmp/dmp-actions/dmp-actions.component.ts#DmpActionsComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/components/dmp/doc-data-quality/doc-data-quality.component.ts#DocDataQualityComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/components/dmp/legal-ethical-aspects/legal-ethical-aspects.component.ts#LegalEthicalAspectsComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/components/dmp/legal-ethical-aspects/legal-ethical-instruction/legal-ethical-instruction.component.ts#LegalEthicalInstructionComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/components/dmp/licenses/licenses.component.ts#LicensesComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/components/dmp/people/people-instruction/people-instruction.component.ts#PeopleInstructionComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/components/dmp/people/people.component.ts#PeopleComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/components/dmp/project/project-instruction/project-instruction.component.ts#ProjectInstructionComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/components/dmp/project/project.component.ts#ProjectComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/components/dmp/repo/repo-instruction/repo-instruction.component.ts#RepoInstructionComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/components/dmp/repo/repo.component.ts#RepoComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/components/dmp/reuse/reuse.component.ts#ReuseComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/components/dmp/specify-data/specify-data-instruction/specify-data-instruction.component.ts#SpecifyDataInstructionComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/components/dmp/specify-data/specify-data.component.ts#SpecifyDataComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/components/dmp/summary/summary.component.ts#SummaryComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/widgets/info-card/info-card.component.ts#InfoCardComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":51,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":4,"unmatchedElements":["mat-divider","mat-icon","mat-step","mat-vertical-stepper"],"warnings":[{"kind":"async-assignment","message":"this.livePreviewEnabled assigned inside subscribe() callback without markForCheck","line":186,"file":"apps/damap-core/src/app/components/dmp/dmp.component.ts"},{"kind":"async-assignment","message":"this.ethicalReportEnabled assigned inside subscribe() callback without markForCheck","line":187,"file":"apps/damap-core/src/app/components/dmp/dmp.component.ts"},{"kind":"async-assignment","message":"this.projectMembers assigned inside subscribe() callback without markForCheck","line":381,"file":"apps/damap-core/src/app/components/dmp/dmp.component.ts"}]},{"id":"apps/damap-core/src/app/components/dmp/doc-data-quality/doc-data-quality.component.ts#DocDataQualityComponent","name":"DocDataQualityComponent","file":"apps/damap-core/src/app/components/dmp/doc-data-quality/doc-data-quality.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-dmp-doc-data-quality","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/doc-data-quality/doc-data-quality.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/shared/textarea-wrapper/textarea-wrapper.component.ts#TextareaWrapperComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/widgets/tooltip/tooltip.component.ts#TooltipComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/dmp.component.ts#DmpComponent","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-card","mat-card-content","mat-form-field","mat-hint","mat-label","mat-option","mat-select"],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/legal-ethical-aspects/ethical-aspects/ethical-aspects.component.ts#EthicalAspectsComponent","name":"EthicalAspectsComponent","file":"apps/damap-core/src/app/components/dmp/legal-ethical-aspects/ethical-aspects/ethical-aspects.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-ethical-aspects","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/legal-ethical-aspects/ethical-aspects/ethical-aspects.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/shared/input-wrapper/input-wrapper.component.ts#InputWrapperComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/widgets/cris-tag/cris-tag.component.ts#CrisTagComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/widgets/info-message/info-message.component.ts#InfoMessageComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/widgets/tooltip/tooltip.component.ts#TooltipComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/legal-ethical-aspects/legal-ethical-aspects.component.ts#LegalEthicalAspectsComponent","kind":"template","ambiguous":false}],"transitiveDependencies":4,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["mat-card","mat-card-content","mat-radio-button","mat-radio-group"],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/legal-ethical-aspects/legal-ethical-aspects.component.ts#LegalEthicalAspectsComponent","name":"LegalEthicalAspectsComponent","file":"apps/damap-core/src/app/components/dmp/legal-ethical-aspects/legal-ethical-aspects.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-dmp-legal-ethical-aspects","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/legal-ethical-aspects/legal-ethical-aspects.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/components/dmp/legal-ethical-aspects/ethical-aspects/ethical-aspects.component.ts#EthicalAspectsComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/shared/textarea-wrapper/textarea-wrapper.component.ts#TextareaWrapperComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/widgets/cris-tag/cris-tag.component.ts#CrisTagComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/widgets/tooltip/tooltip.component.ts#TooltipComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/dmp.component.ts#DmpComponent","kind":"template","ambiguous":false}],"transitiveDependencies":6,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":3,"unmatchedElements":["mat-card","mat-card-content","mat-checkbox","mat-form-field","mat-hint","mat-label","mat-option","mat-radio-button","mat-radio-group","mat-select"],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/legal-ethical-aspects/legal-ethical-instruction/legal-ethical-instruction.component.ts#LegalEthicalInstructionComponent","name":"LegalEthicalInstructionComponent","file":"apps/damap-core/src/app/components/dmp/legal-ethical-aspects/legal-ethical-instruction/legal-ethical-instruction.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-legal-ethical-instruction","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/legal-ethical-aspects/legal-ethical-instruction/legal-ethical-instruction.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/widgets/toggle-buttons/toggle-buttons.component.ts#ToggleButtonsComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/dmp.component.ts#DmpComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/licenses/licenses.component.ts#LicensesComponent","name":"LicensesComponent","file":"apps/damap-core/src/app/components/dmp/licenses/licenses.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-dmp-licenses","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/licenses/licenses.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/components/dmp/data-deletion/data-deletion.component.ts#DataDeletionComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/shared/textarea-wrapper/textarea-wrapper.component.ts#TextareaWrapperComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/widgets/license-wizard/license-wizard.component.ts#LicenseWizardComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/dmp.component.ts#DmpComponent","kind":"template","ambiguous":false}],"transitiveDependencies":3,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["mat-card","mat-card-content","mat-card-header","mat-card-title","mat-datepicker","mat-datepicker-toggle","mat-form-field","mat-icon","mat-label","mat-option","mat-select"],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/live-preview/live-preview.component.ts#LivePreviewComponent","name":"LivePreviewComponent","file":"apps/damap-core/src/app/components/dmp/live-preview/live-preview.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"damap-live-preview","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/live-preview/live-preview.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-dialog-content","mat-form-field","mat-icon","mat-label","mat-option","mat-select"],"warnings":[{"kind":"async-assignment","message":"this.pdfUrl assigned inside subscribe() callback without markForCheck","line":80,"file":"apps/damap-core/src/app/components/dmp/live-preview/live-preview.component.ts"}]},{"id":"apps/damap-core/src/app/components/dmp/people/contributor-manual/contributor-manual.component.ts#ContributorManualComponent","name":"ContributorManualComponent","file":"apps/damap-core/src/app/components/dmp/people/contributor-manual/contributor-manual.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-contributor-manual","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/people/contributor-manual/contributor-manual.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/shared/input-wrapper/input-wrapper.component.ts#InputWrapperComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/people/people.component.ts#PeopleComponent","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["mat-card","mat-card-content","mat-icon","mat-label"],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/people/people-instruction/people-instruction.component.ts#PeopleInstructionComponent","name":"PeopleInstructionComponent","file":"apps/damap-core/src/app/components/dmp/people/people-instruction/people-instruction.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-people-instruction","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/people/people-instruction/people-instruction.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/widgets/toggle-buttons/toggle-buttons.component.ts#ToggleButtonsComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/dmp.component.ts#DmpComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/people/people.component.ts#ConfirmDeletionDialogComponent","name":"ConfirmDeletionDialogComponent","file":"apps/damap-core/src/app/components/dmp/people/people.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-confirm-deletion-dialog","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/people/confirm-deletion-dialog.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-dialog-actions","mat-dialog-content"],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/people/people.component.ts#PeopleComponent","name":"PeopleComponent","file":"apps/damap-core/src/app/components/dmp/people/people.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-dmp-people","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/people/people.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/components/dmp/people/contributor-manual/contributor-manual.component.ts#ContributorManualComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/shared/input-wrapper/input-wrapper.component.ts#InputWrapperComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/widgets/orcid/orcid.component.ts#OrcidComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/widgets/person-search/person-search.component.ts#PersonSearchComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/dmp.component.ts#DmpComponent","kind":"template","ambiguous":false}],"transitiveDependencies":6,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":3,"unmatchedElements":["mat-card","mat-card-content","mat-expansion-panel","mat-expansion-panel-header","mat-form-field","mat-icon","mat-label","mat-option","mat-panel-title","mat-select"],"warnings":[{"kind":"async-assignment","message":"this.serviceConfig$ assigned inside setTimeout() callback without markForCheck","line":135,"file":"apps/damap-core/src/app/components/dmp/people/people.component.ts"},{"kind":"async-assignment","message":"this.serviceConfigType assigned inside setTimeout() callback without markForCheck","line":136,"file":"apps/damap-core/src/app/components/dmp/people/people.component.ts"},{"kind":"async-assignment","message":"this.searchResult$ assigned inside subscribe() callback without markForCheck","line":143,"file":"apps/damap-core/src/app/components/dmp/people/people.component.ts"},{"kind":"async-assignment","message":"this.currentUpdateContributorIdx assigned inside subscribe() callback without markForCheck","line":240,"file":"apps/damap-core/src/app/components/dmp/people/people.component.ts"}]},{"id":"apps/damap-core/src/app/components/dmp/project/manual-project-input/manual-project-input.component.ts#ManualProjectInputComponent","name":"ManualProjectInputComponent","file":"apps/damap-core/src/app/components/dmp/project/manual-project-input/manual-project-input.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-manual-project-input","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/project/manual-project-input/manual-project-input.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/shared/input-wrapper/input-wrapper.component.ts#InputWrapperComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/shared/textarea-wrapper/textarea-wrapper.component.ts#TextareaWrapperComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/project/project.component.ts#ProjectComponent","kind":"template","ambiguous":false}],"transitiveDependencies":3,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["mat-card","mat-card-content","mat-date-range-input","mat-date-range-picker","mat-datepicker-toggle","mat-form-field","mat-hint","mat-label"],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/project/project-instruction/project-instruction.component.ts#ProjectInstructionComponent","name":"ProjectInstructionComponent","file":"apps/damap-core/src/app/components/dmp/project/project-instruction/project-instruction.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-project-instruction","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/project/project-instruction/project-instruction.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/widgets/toggle-buttons/toggle-buttons.component.ts#ToggleButtonsComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/dmp.component.ts#DmpComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/project/project-list/project-list.component.ts#ProjectListComponent","name":"ProjectListComponent","file":"apps/damap-core/src/app/components/dmp/project/project-list/project-list.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-project-list","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/project/project-list/project-list.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/shared/search-field/search-field.component.ts#SearchFieldComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/project/project.component.ts#ProjectComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-icon","mat-label","mat-list-option","mat-selection-list"],"warnings":[{"kind":"async-assignment","message":"this.searchResult$ assigned inside subscribe() callback without markForCheck","line":88,"file":"apps/damap-core/src/app/components/dmp/project/project-list/project-list.component.ts"}]},{"id":"apps/damap-core/src/app/components/dmp/project/project.component.ts#ProjectComponent","name":"ProjectComponent","file":"apps/damap-core/src/app/components/dmp/project/project.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-dmp-project","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/project/project.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/components/dmp/project/manual-project-input/manual-project-input.component.ts#ManualProjectInputComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/components/dmp/project/project-list/project-list.component.ts#ProjectListComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/dmp.component.ts#DmpComponent","kind":"template","ambiguous":false}],"transitiveDependencies":6,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":3,"unmatchedElements":["mat-card","mat-card-content","mat-card-header","mat-card-title","mat-icon","mat-label"],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/repo/repo-details/repo-details.component.ts#RepoDetailsComponent","name":"RepoDetailsComponent","file":"apps/damap-core/src/app/components/dmp/repo/repo-details/repo-details.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-repo-details","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/repo/repo-details/repo-details.component.html","line":1},"dependencies":[],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/repo/repo-recommendation/repo-recommendation.component.ts#RepoRecommendationComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/repo/repo-table/repo-table.component.ts#RepoTableComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":5,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/repo/repo-filter/repo-filter.component.ts#FilterDialogComponent","name":"FilterDialogComponent","file":"apps/damap-core/src/app/components/dmp/repo/repo-filter/repo-filter.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"filter-dialog","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/repo/repo-filter/filter-dialog.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/widgets/tree-select-form-field/tree-select-form-field.component.ts#TreeSelectFormFieldComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-dialog-actions","mat-dialog-content"],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/repo/repo-filter/repo-filter.component.ts#RepoFilterComponent","name":"RepoFilterComponent","file":"apps/damap-core/src/app/components/dmp/repo/repo-filter/repo-filter.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-repo-filter","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/repo/repo-filter/repo-filter.component.html","line":1},"dependencies":[],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/repo/repo-table/repo-table.component.ts#RepoTableComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":4,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/repo/repo-instruction/repo-instruction.component.ts#RepoInstructionComponent","name":"RepoInstructionComponent","file":"apps/damap-core/src/app/components/dmp/repo/repo-instruction/repo-instruction.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-repo-instruction","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/repo/repo-instruction/repo-instruction.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/widgets/toggle-buttons/toggle-buttons.component.ts#ToggleButtonsComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/dmp.component.ts#DmpComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/repo/repo-recommendation/repo-recommendation.component.ts#RepoRecommendationComponent","name":"RepoRecommendationComponent","file":"apps/damap-core/src/app/components/dmp/repo/repo-recommendation/repo-recommendation.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-repo-recommendation","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/repo/repo-recommendation/repo-recommendation.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/components/dmp/repo/repo-details/repo-details.component.ts#RepoDetailsComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/widgets/error-message/error-message.component.ts#ErrorMessageComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/repo/repo.component.ts#RepoComponent","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-card","mat-card-actions","mat-card-header","mat-card-title","mat-progress-bar"],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/repo/repo-table/repo-table.component.ts#RepoTableComponent","name":"RepoTableComponent","file":"apps/damap-core/src/app/components/dmp/repo/repo-table/repo-table.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-repo-table","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/repo/repo-table/repo-table.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/components/dmp/repo/repo-details/repo-details.component.ts#RepoDetailsComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/components/dmp/repo/repo-filter/repo-filter.component.ts#RepoFilterComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/shared/search-field/search-field.component.ts#SearchFieldComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/widgets/error-message/error-message.component.ts#ErrorMessageComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/widgets/tag/tag.component.ts#TagComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"apps/damap-core/src/app/components/admin/edit-repositories-page/edit-repositories-page.component.ts#EditRepositoriesPageComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/repo/repo.component.ts#RepoComponent","kind":"template","ambiguous":false}],"transitiveDependencies":5,"transitiveDependents":3,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-card","mat-card-content","mat-divider","mat-icon","mat-paginator","mat-progress-bar"],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/repo/repo.component.ts#RepoComponent","name":"RepoComponent","file":"apps/damap-core/src/app/components/dmp/repo/repo.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-dmp-repo","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/repo/repo.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/components/dmp/repo/repo-recommendation/repo-recommendation.component.ts#RepoRecommendationComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/components/dmp/repo/repo-table/repo-table.component.ts#RepoTableComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/components/dmp/repo/retention-period/retention-period.component.ts#RetentionPeriodComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/widgets/error-message/error-message.component.ts#ErrorMessageComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/dmp.component.ts#DmpComponent","kind":"template","ambiguous":false}],"transitiveDependencies":9,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["mat-card","mat-card-content","mat-form-field","mat-icon","mat-label","mat-option","mat-select"],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/repo/retention-period/retention-period.component.ts#RetentionPeriodComponent","name":"RetentionPeriodComponent","file":"apps/damap-core/src/app/components/dmp/repo/retention-period/retention-period.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-retention-period","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/repo/retention-period/retention-period.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/widgets/info-message/info-message.component.ts#InfoMessageComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/repo/repo.component.ts#RepoComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-accordion","mat-expansion-panel","mat-expansion-panel-header","mat-form-field","mat-icon","mat-label","mat-option","mat-panel-title","mat-select"],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/reuse/reuse.component.ts#ReuseComponent","name":"ReuseComponent","file":"apps/damap-core/src/app/components/dmp/reuse/reuse.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-dmp-reuse","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/reuse/reuse.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/shared/textarea-wrapper/textarea-wrapper.component.ts#TextareaWrapperComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/dmp.component.ts#DmpComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-card","mat-card-content","mat-label"],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/specify-data/abstract-base-data.component.ts#AbstractBaseDataComponent","name":"AbstractBaseDataComponent","file":"apps/damap-core/src/app/components/dmp/specify-data/abstract-base-data.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-base-data","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/specify-data/abstract-base-data.component.ts","line":9},"dependencies":[],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/specify-data/created-data/created-data.component.ts#CreatedDataComponent","kind":"extends","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/specify-data/reused-data/reused-data.component.ts#ReusedDataComponent","kind":"extends","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/specify-data/specify-data.component.ts#SpecifyDataComponent","kind":"extends","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":4,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/specify-data/created-data/created-data.component.ts#CreatedDataComponent","name":"CreatedDataComponent","file":"apps/damap-core/src/app/components/dmp/specify-data/created-data/created-data.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-created-data","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"apps/damap-core/src/app/components/dmp/specify-data/abstract-base-data.component.ts#AbstractBaseDataComponent","implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/specify-data/created-data/created-data.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/components/dmp/specify-data/abstract-base-data.component.ts#AbstractBaseDataComponent","kind":"extends","ambiguous":false},{"to":"apps/damap-core/src/app/components/dmp/specify-data/data-mc/data-mc.component.ts#DataMcComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/components/dmp/specify-data/dataset-table/dataset-table.component.ts#DatasetTableComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/widgets/info-message/info-message.component.ts#InfoMessageComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/specify-data/specify-data.component.ts#SpecifyDataComponent","kind":"template","ambiguous":false}],"transitiveDependencies":5,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/specify-data/data-mc/data-mc.component.ts#DataMcComponent","name":"DataMcComponent","file":"apps/damap-core/src/app/components/dmp/specify-data/data-mc/data-mc.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-data-mc","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/specify-data/data-mc/data-mc.component.html","line":1},"dependencies":[],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/specify-data/created-data/created-data.component.ts#CreatedDataComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/specify-data/reused-data/reused-data.component.ts#ReusedDataComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":4,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-label","mat-radio-button","mat-radio-group"],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/specify-data/dataset-dialog/dataset-dialog-upload.component.ts#DatasetDialogUploadComponent","name":"DatasetDialogUploadComponent","file":"apps/damap-core/src/app/components/dmp/specify-data/dataset-dialog/dataset-dialog-upload.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-dataset-dialog-upload","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/specify-data/dataset-dialog/dataset-dialog-upload.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/widgets/file-upload/file-upload.component.ts#FileUploadComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-dialog-actions","mat-dialog-content"],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/specify-data/dataset-dialog/dataset-dialog.component.ts#DatasetDialogComponent","name":"DatasetDialogComponent","file":"apps/damap-core/src/app/components/dmp/specify-data/dataset-dialog/dataset-dialog.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-dataset-dialog","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/specify-data/dataset-dialog/dataset-dialog.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/shared/input-wrapper/input-wrapper.component.ts#InputWrapperComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/shared/textarea-wrapper/textarea-wrapper.component.ts#TextareaWrapperComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/widgets/license-wizard/license-wizard.component.ts#LicenseWizardComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["mat-dialog-actions","mat-dialog-content","mat-form-field","mat-icon","mat-label","mat-option","mat-select"],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/specify-data/dataset-information/dataset-information.component.ts#DatasetInformationComponent","name":"DatasetInformationComponent","file":"apps/damap-core/src/app/components/dmp/specify-data/dataset-information/dataset-information.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-information-component","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/specify-data/dataset-information/dataset-information.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-dialog-actions","mat-dialog-content"],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/specify-data/dataset-table/dataset-table.component.ts#DatasetTableComponent","name":"DatasetTableComponent","file":"apps/damap-core/src/app/components/dmp/specify-data/dataset-table/dataset-table.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-dataset-table","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/specify-data/dataset-table/dataset-table.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/widgets/step-intro/step-intro.component.ts#StepIntroComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/specify-data/created-data/created-data.component.ts#CreatedDataComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/specify-data/reused-data/reused-data.component.ts#ReusedDataComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":4,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/specify-data/reused-data/reused-data.component.ts#ReusedDataComponent","name":"ReusedDataComponent","file":"apps/damap-core/src/app/components/dmp/specify-data/reused-data/reused-data.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-reused-data","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"apps/damap-core/src/app/components/dmp/specify-data/abstract-base-data.component.ts#AbstractBaseDataComponent","implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/specify-data/reused-data/reused-data.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/components/dmp/specify-data/abstract-base-data.component.ts#AbstractBaseDataComponent","kind":"extends","ambiguous":false},{"to":"apps/damap-core/src/app/components/dmp/specify-data/data-mc/data-mc.component.ts#DataMcComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/components/dmp/specify-data/dataset-table/dataset-table.component.ts#DatasetTableComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/widgets/doi-search/doi-search.component.ts#DoiSearchComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/widgets/info-message/info-message.component.ts#InfoMessageComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/specify-data/specify-data.component.ts#SpecifyDataComponent","kind":"template","ambiguous":false}],"transitiveDependencies":8,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":[],"warnings":[{"kind":"async-assignment","message":"this.result assigned inside subscribe() callback without markForCheck (also lines 62)","line":58,"file":"apps/damap-core/src/app/components/dmp/specify-data/reused-data/reused-data.component.ts"},{"kind":"async-assignment","message":"this.loading assigned inside subscribe() callback without markForCheck (also lines 63)","line":59,"file":"apps/damap-core/src/app/components/dmp/specify-data/reused-data/reused-data.component.ts"}]},{"id":"apps/damap-core/src/app/components/dmp/specify-data/specify-data-instruction/specify-data-instruction.component.ts#SpecifyDataInstructionComponent","name":"SpecifyDataInstructionComponent","file":"apps/damap-core/src/app/components/dmp/specify-data/specify-data-instruction/specify-data-instruction.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-specify-data-instruction","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/specify-data/specify-data-instruction/specify-data-instruction.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/widgets/toggle-buttons/toggle-buttons.component.ts#ToggleButtonsComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/dmp.component.ts#DmpComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/specify-data/specify-data.component.ts#SpecifyDataComponent","name":"SpecifyDataComponent","file":"apps/damap-core/src/app/components/dmp/specify-data/specify-data.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-dmp-specify-data","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"apps/damap-core/src/app/components/dmp/specify-data/abstract-base-data.component.ts#AbstractBaseDataComponent","implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/specify-data/specify-data.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/components/dmp/specify-data/abstract-base-data.component.ts#AbstractBaseDataComponent","kind":"extends","ambiguous":false},{"to":"apps/damap-core/src/app/components/dmp/specify-data/created-data/created-data.component.ts#CreatedDataComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/components/dmp/specify-data/reused-data/reused-data.component.ts#ReusedDataComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/shared/textarea-wrapper/textarea-wrapper.component.ts#TextareaWrapperComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/dmp.component.ts#DmpComponent","kind":"template","ambiguous":false}],"transitiveDependencies":11,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":3,"unmatchedElements":[],"warnings":[]},{"id":"apps/damap-core/src/app/components/dmp/summary/summary.component.ts#SummaryComponent","name":"SummaryComponent","file":"apps/damap-core/src/app/components/dmp/summary/summary.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-dmp-summary","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/dmp/summary/summary.component.html","line":1},"dependencies":[],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/dmp.component.ts#DmpComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-accordion","mat-card","mat-card-content","mat-chip","mat-chip-set","mat-expansion-panel","mat-expansion-panel-header","mat-form-field","mat-icon","mat-label","mat-option","mat-panel-title","mat-progress-bar","mat-select","mat-spinner"],"warnings":[{"kind":"input-mutation","message":"input stepper mutated in place; assign a new value instead","line":184,"file":"apps/damap-core/src/app/components/dmp/summary/summary.component.ts"}]},{"id":"apps/damap-core/src/app/components/gdpr/gdpr.component.ts#GdprComponent","name":"GdprComponent","file":"apps/damap-core/src/app/components/gdpr/gdpr.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"damap-gdpr","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/gdpr/gdpr.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-accordion","mat-expansion-panel","mat-expansion-panel-header","mat-panel-title"],"warnings":[]},{"id":"apps/damap-core/src/app/components/plans/plans.component.ts#PlansComponent","name":"PlansComponent","file":"apps/damap-core/src/app/components/plans/plans.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-plan","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/plans/plans.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/widgets/dmp-table/dmp-table.component.ts#DmpTableComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/widgets/error-message/error-message.component.ts#ErrorMessageComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/widgets/info-card/info-card.component.ts#InfoCardComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["mat-progress-bar"],"warnings":[]},{"id":"apps/damap-core/src/app/components/version/version-list/version-list.component.ts#VersionListComponent","name":"VersionListComponent","file":"apps/damap-core/src/app/components/version/version-list/version-list.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-version-list","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/version/version-list/version-list.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/components/version/version-table/version-table.component.ts#VersionTableComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"apps/damap-core/src/app/components/version/version-table/version-table.component.ts#VersionTableComponent","name":"VersionTableComponent","file":"apps/damap-core/src/app/components/version/version-table/version-table.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-version-table","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/version/version-table/version-table.component.html","line":1},"dependencies":[],"dependents":[{"from":"apps/damap-core/src/app/components/version/version-list/version-list.component.ts#VersionListComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"apps/damap-core/src/app/components/version/version-view-sections/version-view-contributors/version-view-contributors.component.ts#VersionViewContributorsComponent","name":"VersionViewContributorsComponent","file":"apps/damap-core/src/app/components/version/version-view-sections/version-view-contributors/version-view-contributors.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-version-view-contributors","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/version/version-view-sections/version-view-contributors/version-view-contributors.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/widgets/orcid/orcid.component.ts#OrcidComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/widgets/tag/tag.component.ts#TagComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"apps/damap-core/src/app/components/version/version-view/version-view.component.ts#VersionViewComponent","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"apps/damap-core/src/app/components/version/version-view-sections/version-view-costs/version-view-costs.component.ts#VersionViewCostsComponent","name":"VersionViewCostsComponent","file":"apps/damap-core/src/app/components/version/version-view-sections/version-view-costs/version-view-costs.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-version-view-costs","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/version/version-view-sections/version-view-costs/version-view-costs.component.html","line":1},"dependencies":[],"dependents":[{"from":"apps/damap-core/src/app/components/version/version-view/version-view.component.ts#VersionViewComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"apps/damap-core/src/app/components/version/version-view-sections/version-view-datasets/version-view-datasets.component.ts#VersionViewDatasetsComponent","name":"VersionViewDatasetsComponent","file":"apps/damap-core/src/app/components/version/version-view-sections/version-view-datasets/version-view-datasets.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-version-view-datasets","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/version/version-view-sections/version-view-datasets/version-view-datasets.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/widgets/tag/tag.component.ts#TagComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"apps/damap-core/src/app/components/version/version-view/version-view.component.ts#VersionViewComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"apps/damap-core/src/app/components/version/version-view-sections/version-view-doc-data-quality/version-view-doc-data-quality.component.ts#VersionViewDocDataQualityComponent","name":"VersionViewDocDataQualityComponent","file":"apps/damap-core/src/app/components/version/version-view-sections/version-view-doc-data-quality/version-view-doc-data-quality.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-version-view-doc-data-quality","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/version/version-view-sections/version-view-doc-data-quality/version-view-doc-data-quality.component.html","line":1},"dependencies":[],"dependents":[{"from":"apps/damap-core/src/app/components/version/version-view/version-view.component.ts#VersionViewComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"apps/damap-core/src/app/components/version/version-view-sections/version-view-legal-ethical-aspects/version-view-legal-ethical-aspects.component.ts#VersionViewLegalEthicalAspectsComponent","name":"VersionViewLegalEthicalAspectsComponent","file":"apps/damap-core/src/app/components/version/version-view-sections/version-view-legal-ethical-aspects/version-view-legal-ethical-aspects.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-version-view-legal-ethical-aspects","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/version/version-view-sections/version-view-legal-ethical-aspects/version-view-legal-ethical-aspects.component.html","line":1},"dependencies":[],"dependents":[{"from":"apps/damap-core/src/app/components/version/version-view/version-view.component.ts#VersionViewComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"apps/damap-core/src/app/components/version/version-view-sections/version-view-project/version-view-project.component.ts#VersionViewProjectComponent","name":"VersionViewProjectComponent","file":"apps/damap-core/src/app/components/version/version-view-sections/version-view-project/version-view-project.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-version-view-project","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/version/version-view-sections/version-view-project/version-view-project.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/widgets/tag/tag.component.ts#TagComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"apps/damap-core/src/app/components/version/version-view/version-view.component.ts#VersionViewComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"apps/damap-core/src/app/components/version/version-view-sections/version-view-repositories/version-view-repositories.component.ts#VersionViewRepositoriesComponent","name":"VersionViewRepositoriesComponent","file":"apps/damap-core/src/app/components/version/version-view-sections/version-view-repositories/version-view-repositories.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-version-view-repositories","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/version/version-view-sections/version-view-repositories/version-view-repositories.component.html","line":1},"dependencies":[],"dependents":[{"from":"apps/damap-core/src/app/components/version/version-view/version-view.component.ts#VersionViewComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"apps/damap-core/src/app/components/version/version-view-sections/version-view-reuse/version-view-reuse.component.ts#VersionViewReuseComponent","name":"VersionViewReuseComponent","file":"apps/damap-core/src/app/components/version/version-view-sections/version-view-reuse/version-view-reuse.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-version-view-reuse","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/version/version-view-sections/version-view-reuse/version-view-reuse.component.html","line":1},"dependencies":[],"dependents":[{"from":"apps/damap-core/src/app/components/version/version-view/version-view.component.ts#VersionViewComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"apps/damap-core/src/app/components/version/version-view-sections/version-view-storages/version-view-storages.component.ts#VersionViewStoragesComponent","name":"VersionViewStoragesComponent","file":"apps/damap-core/src/app/components/version/version-view-sections/version-view-storages/version-view-storages.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-version-view-storages","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/version/version-view-sections/version-view-storages/version-view-storages.component.html","line":1},"dependencies":[],"dependents":[{"from":"apps/damap-core/src/app/components/version/version-view/version-view.component.ts#VersionViewComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"apps/damap-core/src/app/components/version/version-view/version-view.component.ts#VersionViewComponent","name":"VersionViewComponent","file":"apps/damap-core/src/app/components/version/version-view/version-view.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-version-view","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/components/version/version-view/version-view.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/components/version/version-view-sections/version-view-contributors/version-view-contributors.component.ts#VersionViewContributorsComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/components/version/version-view-sections/version-view-costs/version-view-costs.component.ts#VersionViewCostsComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/components/version/version-view-sections/version-view-datasets/version-view-datasets.component.ts#VersionViewDatasetsComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/components/version/version-view-sections/version-view-doc-data-quality/version-view-doc-data-quality.component.ts#VersionViewDocDataQualityComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/components/version/version-view-sections/version-view-legal-ethical-aspects/version-view-legal-ethical-aspects.component.ts#VersionViewLegalEthicalAspectsComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/components/version/version-view-sections/version-view-project/version-view-project.component.ts#VersionViewProjectComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/components/version/version-view-sections/version-view-repositories/version-view-repositories.component.ts#VersionViewRepositoriesComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/components/version/version-view-sections/version-view-reuse/version-view-reuse.component.ts#VersionViewReuseComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/components/version/version-view-sections/version-view-storages/version-view-storages.component.ts#VersionViewStoragesComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":11,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["mat-accordion","mat-expansion-panel","mat-expansion-panel-header","mat-icon","mat-panel-description","mat-panel-title"],"warnings":[]},{"id":"apps/damap-core/src/app/shared/input-wrapper/input-wrapper.component.ts#InputWrapperComponent","name":"InputWrapperComponent","file":"apps/damap-core/src/app/shared/input-wrapper/input-wrapper.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-input-wrapper [label] [control]","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/shared/input-wrapper/input-wrapper.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/widgets/tooltip/tooltip.component.ts#TooltipComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"apps/damap-core/src/app/components/admin/admin.component.ts#AdminComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/admin/banner-dialog/banner-dialog.component.ts#BannerDialogComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/admin/internal-storage-dialog/internal-storage-dialog.component.ts#InternalStorageDialogComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/admin/internal-storage-translation-dialog/internal-storage-translation-dialog.component.ts#InternalStorageTranslationDialogComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/costs/costs.component.ts#CostsComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/data-storage/external-storage/external-storage.component.ts#ExternalStorageComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/dmp-actions/dmp-actions.component.ts#SaveVersionDialogComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/legal-ethical-aspects/ethical-aspects/ethical-aspects.component.ts#EthicalAspectsComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/people/contributor-manual/contributor-manual.component.ts#ContributorManualComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/people/people.component.ts#PeopleComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/project/manual-project-input/manual-project-input.component.ts#ManualProjectInputComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/specify-data/dataset-dialog/dataset-dialog.component.ts#DatasetDialogComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":15,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-error","mat-form-field","mat-hint","mat-label"],"warnings":[]},{"id":"apps/damap-core/src/app/shared/language-code-input/language-code-input.component.ts#LanguageCodeInputComponent","name":"LanguageCodeInputComponent","file":"apps/damap-core/src/app/shared/language-code-input/language-code-input.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-language-code-input","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/shared/language-code-input/language-code-input.component.html","line":1},"dependencies":[],"dependents":[{"from":"apps/damap-core/src/app/components/admin/internal-storage-dialog/internal-storage-dialog.component.ts#InternalStorageDialogComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/admin/internal-storage-translation-dialog/internal-storage-translation-dialog.component.ts#InternalStorageTranslationDialogComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/admin/translation-management/dialogs/add-language-dialog.component.ts#AddLanguageDialogComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":3,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-autocomplete","mat-error","mat-form-field","mat-hint","mat-label","mat-option"],"warnings":[]},{"id":"apps/damap-core/src/app/shared/search-field/search-field.component.ts#SearchFieldComponent","name":"SearchFieldComponent","file":"apps/damap-core/src/app/shared/search-field/search-field.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-search-field","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/shared/search-field/search-field.component.html","line":1},"dependencies":[],"dependents":[{"from":"apps/damap-core/src/app/components/access/access.component.ts#AccessComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/project/project-list/project-list.component.ts#ProjectListComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/repo/repo-table/repo-table.component.ts#RepoTableComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/widgets/dmp-table/dmp-table.component.ts#DmpTableComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/widgets/doi-search/doi-search.component.ts#DoiSearchComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/widgets/license-wizard/license-wizard.component.ts#LicenseSelectorDialogComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/widgets/person-search/person-search.component.ts#PersonSearchComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":15,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-error","mat-form-field","mat-icon","mat-label"],"warnings":[]},{"id":"apps/damap-core/src/app/shared/textarea-wrapper/textarea-wrapper.component.ts#TextareaWrapperComponent","name":"TextareaWrapperComponent","file":"apps/damap-core/src/app/shared/textarea-wrapper/textarea-wrapper.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-textarea-wrapper [label] [control]","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/shared/textarea-wrapper/textarea-wrapper.component.html","line":1},"dependencies":[],"dependents":[{"from":"apps/damap-core/src/app/components/admin/internal-storage-dialog/internal-storage-dialog.component.ts#InternalStorageDialogComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/admin/internal-storage-translation-dialog/internal-storage-translation-dialog.component.ts#InternalStorageTranslationDialogComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/costs/costs.component.ts#CostsComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/data-deletion/data-deletion.component.ts#DataDeletionComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/data-storage/external-storage/external-storage.component.ts#ExternalStorageComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/doc-data-quality/doc-data-quality.component.ts#DocDataQualityComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/legal-ethical-aspects/legal-ethical-aspects.component.ts#LegalEthicalAspectsComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/licenses/licenses.component.ts#LicensesComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/project/manual-project-input/manual-project-input.component.ts#ManualProjectInputComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/reuse/reuse.component.ts#ReuseComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/specify-data/dataset-dialog/dataset-dialog.component.ts#DatasetDialogComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/specify-data/specify-data.component.ts#SpecifyDataComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":14,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-autocomplete","mat-error","mat-form-field","mat-hint","mat-icon","mat-label","mat-option"],"warnings":[]},{"id":"apps/damap-core/src/app/widgets/app-banner/app-banner.component.ts#AppBannerComponent","name":"AppBannerComponent","file":"apps/damap-core/src/app/widgets/app-banner/app-banner.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-banner","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/widgets/app-banner/app-banner.component.html","line":1},"dependencies":[],"dependents":[{"from":"apps/damap-shell/src/app/components/layout/layout.component.ts#LayoutComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-card","mat-card-content","mat-card-header","mat-card-title","mat-icon"],"warnings":[{"kind":"async-assignment","message":"this.banner assigned inside subscribe() callback without markForCheck","line":29,"file":"apps/damap-core/src/app/widgets/app-banner/app-banner.component.ts"},{"kind":"async-assignment","message":"this.bannerVisible assigned inside subscribe() callback without markForCheck","line":30,"file":"apps/damap-core/src/app/widgets/app-banner/app-banner.component.ts"}]},{"id":"apps/damap-core/src/app/widgets/cris-tag/cris-tag.component.ts#CrisTagComponent","name":"CrisTagComponent","file":"apps/damap-core/src/app/widgets/cris-tag/cris-tag.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-cris-tag","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/widgets/cris-tag/cris-tag.component.html","line":1},"dependencies":[],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/costs/costs.component.ts#CostsComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/legal-ethical-aspects/ethical-aspects/ethical-aspects.component.ts#EthicalAspectsComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/legal-ethical-aspects/legal-ethical-aspects.component.ts#LegalEthicalAspectsComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":4,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"apps/damap-core/src/app/widgets/delete-warning-dialog/delete-warning-dialog.component.ts#DeleteWarningDialogComponent","name":"DeleteWarningDialogComponent","file":"apps/damap-core/src/app/widgets/delete-warning-dialog/delete-warning-dialog.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"damap-delete-warning-dialog","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/widgets/delete-warning-dialog/delete-warning-dialog.component.ts","line":10},"dependencies":[],"dependents":[{"from":"apps/damap-core/src/app/components/admin/banner-dialog/delete-banner-warning-dialog.component.ts#DeleteBannerWarningDialogComponent","kind":"extends","ambiguous":false},{"from":"apps/damap-core/src/app/components/admin/edit-images-page/delete-image-warning-dialog.component.ts#DeleteImageWarningDialogComponent","kind":"extends","ambiguous":false},{"from":"apps/damap-core/src/app/components/admin/edit-repositories-page/delete-repository-warning-dialog.component.ts#DeleteRepositoryWarningDialogComponent","kind":"extends","ambiguous":false},{"from":"apps/damap-core/src/app/components/admin/translation-management/dialogs/delete-language-dialog.component.ts#DeleteLanguageDialogComponent","kind":"extends","ambiguous":false},{"from":"apps/damap-core/src/app/widgets/internal-storage-table/dialog/delete-storage-warning-dialog.component.ts#DeleteStorageWarningDialogComponent","kind":"extends","ambiguous":false},{"from":"apps/damap-core/src/app/widgets/internal-storage-translation-table/dialog/delete-storage-translation-warning-dialog.component.ts#DeleteStorageTranslationWarningDialogComponent","kind":"extends","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":6,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-dialog-actions","mat-dialog-content"],"warnings":[]},{"id":"apps/damap-core/src/app/widgets/dmp-table/dmp-table.component.ts#DmpTableComponent","name":"DmpTableComponent","file":"apps/damap-core/src/app/widgets/dmp-table/dmp-table.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-dmp-table","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/widgets/dmp-table/dmp-table.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/shared/search-field/search-field.component.ts#SearchFieldComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"apps/damap-core/src/app/components/plans/plans.component.ts#PlansComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-icon","mat-menu","mat-paginator"],"warnings":[{"kind":"async-assignment","message":"this.importInProgress assigned inside subscribe() callback without markForCheck (also lines 160)","line":156,"file":"apps/damap-core/src/app/widgets/dmp-table/dmp-table.component.ts"}]},{"id":"apps/damap-core/src/app/widgets/doi-search/doi-search.component.ts#DoiSearchComponent","name":"DoiSearchComponent","file":"apps/damap-core/src/app/widgets/doi-search/doi-search.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-doi-search","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/widgets/doi-search/doi-search.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/shared/search-field/search-field.component.ts#SearchFieldComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/widgets/error-message/error-message.component.ts#ErrorMessageComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/widgets/info-message/info-message.component.ts#InfoMessageComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/specify-data/reused-data/reused-data.component.ts#ReusedDataComponent","kind":"template","ambiguous":false}],"transitiveDependencies":3,"transitiveDependents":3,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"apps/damap-core/src/app/widgets/env-banner/env-banner.component.ts#EnvBannerComponent","name":"EnvBannerComponent","file":"apps/damap-core/src/app/widgets/env-banner/env-banner.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-env-banner","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/widgets/env-banner/env-banner.component.html","line":1},"dependencies":[],"dependents":[{"from":"apps/damap-shell/src/app/components/layout/layout.component.ts#LayoutComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-card","mat-card-content","mat-card-header","mat-card-title"],"warnings":[]},{"id":"apps/damap-core/src/app/widgets/error-message/error-message.component.ts#ErrorMessageComponent","name":"ErrorMessageComponent","file":"apps/damap-core/src/app/widgets/error-message/error-message.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-error-message","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/widgets/error-message/error-message.component.html","line":1},"dependencies":[],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/repo/repo-recommendation/repo-recommendation.component.ts#RepoRecommendationComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/repo/repo-table/repo-table.component.ts#RepoTableComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/repo/repo.component.ts#RepoComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/plans/plans.component.ts#PlansComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/widgets/doi-search/doi-search.component.ts#DoiSearchComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":9,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"apps/damap-core/src/app/widgets/export-warning-dialog/export-warning-dialog.component.ts#ExportWarningDialogComponent","name":"ExportWarningDialogComponent","file":"apps/damap-core/src/app/widgets/export-warning-dialog/export-warning-dialog.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"damap-export-warning-dialog","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/widgets/export-warning-dialog/export-warning-dialog.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-dialog-content","mat-form-field","mat-label","mat-option","mat-select"],"warnings":[]},{"id":"apps/damap-core/src/app/widgets/file-upload/file-upload.component.ts#FileUploadComponent","name":"FileUploadComponent","file":"apps/damap-core/src/app/widgets/file-upload/file-upload.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-file-upload","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/widgets/file-upload/file-upload.component.html","line":1},"dependencies":[],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/specify-data/dataset-dialog/dataset-dialog-upload.component.ts#DatasetDialogUploadComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-icon","mat-progress-bar"],"warnings":[]},{"id":"apps/damap-core/src/app/widgets/flip-card/flip-card.component.ts#FlipCardComponent","name":"FlipCardComponent","file":"apps/damap-core/src/app/widgets/flip-card/flip-card.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-flip-card","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/widgets/flip-card/flip-card.component.html","line":1},"dependencies":[],"dependents":[{"from":"apps/damap-core/src/app/components/dashboard/dashboard.component.ts#DashboardComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"apps/damap-core/src/app/widgets/info-card/info-card.component.ts#InfoCardComponent","name":"InfoCardComponent","file":"apps/damap-core/src/app/widgets/info-card/info-card.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-info-card","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/widgets/info-card/info-card.component.html","line":1},"dependencies":[],"dependents":[{"from":"apps/damap-core/src/app/components/dashboard/dashboard.component.ts#DashboardComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/dmp.component.ts#DmpComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/plans/plans.component.ts#PlansComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":3,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-card","mat-card-content","mat-icon"],"warnings":[]},{"id":"apps/damap-core/src/app/widgets/info-message/info-message.component.ts#InfoMessageComponent","name":"InfoMessageComponent","file":"apps/damap-core/src/app/widgets/info-message/info-message.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-info-message","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/widgets/info-message/info-message.component.html","line":1},"dependencies":[],"dependents":[{"from":"apps/damap-core/src/app/components/access/access.component.ts#AccessComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/costs/costs.component.ts#CostsComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/legal-ethical-aspects/ethical-aspects/ethical-aspects.component.ts#EthicalAspectsComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/repo/retention-period/retention-period.component.ts#RetentionPeriodComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/specify-data/created-data/created-data.component.ts#CreatedDataComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/specify-data/reused-data/reused-data.component.ts#ReusedDataComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/widgets/doi-search/doi-search.component.ts#DoiSearchComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/widgets/license-wizard/license-wizard.component.ts#LicenseSelectorDialogComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":12,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"apps/damap-core/src/app/widgets/internal-storage-table/dialog/delete-storage-warning-dialog.component.ts#DeleteStorageWarningDialogComponent","name":"DeleteStorageWarningDialogComponent","file":"apps/damap-core/src/app/widgets/internal-storage-table/dialog/delete-storage-warning-dialog.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"damap-delete-storage-warning-dialog","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"apps/damap-core/src/app/widgets/delete-warning-dialog/delete-warning-dialog.component.ts#DeleteWarningDialogComponent","implements":[]},"template":{"file":"apps/damap-core/src/app/widgets/internal-storage-table/dialog/delete-storage-warning-dialog.component.ts","line":11},"dependencies":[{"to":"apps/damap-core/src/app/widgets/delete-warning-dialog/delete-warning-dialog.component.ts#DeleteWarningDialogComponent","kind":"extends","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-dialog-actions","mat-dialog-content"],"warnings":[]},{"id":"apps/damap-core/src/app/widgets/internal-storage-table/internal-storage-table.component.ts#InternalStorageTableComponent","name":"InternalStorageTableComponent","file":"apps/damap-core/src/app/widgets/internal-storage-table/internal-storage-table.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"damap-internal-storage-table","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/widgets/internal-storage-table/internal-storage-table.component.html","line":1},"dependencies":[],"dependents":[{"from":"apps/damap-core/src/app/components/admin/admin.component.ts#AdminComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-divider","mat-icon","mat-menu","mat-paginator","mat-slide-toggle"],"warnings":[]},{"id":"apps/damap-core/src/app/widgets/internal-storage-translation-table/dialog/delete-storage-translation-warning-dialog.component.ts#DeleteStorageTranslationWarningDialogComponent","name":"DeleteStorageTranslationWarningDialogComponent","file":"apps/damap-core/src/app/widgets/internal-storage-translation-table/dialog/delete-storage-translation-warning-dialog.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"damap-delete-storage-translation-warning-dialog","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"apps/damap-core/src/app/widgets/delete-warning-dialog/delete-warning-dialog.component.ts#DeleteWarningDialogComponent","implements":[]},"template":{"file":"apps/damap-core/src/app/widgets/internal-storage-translation-table/dialog/delete-storage-translation-warning-dialog.component.ts","line":11},"dependencies":[{"to":"apps/damap-core/src/app/widgets/delete-warning-dialog/delete-warning-dialog.component.ts#DeleteWarningDialogComponent","kind":"extends","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-dialog-actions","mat-dialog-content"],"warnings":[]},{"id":"apps/damap-core/src/app/widgets/internal-storage-translation-table/internal-storage-translation-table.component.ts#InternalStorageTranslationTableComponent","name":"InternalStorageTranslationTableComponent","file":"apps/damap-core/src/app/widgets/internal-storage-translation-table/internal-storage-translation-table.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"damap-internal-storage-translation-table","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/widgets/internal-storage-translation-table/internal-storage-translation-table.component.html","line":1},"dependencies":[],"dependents":[{"from":"apps/damap-core/src/app/components/admin/admin.component.ts#AdminComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-divider","mat-icon","mat-menu","mat-paginator"],"warnings":[]},{"id":"apps/damap-core/src/app/widgets/license-wizard/license-wizard.component.ts#LicenseSelectorDialogComponent","name":"LicenseSelectorDialogComponent","file":"apps/damap-core/src/app/widgets/license-wizard/license-wizard.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-license-wizard-dialog","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/widgets/license-wizard/license-wizard-dialog.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/shared/search-field/search-field.component.ts#SearchFieldComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/widgets/info-message/info-message.component.ts#InfoMessageComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-card","mat-card-content","mat-checkbox","mat-dialog-content","mat-icon"],"warnings":[]},{"id":"apps/damap-core/src/app/widgets/license-wizard/license-wizard.component.ts#LicenseWizardComponent","name":"LicenseWizardComponent","file":"apps/damap-core/src/app/widgets/license-wizard/license-wizard.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-license-wizard","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/widgets/license-wizard/license-wizard.component.html","line":1},"dependencies":[],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/licenses/licenses.component.ts#LicensesComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/specify-data/dataset-dialog/dataset-dialog.component.ts#DatasetDialogComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":3,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"apps/damap-core/src/app/widgets/orcid/orcid.component.ts#OrcidComponent","name":"OrcidComponent","file":"apps/damap-core/src/app/widgets/orcid/orcid.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-orcid","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/widgets/orcid/orcid.component.html","line":1},"dependencies":[],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/people/people.component.ts#PeopleComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/version/version-view-sections/version-view-contributors/version-view-contributors.component.ts#VersionViewContributorsComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/widgets/person-card/person-card.component.ts#PersonCardComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":6,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"apps/damap-core/src/app/widgets/person-card/person-card.component.ts#PersonCardComponent","name":"PersonCardComponent","file":"apps/damap-core/src/app/widgets/person-card/person-card.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"damap-person-card","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/widgets/person-card/person-card.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/widgets/orcid/orcid.component.ts#OrcidComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"apps/damap-core/src/app/components/access/access.component.ts#AccessComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-card","mat-card-content","mat-icon"],"warnings":[]},{"id":"apps/damap-core/src/app/widgets/person-search/person-search.component.ts#PersonSearchComponent","name":"PersonSearchComponent","file":"apps/damap-core/src/app/widgets/person-search/person-search.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-person-search","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/widgets/person-search/person-search.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/shared/search-field/search-field.component.ts#SearchFieldComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/people/people.component.ts#PeopleComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-icon","mat-list-option","mat-selection-list"],"warnings":[]},{"id":"apps/damap-core/src/app/widgets/save-status/save-status.component.ts#SaveStatusComponent","name":"SaveStatusComponent","file":"apps/damap-core/src/app/widgets/save-status/save-status.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-save-status","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/widgets/save-status/save-status.component.html","line":1},"dependencies":[],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/dmp-actions/dmp-actions.component.ts#DmpActionsComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"apps/damap-core/src/app/widgets/step-intro/step-intro.component.ts#StepIntroComponent","name":"StepIntroComponent","file":"apps/damap-core/src/app/widgets/step-intro/step-intro.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-step-intro","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/widgets/step-intro/step-intro.component.html","line":1},"dependencies":[],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/specify-data/dataset-table/dataset-table.component.ts#DatasetTableComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":5,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"apps/damap-core/src/app/widgets/tag/tag.component.ts#TagComponent","name":"TagComponent","file":"apps/damap-core/src/app/widgets/tag/tag.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-tag","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/widgets/tag/tag.component.html","line":1},"dependencies":[],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/repo/repo-table/repo-table.component.ts#RepoTableComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/version/version-view-sections/version-view-contributors/version-view-contributors.component.ts#VersionViewContributorsComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/version/version-view-sections/version-view-datasets/version-view-datasets.component.ts#VersionViewDatasetsComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/version/version-view-sections/version-view-project/version-view-project.component.ts#VersionViewProjectComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":8,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"apps/damap-core/src/app/widgets/toggle-buttons/toggle-buttons.component.ts#ToggleButtonsComponent","name":"ToggleButtonsComponent","file":"apps/damap-core/src/app/widgets/toggle-buttons/toggle-buttons.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-toggle-buttons","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/widgets/toggle-buttons/toggle-buttons.component.html","line":1},"dependencies":[],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/data-storage/data-storage-instruction/data-storage-instruction.component.ts#DataStorageInstructionComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/legal-ethical-aspects/legal-ethical-instruction/legal-ethical-instruction.component.ts#LegalEthicalInstructionComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/people/people-instruction/people-instruction.component.ts#PeopleInstructionComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/project/project-instruction/project-instruction.component.ts#ProjectInstructionComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/repo/repo-instruction/repo-instruction.component.ts#RepoInstructionComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/specify-data/specify-data-instruction/specify-data-instruction.component.ts#SpecifyDataInstructionComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":7,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"apps/damap-core/src/app/widgets/tooltip/tooltip.component.ts#TooltipComponent","name":"TooltipComponent","file":"apps/damap-core/src/app/widgets/tooltip/tooltip.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-tooltip","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/widgets/tooltip/tooltip.component.html","line":1},"dependencies":[],"dependents":[{"from":"apps/damap-core/src/app/components/access/access.component.ts#AccessComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/doc-data-quality/doc-data-quality.component.ts#DocDataQualityComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/legal-ethical-aspects/ethical-aspects/ethical-aspects.component.ts#EthicalAspectsComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/components/dmp/legal-ethical-aspects/legal-ethical-aspects.component.ts#LegalEthicalAspectsComponent","kind":"template","ambiguous":false},{"from":"apps/damap-core/src/app/shared/input-wrapper/input-wrapper.component.ts#InputWrapperComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":18,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"apps/damap-core/src/app/widgets/tree-select-form-field/tree-select-form-field.component.ts#TreeSelectFormFieldComponent","name":"TreeSelectFormFieldComponent","file":"apps/damap-core/src/app/widgets/tree-select-form-field/tree-select-form-field.component.ts","project":"apps/damap-core","projectAssigned":false,"selector":"app-tree-select-form-field","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-core/src/app/widgets/tree-select-form-field/tree-select-form-field.component.html","line":1},"dependencies":[],"dependents":[{"from":"apps/damap-core/src/app/components/dmp/repo/repo-filter/repo-filter.component.ts#FilterDialogComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-autocomplete","mat-checkbox","mat-chip-grid","mat-chip-row","mat-form-field","mat-icon","mat-label","mat-option","mat-tree","mat-tree-node"],"warnings":[]},{"id":"apps/damap-shell/src/app/app.component.ts#AppComponent","name":"AppComponent","file":"apps/damap-shell/src/app/app.component.ts","project":"damap-frontend","projectAssigned":true,"selector":"app-root","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-shell/src/app/app.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["router-outlet"],"warnings":[]},{"id":"apps/damap-shell/src/app/components/consent/consent.component.ts#ConsentComponent","name":"ConsentComponent","file":"apps/damap-shell/src/app/components/consent/consent.component.ts","project":"damap-frontend","projectAssigned":true,"selector":"app-consent","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-shell/src/app/components/consent/consent.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-dialog-actions","mat-dialog-content"],"warnings":[]},{"id":"apps/damap-shell/src/app/components/instance-locked-page/instance-locked.component.ts#InstanceLockedComponent","name":"InstanceLockedComponent","file":"apps/damap-shell/src/app/components/instance-locked-page/instance-locked.component.ts","project":"damap-frontend","projectAssigned":true,"selector":"app-instance-locked","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-shell/src/app/components/instance-locked-page/instance-locked.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"apps/damap-shell/src/app/components/landing-page/landing-page.component.ts#LandingPageComponent","name":"LandingPageComponent","file":"apps/damap-shell/src/app/components/landing-page/landing-page.component.ts","project":"damap-frontend","projectAssigned":true,"selector":"app-landing-page","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-shell/src/app/components/landing-page/landing-page.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"apps/damap-shell/src/app/components/layout/layout.component.ts#LayoutComponent","name":"LayoutComponent","file":"apps/damap-shell/src/app/components/layout/layout.component.ts","project":"damap-frontend","projectAssigned":true,"selector":"app-layout","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-shell/src/app/components/layout/layout.component.html","line":1},"dependencies":[{"to":"apps/damap-core/src/app/widgets/app-banner/app-banner.component.ts#AppBannerComponent","kind":"template","ambiguous":false},{"to":"apps/damap-core/src/app/widgets/env-banner/env-banner.component.ts#EnvBannerComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-divider","mat-icon","mat-menu","mat-nav-list","mat-sidenav","mat-sidenav-container","mat-sidenav-content","mat-toolbar","mat-toolbar-row","router-outlet"],"warnings":[]},{"id":"apps/damap-shell/src/app/components/no-tenant/no-tenant.component.ts#NoTenantComponent","name":"NoTenantComponent","file":"apps/damap-shell/src/app/components/no-tenant/no-tenant.component.ts","project":"damap-frontend","projectAssigned":true,"selector":"app-no-tenant","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"apps/damap-shell/src/app/components/no-tenant/no-tenant.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-icon"],"warnings":[]}],"cycles":[]}</script>
+<script type="module">
+const report = JSON.parse(document.getElementById("report-data").textContent);
+const { components } = report;
+const byId = new Map(components.map((component) => [component.id, component]));
+
+const POPOVER_LIMIT = 50;
+const STATE_LABELS = { eager: "Eager", onpush: "OnPush" };
+const STATE_ORDER = { eager: 0, onpush: 1 };
+
+const $ = (selector) => document.querySelector(selector);
+const listView = $("#list-view");
+const detailView = $("#detail-view");
+const tbody = $("#rows");
+const filters = {
+  query: $("#query"),
+  project: $("#project"),
+  state: $("#state"),
+  ready: $("#ready"),
+};
+
+/** Filter values set by the summary boxes; "all" resets every filter. */
+const PRESETS = {
+  all: { query: "", project: "", state: "", ready: "" },
+  onpush: { state: "onpush", ready: "" },
+  eager: { state: "eager", ready: "" },
+  ready: { state: "", ready: "ready" },
+};
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
+}
+
+function detailHref(id) {
+  return `#/c/${encodeURIComponent(id)}`;
+}
+
+function stateBadge(component) {
+  return `<span class="badge ${component.changeDetection}">${STATE_LABELS[component.changeDetection]}</span>`;
+}
+
+function componentLink(component) {
+  return `<a href="${detailHref(component.id)}" title="${escapeHtml(component.file)}">${escapeHtml(component.name)}</a>`;
+}
+
+function byStateThenName(a, b) {
+  return STATE_ORDER[a.changeDetection] - STATE_ORDER[b.changeDetection] || compareValues(a.name, b.name) || compareValues(a.id, b.id);
+}
+
+function compareValues(a, b) {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
+function distinctComponents(ids) {
+  return [...new Set(ids)].map((id) => byId.get(id)).sort(byStateThenName);
+}
+
+/** Neighbour components, eager first; edges to one component with several kinds count once. */
+const neighbours = new Map(
+  components.map((component) => [
+    component.id,
+    {
+      dependents: distinctComponents(component.dependents.map(({ from }) => from)),
+      dependencies: distinctComponents(component.dependencies.map(({ to }) => to)),
+    },
+  ]),
+);
+
+const searchText = new Map(
+  components.map((component) => [
+    component.id,
+    `${component.name}\n${component.selector ?? ""}\n${component.file}`.toLowerCase(),
+  ]),
+);
+
+function renderHeader() {
+  const { meta } = report;
+  document.title = `${meta.workspace} - OnPush migration`;
+  $("#workspace").textContent = meta.workspace;
+  const commit = meta.gitCommit === null
+    ? "not a git repository"
+    : `commit <code title="${escapeHtml(meta.gitCommit)}">${escapeHtml(meta.gitCommit.slice(0, 10))}</code>`;
+  $("#meta").innerHTML = [
+    `Angular ${escapeHtml(meta.angularVersion)}`,
+    commit,
+    `generated ${escapeHtml(new Date(meta.generatedAt).toLocaleString())}`,
+  ].join(" &middot; ");
+}
+
+function renderSummary() {
+  const { total, eager, onpush, ready, perWave, cycles } = report.meta.counts;
+  const percent = total === 0 ? 0 : Math.round((onpush / total) * 100);
+  const statContent = (label, value, note) =>
+    `<span class="stat-value">${value}</span><span class="stat-label">${label}</span>${note}`;
+  const stat = (label, value) => `<div class="stat">${statContent(label, value, "")}</div>`;
+  const presetStat = (preset, label, value, note = "") =>
+    `<button type="button" class="stat" data-preset="${preset}">${statContent(label, value, note)}</button>`;
+  const waves = Object.entries(perWave).sort(([a], [b]) => Number(a) - Number(b));
+  const largestWave = Math.max(1, ...waves.map(([, count]) => count));
+  const waveRows = waves
+    .map(
+      ([wave, count]) =>
+        `<div class="wave-row"><span>Wave ${wave}</span><span class="wave-bar"><span style="width:${(count / largestWave) * 100}%"></span></span><span class="num">${count}</span></div>`,
+    )
+    .join("");
+  $("#summary").innerHTML = `
+    <div class="stats">
+      ${presetStat("all", "components", total)}
+      ${presetStat("onpush", "OnPush", `${percent}%`, `<span class="meter" title="${onpush} of ${total} OnPush"><span style="width:${percent}%"></span></span>`)}
+      ${presetStat("eager", "eager", eager)}
+      ${presetStat("ready", "ready now", ready)}
+      ${stat("cycle groups", cycles)}
+    </div>
+    <div class="waves">
+      <h2>Eager components per migration wave</h2>
+      ${waveRows || '<p class="muted">No eager components left.</p>'}
+    </div>`;
+}
+
+function countCell(component, list) {
+  const count = neighbours.get(component.id)[list].length;
+  const content = count === 0
+    ? '<span class="muted">0</span>'
+    : `<button type="button" class="count" data-list="${list}" aria-haspopup="true">${count}</button>`;
+  return `<td class="num">${content}</td>`;
+}
+
+function rowHtml(component) {
+  return `<tr data-id="${escapeHtml(component.id)}">
+    <td class="name">${componentLink(component)}<span class="sub">${escapeHtml(component.project)}</span></td>
+    <td>${stateBadge(component)}</td>
+    <td>${component.ready ? '<span class="badge ready">ready</span>' : ""}</td>
+    <td class="num">${component.wave ?? ""}</td>
+    ${countCell(component, "dependents")}
+    <td class="num">${component.transitiveDependents}</td>
+    ${countCell(component, "dependencies")}
+    <td class="num">${component.transitiveDependencies}</td>
+    <td class="num">${component.warnings.length || ""}</td>
+  </tr>`;
+}
+
+const rows = (() => {
+  const template = document.createElement("template");
+  template.innerHTML = components.map(rowHtml).join("");
+  return new Map([...template.content.children].map((row) => [row.dataset.id, row]));
+})();
+
+/** `value` may return null for "not applicable", which sorts last in both directions. */
+const SORTS = {
+  name: { value: (c) => c.name, firstDirection: 1 },
+  state: { value: (c) => STATE_ORDER[c.changeDetection], firstDirection: 1 },
+  ready: { value: (c) => (c.ready ? 1 : 0), firstDirection: -1 },
+  wave: { value: (c) => c.wave, firstDirection: 1 },
+  dependents: { value: (c) => neighbours.get(c.id).dependents.length, firstDirection: -1 },
+  transitiveDependents: { value: (c) => c.transitiveDependents, firstDirection: -1 },
+  dependencies: { value: (c) => neighbours.get(c.id).dependencies.length, firstDirection: -1 },
+  transitiveDependencies: { value: (c) => c.transitiveDependencies, firstDirection: -1 },
+  warnings: { value: (c) => c.warnings.length, firstDirection: -1 },
+};
+
+const sort = { key: "ready", direction: -1 };
+
+function comparator({ key, direction }) {
+  const { value } = SORTS[key];
+  return (a, b) => {
+    const va = value(a);
+    const vb = value(b);
+    if (va !== vb) {
+      if (va === null) return 1;
+      if (vb === null) return -1;
+      return compareValues(va, vb) * direction;
+    }
+    // Among equals, the components that unblock the most others come first.
+    return b.transitiveDependents - a.transitiveDependents || compareValues(a.name, b.name) || compareValues(a.id, b.id);
+  };
+}
+
+// Already-migrated components are neither ready nor blocked, so "not ready" means eager and blocked.
+function matchesReadiness(component) {
+  switch (filters.ready.value) {
+    case "ready":
+      return component.ready;
+    case "not-ready":
+      return component.changeDetection === "eager" && !component.ready;
+    default:
+      return true;
+  }
+}
+
+function matchesFilters(component) {
+  const query = filters.query.value.trim().toLowerCase();
+  return (
+    (filters.state.value === "" || component.changeDetection === filters.state.value) &&
+    (filters.project.value === "" || component.project === filters.project.value) &&
+    matchesReadiness(component) &&
+    (query === "" || searchText.get(component.id).includes(query))
+  );
+}
+
+function renderRows() {
+  hidePopover();
+  const shown = components.filter(matchesFilters).sort(comparator(sort));
+  tbody.replaceChildren(...shown.map((component) => rows.get(component.id)));
+  $("#match-count").textContent = `${shown.length} of ${components.length} components`;
+  $("#empty").hidden = shown.length > 0;
+  for (const button of document.querySelectorAll("thead [data-sort]")) {
+    const th = button.parentElement;
+    if (button.dataset.sort === sort.key) {
+      th.setAttribute("aria-sort", sort.direction === 1 ? "ascending" : "descending");
+    } else {
+      th.removeAttribute("aria-sort");
+    }
+  }
+  for (const box of document.querySelectorAll("[data-preset]")) {
+    const preset = Object.entries(PRESETS[box.dataset.preset]);
+    box.setAttribute("aria-pressed", String(preset.every(([filter, value]) => filters[filter].value === value)));
+  }
+}
+
+function renderProjectOptions() {
+  const counts = new Map();
+  for (const { project } of components) {
+    counts.set(project, (counts.get(project) ?? 0) + 1);
+  }
+  const options = [...counts].sort(([a], [b]) => compareValues(a, b)).map(([project, count]) => {
+    const option = document.createElement("option");
+    option.value = project;
+    option.textContent = `${project} (${count})`;
+    return option;
+  });
+  filters.project.append(...options);
+}
+
+const popover = document.createElement("div");
+popover.className = "popover";
+popover.hidden = true;
+let popoverAnchor = null;
+let hideTimer;
+
+function showPopover(button) {
+  clearTimeout(hideTimer);
+  if (popoverAnchor === button && !popover.hidden) return;
+  const component = byId.get(button.closest("tr").dataset.id);
+  const list = button.dataset.list;
+  const related = neighbours.get(component.id)[list];
+  const items = related
+    .slice(0, POPOVER_LIMIT)
+    .map((other) => `<li>${stateBadge(other)} ${componentLink(other)} <span class="muted">${escapeHtml(other.project)}</span></li>`)
+    .join("");
+  const more = related.length > POPOVER_LIMIT
+    ? `<a class="more" href="${detailHref(component.id)}">+${related.length - POPOVER_LIMIT} more in the details</a>`
+    : "";
+  const title = `${list === "dependents" ? "Used by" : "Uses"} ${related.length} ${related.length === 1 ? "component" : "components"}`;
+  popover.innerHTML = `<div class="popover-title">${title}</div><ul>${items}</ul>${more}`;
+  popoverAnchor = button;
+  // Inside the cell so that Tab moves from the count into the list.
+  button.after(popover);
+  popover.hidden = false;
+  placePopover(button);
+}
+
+function placePopover(button) {
+  const anchor = button.getBoundingClientRect();
+  const margin = 8;
+  const { offsetWidth: width, offsetHeight: height } = popover;
+  const left = Math.max(margin, Math.min(anchor.right - width, window.innerWidth - width - margin));
+  const fitsBelow = anchor.bottom + height + margin <= window.innerHeight;
+  popover.style.left = `${left}px`;
+  popover.style.top = `${fitsBelow ? anchor.bottom + 4 : Math.max(margin, anchor.top - height - 4)}px`;
+}
+
+function hidePopover() {
+  clearTimeout(hideTimer);
+  popover.hidden = true;
+  popoverAnchor = null;
+}
+
+function scheduleHidePopover() {
+  clearTimeout(hideTimer);
+  hideTimer = setTimeout(hidePopover, 200);
+}
+
+function onPopoverTarget(event, handler) {
+  const button = event.target.closest(".count");
+  if (button !== null) {
+    handler(button);
+  } else if (event.target.closest(".popover") !== null) {
+    clearTimeout(hideTimer);
+  }
+}
+
+function attachListListeners() {
+  $("#filters").addEventListener("input", renderRows);
+  $("#summary").addEventListener("click", (event) => {
+    const preset = event.target.closest("[data-preset]")?.dataset.preset;
+    if (preset === undefined) return;
+    for (const [filter, value] of Object.entries(PRESETS[preset])) {
+      filters[filter].value = value;
+    }
+    renderRows();
+  });
+  $("thead").addEventListener("click", (event) => {
+    const key = event.target.closest("[data-sort]")?.dataset.sort;
+    if (key === undefined) return;
+    sort.direction = sort.key === key ? -sort.direction : SORTS[key].firstDirection;
+    sort.key = key;
+    renderRows();
+  });
+  tbody.addEventListener("mouseover", (event) => onPopoverTarget(event, showPopover));
+  tbody.addEventListener("focusin", (event) => onPopoverTarget(event, showPopover));
+  tbody.addEventListener("click", (event) => onPopoverTarget(event, showPopover));
+  tbody.addEventListener("mouseout", (event) => {
+    if (event.target.closest(".count, .popover") !== null) scheduleHidePopover();
+  });
+  tbody.addEventListener("focusout", scheduleHidePopover);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && popoverAnchor !== null) {
+      // Focus first: focusing the anchor while the popover is hidden would show it again.
+      popoverAnchor.focus();
+      hidePopover();
+    }
+  });
+  const followAnchor = () => {
+    if (popoverAnchor !== null) placePopover(popoverAnchor);
+  };
+  window.addEventListener("scroll", followAnchor, { passive: true });
+  window.addEventListener("resize", followAnchor);
+}
+
+function edgeList(edges, otherId, emptyText) {
+  if (edges.length === 0) return `<p class="muted">${emptyText}</p>`;
+  const items = edges
+    .map((edge) => ({ edge, other: byId.get(otherId(edge)) }))
+    .sort((a, b) => byStateThenName(a.other, b.other) || compareValues(a.edge.kind, b.edge.kind))
+    .map(({ edge, other }) => {
+      const ambiguous = edge.ambiguous
+        ? ' <span class="tag ambiguous" title="The template element also matches other components\' selectors">ambiguous</span>'
+        : "";
+      return `<li>${stateBadge(other)} ${componentLink(other)} <span class="tag">${edge.kind}</span>${ambiguous}<span class="sub">${escapeHtml(other.project)}</span></li>`;
+    })
+    .join("");
+  return `<ul class="edges">${items}</ul>`;
+}
+
+function readiness(component) {
+  if (component.changeDetection === "onpush") return "already OnPush";
+  if (component.ready) {
+    return component.cycleId === null
+      ? "yes, all dependencies are OnPush"
+      : "yes, together with its cycle group: all dependencies outside the group are OnPush";
+  }
+  const blockers = component.dependencies
+    .map(({ to }) => byId.get(to))
+    .filter((other) => other.changeDetection === "eager" && (component.cycleId === null || other.cycleId !== component.cycleId));
+  const count = new Set(blockers).size;
+  return count === 0 ? "no" : `no, waiting for ${count} eager ${count === 1 ? "dependency" : "dependencies"}`;
+}
+
+function detailHtml(component) {
+  const fact = (label, value) => `<dt>${label}</dt><dd>${value}</dd>`;
+  const code = (text) => `<code>${escapeHtml(text)}</code>`;
+  const { dependents, dependencies } = neighbours.get(component.id);
+  const cycle = component.cycleId === null
+    ? ""
+    : `<h3>Cycle group ${component.cycleId}</h3><p class="muted">Members migrate together.</p><ul class="edges">${report.cycles[component.cycleId]
+        .map((id) => byId.get(id))
+        .map((member) => `<li>${stateBadge(member)} ${componentLink(member)}</li>`)
+        .join("")}</ul>`;
+  const warnings = component.warnings.length === 0
+    ? '<p class="muted">None.</p>'
+    : `<table class="warnings"><thead><tr><th>Kind</th><th>Message</th><th>Location</th></tr></thead><tbody>${component.warnings
+        .map((w) => `<tr><td><span class="tag">${escapeHtml(w.kind)}</span></td><td>${escapeHtml(w.message)}</td><td>${code(`${w.file}:${w.line}`)}</td></tr>`)
+        .join("")}</tbody></table>`;
+  const unmatched = component.unmatchedElements.length === 0
+    ? ""
+    : `<h3>Unmatched elements</h3><p class="muted">Custom elements in the template that match no component selector.</p><p>${component.unmatchedElements.map(code).join(" ")}</p>`;
+  const explicit = component.changeDetectionExplicit ? "explicit" : "implicit default";
+  return `
+    <a class="back" href="#/">&larr; All components</a>
+    <h2 class="detail-title">${escapeHtml(component.name)} ${stateBadge(component)}${component.ready ? ' <span class="badge ready">ready</span>' : ""}</h2>
+    <dl class="facts">
+      ${fact("Change detection", `${STATE_LABELS[component.changeDetection]} (${explicit})`)}
+      ${fact("Ready to migrate", readiness(component))}
+      ${fact("Wave", component.wave ?? "-")}
+      ${fact("Project", `${escapeHtml(component.project)}${component.projectAssigned ? "" : ' <span class="muted">(not in angular.json)</span>'}`)}
+      ${fact("File", code(component.file))}
+      ${fact("Selector", component.selector === null ? '<span class="muted">none</span>' : code(component.selector))}
+      ${fact("Template", code(`${component.template.file}:${component.template.line}`))}
+      ${fact("Standalone", component.standalone ? "yes" : "no")}
+      ${fact("Dependents", `${dependents.length} direct, ${component.transitiveDependents} transitive`)}
+      ${fact("Dependencies", `${dependencies.length} direct, ${component.transitiveDependencies} transitive`)}
+    </dl>
+    ${cycle}
+    <h3>Warnings (${component.warnings.length})</h3>
+    ${warnings}
+    ${unmatched}
+    <div class="columns">
+      <div><h3>Dependencies (${dependencies.length})</h3>${edgeList(component.dependencies, (edge) => edge.to, "Uses no other components.")}</div>
+      <div><h3>Dependents (${dependents.length})</h3>${edgeList(component.dependents, (edge) => edge.from, "Not used by other components.")}</div>
+    </div>`;
+}
+
+let listScrollY = 0;
+
+function route() {
+  hidePopover();
+  const match = /^#\/c\/(.+)$/.exec(location.hash);
+  if (match === null) {
+    detailView.hidden = true;
+    listView.hidden = false;
+    window.scrollTo(0, listScrollY);
+    return;
+  }
+  if (!listView.hidden) listScrollY = window.scrollY;
+  const id = decodeURIComponent(match[1]);
+  const component = byId.get(id);
+  detailView.innerHTML = component === undefined
+    ? `<a class="back" href="#/">&larr; All components</a><p>No component with id ${escapeHtml(id)} in this report.</p>`
+    : detailHtml(component);
+  listView.hidden = true;
+  detailView.hidden = false;
+  window.scrollTo(0, 0);
+}
+
+history.scrollRestoration = "manual";
+renderHeader();
+renderSummary();
+renderProjectOptions();
+renderRows();
+attachListListeners();
+window.addEventListener("hashchange", route);
+route();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,3665 @@
+{
+ "full_name": "camueller/SmartApplianceEnabler",
+ "angular_major": 22,
+ "eager_only": true,
+ "main": true,
+ "results": [
+  {
+   "class": "AppComponent",
+   "file": "src/main/angular/src/app/app.component.ts",
+   "line": 29,
+   "selector": "app-root",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isSmallScreen written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/app.component.ts",
+     "line": 63,
+     "snippet": "this.isSmallScreen = result.matches",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "forceSideMenuStayOpen written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/app.component.ts",
+     "line": 78,
+     "snippet": "this.forceSideMenuStayOpen = true",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SidenavComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "HeaderComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LayoutComponent",
+     "SidenavComponent",
+     "HeaderComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isSmallScreen",
+     "forceSideMenuStayOpen"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ApplianceComponent",
+   "file": "src/main/angular/src/app/appliance/appliance.component.ts",
+   "line": 39,
+   "selector": "app-appliance",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/appliance/appliance.component.ts",
+     "line": 116,
+     "snippet": "this.form.markAsPristine()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in method via subscribe:call",
+     "file": "src/main/angular/src/app/appliance/appliance.component.ts",
+     "line": 147,
+     "snippet": "this.form = new FormGroup({ id: new FormControl( this.appliance?.id, [Validators.required, Validators.pattern(InputValid",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "errors written in a valueChanges/statusChanges subscription",
+     "file": "src/main/angular/src/app/appliance/appliance.component.ts",
+     "line": 113,
+     "snippet": "this.errors = this.errorMessageHandler.applyErrorMessages(this.form, this.errorMessages)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "applianceTypes written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/appliance/appliance.component.ts",
+     "line": 103,
+     "snippet": "this.applianceTypes.push({value: key.split('.')[2], viewValue: translatedStrings[key]})",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "HelpComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "HelpComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 38,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form",
+     "errors",
+     "applianceTypes"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ControlComponent",
+   "file": "src/main/angular/src/app/control/control.component.ts",
+   "line": 65,
+   "selector": "app-control",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "control written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 132,
+     "snippet": "this.control = data.control",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "control written in method via subscribe:call",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 256,
+     "snippet": "this.control.type = `de.avanux.smartapplianceenabler.control.${newType}`",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "control written in method via subscribe:call",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 262,
+     "snippet": "this.control.startingCurrentSwitchUsed = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "control written in method via subscribe:call",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 263,
+     "snippet": "this.control.switchOptionUsed = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "control written in method via subscribe:call",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 265,
+     "snippet": "this.control.alwaysOnSwitch = this.controlFactory.createAlwaysOnSwitch()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "control written in method via subscribe:call",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 267,
+     "snippet": "this.control.startingCurrentSwitchUsed = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "control written in method via subscribe:call",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 268,
+     "snippet": "this.control.switchOptionUsed = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "control written in method via subscribe:call",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 284,
+     "snippet": "this.control.startingCurrentSwitchUsed = startingCurrentSwitchUsed",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "control written in method via subscribe:call",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 286,
+     "snippet": "this.control.startingCurrentSwitch = startingCurrentSwitch",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "control written in method via subscribe:call",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 290,
+     "snippet": "this.control.startingCurrentSwitch = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "control written in method via subscribe:call",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 312,
+     "snippet": "this.control.switchOptionUsed = switchOptionUsed",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "control written in method via subscribe:call",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 314,
+     "snippet": "this.control.switchOption = switchOption",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "control written in method via subscribe:call",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 318,
+     "snippet": "this.control.switchOption = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 153,
+     "snippet": "this.form.markAsPristine()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in method via subscribe:call",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 163,
+     "snippet": "this.form = new FormGroup({ controlType: new FormControl(this.control && simpleControlType(this.control.type)), starting",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in method via subscribe:call",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 259,
+     "snippet": "this.form.setErrors({'typeChanged': true})",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in method via subscribe:call",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 271,
+     "snippet": "this.form.markAsDirty()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in method via subscribe:call",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 294,
+     "snippet": "this.form.markAsDirty()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in method via subscribe:call",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 300,
+     "snippet": "this.form.controls.startingCurrentSwitchUsed.enable()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in method via subscribe:call",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 302,
+     "snippet": "this.form.controls.startingCurrentSwitchUsed.disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in method via subscribe:call",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 303,
+     "snippet": "this.form.controls.startingCurrentSwitchUsed.setValue(false)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in method via subscribe:call",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 322,
+     "snippet": "this.form.markAsDirty()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in method via subscribe:call",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 328,
+     "snippet": "this.form.controls.switchOptionUsed.enable()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in method via subscribe:call",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 330,
+     "snippet": "this.form.controls.switchOptionUsed.disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in method via subscribe:call",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 331,
+     "snippet": "this.form.controls.switchOptionUsed.setValue(false)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "controlDefaults written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 133,
+     "snippet": "this.controlDefaults = data.controlDefaults",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "meterDefaults written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 134,
+     "snippet": "this.meterDefaults = data.meterDefaults",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "applianceId written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 122,
+     "snippet": "this.applianceId = this.route.snapshot.paramMap.get('id')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "settings written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 136,
+     "snippet": "this.settings = data.settings",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "settingsDefaults written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 137,
+     "snippet": "this.settingsDefaults = data.settingsDefaults",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "evChargerTemplates written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 138,
+     "snippet": "this.evChargerTemplates = data.evChargerTemplates",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "controlTypes written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 148,
+     "snippet": "this.controlTypes.push({value: simpleControlType(key), viewValue: translatedStrings[key]} as ListItem)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ControlEvchargerComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "HelpComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "ControlMeterreportingComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "ControlSwitchComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ControlStartingcurrentComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ControlSwitchOptionComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "NotificationComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "control.type (subscribe); the same function just assigned control",
+     "line": 140
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ControlEvchargerComponent",
+     "HelpComponent",
+     "ControlMeterreportingComponent",
+     "ControlSwitchComponent",
+     "ControlModbusComponent",
+     "ControlMqttComponent",
+     "ControlHttpComponent",
+     "ControlLevelComponent",
+     "ControlPwmComponent",
+     "ControlStartingcurrentComponent",
+     "ControlSwitchOptionComponent",
+     "NotificationComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "control",
+     "form",
+     "controlDefaults",
+     "meterDefaults",
+     "applianceId",
+     "settings",
+     "settingsDefaults",
+     "evChargerTemplates",
+     "controlTypes"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ControlEvchargerComponent",
+   "file": "src/main/angular/src/app/control/evcharger/control-evcharger.component.ts",
+   "line": 42,
+   "selector": "app-control-evcharger",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/main/angular/src/app/control/evcharger/control-evcharger.component.ts",
+     "line": 142,
+     "snippet": "this.changeDetectorRef.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/main/angular/src/app/control/evcharger/control-evcharger.component.ts",
+     "line": 192,
+     "snippet": "this.changeDetectorRef.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "protocols written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/control/evcharger/control-evcharger.component.ts",
+     "line": 118,
+     "snippet": "this.protocols.push({value: key.split('.')[2], viewValue: translatedStrings[key]})",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "errors written in a valueChanges/statusChanges subscription",
+     "file": "src/main/angular/src/app/control/evcharger/control-evcharger.component.ts",
+     "line": 123,
+     "snippet": "this.errors = this.errorMessageHandler.applyErrorMessages(this.form, this.errorMessages)",
+     "inherited": null
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "ControlComponent calls controlEvchargerComp.updateModelFromForm() through a view/content query of ControlEvchargerComponent; updateModelFromForm writes evCharger",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 358,
+     "snippet": "this.controlEvchargerComp.updateModelFromForm()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "HelpComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ElectricVehicleComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "HelpComponent",
+     "ControlEvchargerModbusComponent",
+     "ControlEvchargerHttpComponent",
+     "ElectricVehicleComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 31,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "evCharger",
+     "templates",
+     "protocols",
+     "controlDefaults",
+     "form",
+     "errors",
+     "settings",
+     "settingsDefaults",
+     "meterDefaults"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ElectricVehicleComponent",
+   "file": "src/main/angular/src/app/control/evcharger/electric-vehicle/electric-vehicle.component.ts",
+   "line": 19,
+   "selector": "app-electric-vehicle",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "errors written in a valueChanges/statusChanges subscription",
+     "file": "src/main/angular/src/app/control/evcharger/electric-vehicle/electric-vehicle.component.ts",
+     "line": 79,
+     "snippet": "this.errors = this.errorMessageHandler.applyErrorMessages(this.form, this.errorMessages)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FilenameInputComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "TimepickerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "FilenameInputComponent",
+     "TimepickerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 43,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form",
+     "errors",
+     "controlDefaults",
+     "electricVehicle",
+     "errorMessages"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ControlEvchargerHttpComponent",
+   "file": "src/main/angular/src/app/control/evcharger/http/control-evcharger-http.component.ts",
+   "line": 34,
+   "selector": "app-control-evcharger-http",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ControlEvchargerModbusComponent",
+   "file": "src/main/angular/src/app/control/evcharger/modbus/control-evcharger-modbus.component.ts",
+   "line": 37,
+   "selector": "app-control-evcharger-modbus",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ControlHttpComponent",
+   "file": "src/main/angular/src/app/control/http/control-http.component.ts",
+   "line": 33,
+   "selector": "app-control-http",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ControlComponent mutates form bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 153,
+     "snippet": "this.form.markAsPristine()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ControlComponent mutates form bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 259,
+     "snippet": "this.form.setErrors({'typeChanged': true})"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ControlComponent mutates form bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 271,
+     "snippet": "this.form.markAsDirty()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ControlComponent mutates form bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 294,
+     "snippet": "this.form.markAsDirty()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ControlComponent mutates form.controls.startingCurrentSwitchUsed bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 300,
+     "snippet": "this.form.controls.startingCurrentSwitchUsed.enable()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ControlComponent mutates form.controls.startingCurrentSwitchUsed bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 302,
+     "snippet": "this.form.controls.startingCurrentSwitchUsed.disable()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ControlComponent mutates form.controls.startingCurrentSwitchUsed bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 303,
+     "snippet": "this.form.controls.startingCurrentSwitchUsed.setValue(false)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ControlComponent mutates form bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 322,
+     "snippet": "this.form.markAsDirty()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ControlComponent mutates form.controls.switchOptionUsed bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 328,
+     "snippet": "this.form.controls.switchOptionUsed.enable()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ControlComponent mutates form.controls.switchOptionUsed bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 330,
+     "snippet": "this.form.controls.switchOptionUsed.disable()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ControlComponent mutates form.controls.switchOptionUsed bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 331,
+     "snippet": "this.form.controls.switchOptionUsed.setValue(false)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ControlComponent mutates form bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 371,
+     "snippet": "this.form.markAsPristine()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ControlLevelComponent",
+   "file": "src/main/angular/src/app/control/level/control-level.component.ts",
+   "line": 64,
+   "selector": "app-control-level",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ControlMeterreportingComponent",
+   "file": "src/main/angular/src/app/control/meterreporting/control-meterreporting.component.ts",
+   "line": 32,
+   "selector": "app-control-meterreporting",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "errors written in a valueChanges/statusChanges subscription",
+     "file": "src/main/angular/src/app/control/meterreporting/control-meterreporting.component.ts",
+     "line": 77,
+     "snippet": "this.errors = this.errorMessageHandler.applyErrorMessages(this.form, this.errorMessages)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "controlDefaults",
+     "form",
+     "errors"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ControlModbusComponent",
+   "file": "src/main/angular/src/app/control/modbus/control-modbus.component.ts",
+   "line": 32,
+   "selector": "app-control-modbus",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ControlMqttComponent",
+   "file": "src/main/angular/src/app/control/mqtt/control-mqtt.component.ts",
+   "line": 20,
+   "selector": "app-control-mqtt",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ControlPwmComponent",
+   "file": "src/main/angular/src/app/control/pwm/control-pwm.component.ts",
+   "line": 31,
+   "selector": "app-control-pwm",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ControlStartingcurrentComponent",
+   "file": "src/main/angular/src/app/control/startingcurrent/control-startingcurrent.component.ts",
+   "line": 14,
+   "selector": "app-control-startingcurrent",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "errors written in a valueChanges/statusChanges subscription",
+     "file": "src/main/angular/src/app/control/startingcurrent/control-startingcurrent.component.ts",
+     "line": 60,
+     "snippet": "this.errors = this.errorMessageHandler.applyErrorMessages(this.form, this.errorMessages)",
+     "inherited": null
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ControlComponent mutates form bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 153,
+     "snippet": "this.form.markAsPristine()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ControlComponent mutates form bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 259,
+     "snippet": "this.form.setErrors({'typeChanged': true})"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ControlComponent mutates form bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 271,
+     "snippet": "this.form.markAsDirty()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ControlComponent mutates form bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 294,
+     "snippet": "this.form.markAsDirty()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ControlComponent mutates form.controls.startingCurrentSwitchUsed bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 300,
+     "snippet": "this.form.controls.startingCurrentSwitchUsed.enable()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ControlComponent mutates form.controls.startingCurrentSwitchUsed bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 302,
+     "snippet": "this.form.controls.startingCurrentSwitchUsed.disable()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ControlComponent mutates form.controls.startingCurrentSwitchUsed bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 303,
+     "snippet": "this.form.controls.startingCurrentSwitchUsed.setValue(false)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ControlComponent mutates form bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 322,
+     "snippet": "this.form.markAsDirty()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ControlComponent mutates form.controls.switchOptionUsed bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 328,
+     "snippet": "this.form.controls.switchOptionUsed.enable()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ControlComponent mutates form.controls.switchOptionUsed bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 330,
+     "snippet": "this.form.controls.switchOptionUsed.disable()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ControlComponent mutates form.controls.switchOptionUsed bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 331,
+     "snippet": "this.form.controls.switchOptionUsed.setValue(false)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ControlComponent mutates form bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 371,
+     "snippet": "this.form.markAsPristine()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "HelpComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "HelpComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 12,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form",
+     "controlDefaults",
+     "errors"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ControlSwitchComponent",
+   "file": "src/main/angular/src/app/control/switch/control-switch.component.ts",
+   "line": 14,
+   "selector": "app-control-switch",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "errors written in a valueChanges/statusChanges subscription",
+     "file": "src/main/angular/src/app/control/switch/control-switch.component.ts",
+     "line": 59,
+     "snippet": "this.errors = this.errorMessageHandler.applyErrorMessages(this.form, this.errorMessages)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "form",
+     "errors"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ControlSwitchOptionComponent",
+   "file": "src/main/angular/src/app/control/switchoption/control-switchoption.component.ts",
+   "line": 31,
+   "selector": "app-control-switchoption",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "errors written in a valueChanges/statusChanges subscription",
+     "file": "src/main/angular/src/app/control/switchoption/control-switchoption.component.ts",
+     "line": 77,
+     "snippet": "this.errors = this.errorMessageHandler.applyErrorMessages(this.form, this.errorMessages)",
+     "inherited": null
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ControlComponent mutates form bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 153,
+     "snippet": "this.form.markAsPristine()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ControlComponent mutates form bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 259,
+     "snippet": "this.form.setErrors({'typeChanged': true})"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ControlComponent mutates form bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 271,
+     "snippet": "this.form.markAsDirty()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ControlComponent mutates form bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 294,
+     "snippet": "this.form.markAsDirty()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ControlComponent mutates form.controls.startingCurrentSwitchUsed bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 300,
+     "snippet": "this.form.controls.startingCurrentSwitchUsed.enable()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ControlComponent mutates form.controls.startingCurrentSwitchUsed bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 302,
+     "snippet": "this.form.controls.startingCurrentSwitchUsed.disable()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ControlComponent mutates form.controls.startingCurrentSwitchUsed bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 303,
+     "snippet": "this.form.controls.startingCurrentSwitchUsed.setValue(false)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ControlComponent mutates form bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 322,
+     "snippet": "this.form.markAsDirty()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ControlComponent mutates form.controls.switchOptionUsed bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 328,
+     "snippet": "this.form.controls.switchOptionUsed.enable()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ControlComponent mutates form.controls.switchOptionUsed bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 330,
+     "snippet": "this.form.controls.switchOptionUsed.disable()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ControlComponent mutates form.controls.switchOptionUsed bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 331,
+     "snippet": "this.form.controls.switchOptionUsed.setValue(false)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ControlComponent mutates form bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/control/control.component.ts",
+     "line": 371,
+     "snippet": "this.form.markAsPristine()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "HelpComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "HelpComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 9,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form",
+     "errors"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HttpConfigurationComponent",
+   "file": "src/main/angular/src/app/http/configuration/http-configuration.component.ts",
+   "line": 8,
+   "selector": "app-http-configuration",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "form"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HttpReadComponent",
+   "file": "src/main/angular/src/app/http/read/http-read.component.ts",
+   "line": 29,
+   "selector": "app-http-read",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HttpReadValueComponent",
+   "file": "src/main/angular/src/app/http/read-value/http-read-value.component.ts",
+   "line": 15,
+   "selector": "app-http-read-value",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "translatedStrings written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/http/read-value/http-read-value.component.ts",
+     "line": 78,
+     "snippet": "this.translatedStrings = translatedStrings",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "errors written in a valueChanges/statusChanges subscription",
+     "file": "src/main/angular/src/app/http/read-value/http-read-value.component.ts",
+     "line": 75,
+     "snippet": "this.errors = this.errorMessageHandler.applyErrorMessages(this.form, this.errorMessages)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 20,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "form",
+     "valueNames",
+     "translationPrefix",
+     "translatedStrings",
+     "errors",
+     "contentProtocol",
+     "disableFactorToValue"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HttpWriteComponent",
+   "file": "src/main/angular/src/app/http/write/http-write.component.ts",
+   "line": 29,
+   "selector": "app-http-write",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HttpWriteValueComponent",
+   "file": "src/main/angular/src/app/http/write-value/http-write-value.component.ts",
+   "line": 15,
+   "selector": "app-http-write-value",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "translatedStrings written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/http/write-value/http-write-value.component.ts",
+     "line": 73,
+     "snippet": "this.translatedStrings = translatedStrings",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "errors written in a valueChanges/statusChanges subscription",
+     "file": "src/main/angular/src/app/http/write-value/http-write-value.component.ts",
+     "line": 70,
+     "snippet": "this.errors = this.errorMessageHandler.applyErrorMessages(this.form, this.errorMessages)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 14,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "form",
+     "valueNames",
+     "translationPrefix",
+     "translatedStrings",
+     "errors",
+     "disableFactorToValue"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LayoutComponent",
+   "file": "src/main/angular/src/app/layout/layout.component.ts",
+   "line": 3,
+   "selector": "app-layout",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FilenameInputComponent",
+   "file": "src/main/angular/src/app/material/filenameinput/filename-input.component.ts",
+   "line": 11,
+   "selector": "app-filenameinput",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "errors written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/material/filenameinput/filename-input.component.ts",
+     "line": 45,
+     "snippet": "this.errors = translated",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "form",
+     "label",
+     "formControlNameInput",
+     "required",
+     "errors"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HelpComponent",
+   "file": "src/main/angular/src/app/material/help/help.component.ts",
+   "line": 4,
+   "selector": "app-help",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "language written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/material/help/help.component.ts",
+     "line": 23,
+     "snippet": "this.language = language.toUpperCase()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "baseUrl",
+     "helpfile",
+     "language",
+     "anchor",
+     "cssClass"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MessageboxComponent",
+   "file": "src/main/angular/src/app/material/messagebox/messagebox.component.ts",
+   "line": 9,
+   "selector": "messagebox",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "level"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TimepickerComponent",
+   "file": "src/main/angular/src/app/material/timepicker/timepicker.component.ts",
+   "line": 38,
+   "selector": "app-timepicker",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "errors written in a valueChanges/statusChanges subscription",
+     "file": "src/main/angular/src/app/material/timepicker/timepicker.component.ts",
+     "line": 89,
+     "snippet": "this.errors = this.errorMessageHandler.applyErrorMessages(this.form, this.errorMessages)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "width",
+     "noErrorOnField",
+     "form",
+     "label",
+     "formControlNameTP",
+     "required",
+     "tooltip",
+     "errors"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MeterHttpComponent",
+   "file": "src/main/angular/src/app/meter/http/meter-http.component.ts",
+   "line": 26,
+   "selector": "app-meter-http",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MeterMasterComponent",
+   "file": "src/main/angular/src/app/meter/master/meter-master.component.ts",
+   "line": 30,
+   "selector": "app-meter-master",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "switchOnOptions written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/meter/master/meter-master.component.ts",
+     "line": 87,
+     "snippet": "this.switchOnOptions.push({value: this.switchOnUndefined, viewValue: ''} as ListItem)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "switchOnOptions written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/meter/master/meter-master.component.ts",
+     "line": 89,
+     "snippet": "this.switchOnOptions.push({value: key, viewValue: translatedStrings[this.toTranslateKey(key)]} as ListItem)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "errors written in a valueChanges/statusChanges subscription",
+     "file": "src/main/angular/src/app/meter/master/meter-master.component.ts",
+     "line": 93,
+     "snippet": "this.errors = this.errorMessageHandler.applyErrorMessages(this.form, this.errorMessages)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "HelpComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "MeterComponent mutates form bound to [form]; this template does not look at that inside form"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "HelpComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 10,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form",
+     "switchOnOptions",
+     "errors"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MeterComponent",
+   "file": "src/main/angular/src/app/meter/meter.component.ts",
+   "line": 54,
+   "selector": "app-meter",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/meter/meter.component.ts",
+     "line": 128,
+     "snippet": "this.form.markAsPristine()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in method via subscribe:call",
+     "file": "src/main/angular/src/app/meter/meter.component.ts",
+     "line": 138,
+     "snippet": "this.form = new FormGroup({ meterType: new FormControl(this.meter && simpleMeterType(this.meter.type)), isMasterMeter: n",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in method via subscribe:call",
+     "file": "src/main/angular/src/app/meter/meter.component.ts",
+     "line": 216,
+     "snippet": "this.form.setErrors({'typeChanged': true})",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "meterTypes written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/meter/meter.component.ts",
+     "line": 123,
+     "snippet": "this.meterTypes.push({value: simpleMeterType(key), viewValue: translatedStrings[key]} as ListItem)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "meter written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/meter/meter.component.ts",
+     "line": 107,
+     "snippet": "this.meter = data.meter",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "meter written in method via subscribe:call",
+     "file": "src/main/angular/src/app/meter/meter.component.ts",
+     "line": 214,
+     "snippet": "this.meter.type = `de.avanux.smartapplianceenabler.meter.${newType}`",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "meterDefaults written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/meter/meter.component.ts",
+     "line": 108,
+     "snippet": "this.meterDefaults = data.meterDefaults",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "settingsDefaults written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/meter/meter.component.ts",
+     "line": 110,
+     "snippet": "this.settingsDefaults = data.settingsDefaults",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "settings written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/meter/meter.component.ts",
+     "line": 109,
+     "snippet": "this.settings = data.settings",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "applianceId written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/meter/meter.component.ts",
+     "line": 101,
+     "snippet": "this.applianceId = this.route.snapshot.paramMap.get('id')",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "HelpComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MeterS0Component"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MeterMasterComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MeterSlaveComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "NotificationComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "HelpComponent",
+     "MeterS0Component",
+     "MeterModbusComponent",
+     "MeterMqttComponent",
+     "MeterHttpComponent",
+     "MeterMasterComponent",
+     "MeterSlaveComponent",
+     "NotificationComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 5,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form",
+     "meterTypes",
+     "meter",
+     "meterDefaults",
+     "settingsDefaults",
+     "settings",
+     "applianceId"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MeterModbusComponent",
+   "file": "src/main/angular/src/app/meter/modbus/meter-modbus.component.ts",
+   "line": 21,
+   "selector": "app-meter-modbus",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MeterMqttComponent",
+   "file": "src/main/angular/src/app/meter/mqtt/meter-mqtt.component.ts",
+   "line": 17,
+   "selector": "app-meter-mqtt",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MeterS0Component",
+   "file": "src/main/angular/src/app/meter/s0/meter-s0.component.ts",
+   "line": 16,
+   "selector": "app-meter-s0",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "errors written in a valueChanges/statusChanges subscription",
+     "file": "src/main/angular/src/app/meter/s0/meter-s0.component.ts",
+     "line": 76,
+     "snippet": "this.errors = this.errorMessageHandler.applyErrorMessages(this.form, this.errorMessages)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "pinPullResistanceTypes written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/meter/s0/meter-s0.component.ts",
+     "line": 71,
+     "snippet": "this.pinPullResistanceTypes.push({value: key.split('.')[2], viewValue: translatedStrings[key]})",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 13,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "form",
+     "errors",
+     "pinPullResistanceTypes",
+     "meterDefaults"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MeterSlaveComponent",
+   "file": "src/main/angular/src/app/meter/slave/meter-slave.component.ts",
+   "line": 27,
+   "selector": "app-meter-slave",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "MeterComponent mutates form bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/meter/meter.component.ts",
+     "line": 128,
+     "snippet": "this.form.markAsPristine()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "MeterComponent mutates form.controls.meterType bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/meter/meter.component.ts",
+     "line": 145,
+     "snippet": "this.form.controls.meterType.setValue(simpleMeterType(this.meter.type))"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "MeterComponent mutates form bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/meter/meter.component.ts",
+     "line": 178,
+     "snippet": "this.form.markAsDirty()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "MeterComponent mutates form bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/meter/meter.component.ts",
+     "line": 191,
+     "snippet": "this.form.markAsDirty()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "MeterComponent mutates form bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/meter/meter.component.ts",
+     "line": 216,
+     "snippet": "this.form.setErrors({'typeChanged': true})"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "MeterComponent mutates form bound to [form]=\"form\"",
+     "file": "src/main/angular/src/app/meter/meter.component.ts",
+     "line": 243,
+     "snippet": "this.form.markAsPristine()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "HelpComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "HelpComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form",
+     "masterMeterOptions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ModbusReadComponent",
+   "file": "src/main/angular/src/app/modbus/read/modbus-read.component.ts",
+   "line": 32,
+   "selector": "app-modbus-read",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ModbusReadValueComponent",
+   "file": "src/main/angular/src/app/modbus/read-value/modbus-read-value.component.ts",
+   "line": 13,
+   "selector": "app-modbus-read-value",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "translatedStrings written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/modbus/read-value/modbus-read-value.component.ts",
+     "line": 70,
+     "snippet": "this.translatedStrings = translatedStrings",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "errors written in a valueChanges/statusChanges subscription",
+     "file": "src/main/angular/src/app/modbus/read-value/modbus-read-value.component.ts",
+     "line": 67,
+     "snippet": "this.errors = this.errorMessageHandler.applyErrorMessages(this.form, this.errorMessages)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 7,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "form",
+     "valueNames",
+     "translationPrefix",
+     "translatedStrings",
+     "errors"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ModbusWriteComponent",
+   "file": "src/main/angular/src/app/modbus/write/modbus-write.component.ts",
+   "line": 32,
+   "selector": "app-modbus-write",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ModbusWriteValueComponent",
+   "file": "src/main/angular/src/app/modbus/write-value/modbus-write-value.component.ts",
+   "line": 13,
+   "selector": "app-modbus-write-value",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "translatedStrings written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/modbus/write-value/modbus-write-value.component.ts",
+     "line": 67,
+     "snippet": "this.translatedStrings = translatedStrings",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "form",
+     "valueNames",
+     "translationPrefix",
+     "translatedStrings"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HeaderComponent",
+   "file": "src/main/angular/src/app/navigation/header/header.component.ts",
+   "line": 4,
+   "selector": "app-header",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "availableVersions written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/navigation/header/header.component.ts",
+     "line": 26,
+     "snippet": "this.availableVersions = availableVersions",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "version written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/navigation/header/header.component.ts",
+     "line": 24,
+     "snippet": "this.version = info.version",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "availableVersions",
+     "version"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SidenavComponent",
+   "file": "src/main/angular/src/app/navigation/sidenav/sidenav.component.ts",
+   "line": 9,
+   "selector": "app-sidenav",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "applianceHeaders written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/navigation/sidenav/sidenav.component.ts",
+     "line": 65,
+     "snippet": "this.applianceHeaders = applianceHeaders",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "translatedTypes written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/navigation/sidenav/sidenav.component.ts",
+     "line": 70,
+     "snippet": "this.translatedTypes = translatedTypes",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "translatedStrings written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/navigation/sidenav/sidenav.component.ts",
+     "line": 45,
+     "snippet": "this.translatedStrings = translatedStrings",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 17,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "applianceHeaders",
+     "translatedTypes",
+     "translatedStrings",
+     "wallboxKey",
+     "controlKey"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "typePrefix"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FlowExportComponent",
+   "file": "src/main/angular/src/app/nodered/flow-export/flow-export.component.ts",
+   "line": 6,
+   "selector": "app-flow-export",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "exportJson"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PageNotFoundComponent",
+   "file": "src/main/angular/src/app/not-found.component.ts",
+   "line": 21,
+   "selector": null,
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NotificationComponent",
+   "file": "src/main/angular/src/app/notification/notification.component.ts",
+   "line": 10,
+   "selector": "app-notification",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/main/angular/src/app/notification/notification.component.ts",
+     "line": 57,
+     "snippet": "this.form.controls.notificationTypes.enable()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/main/angular/src/app/notification/notification.component.ts",
+     "line": 63,
+     "snippet": "this.form.controls.notificationTypes.disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/main/angular/src/app/notification/notification.component.ts",
+     "line": 87,
+     "snippet": "this.form.markAsDirty()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "typeListItems written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/notification/notification.component.ts",
+     "line": 70,
+     "snippet": "this.typeListItems = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "typeListItems written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/notification/notification.component.ts",
+     "line": 72,
+     "snippet": "this.typeListItems.push({value: key.split('.')[2], viewValue: translatedStrings[key]})",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "HelpComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "HelpComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 5,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form",
+     "typeListItems"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ScheduleRequestEnergyComponent",
+   "file": "src/main/angular/src/app/schedule/request/energy/schedule-request-energy.component.ts",
+   "line": 13,
+   "selector": "app-schedule-request-energy",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "errors written in a valueChanges/statusChanges subscription",
+     "file": "src/main/angular/src/app/schedule/request/energy/schedule-request-energy.component.ts",
+     "line": 60,
+     "snippet": "this.errors = this.errorMessageHandler.applyErrorMessages(this.form, this.errorMessages)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 7,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "form",
+     "errors"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ScheduleRequestRuntimeComponent",
+   "file": "src/main/angular/src/app/schedule/request/runtime/schedule-request-runtime.component.ts",
+   "line": 14,
+   "selector": "app-schedule-request-runtime",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "ScheduleComponent calls requestRuntimeComp.updateModelFromForm() through a view/content query of ScheduleRequestRuntimeComponent; updateModelFromForm writes runtimeRequest",
+     "file": "src/main/angular/src/app/schedule/schedule.component.ts",
+     "line": 183,
+     "snippet": "this.requestRuntimeComp.updateModelFromForm()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "TimepickerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TimepickerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "runtimeRequest",
+     "enabled",
+     "errorMessages"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ScheduleRequestSocComponent",
+   "file": "src/main/angular/src/app/schedule/request/soc/schedule-request-soc.component.ts",
+   "line": 14,
+   "selector": "app-schedule-request-soc",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "errors written in a valueChanges/statusChanges subscription",
+     "file": "src/main/angular/src/app/schedule/request/soc/schedule-request-soc.component.ts",
+     "line": 66,
+     "snippet": "this.errors = this.errorMessageHandler.applyErrorMessages(this.form, this.errorMessages)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 8,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "form",
+     "electricVehicles",
+     "errors"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ScheduleComponent",
+   "file": "src/main/angular/src/app/schedule/schedule.component.ts",
+   "line": 52,
+   "selector": "app-schedule",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/main/angular/src/app/schedule/schedule.component.ts",
+     "line": 116,
+     "snippet": "this.form.controls.timeframeType?.enable()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/main/angular/src/app/schedule/schedule.component.ts",
+     "line": 117,
+     "snippet": "this.form.controls.requestType?.enable()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/main/angular/src/app/schedule/schedule.component.ts",
+     "line": 119,
+     "snippet": "this.form.controls.timeframeType?.disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/main/angular/src/app/schedule/schedule.component.ts",
+     "line": 120,
+     "snippet": "this.form.controls.requestType?.disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/main/angular/src/app/schedule/schedule.component.ts",
+     "line": 166,
+     "snippet": "this.form.markAsDirty()",
+     "inherited": null
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "SchedulesComponent mutates timeframeTypes.[].value bound to [timeframeTypes]=\"timeframeTypes\"",
+     "file": "src/main/angular/src/app/schedule/schedules/schedules.component.ts",
+     "line": 90,
+     "snippet": "timeframeType.value = translatedKeys[timeframeType.key]"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "SchedulesComponent mutates timeframeTypes.[].key bound to [timeframeTypes]=\"timeframeTypes\"",
+     "file": "src/main/angular/src/app/schedule/schedules/schedules.component.ts",
+     "line": 91,
+     "snippet": "timeframeType.key = simpleTimeframeType(timeframeType.key)"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ScheduleTimeframeDayComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ScheduleTimeframeConsecutivedaysComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ScheduleRequestRuntimeComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "ScheduleRequestEnergyComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "ScheduleRequestSocComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ScheduleTimeframeDayComponent",
+     "ScheduleTimeframeConsecutivedaysComponent",
+     "ScheduleRequestRuntimeComponent",
+     "ScheduleRequestEnergyComponent",
+     "ScheduleRequestSocComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 9,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form",
+     "timeframeTypes",
+     "validRequestTypes",
+     "schedule",
+     "electricVehicles"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SchedulesComponent",
+   "file": "src/main/angular/src/app/schedule/schedules/schedules.component.ts",
+   "line": 28,
+   "selector": "app-schedules",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/main/angular/src/app/schedule/schedules/schedules.component.ts",
+     "line": 150,
+     "snippet": "this.changeDetectorRef.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/schedule/schedules/schedules.component.ts",
+     "line": 84,
+     "snippet": "this.form = this.buildForm()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "control written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/schedule/schedules/schedules.component.ts",
+     "line": 83,
+     "snippet": "this.control = data.control",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "schedules written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/schedule/schedules/schedules.component.ts",
+     "line": 78,
+     "snippet": "this.schedules = data.schedules.map(schedule => new Schedule({ enabled: schedule.enabled, timeframe: schedule.timeframe,",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "requestTypesEv written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/schedule/schedules/schedules.component.ts",
+     "line": 99,
+     "snippet": "requestType.value = translatedKeys[requestType.key]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "requestTypesEv written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/schedule/schedules/schedules.component.ts",
+     "line": 100,
+     "snippet": "requestType.key = simpleTimeframeType(requestType.key)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "requestTypesVariablePowerConsumer written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/schedule/schedules/schedules.component.ts",
+     "line": 103,
+     "snippet": "requestType.value = translatedKeys[requestType.key]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "requestTypesVariablePowerConsumer written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/schedule/schedules/schedules.component.ts",
+     "line": 104,
+     "snippet": "requestType.key = simpleTimeframeType(requestType.key)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "requestTypesDefault written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/schedule/schedules/schedules.component.ts",
+     "line": 107,
+     "snippet": "requestType.value = translatedKeys[requestType.key]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "requestTypesDefault written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/schedule/schedules/schedules.component.ts",
+     "line": 108,
+     "snippet": "requestType.key = simpleTimeframeType(requestType.key)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "HelpComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ScheduleComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "timeframeTypes.[].value (subscribe); the template only binds timeframeTypes",
+     "line": 90
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "timeframeTypes.[].key (subscribe); the template only binds timeframeTypes",
+     "line": 91
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "HelpComponent",
+     "ScheduleComponent",
+     "MessageboxComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form",
+     "control",
+     "schedules",
+     "timeframeTypes",
+     "requestTypesEv",
+     "requestTypesVariablePowerConsumer",
+     "requestTypesDefault",
+     "MessageBoxLevel"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ScheduleTimeframeConsecutivedaysComponent",
+   "file": "src/main/angular/src/app/schedule/timeframe/consecutivedays/schedule-timeframe-consecutivedays.component.ts",
+   "line": 15,
+   "selector": "app-schedule-timeframe-consecutivedays",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "daysOfWeek written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/schedule/timeframe/consecutivedays/schedule-timeframe-consecutivedays.component.ts",
+     "line": 63,
+     "snippet": "this.daysOfWeek = daysOfWeek",
+     "inherited": null
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "ScheduleComponent calls timeframeConsecutiveDaysComp.updateModelFromForm() through a view/content query of ScheduleTimeframeConsecutivedaysComponent; updateModelFromForm writes consecutiveDaysTimeframe",
+     "file": "src/main/angular/src/app/schedule/schedule.component.ts",
+     "line": 178,
+     "snippet": "this.timeframeConsecutiveDaysComp.updateModelFromForm()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "TimepickerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TimepickerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 8,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form",
+     "daysOfWeek",
+     "consecutiveDaysTimeframe",
+     "enabled",
+     "errorMessages"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ScheduleTimeframeDayComponent",
+   "file": "src/main/angular/src/app/schedule/timeframe/day/schedule-timeframe-day.component.ts",
+   "line": 16,
+   "selector": "app-schedule-timeframe-day",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "daysOfWeek written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/schedule/timeframe/day/schedule-timeframe-day.component.ts",
+     "line": 64,
+     "snippet": "this.daysOfWeek = daysOfWeek",
+     "inherited": null
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "ScheduleComponent calls timeframeDayComp.updateModelFromForm() through a view/content query of ScheduleTimeframeDayComponent; updateModelFromForm writes dayTimeFrame",
+     "file": "src/main/angular/src/app/schedule/schedule.component.ts",
+     "line": 175,
+     "snippet": "this.timeframeDayComp.updateModelFromForm()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "TimepickerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TimepickerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "dayTimeFrame",
+     "enabled",
+     "errorMessages",
+     "form",
+     "daysOfWeek"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SettingsModbusComponent",
+   "file": "src/main/angular/src/app/settings/modbus/settings-modbus.component.ts",
+   "line": 15,
+   "selector": "app-settings-modbus",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "errors written in a valueChanges/statusChanges subscription",
+     "file": "src/main/angular/src/app/settings/modbus/settings-modbus.component.ts",
+     "line": 63,
+     "snippet": "this.errors = this.errorMessageHandler.applyErrorMessages(this.form, this.errorMessages)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 9,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "form",
+     "errors",
+     "settingsDefaults"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SettingsComponent",
+   "file": "src/main/angular/src/app/settings/settings.component.ts",
+   "line": 41,
+   "selector": "app-settings",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/main/angular/src/app/settings/settings.component.ts",
+     "line": 134,
+     "snippet": "this.changeDetectorRef.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/main/angular/src/app/settings/settings.component.ts",
+     "line": 107,
+     "snippet": "this.form.markAsDirty()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/main/angular/src/app/settings/settings.component.ts",
+     "line": 113,
+     "snippet": "this.form.controls.holidaysUrl.enable()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/main/angular/src/app/settings/settings.component.ts",
+     "line": 115,
+     "snippet": "this.form.controls.holidaysUrl.disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "settingsDefaults written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/settings/settings.component.ts",
+     "line": 80,
+     "snippet": "this.settingsDefaults = data.settingsDefaults",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "errors written in a valueChanges/statusChanges subscription",
+     "file": "src/main/angular/src/app/settings/settings.component.ts",
+     "line": 84,
+     "snippet": "this.errors = this.errorMessageHandler.applyErrorMessages(this.form, this.errorMessages)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "settings written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/settings/settings.component.ts",
+     "line": 79,
+     "snippet": "this.settings = data.settings",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "HelpComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "SettingsModbusComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FilenameInputComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "HelpComponent",
+     "SettingsModbusComponent",
+     "FilenameInputComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 23,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form",
+     "settingsDefaults",
+     "errors",
+     "settings"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "StatusEditComponent",
+   "file": "src/main/angular/src/app/status/edit/status-edit.component.ts",
+   "line": 13,
+   "selector": "app-status-edit",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "suggestedRuntime written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/status/edit/status-edit.component.ts",
+     "line": 50,
+     "snippet": "this.suggestedRuntime = TimeUtil.toHourMinute(Number.parseInt(suggestedRuntime, 10))",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "TimepickerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TimepickerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form",
+     "suggestedRuntime",
+     "errorMessages",
+     "errors"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "StatusEvchargerEditComponent",
+   "file": "src/main/angular/src/app/status/evcharger-edit/status-evcharger-edit.component.ts",
+   "line": 32,
+   "selector": "app-status-evcharger-edit",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/main/angular/src/app/status/evcharger-edit/status-evcharger-edit.component.ts",
+     "line": 116,
+     "snippet": "this.form.get('socTarget').setValue(this.electricVehicleSelected.defaultSocManual)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/status/evcharger-edit/status-evcharger-edit.component.ts",
+     "line": 157,
+     "snippet": "this.form.controls.socCurrent.setValue(this.socString)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "chargeModes written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/status/evcharger-edit/status-evcharger-edit.component.ts",
+     "line": 86,
+     "snippet": "this.chargeModes.push({value: key.split('.')[2], viewValue: translatedStrings[key] })",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "electricVehicleSelected written in a valueChanges/statusChanges subscription",
+     "file": "src/main/angular/src/app/status/evcharger-edit/status-evcharger-edit.component.ts",
+     "line": 115,
+     "snippet": "this.electricVehicleSelected = this.getElectricVehicle(evIdSelected)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "errors written in a valueChanges/statusChanges subscription",
+     "file": "src/main/angular/src/app/status/evcharger-edit/status-evcharger-edit.component.ts",
+     "line": 120,
+     "snippet": "this.errors = this.errorMessageHandler.applyErrorMessages(this.form, this.errorMessages)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "submitButtonTextSave written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/status/evcharger-edit/status-evcharger-edit.component.ts",
+     "line": 82,
+     "snippet": "this.submitButtonTextSave = translated",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "submitButtonTextStart written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/status/evcharger-edit/status-evcharger-edit.component.ts",
+     "line": 81,
+     "snippet": "this.submitButtonTextStart = translated",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "TimepickerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TimepickerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 21,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form",
+     "chargeModes",
+     "electricVehicles",
+     "chargeModeSelected",
+     "electricVehicleSelected",
+     "dows",
+     "errors",
+     "submitButtonTextSave",
+     "submitButtonTextStart"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "StatusEvchargerViewComponent",
+   "file": "src/main/angular/src/app/status/evcharger-view/status-evcharger-view.component.ts",
+   "line": 7,
+   "selector": "app-status-charger-view",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "electricVehicles",
+     "status",
+     "dows"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "StatusComponent",
+   "file": "src/main/angular/src/app/status/status.component.ts",
+   "line": 23,
+   "selector": "app-status",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "mqttBrokerAvailable written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/status/status.component.ts",
+     "line": 68,
+     "snippet": "this.mqttBrokerAvailable = data.settings.mqttSettings.brokerAvailable",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nodeRedDashboardUrl written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/status/status.component.ts",
+     "line": 67,
+     "snippet": "this.nodeRedDashboardUrl = data.settings.nodeRedDashboardUrl ?? data.settingsDefaults.nodeRedDashboardUrl",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "statusLoaded written in method via subscribe:call",
+     "file": "src/main/angular/src/app/status/status.component.ts",
+     "line": 99,
+     "snippet": "this.statusLoaded = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "applianceStatuses written in method via subscribe:call",
+     "file": "src/main/angular/src/app/status/status.component.ts",
+     "line": 101,
+     "snippet": "this.applianceStatuses = applianceStatuses.filter(applianceStatus => applianceStatus.controllable)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "translatedTypes written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/status/status.component.ts",
+     "line": 106,
+     "snippet": "this.translatedTypes = translatedTypes",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "editMode written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/status/status.component.ts",
+     "line": 235,
+     "snippet": "this.editMode = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "applianceIdClicked written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/status/status.component.ts",
+     "line": 234,
+     "snippet": "this.applianceIdClicked = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "electricVehicles written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/status/status.component.ts",
+     "line": 61,
+     "snippet": "this.electricVehicles.set(status.id, electricVehicles)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dows written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/status/status.component.ts",
+     "line": 57,
+     "snippet": "this.dows = dows",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "HelpComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "TrafficLightComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "StatusEvchargerEditComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "StatusEditComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "StatusViewComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "MessageboxComponent",
+     "HelpComponent",
+     "TrafficLightComponent",
+     "StatusEvchargerEditComponent",
+     "StatusEvchargerViewComponent",
+     "StatusEditComponent",
+     "StatusViewComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "mqttBrokerAvailable",
+     "MessageBoxLevel",
+     "nodeRedDashboardUrl",
+     "statusLoaded",
+     "applianceStatuses",
+     "translatedTypes",
+     "typePrefix",
+     "editMode",
+     "applianceIdClicked",
+     "electricVehicles",
+     "dows"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadApplianceStatusesRetries"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TrafficLightComponent",
+   "file": "src/main/angular/src/app/status/traffic-light/traffic-light.component.ts",
+   "line": 6,
+   "selector": "app-traffic-light",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "showLoadingIndicator written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/status/traffic-light/traffic-light.component.ts",
+     "line": 27,
+     "snippet": "this.showLoadingIndicator = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "sizeSmall",
+     "showLoadingIndicator",
+     "stateHandler",
+     "clickHandler"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "StatusViewComponent",
+   "file": "src/main/angular/src/app/status/view/status-view.component.ts",
+   "line": 7,
+   "selector": "app-status-view",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "translatedStrings written in subscribe (.subscribe)",
+     "file": "src/main/angular/src/app/status/view/status-view.component.ts",
+     "line": 32,
+     "snippet": "this.translatedStrings = translatedStrings",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "status",
+     "trafficLightStateHandler",
+     "translatedStrings"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

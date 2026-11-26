@@ -1,0 +1,827 @@
+{
+ "full_name": "elkozmon/zoonavigator",
+ "angular_major": 22,
+ "eager_only": false,
+ "main": false,
+ "results": [
+  {
+   "class": "AppComponent",
+   "file": "web/src/app/app.component.ts",
+   "line": 27,
+   "selector": "zoo-app",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConnectComponent",
+   "file": "web/src/app/connect/connect.component.ts",
+   "line": 29,
+   "selector": null,
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in method via rxjs-operator:call",
+     "file": "web/src/app/connect/connect.component.ts",
+     "line": 219,
+     "snippet": "this.isLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorMessage written in subscribe (.subscribe)",
+     "file": "web/src/app/connect/connect.component.ts",
+     "line": 73,
+     "snippet": "this.errorMessage = decodeURI(paramMap.get(CONNECT_QUERY_ERROR_MSG))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorMessage written in subscribe (.subscribe)",
+     "file": "web/src/app/connect/connect.component.ts",
+     "line": 75,
+     "snippet": "this.errorMessage = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorMessage written in rxjs-operator (catchError)",
+     "file": "web/src/app/connect/connect.component.ts",
+     "line": 121,
+     "snippet": "this.errorMessage = err.toString()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorMessage written in rxjs-operator (catchError)",
+     "file": "web/src/app/connect/connect.component.ts",
+     "line": 208,
+     "snippet": "this.errorMessage = err.toString()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "configService.config"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "configService": "ConfigService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 15,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isLoading",
+     "errorMessage",
+     "cxnParamsForm",
+     "docsFaqsAuthUrl",
+     "cxnPresetForm",
+     "appVersion"
+    ],
+    "service": [
+     "configService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfirmDialogComponent",
+   "file": "web/src/app/core/dialog/dialogs/confirm.dialog.ts",
+   "line": 22,
+   "selector": "zoo-confirm.dialog",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CreateZNodeDialogComponent",
+   "file": "web/src/app/core/dialog/dialogs/create-znode.dialog.ts",
+   "line": 23,
+   "selector": "zoo-create-znode.dialog",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DuplicateZNodeDialogComponent",
+   "file": "web/src/app/core/dialog/dialogs/duplicate-znode.dialog.ts",
+   "line": 23,
+   "selector": "zoo-duplicate-znode.dialog",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ImportZNodesDialogComponent",
+   "file": "web/src/app/core/dialog/dialogs/import-znodes.dialog.ts",
+   "line": 23,
+   "selector": "zoo-import-znodes.dialog",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 8,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InfoDialogComponent",
+   "file": "web/src/app/core/dialog/dialogs/info.dialog.ts",
+   "line": 22,
+   "selector": "zoo-info.dialog",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MoveZNodeDialogComponent",
+   "file": "web/src/app/core/dialog/dialogs/move-znode.dialog.ts",
+   "line": 23,
+   "selector": "zoo-move-znode.dialog",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ZNodeAclComponent",
+   "file": "web/src/app/editor/content/acl/znode-acl.component.ts",
+   "line": 29,
+   "selector": null,
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "aclForm written in subscribe (.subscribe)",
+     "file": "web/src/app/editor/content/acl/znode-acl.component.ts",
+     "line": 70,
+     "snippet": "this.aclForm = form",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aclForm written in rxjs-operator (switchMap)",
+     "file": "web/src/app/editor/content/acl/znode-acl.component.ts",
+     "line": 146,
+     "snippet": "this.aclForm.markAsPristine()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ContentComponent",
+     "ActionbarComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 12,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "aclForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ActionbarComponent",
+   "file": "web/src/app/editor/content/actionbar.component.ts",
+   "line": 20,
+   "selector": "zoo-editor-actionbar",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ContentComponent",
+   "file": "web/src/app/editor/content/content.component.ts",
+   "line": 20,
+   "selector": "zoo-editor-content",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "flex"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ZNodeDataEditorComponent",
+   "file": "web/src/app/editor/content/data/znode-data-editor.component.ts",
+   "line": 29,
+   "selector": "zoo-editor-data-editor",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ZNodeDataToolbarComponent",
+   "file": "web/src/app/editor/content/data/znode-data-toolbar.component.ts",
+   "line": 23,
+   "selector": "zoo-editor-data-toolbar",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ZNodeDataComponent",
+   "file": "web/src/app/editor/content/data/znode-data.component.ts",
+   "line": 30,
+   "selector": null,
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ZNodeMetaComponent",
+   "file": "web/src/app/editor/content/meta/znode-meta.component.ts",
+   "line": 25,
+   "selector": null,
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "meta written in subscribe (.subscribe)",
+     "file": "web/src/app/editor/content/meta/znode-meta.component.ts",
+     "line": 62,
+     "snippet": "this.meta = meta",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ContentComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "meta"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EditorComponent",
+   "file": "web/src/app/editor/editor.component.ts",
+   "line": 30,
+   "selector": null,
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "web/src/app/editor/editor.component.ts",
+     "line": 135,
+     "snippet": "this.changeDetectorRef.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedZNodes written in method via subscribe:call",
+     "file": "web/src/app/editor/editor.component.ts",
+     "line": 219,
+     "snippet": "this.selectedZNodes = this.selectedZNodes.filter(node => this.childrenZNodes.indexOf(node) >= 0)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredZNodes written in method via subscribe:call",
+     "file": "web/src/app/editor/editor.component.ts",
+     "line": 206,
+     "snippet": "this.filteredZNodes = EditorComponent.filterZNodes( this.childrenZNodes, this.childrenFilterRegexp )",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredZNodes written in method via subscribe:call",
+     "file": "web/src/app/editor/editor.component.ts",
+     "line": 214,
+     "snippet": "this.filteredZNodes = this.childrenZNodes",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "childrenZNodes written in method via subscribe:call",
+     "file": "web/src/app/editor/editor.component.ts",
+     "line": 198,
+     "snippet": "this.childrenZNodes = children.map(path => this.zPathService.parse(path))",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ToolbarComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "NavActionsComponent",
+     "RegexpFilterComponent",
+     "NavListComponent",
+     "ToolbarComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 9,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "docsUrl",
+     "selectedZNodes",
+     "filteredZNodes",
+     "childrenOrdering",
+     "childrenZNodes",
+     "childrenFilterRegexp"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "isGtSm",
+     "isGtXs",
+     "zPath",
+     "zNode"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NavActionsComponent",
+   "file": "web/src/app/editor/sidenav/nav-actions.component.ts",
+   "line": 35,
+   "selector": "zoo-editor-nav-actions",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 18,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "toggleSortButtonFlipped",
+     "zNodes"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NavListComponent",
+   "file": "web/src/app/editor/sidenav/nav-list.component.ts",
+   "line": 29,
+   "selector": "zoo-editor-nav-list",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 8,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "zPath",
+     "zNodesSorted",
+     "zNodesFiltered",
+     "zNodesSelected"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ToolbarComponent",
+   "file": "web/src/app/editor/toolbar/toolbar.component.ts",
+   "line": 46,
+   "selector": "zoo-toolbar",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "navigationError written in method via promise:call",
+     "file": "web/src/app/editor/toolbar/toolbar.component.ts",
+     "line": 383,
+     "snippet": "this.navigationError = error",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 14,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "zPath",
+     "zNode",
+     "refreshButtonRotateClass",
+     "navigationError"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "compareConnections",
+     "connectionsOptionCurrent",
+     "connectionsOptionArray"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RegexpFilterComponent",
+   "file": "web/src/app/shared/regexp/regexp-filter.component.ts",
+   "line": 20,
+   "selector": "zoo-regexp-filter",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "value",
+     "error"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

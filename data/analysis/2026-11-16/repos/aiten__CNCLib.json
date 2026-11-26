@@ -1,0 +1,3331 @@
+{
+ "full_name": "aiten/CNCLib",
+ "angular_major": 22,
+ "eager_only": true,
+ "main": true,
+ "results": [
+  {
+   "class": "AppComponent",
+   "file": "Src/Serial.Server/ClientApp/src/app/app.component.ts",
+   "line": 21,
+   "selector": "app-root",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "unknown",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-ambiguous",
+     "detail": "app-nav-menu"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [
+     {
+      "tag": "app-nav-menu",
+      "candidates": [
+       "NavMenuComponent",
+       "NavMenuComponent"
+      ]
+     }
+    ],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HomeComponent",
+   "file": "Src/Serial.Server/ClientApp/src/app/home/home.component.ts",
+   "line": 24,
+   "selector": "home",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "appName written in after-await",
+     "file": "Src/Serial.Server/ClientApp/src/app/home/home.component.ts",
+     "line": 46,
+     "snippet": "this.appName = this.appVersionInfo.name",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "appVersion written in after-await",
+     "file": "Src/Serial.Server/ClientApp/src/app/home/home.component.ts",
+     "line": 45,
+     "snippet": "this.appVersion = this.appVersionInfo.version",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "appCopyright written in after-await",
+     "file": "Src/Serial.Server/ClientApp/src/app/home/home.component.ts",
+     "line": 47,
+     "snippet": "this.appCopyright = this.appVersionInfo.copyright",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "cncLibloggedinService": "CNCLibLoggedinService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [
+     {
+      "tag": "login",
+      "candidates": [
+       "LoginComponent",
+       "LoginComponent"
+      ]
+     }
+    ],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "appName",
+     "appVersion",
+     "appCopyright"
+    ],
+    "service": [
+     "cncLibloggedinService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LoginComponent",
+   "file": "Src/Serial.Server/ClientApp/src/app/login/login.component.ts",
+   "line": 9,
+   "selector": "login",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in promise (.then)",
+     "file": "Src/Serial.Server/ClientApp/src/app/login/login.component.ts",
+     "line": 58,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in promise (.catch)",
+     "file": "Src/Serial.Server/ClientApp/src/app/login/login.component.ts",
+     "line": 63,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in promise (.catch)",
+     "file": "Src/Serial.Server/ClientApp/src/app/login/login.component.ts",
+     "line": 62,
+     "snippet": "this.error = error",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "loginForm",
+     "submitted",
+     "loading",
+     "error"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MachineControlConnectComponent",
+   "file": "Src/Serial.Server/ClientApp/src/app/machine-control/machine-control-connect/machine-control-connect.component.ts",
+   "line": 26,
+   "selector": "machinecontrolconnect",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "entry",
+     "setupForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MachineControlDetailComponent",
+   "file": "Src/Serial.Server/ClientApp/src/app/machine-control/machine-control-detail/machine-control-detail.component.ts",
+   "line": 27,
+   "selector": "machinecontroldetail",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in after-await",
+     "file": "Src/Serial.Server/ClientApp/src/app/machine-control/machine-control-detail/machine-control-detail.component.ts",
+     "line": 57,
+     "snippet": "this.isLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "serialport written in after-await",
+     "file": "Src/Serial.Server/ClientApp/src/app/machine-control/machine-control-detail/machine-control-detail.component.ts",
+     "line": 56,
+     "snippet": "this.serialport = await this.serialServerService.getPort(id)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SerialCommandListComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "MachineControlConnectComponent",
+     "SerialCommandListComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isLoading",
+     "serialport",
+     "probeDist",
+     "probeSize",
+     "retractDist"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MachineControlOverviewComponent",
+   "file": "Src/Serial.Server/ClientApp/src/app/machine-control/machine-control-overview/machine-control-overview.component.ts",
+   "line": 28,
+   "selector": "machinecontroloverview",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "serialports written in after-await",
+     "file": "Src/Serial.Server/ClientApp/src/app/machine-control/machine-control-overview/machine-control-overview.component.ts",
+     "line": 56,
+     "snippet": "this.serialports = await this.serialServerService.getPorts()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "serialports written in after-await",
+     "file": "Src/Serial.Server/ClientApp/src/app/machine-control/machine-control-overview/machine-control-overview.component.ts",
+     "line": 60,
+     "snippet": "this.serialports = await this.serialServerService.refresh()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SerialCommandListComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SerialCommandListComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 7
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "serialports",
+     "displayedColumns",
+     "historyportid"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MachineControlComponent",
+   "file": "Src/Serial.Server/ClientApp/src/app/machine-control/machine-control.component.ts",
+   "line": 20,
+   "selector": null,
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NavMenuComponent",
+   "file": "Src/Serial.Server/ClientApp/src/app/nav-menu/nav-menu.component.ts",
+   "line": 25,
+   "selector": "app-nav-menu",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "cncLibloggedinService": "CNCLibLoggedinService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "cncLibloggedinService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PreviewInputComponent",
+   "file": "Src/Serial.Server/ClientApp/src/app/preview/preview-input/preview-input.component.ts",
+   "line": 25,
+   "selector": "preview-input",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "previewOptForm",
+     "isMore"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PreviewViewComponent",
+   "file": "Src/Serial.Server/ClientApp/src/app/preview/preview-view/preview-view.component.ts",
+   "line": 35,
+   "selector": "preview-detail",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "previewOpt written in promise (.then)",
+     "file": "Src/Serial.Server/ClientApp/src/app/preview/preview-view/preview-view.component.ts",
+     "line": 110,
+     "snippet": "this.previewOpt = opt",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "imageBlobUrl written in listener (reader.addEventListener)",
+     "file": "Src/Serial.Server/ClientApp/src/app/preview/preview-view/preview-view.component.ts",
+     "line": 95,
+     "snippet": "this.imageBlobUrl = reader.result as string",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "previewOpt.renderSizeX (method); the template only binds previewOpt",
+     "line": 72
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "previewOpt.rotate3DVect (method); the template only binds previewOpt",
+     "line": 85
+    }
+   ],
+   "injected_types": {
+    "previewGlobal": "PreviewGlobal"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [
+     {
+      "tag": "preview-input",
+      "candidates": [
+       "PreviewInputComponent",
+       "PreviewInputComponent"
+      ]
+     }
+    ],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "previewOpt",
+     "imageBlobUrl"
+    ],
+    "service": [
+     "previewGlobal"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PreviewComponent",
+   "file": "Src/Serial.Server/ClientApp/src/app/preview/preview.component.ts",
+   "line": 20,
+   "selector": null,
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SerialCommandListComponent",
+   "file": "Src/Serial.Server/ClientApp/src/app/serialcommandlist/serialcommandlist.component.ts",
+   "line": 23,
+   "selector": "serialcommandlist",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SerialPortPendingComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SerialPortPendingComponent"
+    ],
+    "ambiguous": [
+     {
+      "tag": "serialporthistory",
+      "candidates": [
+       "SerialPortHistoryComponent",
+       "SerialPortHistoryComponent"
+      ]
+     }
+    ],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "_isHistory",
+     "forserialportid",
+     "autoreloadonempty"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SerialPortHistoryComponent",
+   "file": "Src/Serial.Server/ClientApp/src/app/serialporthistory/serialporthistory.component.ts",
+   "line": 28,
+   "selector": "serialporthistory",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "serialcommands written in after-await",
+     "file": "Src/Serial.Server/ClientApp/src/app/serialporthistory/serialporthistory.component.ts",
+     "line": 118,
+     "snippet": "this.serialcommands = await this.serivalServerService.getHistory(this.forserialportid)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "serialcommandsDataSource written in after-await",
+     "file": "Src/Serial.Server/ClientApp/src/app/serialporthistory/serialporthistory.component.ts",
+     "line": 120,
+     "snippet": "this.serialcommandsDataSource = new MatTableDataSource<SerialCommand>(this.serialcommands)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "serialcommandsDataSource.paginator (after-await); the same function just assigned serialcommandsDataSource",
+     "line": 121
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 6
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "serialcommands",
+     "forserialportid",
+     "serialcommandsDataSource",
+     "displayedColumns"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SerialPortPendingComponent",
+   "file": "Src/Serial.Server/ClientApp/src/app/serialportpending/serialportpending.component.ts",
+   "line": 28,
+   "selector": "serialportpending",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "serialcommands written in after-await",
+     "file": "Src/Serial.Server/ClientApp/src/app/serialportpending/serialportpending.component.ts",
+     "line": 118,
+     "snippet": "this.serialcommands = await this.serivalServerService.getPending(this.forserialportid)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "serialcommandsDataSource written in after-await",
+     "file": "Src/Serial.Server/ClientApp/src/app/serialportpending/serialportpending.component.ts",
+     "line": 120,
+     "snippet": "this.serialcommandsDataSource = new MatTableDataSource<SerialCommand>(this.serialcommands)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "serialcommandsDataSource.paginator (after-await); the same function just assigned serialcommandsDataSource",
+     "line": 121
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 6
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "serialcommands",
+     "forserialportid",
+     "serialcommandsDataSource",
+     "displayedColumns"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AppComponent",
+   "file": "Src/Server/ClientApp/src/app/app.component.ts",
+   "line": 23,
+   "selector": "app-root",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "unknown",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-ambiguous",
+     "detail": "app-nav-menu"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [
+     {
+      "tag": "app-nav-menu",
+      "candidates": [
+       "NavMenuComponent",
+       "NavMenuComponent"
+      ]
+     }
+    ],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EepromConfigFormComponent",
+   "file": "Src/Server/ClientApp/src/app/eeprom-config/eeprom-config-form/eeprom-config-form.component.ts",
+   "line": 25,
+   "selector": "eeprom-config-form",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 7,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "eepromConfigForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EepromConfigOverviewComponent",
+   "file": "Src/Server/ClientApp/src/app/eeprom-config/eeprom-config-overview/eeprom-config-overview.component.ts",
+   "line": 28,
+   "selector": "eeprom-config-overview",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isCalculated written in after-await",
+     "file": "Src/Server/ClientApp/src/app/eeprom-config/eeprom-config-overview/eeprom-config-overview.component.ts",
+     "line": 56,
+     "snippet": "this.isCalculated = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isCalculating written in after-await",
+     "file": "Src/Server/ClientApp/src/app/eeprom-config/eeprom-config-overview/eeprom-config-overview.component.ts",
+     "line": 55,
+     "snippet": "this.isCalculating = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "eepromConfig written in after-await",
+     "file": "Src/Server/ClientApp/src/app/eeprom-config/eeprom-config-overview/eeprom-config-overview.component.ts",
+     "line": 54,
+     "snippet": "this.eepromConfig = await this.eepromConfigService.calculateConfig(this.eepromConfigInput)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "EepromConfigFormComponent",
+     "EepromConfigResultComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "eepromConfigInput",
+     "isCalculated",
+     "isCalculating",
+     "eepromConfig"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EepromConfigResultComponent",
+   "file": "Src/Server/ClientApp/src/app/eeprom-config/eeprom-config-result/eeprom-config-result.component.ts",
+   "line": 24,
+   "selector": "eeprom-config-result",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 19,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "entry"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EepromConfigComponent",
+   "file": "Src/Server/ClientApp/src/app/eeprom-config/eeprom-config.component.ts",
+   "line": 22,
+   "selector": null,
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GcodeDetailComponent",
+   "file": "Src/Server/ClientApp/src/app/gcode/gcode-detail/gcode-detail.component.ts",
+   "line": 34,
+   "selector": "gcode-detail",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoaded written in subscribe (.subscribe)",
+     "file": "Src/Server/ClientApp/src/app/gcode/gcode-detail/gcode-detail.component.ts",
+     "line": 171,
+     "snippet": "this.isLoaded = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoaded written in after-await",
+     "file": "Src/Server/ClientApp/src/app/gcode/gcode-detail/gcode-detail.component.ts",
+     "line": 234,
+     "snippet": "this.isLoaded = true",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "entry written in a valueChanges/statusChanges subscription",
+     "file": "Src/Server/ClientApp/src/app/gcode/gcode-detail/gcode-detail.component.ts",
+     "line": 149,
+     "snippet": "Object.assign(this.entry, value)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "entry written in after-await",
+     "file": "Src/Server/ClientApp/src/app/gcode/gcode-detail/gcode-detail.component.ts",
+     "line": 214,
+     "snippet": "this.entry = await this.loadOptionService.getById(id)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "entry written in after-await",
+     "file": "Src/Server/ClientApp/src/app/gcode/gcode-detail/gcode-detail.component.ts",
+     "line": 220,
+     "snippet": "this.entry = await this.loadOptionService.newDefault()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "form-status-signal",
+     "detail": "gCodeForm (after-await); the template reads only the form's status, a signal since Angular 19, next to a form directive that subscribes to it",
+     "line": 216
+    },
+    {
+     "note": "form-status-signal",
+     "detail": "gCodeForm (after-await); the template reads only the form's status, a signal since Angular 19, next to a form directive that subscribes to it",
+     "line": 221
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 81,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "gCodeForm",
+     "isLoaded",
+     "entry",
+     "isMore",
+     "keysELoadType",
+     "ELoadType",
+     "keysPenType",
+     "PenType",
+     "keysSmoothTypeEnum",
+     "SmoothTypeEnum",
+     "keysConvertTypeEnum",
+     "ConvertTypeEnum",
+     "keysDitherFilter",
+     "DitherFilter",
+     "keysEHoleType",
+     "EHoleType"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "compareWithEnum"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GcodeOverviewComponent",
+   "file": "Src/Server/ClientApp/src/app/gcode/gcode-overview/gcode-overview.component.ts",
+   "line": 31,
+   "selector": "gcode-overview",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "entries written in after-await",
+     "file": "Src/Server/ClientApp/src/app/gcode/gcode-overview/gcode-overview.component.ts",
+     "line": 111,
+     "snippet": "this.entries = (await this.loadOptionService.getAll()).sort((a, b) => a.settingName > b.settingName ? 1 : -1)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 4
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "entries",
+     "displayedColumns"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GcodeRunComponent",
+   "file": "Src/Server/ClientApp/src/app/gcode/gcode-run/gcode-run.component.ts",
+   "line": 31,
+   "selector": "gcode-run",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoaded written in after-await",
+     "file": "Src/Server/ClientApp/src/app/gcode/gcode-run/gcode-run.component.ts",
+     "line": 76,
+     "snippet": "this.isLoaded = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoaded written in after-await",
+     "file": "Src/Server/ClientApp/src/app/gcode/gcode-run/gcode-run.component.ts",
+     "line": 79,
+     "snippet": "this.isLoaded = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "entry written in after-await",
+     "file": "Src/Server/ClientApp/src/app/gcode/gcode-run/gcode-run.component.ts",
+     "line": 69,
+     "snippet": "this.entry = await this.loadOptionService.getById(+id)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "entry written in after-await",
+     "file": "Src/Server/ClientApp/src/app/gcode/gcode-run/gcode-run.component.ts",
+     "line": 78,
+     "snippet": "this.entry = this.previewGlobal.loadOptions",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "GcodeRunInputComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "entry.autoScaleSizeX (after-await); the same function just assigned entry",
+     "line": 72
+    },
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "entry.autoScaleSizeY (after-await); the same function just assigned entry",
+     "line": 73
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "GcodeRunInputComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isLoaded",
+     "entry"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GcodeRunInputComponent",
+   "file": "Src/Server/ClientApp/src/app/gcode/gcode-run-input/gcode-run-input.component.ts",
+   "line": 28,
+   "selector": "gcode-run-input",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "entry written in a valueChanges/statusChanges subscription",
+     "file": "Src/Server/ClientApp/src/app/gcode/gcode-run-input/gcode-run-input.component.ts",
+     "line": 63,
+     "snippet": "Object.assign(this.entry, value)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "entry written in after-await",
+     "file": "Src/Server/ClientApp/src/app/gcode/gcode-run-input/gcode-run-input.component.ts",
+     "line": 76,
+     "snippet": "this.entry.fileName = 'db:' + tmpFileName",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "gCodeForm.get.() (after-await); the template only binds gCodeForm",
+     "line": 76
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "gCodeForm",
+     "entry"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GcodeComponent",
+   "file": "Src/Server/ClientApp/src/app/gcode/gcode.component.ts",
+   "line": 20,
+   "selector": null,
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HomeComponent",
+   "file": "Src/Server/ClientApp/src/app/home/home.component.ts",
+   "line": 30,
+   "selector": "home",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "appVersion written in after-await",
+     "file": "Src/Server/ClientApp/src/app/home/home.component.ts",
+     "line": 62,
+     "snippet": "this.appVersion = this.appVersionInfo.version",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "currentCount written in method via listener:call",
+     "file": "Src/Server/ClientApp/src/app/home/home.component.ts",
+     "line": 57,
+     "snippet": "this.currentCount++",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "appCopyright written in after-await",
+     "file": "Src/Server/ClientApp/src/app/home/home.component.ts",
+     "line": 64,
+     "snippet": "this.appCopyright = this.appVersionInfo.copyright",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "UserAdminComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "UserAdminComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "appVersion",
+     "currentCount",
+     "appCopyright"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MachineFormComponent",
+   "file": "Src/Server/ClientApp/src/app/machine/machine-form/machine-form.component.ts",
+   "line": 39,
+   "selector": "machine-form",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoaded written in method via subscribe:call",
+     "file": "Src/Server/ClientApp/src/app/machine/machine-form/machine-form.component.ts",
+     "line": 194,
+     "snippet": "this.isLoaded = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoaded written in subscribe (.subscribe)",
+     "file": "Src/Server/ClientApp/src/app/machine/machine-form/machine-form.component.ts",
+     "line": 226,
+     "snippet": "this.isLoaded = true",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "machine written in a valueChanges/statusChanges subscription",
+     "file": "Src/Server/ClientApp/src/app/machine/machine-form/machine-form.component.ts",
+     "line": 115,
+     "snippet": "Object.assign(this.machine, value)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "machine written in after-await",
+     "file": "Src/Server/ClientApp/src/app/machine/machine-form/machine-form.component.ts",
+     "line": 142,
+     "snippet": "this.machine = await this.machineService.getById(+id)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "machine written in method via subscribe:call",
+     "file": "Src/Server/ClientApp/src/app/machine/machine-form/machine-form.component.ts",
+     "line": 187,
+     "snippet": "this.machine = m",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "commandsArray written in method via subscribe:call",
+     "file": "Src/Server/ClientApp/src/app/machine/machine-form/machine-form.component.ts",
+     "line": 147,
+     "snippet": "this.commandsArray.push(this.createCommandsControl())",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "commandsArray written in method via subscribe:call",
+     "file": "Src/Server/ClientApp/src/app/machine/machine-form/machine-form.component.ts",
+     "line": 152,
+     "snippet": "this.commandsArray.removeAt(i)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "initCommandsArray written in method via subscribe:call",
+     "file": "Src/Server/ClientApp/src/app/machine/machine-form/machine-form.component.ts",
+     "line": 167,
+     "snippet": "this.initCommandsArray.push(this.createInitCommandsControl())",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "initCommandsArray written in method via subscribe:call",
+     "file": "Src/Server/ClientApp/src/app/machine/machine-form/machine-form.component.ts",
+     "line": 172,
+     "snippet": "this.initCommandsArray.removeAt(i)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "form-status-signal",
+     "detail": "machineForm (method); the template reads only the form's status, a signal since Angular 19, next to a form directive that subscribes to it",
+     "line": 193
+    },
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "machine.commands (method); the same function just assigned machine",
+     "line": 188
+    },
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "machine.commands (method); the same function just assigned machine",
+     "line": 188
+    },
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "machine.initCommands (method); the same function just assigned machine",
+     "line": 189
+    },
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "machine.initCommands (method); the same function just assigned machine",
+     "line": 189
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 49,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "machineForm",
+     "isLoaded",
+     "isMore",
+     "machine",
+     "commandsArray",
+     "initCommandsArray"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MachineOverviewComponent",
+   "file": "Src/Server/ClientApp/src/app/machine/machine-overview/machine-overview.component.ts",
+   "line": 31,
+   "selector": "machine-overview",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "entries written in after-await",
+     "file": "Src/Server/ClientApp/src/app/machine/machine-overview/machine-overview.component.ts",
+     "line": 122,
+     "snippet": "this.entries = (await this.machineService.getAll()).sort((a, b) => a.description.toLowerCase().localeCompare(b.descripti",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "serialServer.isConnected()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "serialServer": "SerialServerConnection"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 9
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "entries",
+     "displayedColumns"
+    ],
+    "service": [
+     "serialServer"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MachineComponent",
+   "file": "Src/Server/ClientApp/src/app/machine/machine.component.ts",
+   "line": 20,
+   "selector": null,
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EepromComponent",
+   "file": "Src/Server/ClientApp/src/app/machine-control/machine-control-eeprom/eeprom.component.ts",
+   "line": 38,
+   "selector": "eeprom",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in after-await",
+     "file": "Src/Server/ClientApp/src/app/machine-control/machine-control-eeprom/eeprom.component.ts",
+     "line": 189,
+     "snippet": "this.isLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isEepromLoaded written in after-await",
+     "file": "Src/Server/ClientApp/src/app/machine-control/machine-control-eeprom/eeprom.component.ts",
+     "line": 222,
+     "snippet": "this.isEepromLoaded = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isEepromLoaded written in subscribe (.subscribe)",
+     "file": "Src/Server/ClientApp/src/app/machine-control/machine-control-eeprom/eeprom.component.ts",
+     "line": 252,
+     "snippet": "this.isEepromLoaded = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isEepromLoaded written in subscribe (.subscribe)",
+     "file": "Src/Server/ClientApp/src/app/machine-control/machine-control-eeprom/eeprom.component.ts",
+     "line": 269,
+     "snippet": "this.isEepromLoaded = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "eepromForm written in after-await",
+     "file": "Src/Server/ClientApp/src/app/machine-control/machine-control-eeprom/eeprom.component.ts",
+     "line": 219,
+     "snippet": "this.eepromForm.patchValue(this.eeprom)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "eeprom written in a valueChanges/statusChanges subscription",
+     "file": "Src/Server/ClientApp/src/app/machine-control/machine-control-eeprom/eeprom.component.ts",
+     "line": 154,
+     "snippet": "Object.assign(this.eeprom, value)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "eeprom written in after-await",
+     "file": "Src/Server/ClientApp/src/app/machine-control/machine-control-eeprom/eeprom.component.ts",
+     "line": 213,
+     "snippet": "Object.assign(this.eeprom, eeprom)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "eeprom written in after-await",
+     "file": "Src/Server/ClientApp/src/app/machine-control/machine-control-eeprom/eeprom.component.ts",
+     "line": 215,
+     "snippet": "this.eeprom['axis'] = [this.eeprom.axisX, this.eeprom.axisY, this.eeprom.axisZ, this.eeprom.axisA, this.eeprom.axisB, th",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isAxisExtended written in after-await",
+     "file": "Src/Server/ClientApp/src/app/machine-control/machine-control-eeprom/eeprom.component.ts",
+     "line": 217,
+     "snippet": "this.isAxisExtended = eeprom.axisX.dweeSizeOf > 3",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "machineControlState.isConnected"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "serialServer.getMachine()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "machineControlState": "MachineControlState",
+    "serialServer": "SerialServerConnection"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 88,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isLoading",
+     "isMore",
+     "isEepromLoaded",
+     "eepromForm",
+     "keysECommandSyntax",
+     "ECommandSyntax",
+     "eeprom",
+     "keysEReverenceSequence",
+     "EReverenceSequence",
+     "axisFormArray",
+     "keysEReverenceType",
+     "EReverenceType",
+     "isAxisExtended"
+    ],
+    "service": [
+     "machineControlState",
+     "serialServer"
+    ],
+    "unknown": [],
+    "safe": [
+     "compareWithEnum"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FileContentComponent",
+   "file": "Src/Server/ClientApp/src/app/machine-control/machine-control-filecontent/filecontent.component.ts",
+   "line": 26,
+   "selector": "filecontent",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "fileName",
+     "isLoading",
+     "isSaving",
+     "errorMessage",
+     "saveMessage",
+     "text"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MachineControlCommandComponent",
+   "file": "Src/Server/ClientApp/src/app/machine-control/machine-control-main/machine-control-command/machine-control-command.component.ts",
+   "line": 23,
+   "selector": "machinecontrolcommand",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "machineControlState written in after-await",
+     "file": "Src/Server/ClientApp/src/app/machine-control/machine-control-main/machine-control-command/machine-control-command.component.ts",
+     "line": 43,
+     "snippet": "this.machineControlState.machineControlGlobal.lastCommands.unshift(command)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "machineControlState written in after-await",
+     "file": "Src/Server/ClientApp/src/app/machine-control/machine-control-main/machine-control-command/machine-control-command.component.ts",
+     "line": 45,
+     "snippet": "this.machineControlState.machineControlGlobal.lastCommands = this.machineControlState.machineControlGlobal.lastCommands.",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "machineControlState"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MachineControlCoolantComponent",
+   "file": "Src/Server/ClientApp/src/app/machine-control/machine-control-main/machine-control-coolant/machine-control-coolant.component.ts",
+   "line": 23,
+   "selector": "machinecontrolcoolant",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MachineControlCustomComponent",
+   "file": "Src/Server/ClientApp/src/app/machine-control/machine-control-main/machine-control-custom/machine-control-custom.component.ts",
+   "line": 23,
+   "selector": "machinecontrolcustom",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "machineControlState"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MachineControlFileComponent",
+   "file": "Src/Server/ClientApp/src/app/machine-control/machine-control-main/machine-control-file/machine-control-file.component.ts",
+   "line": 25,
+   "selector": "machinecontrolfile",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "machineControlState written in after-await",
+     "file": "Src/Server/ClientApp/src/app/machine-control/machine-control-main/machine-control-file/machine-control-file.component.ts",
+     "line": 51,
+     "snippet": "this.machineControlState.machineControlGlobal.fileName = 'db:' + tmpFileName",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "machineControlState"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MachineControlInfoComponent",
+   "file": "Src/Server/ClientApp/src/app/machine-control/machine-control-main/machine-control-info/machine-control-info.component.ts",
+   "line": 26,
+   "selector": "machinecontrolinfo",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MachineControlJoystickComponent",
+   "file": "Src/Server/ClientApp/src/app/machine-control/machine-control-main/machine-control-joystick/machine-control-joystick.component.ts",
+   "line": 23,
+   "selector": "machinecontroljoystick",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "machineControlState"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MachineControlLaserComponent",
+   "file": "Src/Server/ClientApp/src/app/machine-control/machine-control-main/machine-control-laser/machine-control-laser.component.ts",
+   "line": 23,
+   "selector": "machinecontrollaser",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MachineControlMainComponent",
+   "file": "Src/Server/ClientApp/src/app/machine-control/machine-control-main/machine-control-main.component.ts",
+   "line": 30,
+   "selector": "machinecontrolmain",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in after-await",
+     "file": "Src/Server/ClientApp/src/app/machine-control/machine-control-main/machine-control-main.component.ts",
+     "line": 53,
+     "snippet": "this.isLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in after-await",
+     "file": "Src/Server/ClientApp/src/app/machine-control/machine-control-main/machine-control-main.component.ts",
+     "line": 56,
+     "snippet": "this.isLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "machineControlState.isConnected"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "serialServer.getMachine()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MachineControlCommandComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MachineControlFileComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "machineControlState": "MachineControlState",
+    "machineControlGlobal": "MachineControlGlobal",
+    "serialServer": "SerialServerConnection"
+   },
+   "children": {
+    "resolved": [
+     "MachineControlMenuComponent",
+     "MachineControlMoveComponent",
+     "MachineControlMoveAbcComponent",
+     "MachineControlInfoComponent",
+     "MachineControlCommandComponent",
+     "MachineControlPositionComponent",
+     "MachineControlOffsetComponent",
+     "MachineControlWorkOffsetComponent",
+     "MachineControlSpindleComponent",
+     "MachineControlCoolantComponent",
+     "MachineControlLaserComponent",
+     "MachineControlRotateComponent",
+     "MachineControlSdComponent",
+     "MachineControlRefMoveComponent",
+     "MachineControlCustomComponent",
+     "MachineControlFileComponent",
+     "MachineControlJoystickComponent"
+    ],
+    "ambiguous": [
+     {
+      "tag": "serialporthistory",
+      "candidates": [
+       "SerialPortHistoryComponent",
+       "SerialPortHistoryComponent"
+      ]
+     }
+    ],
+    "library_onpush": 51,
+    "library_unknown": 16
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isLoading"
+    ],
+    "service": [
+     "machineControlState",
+     "machineControlGlobal",
+     "serialServer"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MachineControlMenuComponent",
+   "file": "Src/Server/ClientApp/src/app/machine-control/machine-control-main/machine-control-menu/machine-control-menu.component.ts",
+   "line": 27,
+   "selector": "machinecontrolmenu",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "machineControlGlobal",
+     "serialServer"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MachineControlMoveComponent",
+   "file": "Src/Server/ClientApp/src/app/machine-control/machine-control-main/machine-control-move/machine-control-move.component.ts",
+   "line": 23,
+   "selector": "machinecontrolmove",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "machineControlState"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MachineControlMoveAbcComponent",
+   "file": "Src/Server/ClientApp/src/app/machine-control/machine-control-main/machine-control-move_abc/machine-control-move_abc.component.ts",
+   "line": 23,
+   "selector": "machinecontrolmoveabc",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "machineControlState"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MachineControlOffsetComponent",
+   "file": "Src/Server/ClientApp/src/app/machine-control/machine-control-main/machine-control-offset/machine-control-offset.component.ts",
+   "line": 23,
+   "selector": "machinecontroloffset",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "machineControlState"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MachineControlPositionComponent",
+   "file": "Src/Server/ClientApp/src/app/machine-control/machine-control-main/machine-control-position/machine-control-position.component.ts",
+   "line": 23,
+   "selector": "machinecontrolposition",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "machineControlState"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MachineControlRefMoveComponent",
+   "file": "Src/Server/ClientApp/src/app/machine-control/machine-control-main/machine-control-refmove/machine-control-refmove.component.ts",
+   "line": 23,
+   "selector": "machinecontrolrefmove",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "machineControlState"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MachineControlRotateComponent",
+   "file": "Src/Server/ClientApp/src/app/machine-control/machine-control-main/machine-control-rotate/machine-control-rotate.component.ts",
+   "line": 23,
+   "selector": "machinecontrolrotate",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MachineControlSdComponent",
+   "file": "Src/Server/ClientApp/src/app/machine-control/machine-control-main/machine-control-sd/machine-control-sd.component.ts",
+   "line": 26,
+   "selector": "machinecontrolsd",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "machineControlState"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MachineControlSpindleComponent",
+   "file": "Src/Server/ClientApp/src/app/machine-control/machine-control-main/machine-control-spindle/machine-control-spindle.component.ts",
+   "line": 23,
+   "selector": "machinecontrolspindle",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MachineControlWorkOffsetComponent",
+   "file": "Src/Server/ClientApp/src/app/machine-control/machine-control-main/machine-control-workoffset/machine-control-workoffset.component.ts",
+   "line": 23,
+   "selector": "machinecontrolworkoffset",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "offsetId",
+     "machineControlState"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MachineControlSdListComponent",
+   "file": "Src/Server/ClientApp/src/app/machine-control/machine-control-sdlist/machine-control-sdlist.component.ts",
+   "line": 34,
+   "selector": "machinecontrolsdlist",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "unknown",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-ambiguous",
+     "detail": "serialporthistory"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "machineControlGlobal": "MachineControlGlobal"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [
+     {
+      "tag": "serialporthistory",
+      "candidates": [
+       "SerialPortHistoryComponent",
+       "SerialPortHistoryComponent"
+      ]
+     }
+    ],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "showMore",
+     "isLoading",
+     "errorMessage",
+     "files"
+    ],
+    "service": [
+     "machineControlGlobal"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MachineControlComponent",
+   "file": "Src/Server/ClientApp/src/app/machine-control/machine-control.component.ts",
+   "line": 20,
+   "selector": null,
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MessageBoxComponent",
+   "file": "Src/Server/ClientApp/src/app/modal/message-box/message-box.component.ts",
+   "line": 23,
+   "selector": "app-modal",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NavMenuComponent",
+   "file": "Src/Server/ClientApp/src/app/nav-menu/nav-menu.component.ts",
+   "line": 25,
+   "selector": "app-nav-menu",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "cncLibloggedinService": "CNCLibLoggedinService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 7
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "cncLibloggedinService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PreviewGCodeComponent",
+   "file": "Src/Server/ClientApp/src/app/preview/preview-gcode/preview-gcode.component.ts",
+   "line": 26,
+   "selector": "preview-gcode",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "gCommandsDataSource",
+     "displayedColumns"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PreviewInputComponent",
+   "file": "Src/Server/ClientApp/src/app/preview/preview-input/preview-input.component.ts",
+   "line": 25,
+   "selector": "preview-input",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 26,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "previewOptForm",
+     "isMore"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PreviewViewComponent",
+   "file": "Src/Server/ClientApp/src/app/preview/preview-view/preview-view.component.ts",
+   "line": 42,
+   "selector": "preview-detail",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "imageBlobUrl written in listener (reader.addEventListener)",
+     "file": "Src/Server/ClientApp/src/app/preview/preview-view/preview-view.component.ts",
+     "line": 104,
+     "snippet": "this.imageBlobUrl = reader.result as string",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "serialServer.getMachine()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "previewOpt.renderSizeX (method); the template only binds previewOpt",
+     "line": 79
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "previewOpt.commands (method); the template only binds previewOpt",
+     "line": 91
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "previewOpt.rotate3DVect (method); the template only binds previewOpt",
+     "line": 94
+    }
+   ],
+   "injected_types": {
+    "previewGlobal": "PreviewGlobal",
+    "serialServer": "SerialServerConnection"
+   },
+   "children": {
+    "resolved": [
+     "PreviewGCodeComponent"
+    ],
+    "ambiguous": [
+     {
+      "tag": "preview-input",
+      "candidates": [
+       "PreviewInputComponent",
+       "PreviewInputComponent"
+      ]
+     }
+    ],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "machineMoveTo",
+     "clickPos",
+     "previewOpt",
+     "imageBlobUrl"
+    ],
+    "service": [
+     "previewGlobal",
+     "serialServer"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PreviewComponent",
+   "file": "Src/Server/ClientApp/src/app/preview/preview.component.ts",
+   "line": 20,
+   "selector": null,
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SerialPortHistoryGCodeComponent",
+   "file": "Src/Server/ClientApp/src/app/serialporthistory/serialporthistory-gcode.component/serialporthistory-gcode.component.ts",
+   "line": 30,
+   "selector": "serialporthistorygcode",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "serialcommands written in after-await",
+     "file": "Src/Server/ClientApp/src/app/serialporthistory/serialporthistory-gcode.component/serialporthistory-gcode.component.ts",
+     "line": 115,
+     "snippet": "this.serialcommands = await this.serivalServerService.getHistory(this.forserialportid)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "serialcommandsDataSource written in after-await",
+     "file": "Src/Server/ClientApp/src/app/serialporthistory/serialporthistory-gcode.component/serialporthistory-gcode.component.ts",
+     "line": 117,
+     "snippet": "this.serialcommandsDataSource = new MatTableDataSource<SerialCommand>(this.serialcommands)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "serialcommandsDataSource.paginator (after-await); the same function just assigned serialcommandsDataSource",
+     "line": 118
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 6
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "serialcommands",
+     "forserialportid",
+     "serialcommandsDataSource",
+     "displayedColumns"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SerialPortHistoryPreviewInputComponent",
+   "file": "Src/Server/ClientApp/src/app/serialporthistory/serialporthistory-preview-input/serialporthistory-preview-input.component.ts",
+   "line": 26,
+   "selector": "serialporthistory-preview-input",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "previewOptForm",
+     "isMore"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SerialPortHistoryPreviewViewComponent",
+   "file": "Src/Server/ClientApp/src/app/serialporthistory/serialporthistory-preview-view/serialporthistory-preview-view.component.ts",
+   "line": 38,
+   "selector": "serialporthistroy-preview-view",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "imageBlobUrl written in listener (reader.addEventListener)",
+     "file": "Src/Server/ClientApp/src/app/serialporthistory/serialporthistory-preview-view/serialporthistory-preview-view.component.ts",
+     "line": 99,
+     "snippet": "this.imageBlobUrl = reader.result as string",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "previewGlobal.previewOpt"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "previewGlobal": "SerialPortHistoryPreviewGlobal"
+   },
+   "children": {
+    "resolved": [
+     "SerialPortHistoryPreviewInputComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "imageBlobUrl"
+    ],
+    "service": [
+     "previewGlobal"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SerialPortHistoryComponent",
+   "file": "Src/Server/ClientApp/src/app/serialporthistory/serialporthistory.component.ts",
+   "line": 24,
+   "selector": "serialporthistory",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SerialPortHistoryGCodeComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SerialPortHistoryPreviewViewComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "previewGlobal": "SerialPortHistoryPreviewGlobal"
+   },
+   "children": {
+    "resolved": [
+     "SerialPortHistoryGCodeComponent",
+     "SerialPortHistoryPreviewViewComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "autoreloadonempty"
+    ],
+    "service": [
+     "previewGlobal"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChangePasswordComponent",
+   "file": "Src/Server/ClientApp/src/app/user/change-password/change-password.component.ts",
+   "line": 37,
+   "selector": "change-password",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in promise (.then)",
+     "file": "Src/Server/ClientApp/src/app/user/change-password/change-password.component.ts",
+     "line": 83,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in promise (.catch)",
+     "file": "Src/Server/ClientApp/src/app/user/change-password/change-password.component.ts",
+     "line": 90,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "finished written in promise (.then)",
+     "file": "Src/Server/ClientApp/src/app/user/change-password/change-password.component.ts",
+     "line": 84,
+     "snippet": "this.finished = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in promise (.then)",
+     "file": "Src/Server/ClientApp/src/app/user/change-password/change-password.component.ts",
+     "line": 85,
+     "snippet": "this.error = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in promise (.catch)",
+     "file": "Src/Server/ClientApp/src/app/user/change-password/change-password.component.ts",
+     "line": 89,
+     "snippet": "this.error = error",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "changePasswordForm",
+     "submitted",
+     "loading",
+     "finished",
+     "error"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LoginComponent",
+   "file": "Src/Server/ClientApp/src/app/user/login/login.component.ts",
+   "line": 25,
+   "selector": "login",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in promise (.then)",
+     "file": "Src/Server/ClientApp/src/app/user/login/login.component.ts",
+     "line": 72,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in promise (.catch)",
+     "file": "Src/Server/ClientApp/src/app/user/login/login.component.ts",
+     "line": 77,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in promise (.catch)",
+     "file": "Src/Server/ClientApp/src/app/user/login/login.component.ts",
+     "line": 76,
+     "snippet": "this.error = error",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "loginForm",
+     "submitted",
+     "loading",
+     "error"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RegisterComponent",
+   "file": "Src/Server/ClientApp/src/app/user/register/register.component.ts",
+   "line": 33,
+   "selector": "register",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in promise (.then)",
+     "file": "Src/Server/ClientApp/src/app/user/register/register.component.ts",
+     "line": 84,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in promise (.catch)",
+     "file": "Src/Server/ClientApp/src/app/user/register/register.component.ts",
+     "line": 89,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in promise (.catch)",
+     "file": "Src/Server/ClientApp/src/app/user/register/register.component.ts",
+     "line": 88,
+     "snippet": "this.error = error",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "registerForm",
+     "submitted",
+     "loading",
+     "error"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UserAdminComponent",
+   "file": "Src/Server/ClientApp/src/app/user/user-admin/user-admin.component.ts",
+   "line": 35,
+   "selector": "useradmin",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "RegisterComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ChangePasswordComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "cncLibloggedinService": "CNCLibLoggedinService"
+   },
+   "children": {
+    "resolved": [
+     "RegisterComponent",
+     "ChangePasswordComponent"
+    ],
+    "ambiguous": [
+     {
+      "tag": "login",
+      "candidates": [
+       "LoginComponent",
+       "LoginComponent"
+      ]
+     }
+    ],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isInRegister",
+     "isInChangePassword",
+     "isMore"
+    ],
+    "service": [
+     "cncLibloggedinService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UserComponent",
+   "file": "Src/Server/ClientApp/src/app/user/user.component.ts",
+   "line": 20,
+   "selector": null,
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UserFileViewComponent",
+   "file": "Src/Server/ClientApp/src/app/user-file/user-file-view/user-file-view.component.ts",
+   "line": 36,
+   "selector": "user-file-detail",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "entries written in after-await",
+     "file": "Src/Server/ClientApp/src/app/user-file/user-file-view/user-file-view.component.ts",
+     "line": 115,
+     "snippet": "this.entries = (await this.userFileService.getAll(\"\")).sort((a, b) => a.fileName >= b.fileName ? 1 : -1)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 7
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "entries",
+     "displayedColumns"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UserFileComponent",
+   "file": "Src/Server/ClientApp/src/app/user-file/user-file.component.ts",
+   "line": 21,
+   "selector": null,
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

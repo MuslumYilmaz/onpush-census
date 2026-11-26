@@ -1,0 +1,4449 @@
+{
+ "full_name": "org-quicko/qpon",
+ "angular_major": 22,
+ "eager_only": true,
+ "main": true,
+ "results": [
+  {
+   "class": "AppComponent",
+   "file": "frontend/src/app/app.component.ts",
+   "line": 9,
+   "selector": "app-root",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NotAllowedDialogBoxComponent",
+   "file": "frontend/src/app/components/common/not-allowed-dialog-box/not-allowed-dialog-box.component.ts",
+   "line": 5,
+   "selector": "app-not-allowed-dialog-box",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PopularityChartComponent",
+   "file": "frontend/src/app/components/common/popularity-chart/popularity-chart.component.ts",
+   "line": 7,
+   "selector": "app-popularity-chart",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "title",
+     "labelColumn",
+     "valueColumn",
+     "data",
+     "navigationText",
+     "navigationLink"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AlertTileComponent",
+   "file": "frontend/src/app/components/coupons/coupon-container/common/alert-tile/alert-tile.component.ts",
+   "line": 4,
+   "selector": "app-alert-tile",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "text"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HeaderComponent",
+   "file": "frontend/src/app/components/coupons/coupon-container/common/header/header.component.ts",
+   "line": 7,
+   "selector": "app-coupon-code-creation-header",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "organization"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CouponContainerComponent",
+   "file": "frontend/src/app/components/coupons/coupon-container/coupon-container.component.ts",
+   "line": 25,
+   "selector": "app-coupon-container",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "redirectUri written in subscribe (.subscribe)",
+     "file": "frontend/src/app/components/coupons/coupon-container/coupon-container.component.ts",
+     "line": 81,
+     "snippet": "this.redirectUri = params['redirect'] ?? ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "uri written in subscribe (.subscribe)",
+     "file": "frontend/src/app/components/coupons/coupon-container/coupon-container.component.ts",
+     "line": 75,
+     "snippet": "this.uri = this.router.url",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "couponCodeStore.progress1(), animateBar1(), progress2(), animateBar2(), progress3(), animateBar3(), couponCodeScreenIndex()"
+    }
+   ],
+   "injected_types": {
+    "couponCodeStore": "CouponCodeStore"
+   },
+   "children": {
+    "resolved": [
+     "HeaderComponent",
+     "ProgressBarComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "redirectUri",
+     "uri"
+    ],
+    "service": [
+     "couponCodeStore"
+    ],
+    "unknown": [],
+    "safe": [
+     "hideBackButton"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CreateCampaignComponent",
+   "file": "frontend/src/app/components/coupons/coupon-container/create-campaign/create-campaign.component.ts",
+   "line": 19,
+   "selector": "app-create-campaign",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "createCampaignForm written in effect (effect)",
+     "file": "frontend/src/app/components/coupons/coupon-container/create-campaign/create-campaign.component.ts",
+     "line": 62,
+     "snippet": "this.createCampaignForm.controls['budget'].setErrors({ required: true })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "createCampaignForm written in effect (effect)",
+     "file": "frontend/src/app/components/coupons/coupon-container/create-campaign/create-campaign.component.ts",
+     "line": 65,
+     "snippet": "this.createCampaignForm.markAllAsTouched()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "createCampaignForm written in subscribe (CreateSuccess.subscribe)",
+     "file": "frontend/src/app/components/coupons/coupon-container/create-campaign/create-campaign.component.ts",
+     "line": 92,
+     "snippet": "this.createCampaignForm.reset()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "createCampaignForm written in a valueChanges/statusChanges subscription",
+     "file": "frontend/src/app/components/coupons/coupon-container/create-campaign/create-campaign.component.ts",
+     "line": 108,
+     "snippet": "this.createCampaignForm.controls['budget'].setValidators([ Validators.min(0), ])",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "createCampaignForm written in a valueChanges/statusChanges subscription",
+     "file": "frontend/src/app/components/coupons/coupon-container/create-campaign/create-campaign.component.ts",
+     "line": 111,
+     "snippet": "this.createCampaignForm.controls['budget'].updateValueAndValidity()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "createCampaignForm written in a valueChanges/statusChanges subscription",
+     "file": "frontend/src/app/components/coupons/coupon-container/create-campaign/create-campaign.component.ts",
+     "line": 113,
+     "snippet": "this.createCampaignForm.controls['budget'].clearValidators()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "createCampaignForm written in a valueChanges/statusChanges subscription",
+     "file": "frontend/src/app/components/coupons/coupon-container/create-campaign/create-campaign.component.ts",
+     "line": 114,
+     "snippet": "this.createCampaignForm.controls['budget'].setErrors(null)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "createCampaignForm written in a valueChanges/statusChanges subscription",
+     "file": "frontend/src/app/components/coupons/coupon-container/create-campaign/create-campaign.component.ts",
+     "line": 115,
+     "snippet": "this.createCampaignForm.controls['budget'].updateValueAndValidity()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "budgetConstraintFormControl written in subscribe (CreateSuccess.subscribe)",
+     "file": "frontend/src/app/components/coupons/coupon-container/create-campaign/create-campaign.component.ts",
+     "line": 93,
+     "snippet": "this.budgetConstraintFormControl.reset()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 10,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "coupon",
+     "createCampaignForm",
+     "budgetConstraintFormControl",
+     "organization"
+    ],
+    "service": [],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CreateCouponComponent",
+   "file": "frontend/src/app/components/coupons/coupon-container/create-coupon/create-coupon.component.ts",
+   "line": 19,
+   "selector": "app-create-coupon",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "couponFormGroup written in effect (effect)",
+     "file": "frontend/src/app/components/coupons/coupon-container/create-coupon/create-coupon.component.ts",
+     "line": 60,
+     "snippet": "this.couponFormGroup.markAllAsTouched()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "couponFormGroup written in a valueChanges/statusChanges subscription",
+     "file": "frontend/src/app/components/coupons/coupon-container/create-coupon/create-coupon.component.ts",
+     "line": 85,
+     "snippet": "this.couponFormGroup.controls['discountValue'].setValidators([Validators.min(0), Validators.max(100)])",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "couponFormGroup written in a valueChanges/statusChanges subscription",
+     "file": "frontend/src/app/components/coupons/coupon-container/create-coupon/create-coupon.component.ts",
+     "line": 87,
+     "snippet": "this.couponFormGroup.controls['discountValue'].setValidators([Validators.min(0)])",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 12,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "couponFormGroup",
+     "discountType",
+     "organization",
+     "maxAmount"
+    ],
+    "service": [],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AddMoreComponent",
+   "file": "frontend/src/app/components/coupons/coupon-container/create-coupon-code/add-more/add-more.component.ts",
+   "line": 28,
+   "selector": "app-add-more",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "couponCodeStore.codesWithSpecificCustomers()"
+    }
+   ],
+   "injected_types": {
+    "couponCodeStore": "CouponCodeStore"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 7,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "coupon",
+     "campaign",
+     "couponCodes"
+    ],
+    "service": [
+     "couponCodeStore"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CreateCodeComponent",
+   "file": "frontend/src/app/components/coupons/coupon-container/create-coupon-code/create-code/create-code.component.ts",
+   "line": 33,
+   "selector": "app-create-code",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "createCouponCodeForm written in a valueChanges/statusChanges subscription",
+     "file": "frontend/src/app/components/coupons/coupon-container/create-coupon-code/create-code/create-code.component.ts",
+     "line": 132,
+     "snippet": "this.createCouponCodeForm.get('code')?.setValue(value.toUpperCase(), { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "CreateCouponCodeComponent mutates createCouponCodeForm bound to [createCouponCodeForm]=\"createCouponCodeForm\"",
+     "file": "frontend/src/app/components/coupons/coupon-container/create-coupon-code/create-coupon-code.component.ts",
+     "line": 95,
+     "snippet": "this.createCouponCodeForm.patchValue({ code: value.couponCode.code, description: value.couponCode.description, visibilit"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "signal-written-in-same-callback",
+     "detail": "createCouponCodeForm with showValidationError",
+     "line": 79
+    },
+    {
+     "note": "signal-written-in-same-callback",
+     "detail": "createCouponCodeForm.get.() with errorMessage, showValidationError",
+     "line": 99
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 22,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "coupon",
+     "campaign",
+     "createCouponCodeForm",
+     "visibility",
+     "validity",
+     "minDate"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "showValidationError",
+     "errorMessage"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CreateCouponCodeComponent",
+   "file": "frontend/src/app/components/coupons/coupon-container/create-coupon-code/create-coupon-code.component.ts",
+   "line": 13,
+   "selector": "app-create-coupon-code",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "CreateCodeComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "RedemptionLimitsComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "CreateCodeComponent",
+     "RedemptionLimitsComponent",
+     "CustomerConstraintComponent"
+    ],
+    "ambiguous": [
+     {
+      "tag": "app-add-more",
+      "candidates": [
+       "AddMoreComponent",
+       "AddMoreComponent",
+       "AddMoreComponent"
+      ]
+     }
+    ],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "currentScreen",
+     "createCouponCodeForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CustomerConstraintComponent",
+   "file": "frontend/src/app/components/coupons/coupon-container/create-coupon-code/customer-constraint/customer-constraint.component.ts",
+   "line": 36,
+   "selector": "app-customer-constraint",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "createCouponCodeForm (method); the template only binds createCouponCodeForm",
+     "line": 179
+    },
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "CreateCouponCodeComponent mutates createCouponCodeForm bound to [createCouponCodeForm]; this template does not look at that inside createCouponCodeForm"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 14,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "coupon",
+     "campaign",
+     "createCouponCodeForm",
+     "customerConstraint",
+     "eligibleCustomersForm",
+     "selectedCustomers",
+     "searchControl",
+     "customers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "displayWithItems"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RedemptionLimitsComponent",
+   "file": "frontend/src/app/components/coupons/coupon-container/create-coupon-code/redemption-limits/redemption-limits.component.ts",
+   "line": 12,
+   "selector": "app-redemption-limits",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "createCouponCodeForm written in a valueChanges/statusChanges subscription",
+     "file": "frontend/src/app/components/coupons/coupon-container/create-coupon-code/redemption-limits/redemption-limits.component.ts",
+     "line": 117,
+     "snippet": "control?.enable()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "createCouponCodeForm written in a valueChanges/statusChanges subscription",
+     "file": "frontend/src/app/components/coupons/coupon-container/create-coupon-code/redemption-limits/redemption-limits.component.ts",
+     "line": 119,
+     "snippet": "control?.disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "createCouponCodeForm written in a valueChanges/statusChanges subscription",
+     "file": "frontend/src/app/components/coupons/coupon-container/create-coupon-code/redemption-limits/redemption-limits.component.ts",
+     "line": 126,
+     "snippet": "control?.enable()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "createCouponCodeForm written in a valueChanges/statusChanges subscription",
+     "file": "frontend/src/app/components/coupons/coupon-container/create-coupon-code/redemption-limits/redemption-limits.component.ts",
+     "line": 128,
+     "snippet": "control?.disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "createCouponCodeForm written in a valueChanges/statusChanges subscription",
+     "file": "frontend/src/app/components/coupons/coupon-container/create-coupon-code/redemption-limits/redemption-limits.component.ts",
+     "line": 135,
+     "snippet": "control?.enable()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "createCouponCodeForm written in a valueChanges/statusChanges subscription",
+     "file": "frontend/src/app/components/coupons/coupon-container/create-coupon-code/redemption-limits/redemption-limits.component.ts",
+     "line": 136,
+     "snippet": "control?.setValue(1)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "createCouponCodeForm written in a valueChanges/statusChanges subscription",
+     "file": "frontend/src/app/components/coupons/coupon-container/create-coupon-code/redemption-limits/redemption-limits.component.ts",
+     "line": 138,
+     "snippet": "control?.disable()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    },
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "CreateCouponCodeComponent mutates createCouponCodeForm bound to [createCouponCodeForm]; this template does not look at that inside createCouponCodeForm"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 7,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "coupon",
+     "campaign",
+     "createCouponCodeForm",
+     "minimumAmountChecked",
+     "organization",
+     "maxRedemptionsChecked",
+     "maxRedemptionsPerCustomerChecked"
+    ],
+    "service": [],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EditCampaignComponent",
+   "file": "frontend/src/app/components/coupons/coupon-container/edit-campaign/edit-campaign.component.ts",
+   "line": 15,
+   "selector": "app-edit-campaign",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "budgetConstraintFormControl written in effect (effect)",
+     "file": "frontend/src/app/components/coupons/coupon-container/edit-campaign/edit-campaign.component.ts",
+     "line": 55,
+     "snippet": "this.budgetConstraintFormControl.setValue('limited')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "budgetConstraintFormControl written in effect (effect)",
+     "file": "frontend/src/app/components/coupons/coupon-container/edit-campaign/edit-campaign.component.ts",
+     "line": 57,
+     "snippet": "this.budgetConstraintFormControl.setValue('unlimited')",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "updateCampaignForm (effect); the template only binds updateCampaignForm",
+     "line": 60
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "updateCampaignForm (subscribe); the template only binds updateCampaignForm",
+     "line": 72
+    },
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "AlertTileComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 8,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "coupon",
+     "updateCampaignForm",
+     "budgetConstraintFormControl",
+     "organization",
+     "campaign"
+    ],
+    "service": [],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EditCouponComponent",
+   "file": "frontend/src/app/components/coupons/coupon-container/edit-coupon/edit-coupon.component.ts",
+   "line": 17,
+   "selector": "app-edit-coupon",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "discountType written in effect (effect)",
+     "file": "frontend/src/app/components/coupons/coupon-container/edit-coupon/edit-coupon.component.ts",
+     "line": 62,
+     "snippet": "this.discountType = this.coupon()?.discountType == discountTypeEnum.FIXED ? 'fixed' : 'percentage'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "maxAmount written in effect (effect)",
+     "file": "frontend/src/app/components/coupons/coupon-container/edit-coupon/edit-coupon.component.ts",
+     "line": 63,
+     "snippet": "this.maxAmount = !!(this.coupon()?.discountUpto && parseInt(this.coupon()?.discountUpto!) > 0)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "updateCouponForm (effect); the template only binds updateCouponForm",
+     "line": 65
+    },
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "AlertTileComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 9,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "updateCouponForm",
+     "discountType",
+     "coupon",
+     "organization",
+     "maxAmount"
+    ],
+    "service": [],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EditItemsComponent",
+   "file": "frontend/src/app/components/coupons/coupon-container/edit-items/edit-items.component.ts",
+   "line": 37,
+   "selector": "app-edit-items",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "couponUpdateForm written in effect (effect)",
+     "file": "frontend/src/app/components/coupons/coupon-container/edit-items/edit-items.component.ts",
+     "line": 116,
+     "snippet": "this.couponUpdateForm.get('itemConstraint')?.setValue(this.itemConstraint)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedItems written in effect (effect)",
+     "file": "frontend/src/app/components/coupons/coupon-container/edit-items/edit-items.component.ts",
+     "line": 111,
+     "snippet": "this.selectedItems = [...this.couponItems()!]",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 13,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "coupon",
+     "couponUpdateForm",
+     "eligibleItemsForm",
+     "selectedItems",
+     "searchControl",
+     "items"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "displayWithItems"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CreateOrganizationComponent",
+   "file": "frontend/src/app/components/create-organization-container/create-organization/create-organization.component.ts",
+   "line": 16,
+   "selector": "app-create-organization",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "createOrganizationForm written in effect (effect)",
+     "file": "frontend/src/app/components/create-organization-container/create-organization/create-organization.component.ts",
+     "line": 46,
+     "snippet": "this.createOrganizationForm.markAllAsTouched()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 10,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "createOrganizationForm",
+     "filteredCurrencyList"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CreateOrganizationContainerComponent",
+   "file": "frontend/src/app/components/create-organization-container/create-organization-container.component.ts",
+   "line": 10,
+   "selector": "app-create-organization-container",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "router.url"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "router": "Router"
+   },
+   "children": {
+    "resolved": [
+     "ProgressBarComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "currentStep"
+    ],
+    "service": [
+     "router"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InviteTeamComponent",
+   "file": "frontend/src/app/components/create-organization-container/invite-team/invite-team.component.ts",
+   "line": 21,
+   "selector": "app-invite-team",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "addMemberForm written in a valueChanges/statusChanges subscription",
+     "file": "frontend/src/app/components/create-organization-container/invite-team/invite-team.component.ts",
+     "line": 100,
+     "snippet": "nameControl?.setValue(matchedUser.name)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "addMemberForm written in a valueChanges/statusChanges subscription",
+     "file": "frontend/src/app/components/create-organization-container/invite-team/invite-team.component.ts",
+     "line": 101,
+     "snippet": "nameControl?.disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "addMemberForm written in a valueChanges/statusChanges subscription",
+     "file": "frontend/src/app/components/create-organization-container/invite-team/invite-team.component.ts",
+     "line": 102,
+     "snippet": "passwordControl?.disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "addMemberForm written in a valueChanges/statusChanges subscription",
+     "file": "frontend/src/app/components/create-organization-container/invite-team/invite-team.component.ts",
+     "line": 104,
+     "snippet": "nameControl?.reset()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "addMemberForm written in a valueChanges/statusChanges subscription",
+     "file": "frontend/src/app/components/create-organization-container/invite-team/invite-team.component.ts",
+     "line": 105,
+     "snippet": "nameControl?.enable()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "addMemberForm written in a valueChanges/statusChanges subscription",
+     "file": "frontend/src/app/components/create-organization-container/invite-team/invite-team.component.ts",
+     "line": 106,
+     "snippet": "passwordControl?.enable()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 21,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "members",
+     "addMemberForm",
+     "users",
+     "roles"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SuccessComponent",
+   "file": "frontend/src/app/components/create-organization-container/success/success.component.ts",
+   "line": 8,
+   "selector": "app-success",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "createdOrganization"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AddMoreComponent",
+   "file": "frontend/src/app/components/customers/create-customers-container/create-customers/add-more/add-more.component.ts",
+   "line": 10,
+   "selector": "app-add-more",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "customers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CreateCustomerComponent",
+   "file": "frontend/src/app/components/customers/create-customers-container/create-customers/create-customer/create-customer.component.ts",
+   "line": 18,
+   "selector": "app-create-customer",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "createCustomerForm written in effect (effect)",
+     "file": "frontend/src/app/components/customers/create-customers-container/create-customers/create-customer/create-customer.component.ts",
+     "line": 44,
+     "snippet": "this.createCustomerForm.markAllAsTouched()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "createCustomerForm written in method via effect:call",
+     "file": "frontend/src/app/components/customers/create-customers-container/create-customers/create-customer/create-customer.component.ts",
+     "line": 86,
+     "snippet": "this.createCustomerForm.reset()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 12,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "createCustomerForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CreateCustomersComponent",
+   "file": "frontend/src/app/components/customers/create-customers-container/create-customers/create-customers.component.ts",
+   "line": 6,
+   "selector": "app-create-customers",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "CreateCustomerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "CreateCustomerComponent"
+    ],
+    "ambiguous": [
+     {
+      "tag": "app-add-more",
+      "candidates": [
+       "AddMoreComponent",
+       "AddMoreComponent",
+       "AddMoreComponent"
+      ]
+     }
+    ],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "currentScreen",
+     "customer",
+     "index"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CreateCustomersContainerComponent",
+   "file": "frontend/src/app/components/customers/create-customers-container/create-customers-container.component.ts",
+   "line": 9,
+   "selector": "app-create-customers-container",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ProgressBarComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "organization",
+     "redirectUri",
+     "currentStep"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EditCustomerComponent",
+   "file": "frontend/src/app/components/customers/edit-customer/edit-customer.component.ts",
+   "line": 14,
+   "selector": "app-edit-customer",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "updateCustomerForm written in effect (effect)",
+     "file": "frontend/src/app/components/customers/edit-customer/edit-customer.component.ts",
+     "line": 45,
+     "snippet": "this.updateCustomerForm.patchValue({ name: this.customer()?.name, email: this.customer()?.email, isdCode: this.customer(",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 13,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "organization",
+     "updateCustomerForm",
+     "isLoading"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DynamicComponentLoaderComponent",
+   "file": "frontend/src/app/components/dynamic-component-loader/dynamic-component-loader.component.ts",
+   "line": 21,
+   "selector": "app-dynamic-component-loader",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isLoading"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EditCouponCodeComponent",
+   "file": "frontend/src/app/components/edit-coupon-code/edit-coupon-code.component.ts",
+   "line": 14,
+   "selector": "app-edit-coupon-code",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "redirectUri written in subscribe (.subscribe)",
+     "file": "frontend/src/app/components/edit-coupon-code/edit-coupon-code.component.ts",
+     "line": 62,
+     "snippet": "this.redirectUri = params['redirect']",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "router.url"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "router": "Router"
+   },
+   "children": {
+    "resolved": [
+     "ProgressBarComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "organization",
+     "redirectUri"
+    ],
+    "service": [
+     "router"
+    ],
+    "unknown": [],
+    "safe": [
+     "hideBackButton"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UpdateCodeDetailsComponent",
+   "file": "frontend/src/app/components/edit-coupon-code/update-code-details/update-code-details.component.ts",
+   "line": 43,
+   "selector": "app-update-code-details",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "visibility written in effect (effect)",
+     "file": "frontend/src/app/components/edit-coupon-code/update-code-details/update-code-details.component.ts",
+     "line": 92,
+     "snippet": "this.visibility = this.couponCode()?.visibility == visibilityEnum.PUBLIC ? 'public' : 'private'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "validity written in effect (effect)",
+     "file": "frontend/src/app/components/edit-coupon-code/update-code-details/update-code-details.component.ts",
+     "line": 96,
+     "snippet": "this.validity = this.couponCode()?.durationType == durationTypeEnum.FOREVER ? 'forever' : 'limited'",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "updateCouponCodeForm (effect); the template only binds updateCouponCodeForm",
+     "line": 101
+    },
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 20,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "coupon",
+     "campaign",
+     "updateCouponCodeForm",
+     "couponCode",
+     "visibility",
+     "validity"
+    ],
+    "service": [],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UpdateCustomerConstraintComponent",
+   "file": "frontend/src/app/components/edit-coupon-code/update-customer-constraint/update-customer-constraint.component.ts",
+   "line": 30,
+   "selector": "app-update-customer-constraint",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "customerConstraint written in effect (effect)",
+     "file": "frontend/src/app/components/edit-coupon-code/update-customer-constraint/update-customer-constraint.component.ts",
+     "line": 92,
+     "snippet": "this.customerConstraint = this.couponCode()?.customerConstraint == customerConstraintEnum.ALL ? 'all' : 'specific'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedCustomers written in effect (effect)",
+     "file": "frontend/src/app/components/edit-coupon-code/update-customer-constraint/update-customer-constraint.component.ts",
+     "line": 99,
+     "snippet": "this.selectedCustomers = this.customerCouponCode()!",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 14,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "coupon",
+     "campaign",
+     "updateCouponCodeForm",
+     "customerConstraint",
+     "eligibleCustomersForm",
+     "selectedCustomers",
+     "searchControl",
+     "customers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "displayWithItems"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DeleteDialogComponent",
+   "file": "frontend/src/app/components/home/common/delete-dialog/delete-dialog.component.ts",
+   "line": 5,
+   "selector": "app-delete-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FormDialogBoxComponent",
+   "file": "frontend/src/app/components/home/common/form-dialog-box/form-dialog-box.component.ts",
+   "line": 12,
+   "selector": "app-form-dialog-box",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "GenerateReportDialogComponent mutates reportForm bound to [formGroup]; this template does not look at that inside formGroup"
+    },
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "EditOrganisationProfileDialogComponent mutates form bound to [formGroup]; this template does not look at that inside formGroup"
+    },
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "AddEditUserDialogComponent mutates form bound to [formGroup]; this template does not look at that inside formGroup"
+    },
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "EditProfileDialogComponent mutates form bound to [formGroup]; this template does not look at that inside formGroup"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 5,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "width",
+     "height",
+     "formGroup",
+     "icon",
+     "headerText",
+     "cancelBtnText",
+     "isLoading",
+     "submitBtnText"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChooseOrganizationComponent",
+   "file": "frontend/src/app/components/home/common/header/choose-organization/choose-organization.component.ts",
+   "line": 16,
+   "selector": "app-choose-organization",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 7
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isLoading",
+     "organizations",
+     "organization"
+    ],
+    "service": [],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [
+     "currentOrganization"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HeaderComponent",
+   "file": "frontend/src/app/components/home/common/header/header.component.ts",
+   "line": 10,
+   "selector": "app-header",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "logoPath written in subscribe (.subscribe)",
+     "file": "frontend/src/app/components/home/common/header/header.component.ts",
+     "line": 33,
+     "snippet": "this.logoPath = resolvedTheme === Theme.DARK ? '/assets/logo-dark.svg' : '/assets/logo-light.svg'",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ProfileComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ChooseOrganizationComponent",
+     "ProfileComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "logoPath"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ProfileComponent",
+   "file": "frontend/src/app/components/home/common/header/profile/profile.component.ts",
+   "line": 19,
+   "selector": "app-profile",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "role written in method via effect:call",
+     "file": "frontend/src/app/components/home/common/header/profile/profile.component.ts",
+     "line": 77,
+     "snippet": "this.role = organization.role",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedThemePreference written in subscribe (.subscribe)",
+     "file": "frontend/src/app/components/home/common/header/profile/profile.component.ts",
+     "line": 63,
+     "snippet": "this.selectedThemePreference = res",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 10,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "user",
+     "role",
+     "selectedThemePreference"
+    ],
+    "service": [],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InactiveMessageDialogComponent",
+   "file": "frontend/src/app/components/home/common/inactive-message-dialog/inactive-message-dialog.component.ts",
+   "line": 5,
+   "selector": "app-inactive-message-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SidenavComponent",
+   "file": "frontend/src/app/components/home/common/sidenav/sidenav.component.ts",
+   "line": 8,
+   "selector": "app-sidenav",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 11,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChangeStatusComponent",
+   "file": "frontend/src/app/components/home/coupons/change-status/change-status.component.ts",
+   "line": 5,
+   "selector": "app-change-status",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChangeStatusComponent",
+   "file": "frontend/src/app/components/home/coupons/coupon/campaign/campaign-change-status-dialog/campaign-change-status-dialog.ts",
+   "line": 10,
+   "selector": "app-campaigns-change-status",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data",
+     "isLoading"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CampaignDetailsComponent",
+   "file": "frontend/src/app/components/home/coupons/coupon/campaign/campaign-details/campaign-details.component.ts",
+   "line": 31,
+   "selector": "app-campaign-details",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 7,
+    "library_unknown": 4
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isLoading",
+     "campaign"
+    ],
+    "service": [],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CampaignSummaryComponent",
+   "file": "frontend/src/app/components/home/coupons/coupon/campaign/campaign-summary/campaign-summary.component.ts",
+   "line": 8,
+   "selector": "app-campaign-summary",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 8,
+    "library_unknown": 4
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isLoading",
+     "campaign",
+     "organization"
+    ],
+    "service": [],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CampaignComponent",
+   "file": "frontend/src/app/components/home/coupons/coupon/campaign/campaign.component.ts",
+   "line": 15,
+   "selector": "app-campaign",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "CampaignDetailsComponent",
+     "CampaignSummaryComponent",
+     "CouponCodeListComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isLoading",
+     "coupon",
+     "campaign"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CouponCodeChangeStatusDialogComponent",
+   "file": "frontend/src/app/components/home/coupons/coupon/campaign/coupon-code/coupon-code-change-status-dialog/coupon-code-change-status-dialog.component.ts",
+   "line": 6,
+   "selector": "app-coupon-code-change-status-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data",
+     "isLoading"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CouponCodeDetailsComponent",
+   "file": "frontend/src/app/components/home/coupons/coupon/campaign/coupon-code/coupon-code-details/coupon-code-details.component.ts",
+   "line": 21,
+   "selector": "app-coupon-code-details",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "customerConstraint written in effect (effect)",
+     "file": "frontend/src/app/components/home/coupons/coupon/campaign/coupon-code/coupon-code-details/coupon-code-details.component.ts",
+     "line": 66,
+     "snippet": "this.customerConstraint = this.couponCode()?.customerConstraint == customerConstraintEnum.ALL ? 'all' : 'specific'",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 8,
+    "library_unknown": 8
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isLoading",
+     "couponCode",
+     "customerConstraint",
+     "customers"
+    ],
+    "service": [],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CouponCodeComponent",
+   "file": "frontend/src/app/components/home/coupons/coupon/campaign/coupon-code/coupon-code.component.ts",
+   "line": 40,
+   "selector": "app-coupon-code",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "CouponCodeDetailsComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "RedemptionListComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "CouponCodeDetailsComponent",
+     "RedemptionListComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 11,
+    "library_unknown": 7
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isLoading",
+     "coupon",
+     "campaign",
+     "loading",
+     "couponCode"
+    ],
+    "service": [],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RedemptionListComponent",
+   "file": "frontend/src/app/components/home/coupons/coupon/campaign/coupon-code/redemption-list/redemption-list.component.ts",
+   "line": 26,
+   "selector": "app-redemption-list",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "isFilterApplied written in a valueChanges/statusChanges subscription",
+     "file": "frontend/src/app/components/home/coupons/coupon/campaign/coupon-code/redemption-list/redemption-list.component.ts",
+     "line": 107,
+     "snippet": "this.isFilterApplied = true",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "datasource-write",
+     "detail": "datasource.data (effect); the template only binds datasource",
+     "line": 81
+    },
+    {
+     "note": "datasource-write",
+     "detail": "datasource.data (effect); the template only binds datasource",
+     "line": 91
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 8
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "redemptions",
+     "count",
+     "searchControl",
+     "datasource",
+     "isFilterApplied",
+     "isLoading",
+     "columns"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "sortOptions",
+     "paginationOptions"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CouponCodeChangeStatusDialogComponent",
+   "file": "frontend/src/app/components/home/coupons/coupon/campaign/coupon-code-list/coupon-code-change-status-dialog/coupon-code-change-status.component.ts",
+   "line": 6,
+   "selector": "app-coupon-codes-change-status",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data",
+     "isLoading"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CouponCodeListComponent",
+   "file": "frontend/src/app/components/home/coupons/coupon/campaign/coupon-code-list/coupon-code-list.component.ts",
+   "line": 46,
+   "selector": "app-coupon-code-list",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "datasource-write",
+     "detail": "datasource.data (effect); the template only binds datasource",
+     "line": 127
+    },
+    {
+     "note": "service-call-external",
+     "detail": "couponCodesStore.isSorting()"
+    }
+   ],
+   "injected_types": {
+    "couponCodesStore": "CouponCodesStore"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 14,
+    "library_unknown": 23
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "searchControl",
+     "isLoading",
+     "datasource",
+     "couponCodes",
+     "columns",
+     "tempDatasource",
+     "count"
+    ],
+    "service": [
+     "couponCodesStore"
+    ],
+    "unknown": [],
+    "safe": [
+     "sortActive",
+     "sortDirection",
+     "paginationOptions"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FilterDialogComponent",
+   "file": "frontend/src/app/components/home/coupons/coupon/campaign/coupon-code-list/filter-dialog/filter-dialog.component.ts",
+   "line": 11,
+   "selector": "app-filter-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 13,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "filterForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CouponDetailsComponent",
+   "file": "frontend/src/app/components/home/coupons/coupon/coupon-details/coupon-details.component.ts",
+   "line": 26,
+   "selector": "app-coupon-details",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 8,
+    "library_unknown": 5
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isLoading",
+     "coupon",
+     "organization"
+    ],
+    "service": [],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CouponSummaryComponent",
+   "file": "frontend/src/app/components/home/coupons/coupon/coupon-summary/coupon-summary.component.ts",
+   "line": 9,
+   "selector": "app-coupon-summary",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 8,
+    "library_unknown": 4
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isLoading",
+     "coupon",
+     "organization",
+     "couponSummary"
+    ],
+    "service": [],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CampaignsComponent",
+   "file": "frontend/src/app/components/home/coupons/coupon/coupon-tab/campaigns/campaigns.component.ts",
+   "line": 54,
+   "selector": "app-campaigns",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "isFilterApplied written in a valueChanges/statusChanges subscription",
+     "file": "frontend/src/app/components/home/coupons/coupon/coupon-tab/campaigns/campaigns.component.ts",
+     "line": 165,
+     "snippet": "this.isFilterApplied = true",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "datasource-write",
+     "detail": "datasource.data (effect); the template only binds datasource",
+     "line": 139
+    },
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 14,
+    "library_unknown": 20
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "campaignSummaries",
+     "count",
+     "searchControl",
+     "isLoading",
+     "datasource",
+     "isFilterApplied",
+     "organization",
+     "columns",
+     "tempDatasource"
+    ],
+    "service": [],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [
+     "sortOptions",
+     "paginationOptions"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChangeStatusComponent",
+   "file": "frontend/src/app/components/home/coupons/coupon/coupon-tab/campaigns/change-status/change-status.component.ts",
+   "line": 11,
+   "selector": "app-campaigns-change-status",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data",
+     "isLoading"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CouponTabComponent",
+   "file": "frontend/src/app/components/home/coupons/coupon/coupon-tab/coupon-tab.component.ts",
+   "line": 7,
+   "selector": "app-coupon-tab",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "CampaignsComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "CampaignsComponent",
+     "EligibleItemsComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EligibleItemsComponent",
+   "file": "frontend/src/app/components/home/coupons/coupon/coupon-tab/eligible-items/eligible-items.component.ts",
+   "line": 25,
+   "selector": "app-eligible-items",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "datasource-write",
+     "detail": "datasource.data (effect); the template only binds datasource",
+     "line": 83
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 12,
+    "library_unknown": 8
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "coupon",
+     "searchControl",
+     "isLoading",
+     "datasource",
+     "columns",
+     "tempDatasource",
+     "count"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "paginationOptions"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CouponComponent",
+   "file": "frontend/src/app/components/home/coupons/coupon/coupon.component.ts",
+   "line": 15,
+   "selector": "app-coupon",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "couponId written in subscribe (.subscribe)",
+     "file": "frontend/src/app/components/home/coupons/coupon/coupon.component.ts",
+     "line": 43,
+     "snippet": "this.couponId = params['coupon_id']",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "couponStore.coupon"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "CouponTabComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "couponStore": "CouponStore"
+   },
+   "children": {
+    "resolved": [
+     "CouponDetailsComponent",
+     "CouponSummaryComponent",
+     "CouponTabComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isLoading",
+     "coupon",
+     "couponId",
+     "organizationId"
+    ],
+    "service": [
+     "couponStore"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CouponFilterDialogComponent",
+   "file": "frontend/src/app/components/home/coupons/coupon-filter-dialog/coupon-filter-dialog.component.ts",
+   "line": 11,
+   "selector": "app-coupon-filter-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 12,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "filterForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CouponsComponent",
+   "file": "frontend/src/app/components/home/coupons/coupons.component.ts",
+   "line": 46,
+   "selector": "app-coupons",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "isFilterApplied written in a valueChanges/statusChanges subscription",
+     "file": "frontend/src/app/components/home/coupons/coupons.component.ts",
+     "line": 161,
+     "snippet": "this.isFilterApplied = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isFilterApplied written in subscribe (.subscribe)",
+     "file": "frontend/src/app/components/home/coupons/coupons.component.ts",
+     "line": 290,
+     "snippet": "this.isFilterApplied = true",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "datasource-write",
+     "detail": "couponDatasource.data (effect); the template only binds couponDatasource",
+     "line": 134
+    },
+    {
+     "note": "datasource-write",
+     "detail": "couponDatasource.data (effect); the template only binds couponDatasource",
+     "line": 142
+    },
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 15,
+    "library_unknown": 17
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "coupons",
+     "count",
+     "isLoading",
+     "isSorting",
+     "isFilterApplied",
+     "searchControl",
+     "couponDatasource",
+     "organization",
+     "columns",
+     "tempDatasource"
+    ],
+    "service": [],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [
+     "sortOptions",
+     "paginationOptions"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CustomersComponent",
+   "file": "frontend/src/app/components/home/customers/customers.component.ts",
+   "line": 35,
+   "selector": "app-customers",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "isFilterApplied written in a valueChanges/statusChanges subscription",
+     "file": "frontend/src/app/components/home/customers/customers.component.ts",
+     "line": 116,
+     "snippet": "this.isFilterApplied = true",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "datasource-write",
+     "detail": "customerDataSource.data (effect); the template only binds customerDataSource",
+     "line": 91
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 14,
+    "library_unknown": 11
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "customers",
+     "count",
+     "isLoading",
+     "isFilterApplied",
+     "searchControl",
+     "customerDataSource",
+     "columns",
+     "tempDatasource",
+     "take"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "paginationOptions"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DeleteCustomerDialogComponent",
+   "file": "frontend/src/app/components/home/customers/delete-customer-dialog/delete-customer-dialog.component.ts",
+   "line": 5,
+   "selector": "app-delete-customer-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CouponCodesListComponent",
+   "file": "frontend/src/app/components/home/dashboard/coupon-codes-list/coupon-codes-list.component.ts",
+   "line": 12,
+   "selector": "app-coupon-codes-list",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "couponCodesStore.isLoading(), popularityData()"
+    }
+   ],
+   "injected_types": {
+    "couponCodesStore": "CouponCodeSummaryStore"
+   },
+   "children": {
+    "resolved": [
+     "DateRangeFilterComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "labelColumn",
+     "valueColumn"
+    ],
+    "service": [
+     "couponCodesStore"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DashboardComponent",
+   "file": "frontend/src/app/components/home/dashboard/dashboard.component.ts",
+   "line": 19,
+   "selector": "app-dashboard",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SalesTrendChartComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    }
+   ],
+   "injected_types": {
+    "salesSummaryStore": "SalesSummaryStore",
+    "dateRangeStore": "DateRangeStore"
+   },
+   "children": {
+    "resolved": [
+     "DashboardSalesAnalyticsComponent",
+     "PopularityChartComponent",
+     "SalesTrendChartComponent",
+     "RedemptionListComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 7
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "user",
+     "itemLoading",
+     "itemPopularityData",
+     "couponLoading",
+     "couponPopularityData"
+    ],
+    "service": [
+     "salesSummaryStore",
+     "dateRangeStore"
+    ],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [
+     "salesLoading",
+     "graphData"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PopularProductsListComponent",
+   "file": "frontend/src/app/components/home/dashboard/popular-products-list/popular-products-list.component.ts",
+   "line": 12,
+   "selector": "app-popular-products-list",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "itemSummaryStore.isLoading(), popularityData()"
+    }
+   ],
+   "injected_types": {
+    "itemSummaryStore": "ItemSummaryStore"
+   },
+   "children": {
+    "resolved": [
+     "DateRangeFilterComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "labelColumn",
+     "valueColumn"
+    ],
+    "service": [
+     "itemSummaryStore"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RedemptionListComponent",
+   "file": "frontend/src/app/components/home/dashboard/recent-redemption-list/redemption-list.component.ts",
+   "line": 27,
+   "selector": "app-recent-redemption-list",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "datasource-write",
+     "detail": "datasource.data (effect); the template only binds datasource",
+     "line": 86
+    },
+    {
+     "note": "datasource-write",
+     "detail": "datasource.data (effect); the template only binds datasource",
+     "line": 94
+    },
+    {
+     "note": "datasource-write",
+     "detail": "datasource.data (effect); the template only binds datasource",
+     "line": 99
+    },
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 13
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "datasource",
+     "isLoading",
+     "organization",
+     "columns"
+    ],
+    "service": [],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [
+     "sortOptions"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RedemptionListComponent",
+   "file": "frontend/src/app/components/home/dashboard/redemption-list/redemption-list.component.ts",
+   "line": 28,
+   "selector": "dashboard-redemption-list",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "datasource-write",
+     "detail": "datasource.data (effect); the template only binds datasource",
+     "line": 84
+    },
+    {
+     "note": "datasource-write",
+     "detail": "datasource.data (effect); the template only binds datasource",
+     "line": 93
+    },
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "DateRangeFilterComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 12
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "searchControl",
+     "datasource",
+     "isLoading",
+     "organization",
+     "columns",
+     "count"
+    ],
+    "service": [],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [
+     "sortOptions",
+     "paginationOptions"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DashboardSalesAnalyticsComponent",
+   "file": "frontend/src/app/components/home/dashboard/sales-analytics/sales-analytics.component.ts",
+   "line": 10,
+   "selector": "app-dashboard-sales-analytics",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "DateRangeFilterComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 8,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "userName",
+     "currentDate",
+     "stats",
+     "organization"
+    ],
+    "service": [],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SalesTrendChartComponent",
+   "file": "frontend/src/app/components/home/dashboard/sales-chart/sales-trend-chart.component.ts",
+   "line": 32,
+   "selector": "app-sales-trend-chart",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "chartData written in after-view-hook",
+     "file": "frontend/src/app/components/home/dashboard/sales-chart/sales-trend-chart.component.ts",
+     "line": 336,
+     "snippet": "this.chartData.datasets[0].backgroundColor = gradientGross",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "chartData written in after-view-hook",
+     "file": "frontend/src/app/components/home/dashboard/sales-chart/sales-trend-chart.component.ts",
+     "line": 337,
+     "snippet": "this.chartData.datasets[1].backgroundColor = gradientNet",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "hasData",
+     "chartData",
+     "chartOptions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HomeComponent",
+   "file": "frontend/src/app/components/home/home.component.ts",
+   "line": 6,
+   "selector": "app-home",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "HeaderComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "HeaderComponent",
+     "SidenavComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DeleteItemDialogComponent",
+   "file": "frontend/src/app/components/home/items/delete-item-dialog/delete-item-dialog.component.ts",
+   "line": 5,
+   "selector": "app-delete-item-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ItemsComponent",
+   "file": "frontend/src/app/components/home/items/items.component.ts",
+   "line": 35,
+   "selector": "app-items",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "isFilterApplied written in a valueChanges/statusChanges subscription",
+     "file": "frontend/src/app/components/home/items/items.component.ts",
+     "line": 125,
+     "snippet": "this.isFilterApplied = true",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "datasource-write",
+     "detail": "itemsDatasource.data (effect); the template only binds itemsDatasource",
+     "line": 83
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 11,
+    "library_unknown": 8
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "items",
+     "count",
+     "isLoading",
+     "isFilterApplied",
+     "searchControl",
+     "tempDatasource",
+     "columns",
+     "itemsDatasource"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "paginationOptions"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GenerateReportDialogComponent",
+   "file": "frontend/src/app/components/home/reports/report-dialog-box/report-dialog-box.component.ts",
+   "line": 28,
+   "selector": "app-generate-report-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "reportForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "frontend/src/app/components/home/reports/report-dialog-box/report-dialog-box.component.ts",
+     "line": 112,
+     "snippet": "this.reportForm.patchValue({ reportPeriod: 'custom' }, { emitEvent: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "reportForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "frontend/src/app/components/home/reports/report-dialog-box/report-dialog-box.component.ts",
+     "line": 162,
+     "snippet": "this.reportForm.patchValue({ start: momentStart, end: momentEnd })",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "dialogRef": "MatDialogRef"
+   },
+   "children": {
+    "resolved": [
+     "FormDialogBoxComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 11,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "reportForm",
+     "data",
+     "reportPeriod",
+     "minDate",
+     "maxDate"
+    ],
+    "service": [
+     "dialogRef"
+    ],
+    "unknown": [],
+    "safe": [
+     "onSubmit"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ReportsComponent",
+   "file": "frontend/src/app/components/home/reports/reports.component.ts",
+   "line": 10,
+   "selector": "app-reports",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 5,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "reportsMap",
+     "reportsDesc"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ApiKeysComponent",
+   "file": "frontend/src/app/components/home/settings/api-keys/api-keys.component.ts",
+   "line": 23,
+   "selector": "app-api-keys",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 8,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "isLoading",
+     "apiKey"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ApiCredentialsDialogComponent",
+   "file": "frontend/src/app/components/home/settings/api-keys/common/api-credentials-dialog/api-credentials-dialog.component.ts",
+   "line": 12,
+   "selector": "app-api-credentials-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 8,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EditOrganisationProfileDialogComponent",
+   "file": "frontend/src/app/components/home/settings/organization-profile/edit-organisation-profile-dialog/edit-organisation-profile-dialog.component.ts",
+   "line": 14,
+   "selector": "app-edit-organisation-profile-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "dialogRef": "MatDialogRef"
+   },
+   "children": {
+    "resolved": [
+     "FormDialogBoxComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form"
+    ],
+    "service": [
+     "dialogRef"
+    ],
+    "unknown": [],
+    "safe": [
+     "save"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "OrganizationProfileComponent",
+   "file": "frontend/src/app/components/home/settings/organization-profile/organization-profile.component.ts",
+   "line": 19,
+   "selector": "app-organization-profile",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "organizationStore.organizaiton()"
+    }
+   ],
+   "injected_types": {
+    "organizationStore": "OrganizationStore"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "organizationStore"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SettingsComponent",
+   "file": "frontend/src/app/components/home/settings/settings.component.ts",
+   "line": 8,
+   "selector": "app-settings",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "UserProfileComponent",
+     "OrganizationProfileComponent",
+     "TeamUsersComponent",
+     "ApiKeysComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 5,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AddEditUserDialogComponent",
+   "file": "frontend/src/app/components/home/settings/team/add-edit-user-dialog/add-edit-user-dialog.component.ts",
+   "line": 16,
+   "selector": "app-add-edit-user-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "frontend/src/app/components/home/settings/team/add-edit-user-dialog/add-edit-user-dialog.component.ts",
+     "line": 103,
+     "snippet": "this.form.updateValueAndValidity({ onlySelf: false })",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "frontend/src/app/components/home/settings/team/add-edit-user-dialog/add-edit-user-dialog.component.ts",
+     "line": 107,
+     "snippet": "this.form.updateValueAndValidity({ onlySelf: false })",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "dialogRef": "MatDialogRef"
+   },
+   "children": {
+    "resolved": [
+     "FormDialogBoxComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 21,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form",
+     "isEditMode",
+     "roles",
+     "visibility"
+    ],
+    "service": [
+     "dialogRef"
+    ],
+    "unknown": [],
+    "safe": [
+     "save"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TeamUsersComponent",
+   "file": "frontend/src/app/components/home/settings/team/team.component.ts",
+   "line": 28,
+   "selector": "app-team-users",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "datasource-write",
+     "detail": "dataSource.data (effect); the template only binds dataSource",
+     "line": 66
+    },
+    {
+     "note": "service-call-external",
+     "detail": "usersStore.users()"
+    }
+   ],
+   "injected_types": {
+    "usersStore": "OrganizationUsersStore"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 7,
+    "library_unknown": 5
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "dataSource",
+     "columns"
+    ],
+    "service": [
+     "usersStore"
+    ],
+    "unknown": [],
+    "safe": [
+     "pagination"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EditProfileDialogComponent",
+   "file": "frontend/src/app/components/home/settings/user-profile/edit-profile-dialog/edit-profile-dialog.component.ts",
+   "line": 14,
+   "selector": "app-edit-profile-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "userStore.isLoading()"
+    }
+   ],
+   "injected_types": {
+    "dialogRef": "MatDialogRef",
+    "userStore": "UserStore"
+   },
+   "children": {
+    "resolved": [
+     "FormDialogBoxComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 16,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form",
+     "visibility"
+    ],
+    "service": [
+     "dialogRef",
+     "userStore"
+    ],
+    "unknown": [],
+    "safe": [
+     "save"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UserProfileComponent",
+   "file": "frontend/src/app/components/home/settings/user-profile/user-profile.component.ts",
+   "line": 12,
+   "selector": "app-user-profile",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "userStore.isLoading(), user()"
+    }
+   ],
+   "injected_types": {
+    "userStore": "UserStore"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "userStore"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EditItemComponent",
+   "file": "frontend/src/app/components/items/edit-item/edit-item.component.ts",
+   "line": 16,
+   "selector": "app-edit-item",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "updateItemForm written in effect (effect)",
+     "file": "frontend/src/app/components/items/edit-item/edit-item.component.ts",
+     "line": 61,
+     "snippet": "this.updateItemForm.patchValue({ name: this.item()?.name, description: this.item()?.description, externalId: this.item()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 12,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "organization",
+     "updateItemForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AddMoreComponent",
+   "file": "frontend/src/app/components/items/items-container/create-items/add-more/add-more.component.ts",
+   "line": 10,
+   "selector": "app-add-more",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "items"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CreateItemComponent",
+   "file": "frontend/src/app/components/items/items-container/create-items/create-item/create-item.component.ts",
+   "line": 21,
+   "selector": "app-create-item",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "createItemForm written in effect (effect)",
+     "file": "frontend/src/app/components/items/items-container/create-items/create-item/create-item.component.ts",
+     "line": 62,
+     "snippet": "this.createItemForm.markAllAsTouched()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 13,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "createItemForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CreateItemsComponent",
+   "file": "frontend/src/app/components/items/items-container/create-items/create-items.component.ts",
+   "line": 7,
+   "selector": "app-create-items",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "CreateItemComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "CreateItemComponent"
+    ],
+    "ambiguous": [
+     {
+      "tag": "app-add-more",
+      "candidates": [
+       "AddMoreComponent",
+       "AddMoreComponent",
+       "AddMoreComponent"
+      ]
+     }
+    ],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "currentScreen",
+     "item",
+     "index"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ItemsContainerComponent",
+   "file": "frontend/src/app/components/items/items-container/items-container.component.ts",
+   "line": 9,
+   "selector": "app-items-container",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ProgressBarComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "organization",
+     "redirectUri",
+     "currentStep"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LoginComponent",
+   "file": "frontend/src/app/components/login/login.component.ts",
+   "line": 16,
+   "selector": "app-login",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 8,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "loginFormGroup",
+     "hidePassword"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "OrganizationsComponent",
+   "file": "frontend/src/app/components/organizations/organizations.component.ts",
+   "line": 10,
+   "selector": "app-organizations",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isLoading",
+     "organizations"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SuperAdminOrganizationsComponent",
+   "file": "frontend/src/app/components/super-admin-organizations/super-admin-organizations.component.ts",
+   "line": 18,
+   "selector": "app-super-admin-organizations",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "isFilterApplied written in a valueChanges/statusChanges subscription",
+     "file": "frontend/src/app/components/super-admin-organizations/super-admin-organizations.component.ts",
+     "line": 90,
+     "snippet": "this.isFilterApplied = true",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "datasource-write",
+     "detail": "datasource.data (effect); the template only binds datasource",
+     "line": 69
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 9,
+    "library_unknown": 15
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "count",
+     "isLoading",
+     "isFilterApplied",
+     "searchControl",
+     "datasource",
+     "columns",
+     "tempDatasource"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "sortOptions",
+     "paginationOptions"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SuperAdminSetupComponent",
+   "file": "frontend/src/app/components/super-admin-setup/super-admin-setup.component.ts",
+   "line": 13,
+   "selector": "app-super-admin-setup",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 11,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "createSuperAdminForm",
+     "hidePassword"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ProgressBarComponent",
+   "file": "frontend/src/app/layouts/progress-bar/progress-bar.component.ts",
+   "line": 5,
+   "selector": "app-progress-bar",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "animate",
+     "fillPercentage"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DateRangeFilterComponent",
+   "file": "frontend/src/app/layouts/range-selector/date-range-filter.component.ts",
+   "line": 36,
+   "selector": "app-date-range-filter",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "sidebarRanges",
+     "dateForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "label",
+     "tempActiveRange"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

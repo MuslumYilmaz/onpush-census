@@ -1,0 +1,716 @@
+{
+ "full_name": "sloweyyy/cloud-native-ecommerce-platform",
+ "angular_major": 21,
+ "eager_only": false,
+ "main": false,
+ "results": [
+  {
+   "class": "AppComponent",
+   "file": "frontend/legacy-angular/src/app/app.component.ts",
+   "line": 9,
+   "selector": "app-root",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "NavbarComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "NavbarComponent",
+     "FooterComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BasketComponent",
+   "file": "frontend/legacy-angular/src/app/basket/basket.component.ts",
+   "line": 5,
+   "selector": "app-basket",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "basketService": "BasketService"
+   },
+   "children": {
+    "resolved": [
+     "OrderSummaryComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "basketService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CheckoutComponent",
+   "file": "frontend/legacy-angular/src/app/checkout/checkout.component.ts",
+   "line": 8,
+   "selector": "app-checkout",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "basketService": "BasketService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "basketService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FooterComponent",
+   "file": "frontend/legacy-angular/src/app/core/footer/footer.component.ts",
+   "line": 3,
+   "selector": "app-footer",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HeaderComponent",
+   "file": "frontend/legacy-angular/src/app/core/header/header.component.ts",
+   "line": 4,
+   "selector": "app-header",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "bcService": "BreadcrumbService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "bcService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NavbarComponent",
+   "file": "frontend/legacy-angular/src/app/core/navbar/navbar.component.ts",
+   "line": 6,
+   "selector": "app-navbar",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isUserAuthenticated written in subscribe (.subscribe)",
+     "file": "frontend/legacy-angular/src/app/core/navbar/navbar.component.ts",
+     "line": 25,
+     "snippet": "this.isUserAuthenticated = !!user",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "basketService": "BasketService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isUserAuthenticated"
+    ],
+    "service": [
+     "basketService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NotFoundComponent",
+   "file": "frontend/legacy-angular/src/app/core/not-found/not-found.component.ts",
+   "line": 3,
+   "selector": "app-not-found",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ServerErrorComponent",
+   "file": "frontend/legacy-angular/src/app/core/server-error/server-error.component.ts",
+   "line": 3,
+   "selector": "app-server-error",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UnAuthenticatedComponent",
+   "file": "frontend/legacy-angular/src/app/core/un-authenticated/un-authenticated.component.ts",
+   "line": 3,
+   "selector": "app-un-authenticated",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HomeComponent",
+   "file": "frontend/legacy-angular/src/app/home/home.component.ts",
+   "line": 3,
+   "selector": "app-home",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "OrderSummaryComponent",
+   "file": "frontend/legacy-angular/src/app/shared/order-summary/order-summary.component.ts",
+   "line": 4,
+   "selector": "app-order-summary",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "basketService": "BasketService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "basketService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AddProductComponent",
+   "file": "frontend/legacy-angular/src/app/store/add-product/add-product.component.ts",
+   "line": 8,
+   "selector": "app-add-product",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isUploading written in subscribe (.subscribe)",
+     "file": "frontend/legacy-angular/src/app/store/add-product/add-product.component.ts",
+     "line": 109,
+     "snippet": "this.isUploading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isUploading written in subscribe (.subscribe)",
+     "file": "frontend/legacy-angular/src/app/store/add-product/add-product.component.ts",
+     "line": 119,
+     "snippet": "this.isUploading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isSubmitting written in subscribe (.subscribe)",
+     "file": "frontend/legacy-angular/src/app/store/add-product/add-product.component.ts",
+     "line": 114,
+     "snippet": "this.isSubmitting = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isSubmitting written in subscribe (.subscribe)",
+     "file": "frontend/legacy-angular/src/app/store/add-product/add-product.component.ts",
+     "line": 120,
+     "snippet": "this.isSubmitting = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isSubmitting written in subscribe (.subscribe)",
+     "file": "frontend/legacy-angular/src/app/store/add-product/add-product.component.ts",
+     "line": 148,
+     "snippet": "this.isSubmitting = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isSubmitting written in subscribe (.subscribe)",
+     "file": "frontend/legacy-angular/src/app/store/add-product/add-product.component.ts",
+     "line": 154,
+     "snippet": "this.isSubmitting = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "uploadedImageUrl written in subscribe (.subscribe)",
+     "file": "frontend/legacy-angular/src/app/store/add-product/add-product.component.ts",
+     "line": 111,
+     "snippet": "this.uploadedImageUrl = response.imageUrl",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "brands written in subscribe (.subscribe)",
+     "file": "frontend/legacy-angular/src/app/store/add-product/add-product.component.ts",
+     "line": 41,
+     "snippet": "this.brands = brands",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "types written in subscribe (.subscribe)",
+     "file": "frontend/legacy-angular/src/app/store/add-product/add-product.component.ts",
+     "line": 42,
+     "snippet": "this.types = types",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "submitSuccess written in subscribe (.subscribe)",
+     "file": "frontend/legacy-angular/src/app/store/add-product/add-product.component.ts",
+     "line": 149,
+     "snippet": "this.submitSuccess = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "submitError written in subscribe (.subscribe)",
+     "file": "frontend/legacy-angular/src/app/store/add-product/add-product.component.ts",
+     "line": 115,
+     "snippet": "this.submitError = response.errorMessage || 'Failed to upload image'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "submitError written in subscribe (.subscribe)",
+     "file": "frontend/legacy-angular/src/app/store/add-product/add-product.component.ts",
+     "line": 121,
+     "snippet": "this.submitError = 'Failed to upload image. Please try again.'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "submitError written in subscribe (.subscribe)",
+     "file": "frontend/legacy-angular/src/app/store/add-product/add-product.component.ts",
+     "line": 155,
+     "snippet": "this.submitError = 'Failed to create product. Please try again.'",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "form",
+     "isUploading",
+     "isSubmitting",
+     "selectedFile",
+     "uploadedImageUrl",
+     "brands",
+     "types",
+     "submitSuccess",
+     "submitError"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ProductDetailsComponent",
+   "file": "frontend/legacy-angular/src/app/store/product-details/product-details.component.ts",
+   "line": 9,
+   "selector": "app-product-details",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "product written in subscribe (.subscribe)",
+     "file": "frontend/legacy-angular/src/app/store/product-details/product-details.component.ts",
+     "line": 37,
+     "snippet": "this.product = response",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "product",
+     "quantity"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ProductItemsComponent",
+   "file": "frontend/legacy-angular/src/app/store/product-items/product-items.component.ts",
+   "line": 5,
+   "selector": "app-product-items",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "product"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "StoreComponent",
+   "file": "frontend/legacy-angular/src/app/store/store.component.ts",
+   "line": 8,
+   "selector": "app-store",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "products written in subscribe (.subscribe)",
+     "file": "frontend/legacy-angular/src/app/store/store.component.ts",
+     "line": 41,
+     "snippet": "this.products = response.data",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "brands written in subscribe (.subscribe)",
+     "file": "frontend/legacy-angular/src/app/store/store.component.ts",
+     "line": 52,
+     "snippet": "this.brands = [{id:'', name:'All'}, ...response]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "storeParams written in subscribe (.subscribe)",
+     "file": "frontend/legacy-angular/src/app/store/store.component.ts",
+     "line": 42,
+     "snippet": "this.storeParams.pageNumber = response.pageIndex",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "storeParams written in subscribe (.subscribe)",
+     "file": "frontend/legacy-angular/src/app/store/store.component.ts",
+     "line": 43,
+     "snippet": "this.storeParams.pageSize = response.pageSize",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "types written in subscribe (.subscribe)",
+     "file": "frontend/legacy-angular/src/app/store/store.component.ts",
+     "line": 60,
+     "snippet": "this.types = [{id:'', name:'All'}, ...response]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "totalCount written in subscribe (.subscribe)",
+     "file": "frontend/legacy-angular/src/app/store/store.component.ts",
+     "line": 44,
+     "snippet": "this.totalCount = response.count",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ProductItemsComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "products",
+     "sortOptions",
+     "brands",
+     "storeParams",
+     "types",
+     "totalCount"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

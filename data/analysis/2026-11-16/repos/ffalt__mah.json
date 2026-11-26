@@ -1,0 +1,2736 @@
+{
+ "full_name": "ffalt/mah",
+ "angular_major": 22,
+ "eager_only": false,
+ "main": true,
+ "results": [
+  {
+   "class": "AppComponent",
+   "file": "src/app/app.component.ts",
+   "line": 14,
+   "selector": "app-root",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "app.settings"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "GameComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "app": "AppService"
+   },
+   "children": {
+    "resolved": [
+     "GameComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "app"
+    ],
+    "unknown": [],
+    "safe": [
+     "editorVisible",
+     "loading"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BoardComponent",
+   "file": "src/app/components/board/board.component.ts",
+   "line": 30,
+   "selector": "app-board",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "activeKey written in method via timer:call",
+     "file": "src/app/components/board/board.component.ts",
+     "line": 331,
+     "snippet": "this.activeKey = draw.key",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "app.settings"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "app": "AppService"
+   },
+   "children": {
+    "resolved": [
+     "ImageSetLoaderComponent",
+     "GestureIndicatorsComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "imageCut",
+     "prefix",
+     "drawLevels",
+     "imagePos",
+     "urlPrefix",
+     "drawStones",
+     "activeKey",
+     "indicators"
+    ],
+    "service": [
+     "app"
+    ],
+    "unknown": [],
+    "safe": [
+     "rotate",
+     "viewport",
+     "imageSet",
+     "kyodaiUrl",
+     "blackout",
+     "concealed"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BoardTileComponent",
+   "file": "src/app/components/board-tile/board-tile.component.ts",
+   "line": 8,
+   "selector": "g[app-board-tile]",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "app.settings"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "app": "AppService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "app"
+    ],
+    "unknown": [],
+    "safe": [
+     "markSpark",
+     "draw",
+     "covered",
+     "backUrl",
+     "urlPrefix",
+     "imagePos",
+     "mark"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChallengeHudComponent",
+   "file": "src/app/components/challenge-hud/challenge-hud.component.ts",
+   "line": 18,
+   "selector": "app-challenge-hud",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "challenge",
+     "timeWarning",
+     "name",
+     "hasTimeLimit",
+     "lowTime",
+     "remainingLabel",
+     "objective",
+     "progress",
+     "subject",
+     "percent",
+     "score",
+     "comboActive",
+     "multiplier"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChipBarComponent",
+   "file": "src/app/components/chip-bar/chip-bar.component.ts",
+   "line": 13,
+   "selector": "app-chip-bar",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "translate.currentLang()"
+    }
+   ],
+   "injected_types": {
+    "translate": "TranslateService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "translate"
+    ],
+    "unknown": [],
+    "safe": [
+     "expanded",
+     "chipsOverflow",
+     "canScrollLeft",
+     "dragActive",
+     "navLabel",
+     "items",
+     "anchorPrefix",
+     "canScrollRight"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChooseLayoutComponent",
+   "file": "src/app/components/choose-layout/choose-layout.component.ts",
+   "line": 19,
+   "selector": "app-choose-layout",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "layoutService.layouts"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "layoutService": "LayoutService"
+   },
+   "children": {
+    "resolved": [
+     "LayoutListComponent",
+     "IconInfoComponent",
+     "IconCloseComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "buildModes",
+     "gameModes"
+    ],
+    "service": [
+     "layoutService"
+    ],
+    "unknown": [],
+    "safe": [
+     "buildMode",
+     "gameMode",
+     "activeInfo"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ClockComponent",
+   "file": "src/app/components/clock/clock.component.ts",
+   "line": 5,
+   "selector": "app-clock",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "app.game"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "app": "AppService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "app"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ControlsBottomComponent",
+   "file": "src/app/components/controls-bottom/controls-bottom.component.ts",
+   "line": 12,
+   "selector": "app-controls-bottom",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "app.settings"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "StatsBarComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "app": "AppService"
+   },
+   "children": {
+    "resolved": [
+     "IconMenuComponent",
+     "IconSettingsComponent",
+     "IconMuteComponent",
+     "IconTilesinfoComponent",
+     "IconZenComponent",
+     "IconFullscreenComponent",
+     "StatsBarComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "app"
+    ],
+    "unknown": [],
+    "safe": [
+     "menuOpen",
+     "fullScreenEnabled"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ControlsTopComponent",
+   "file": "src/app/components/controls-top/controls-top.component.ts",
+   "line": 11,
+   "selector": "app-controls-top",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "app.game"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "app": "AppService"
+   },
+   "children": {
+    "resolved": [
+     "IconLogoComponent",
+     "IconPauseComponent",
+     "IconShuffleComponent",
+     "IconUndoComponent",
+     "IconHintComponent",
+     "IconRestartComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "app"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DailyChallengeComponent",
+   "file": "src/app/components/daily-challenge/daily-challenge.component.ts",
+   "line": 97,
+   "selector": "app-daily-challenge",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "app.settings"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "translate.instant()"
+    }
+   ],
+   "injected_types": {
+    "daily": "DailyService",
+    "translate": "TranslateService",
+    "app": "AppService"
+   },
+   "children": {
+    "resolved": [
+     "IconOkComponent",
+     "IconFlameComponent",
+     "IconTrophyComponent",
+     "IconLeftComponent",
+     "IconRightComponent",
+     "IconInfoComponent",
+     "IconCloseComponent",
+     "TilePreviewComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "challengeName",
+     "scoringRules"
+    ],
+    "service": [
+     "daily",
+     "translate",
+     "app"
+    ],
+    "unknown": [],
+    "safe": [
+     "loading",
+     "entry",
+     "preview",
+     "dateLabel",
+     "timeLimitRange",
+     "info",
+     "monthLabel",
+     "weekdays",
+     "blanks",
+     "hasScores",
+     "scoringInfo",
+     "challengeDetails"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DialogComponent",
+   "file": "src/app/components/dialog/dialog.component.ts",
+   "line": 7,
+   "selector": "app-dialog",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IconLogoComponent",
+     "IconCloseComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "dialogId"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "visible",
+     "className",
+     "title",
+     "noCloseButton"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GameComponent",
+   "file": "src/app/components/game/game-component.component.ts",
+   "line": 82,
+   "selector": "app-game-component",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "app.settings"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "TutorialComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "SettingsComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "DailyChallengeComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "ChooseLayoutComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "GameMessageComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "ControlsTopComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "BoardComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "GameStartComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "ZenControlsComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "ControlsBottomComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "app": "AppService"
+   },
+   "children": {
+    "resolved": [
+     "DialogComponent",
+     "TutorialComponent",
+     "HelpComponent",
+     "TilesInfoComponent",
+     "SettingsComponent",
+     "DailyChallengeComponent",
+     "ChooseLayoutComponent",
+     "GameMessageComponent",
+     "ControlsTopComponent",
+     "ChallengeHudComponent",
+     "BoardComponent",
+     "GameStartComponent",
+     "ZenControlsComponent",
+     "ControlsBottomComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "title",
+     "game",
+     "fullScreenEnabled"
+    ],
+    "service": [
+     "app"
+    ],
+    "unknown": [],
+    "safe": [
+     "announceText",
+     "dailyEnabled",
+     "dailyView",
+     "dailyUnplayed",
+     "zenMode",
+     "blackout",
+     "concealed",
+     "showStartScreen"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GameMessageComponent",
+   "file": "src/app/components/game-message/game-message.component.ts",
+   "line": 9,
+   "selector": "app-game-message",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "app.game"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "app": "AppService"
+   },
+   "children": {
+    "resolved": [
+     "DialogComponent",
+     "IconShuffleComponent",
+     "IconRestartComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "app"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GameStartComponent",
+   "file": "src/app/components/game-start/game-start.component.ts",
+   "line": 13,
+   "selector": "app-game-start",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "app.settings"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "app": "AppService"
+   },
+   "children": {
+    "resolved": [
+     "ImageSetLoaderComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "tiles"
+    ],
+    "service": [
+     "app"
+    ],
+    "unknown": [],
+    "safe": [
+     "imageCut",
+     "imagePos"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GestureIndicatorsComponent",
+   "file": "src/app/components/gesture-indicators/gesture-indicators.component.ts",
+   "line": 4,
+   "selector": "app-gesture-indicators",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "indicators"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HelpComponent",
+   "file": "src/app/components/help/help.component.ts",
+   "line": 35,
+   "selector": "app-help",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "shortcuts",
+     "stats"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconCalendarComponent",
+   "file": "src/app/components/icons/icon-calendar.component.ts",
+   "line": 3,
+   "selector": "app-icon-calendar",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconClearComponent",
+   "file": "src/app/components/icons/icon-clear.component.ts",
+   "line": 4,
+   "selector": "app-icon-clear",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconCloseComponent",
+   "file": "src/app/components/icons/icon-close.component.ts",
+   "line": 4,
+   "selector": "app-icon-close",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconDeleteComponent",
+   "file": "src/app/components/icons/icon-delete.component.ts",
+   "line": 4,
+   "selector": "app-icon-delete",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconDownComponent",
+   "file": "src/app/components/icons/icon-down.component.ts",
+   "line": 4,
+   "selector": "app-icon-down",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconDragHandleComponent",
+   "file": "src/app/components/icons/icon-drag-handle.component.ts",
+   "line": 3,
+   "selector": "app-icon-drag-handle",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconDuplicateComponent",
+   "file": "src/app/components/icons/icon-duplicate.component.ts",
+   "line": 4,
+   "selector": "app-icon-duplicate",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconExecuteComponent",
+   "file": "src/app/components/icons/icon-execute.component.ts",
+   "line": 4,
+   "selector": "app-icon-execute",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconFlameComponent",
+   "file": "src/app/components/icons/icon-flame.component.ts",
+   "line": 3,
+   "selector": "app-icon-flame",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconFullscreenComponent",
+   "file": "src/app/components/icons/icon-fullscreen.component.ts",
+   "line": 4,
+   "selector": "app-icon-fullscreen",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconHintComponent",
+   "file": "src/app/components/icons/icon-hint.component.ts",
+   "line": 4,
+   "selector": "app-icon-hint",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconInfoComponent",
+   "file": "src/app/components/icons/icon-info.component.ts",
+   "line": 3,
+   "selector": "app-icon-info",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconLayerAddAboveComponent",
+   "file": "src/app/components/icons/icon-layer-add-above.component.ts",
+   "line": 3,
+   "selector": "app-icon-layer-add-above",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconLayerAddBelowComponent",
+   "file": "src/app/components/icons/icon-layer-add-below.component.ts",
+   "line": 3,
+   "selector": "app-icon-layer-add-below",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconLeftComponent",
+   "file": "src/app/components/icons/icon-left.component.ts",
+   "line": 4,
+   "selector": "app-icon-left",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconListAddComponent",
+   "file": "src/app/components/icons/icon-list-add.component.ts",
+   "line": 4,
+   "selector": "app-icon-list-add",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconLogoComponent",
+   "file": "src/app/components/icons/icon-logo.component.ts",
+   "line": 4,
+   "selector": "app-icon-logo",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconMenuComponent",
+   "file": "src/app/components/icons/icon-menu.component.ts",
+   "line": 4,
+   "selector": "app-icon-menu",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconMirrorHorizontalComponent",
+   "file": "src/app/components/icons/icon-mirror-horizontal.component.ts",
+   "line": 4,
+   "selector": "app-icon-mirror-horizontal",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconMirrorVerticalComponent",
+   "file": "src/app/components/icons/icon-mirror-vertical.component.ts",
+   "line": 4,
+   "selector": "app-icon-mirror-vertical",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconMuteComponent",
+   "file": "src/app/components/icons/icon-mute.component.ts",
+   "line": 4,
+   "selector": "app-icon-mute",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconOkComponent",
+   "file": "src/app/components/icons/icon-ok.component.ts",
+   "line": 4,
+   "selector": "app-icon-ok",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconPauseComponent",
+   "file": "src/app/components/icons/icon-pause.component.ts",
+   "line": 4,
+   "selector": "app-icon-pause",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconRestartComponent",
+   "file": "src/app/components/icons/icon-restart.component.ts",
+   "line": 4,
+   "selector": "app-icon-restart",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconRightComponent",
+   "file": "src/app/components/icons/icon-right.component.ts",
+   "line": 4,
+   "selector": "app-icon-right",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconSettingsComponent",
+   "file": "src/app/components/icons/icon-settings.component.ts",
+   "line": 4,
+   "selector": "app-icon-settings",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconShuffleComponent",
+   "file": "src/app/components/icons/icon-shuffle.component.ts",
+   "line": 4,
+   "selector": "app-icon-shuffle",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconTilesinfoComponent",
+   "file": "src/app/components/icons/icon-tilesinfo.component.ts",
+   "line": 4,
+   "selector": "app-icon-tilesinfo",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconTrophyComponent",
+   "file": "src/app/components/icons/icon-trophy.component.ts",
+   "line": 3,
+   "selector": "app-icon-trophy",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconUndoComponent",
+   "file": "src/app/components/icons/icon-undo.component.ts",
+   "line": 4,
+   "selector": "app-icon-undo",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconUpComponent",
+   "file": "src/app/components/icons/icon-up.component.ts",
+   "line": 4,
+   "selector": "app-icon-up",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconZenComponent",
+   "file": "src/app/components/icons/icon-zen.component.ts",
+   "line": 3,
+   "selector": "app-icon-zen",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ImageSetLoaderComponent",
+   "file": "src/app/components/image-set-loader/image-set-loader.component.ts",
+   "line": 9,
+   "selector": "[app-image-set-loader]",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LayoutListComponent",
+   "file": "src/app/components/layout-list/layout-list.component.ts",
+   "line": 53,
+   "selector": "app-layout-list",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "translate.currentLang()"
+    }
+   ],
+   "injected_types": {
+    "translate": "TranslateService"
+   },
+   "children": {
+    "resolved": [
+     "ChipBarComponent",
+     "LayoutListItemComponent",
+     "IconMirrorVerticalComponent",
+     "IconMirrorHorizontalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "translate"
+    ],
+    "unknown": [],
+    "safe": [
+     "groups",
+     "chipItems",
+     "topGroupIndex",
+     "stopId",
+     "tabbableId",
+     "randomMirrorX",
+     "randomMirrorY"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LayoutListItemComponent",
+   "file": "src/app/components/layout-list-item/layout-list-item.component.ts",
+   "line": 10,
+   "selector": "div[app-layout-list-item]",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LayoutPreviewComponent",
+     "IconDeleteComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "item",
+     "random",
+     "previewSVG",
+     "name",
+     "seed"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LayoutPreviewComponent",
+   "file": "src/app/components/layout-preview/layout-preview.component.ts",
+   "line": 5,
+   "selector": "app-layout-preview",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "svg",
+     "alt"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LicenseLinkComponent",
+   "file": "src/app/components/license-link/license-link.component.ts",
+   "line": 5,
+   "selector": "app-license-link",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "link",
+     "tabbable",
+     "label",
+     "licenseKey"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SettingsComponent",
+   "file": "src/app/components/settings/settings.component.ts",
+   "line": 20,
+   "selector": "app-settings",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "app.settings"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "app": "AppService"
+   },
+   "children": {
+    "resolved": [
+     "LicenseLinkComponent",
+     "TilePreviewComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "tabs",
+     "languages",
+     "sets",
+     "canKyodai",
+     "kyodaiTileSets",
+     "themes",
+     "backs",
+     "PatternBackground",
+     "patterns",
+     "canDaily"
+    ],
+    "service": [
+     "app"
+    ],
+    "unknown": [],
+    "safe": [
+     "selectedTab",
+     "reducedMotion"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "StatsBarComponent",
+   "file": "src/app/components/stats-bar/stats-bar.component.ts",
+   "line": 6,
+   "selector": "app-stats-bar",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "app.game, settings"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "ClockComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "app": "AppService"
+   },
+   "children": {
+    "resolved": [
+     "ClockComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "app"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TileComponent",
+   "file": "src/app/components/tile/tile.component.ts",
+   "line": 6,
+   "selector": "app-tile",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ImageSetLoaderComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "isDark",
+     "sharedPrefix",
+     "imageSet",
+     "kyodaiUrl",
+     "index",
+     "tile",
+     "imagePos"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TilePreviewComponent",
+   "file": "src/app/components/tile-preview/tile-preview.component.ts",
+   "line": 7,
+   "selector": "app-tile-preview",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ImageSetLoaderComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "imageCut",
+     "tileset",
+     "kyodaiUrl",
+     "dark",
+     "contrast",
+     "tile3d",
+     "animations",
+     "shadows",
+     "mark",
+     "tile",
+     "imagePos"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TilesInfoComponent",
+   "file": "src/app/components/tiles-info/tiles-info.component.ts",
+   "line": 11,
+   "selector": "app-tiles-info",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TilesetDefsComponent",
+     "TileComponent",
+     "LicenseLinkComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "kyodaiUrl",
+     "TILES_INFOS",
+     "sets",
+     "canKyodai"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "tileset",
+     "isDark",
+     "selectedSet",
+     "applyDisabled"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TilesetDefsComponent",
+   "file": "src/app/components/tileset-defs/tileset-defs.component.ts",
+   "line": 4,
+   "selector": "app-tileset-defs",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ImageSetLoaderComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "imageSet",
+     "kyodaiUrl",
+     "isDark",
+     "prefix"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TutorialComponent",
+   "file": "src/app/components/tutorial/tutorial.component.ts",
+   "line": 10,
+   "selector": "app-tutorial",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "app.settings"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "BoardComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "app": "AppService"
+   },
+   "children": {
+    "resolved": [
+     "BoardComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "steps"
+    ],
+    "service": [
+     "app"
+    ],
+    "unknown": [],
+    "safe": [
+     "currentStepIndex",
+     "currentStep",
+     "board",
+     "feedbackKey"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ZenControlsComponent",
+   "file": "src/app/components/zen-controls/zen-controls.component.ts",
+   "line": 15,
+   "selector": "app-zen-controls",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "app.game"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "app": "AppService"
+   },
+   "children": {
+    "resolved": [
+     "IconDragHandleComponent",
+     "IconPauseComponent",
+     "IconUndoComponent",
+     "IconHintComponent",
+     "IconCloseComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "app"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EditorComponent",
+   "file": "src/app/modules/editor/components/editor/editor.component.ts",
+   "line": 15,
+   "selector": "app-editor-component",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "layoutService.layouts"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "layoutService": "LayoutService"
+   },
+   "children": {
+    "resolved": [
+     "IconCloseComponent",
+     "IconLogoComponent",
+     "ManagerComponent",
+     "ImportComponent",
+     "LayoutComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "layoutService"
+    ],
+    "unknown": [],
+    "safe": [
+     "mode",
+     "layout"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ExportComponent",
+   "file": "src/app/modules/editor/components/export/export.component.ts",
+   "line": 41,
+   "selector": "app-editor-export-component",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LayoutPreviewComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "exportFormats"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "layout",
+     "format",
+     "result",
+     "filename",
+     "exportLayout"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ImportComponent",
+   "file": "src/app/modules/editor/components/import/import.component.ts",
+   "line": 17,
+   "selector": "app-import-component",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IconOkComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "logs"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LayoutComponent",
+   "file": "src/app/modules/editor/components/layout/layout.component.ts",
+   "line": 58,
+   "selector": "app-editor-layout-component",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LayoutMatrixComponent",
+     "IconLayerAddBelowComponent",
+     "IconLayerAddAboveComponent",
+     "IconDuplicateComponent",
+     "IconClearComponent",
+     "IconDeleteComponent",
+     "IconUpComponent",
+     "IconDownComponent",
+     "IconLeftComponent",
+     "IconRightComponent",
+     "IconMirrorVerticalComponent",
+     "IconMirrorHorizontalComponent",
+     "LayoutPreviewComponent",
+     "IconExecuteComponent",
+     "DialogComponent",
+     "ExportComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "matrix",
+     "tileCountLimits"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "layout",
+     "currentZ",
+     "stats",
+     "mirrorX",
+     "mirrorY",
+     "level",
+     "svg",
+     "solveWorker",
+     "solveStats",
+     "saveDialog"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LayoutMatrixComponent",
+   "file": "src/app/modules/editor/components/layout-matrix/layout-matrix.component.ts",
+   "line": 12,
+   "selector": "app-layout-matrix",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "rotate",
+     "viewport",
+     "translate",
+     "drawCells",
+     "drawStones"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "isEditable"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ManagerComponent",
+   "file": "src/app/modules/editor/components/manager/manager.component.ts",
+   "line": 10,
+   "selector": "app-manager-component",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IconExecuteComponent",
+     "IconDeleteComponent",
+     "LayoutPreviewComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "showBuiltIn",
+     "sortColumn",
+     "sortDesc",
+     "layouts",
+     "test"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

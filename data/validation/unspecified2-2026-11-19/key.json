@@ -1,0 +1,571 @@
+{
+ "S001": {
+  "repo": "super-phenix/console-ui",
+  "class": "VpcUpdateComponent",
+  "file": "src/app/03_products/03_network/02_vpc/vpc-update/vpc-update.component.ts",
+  "line": 40,
+  "stratum": "blocked:R1",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "decided_by_unknown_callback": false,
+   "base_unresolved": null,
+   "notes": [
+    "form-status-signal: firstFormGroup (subscribe); the template reads only the form's status, a signal since Angular 19",
+    "signal-written-in-same-callback: secondFormGroup with vpc",
+    "signal-written-in-same-callback: secondFormGroup with vpc"
+   ]
+  },
+  "parents_shown": [],
+  "tool_previous": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: secondFormGroup written in subscribe (.subscribe) @src/app/03_products/03_network/02_vpc/vpc-update/vpc-update.component.ts:139"
+   ],
+   "child_reasons": [],
+   "decided_by_unknown_callback": false,
+   "base_unresolved": null
+  }
+ },
+ "S002": {
+  "repo": "cacic-fct/event-manager",
+  "class": "SportsTeamOperationsPage",
+  "file": "apps/public/src/app/sports/operations/team-operations-page.ts",
+  "line": 44,
+  "stratum": "blocked:R1",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: lineupForm written in method via subscribe:call @apps/public/src/app/sports/operations/team-operations-page.ts:545"
+   ],
+   "child_reasons": [],
+   "decided_by_unknown_callback": false,
+   "base_unresolved": null,
+   "notes": [
+    "signal-written-in-same-callback: profileForm with workspace, selectedMatchId, lineupMembers, loading",
+    "signal-written-in-same-callback: profileRequest with workspace, selectedMatchId, lineupMembers, loading",
+    "signal-written-in-same-callback: identityForm.controls.value with busy",
+    "signal-written-in-same-callback: lineupForm with selectedMatchId, lineupMembers, lineupLoading",
+    "signal-written-in-same-callback: lineupForm with selectedMatchId, lineupMembers, lineupLoading",
+    "signal-written-in-same-callback: lineupForm.controls.expectedRevision with matchRevision, lineupMembers"
+   ]
+  },
+  "parents_shown": [],
+  "tool_previous": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: profileForm written in subscribe (.subscribe) @apps/public/src/app/sports/operations/team-operations-page.ts:192",
+    "R1-async-write: identityForm written in after-await @apps/public/src/app/sports/operations/team-operations-page.ts:302",
+    "R1-async-write: lineupForm written in method via subscribe:call @apps/public/src/app/sports/operations/team-operations-page.ts:545"
+   ],
+   "child_reasons": [],
+   "decided_by_unknown_callback": false,
+   "base_unresolved": null
+  }
+ },
+ "S003": {
+  "repo": "Zefling/classement-client",
+  "class": "ClassementEditComponent",
+  "file": "src/app/content/classement/classement-edit.component.ts",
+  "line": 138,
+  "stratum": "blocked:R1",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R6-detect-changes: detectChanges @src/app/content/classement/classement-edit.component.ts:1543",
+    "R6-detect-changes: detectChanges @src/app/content/classement/classement-edit.component.ts:1589",
+    "R6-detect-changes: detectChanges @src/app/content/classement/classement-edit.component.ts:1601",
+    "R6-detect-changes: detectChanges @src/app/content/classement/classement-edit.component.ts:1858",
+    "R1-async-write: classement written in promise (.then) @src/app/content/classement/classement-edit.component.ts:1680",
+    "R1-async-write: id written in promise (.then) @src/app/content/classement/classement-edit.component.ts:1677",
+    "R1-async-write: derivatives written in promise (.then) @src/app/content/classement/classement-edit.component.ts:980",
+    "R1-async-write: list written in method via promise:call @src/app/content/classement/classement-edit.component.ts:674",
+    "R1-async-write: list written in method via promise:call @src/app/content/classement/classement-edit.component.ts:1898",
+    "R1-async-write: list written in method via promise:call @src/app/content/classement/classement-edit.component.ts:1899",
+    "R1-async-write: list written in method via promise:call @src/app/content/classement/classement-edit.component.ts:1904",
+    "R1-async-write: size written in method via subscribe:call @src/app/content/classement/classement-edit.component.ts:1479",
+    "R1-async-write: logged written in subscribe (.subscribe) @src/app/content/classement/classement-edit.component.ts:389",
+    "R1-async-write: logged written in promise (.then) @src/app/content/classement/classement-edit.component.ts:558"
+   ],
+   "child_reasons": [
+    "R3-child-blocked: ClassementOptionsComponent",
+    "R3-child-blocked: ClassementModeTierlistComponent",
+    "R3-child-blocked: ClassementModeZoneComponent",
+    "R3-child-blocked: ClassementModeBingoComponent",
+    "R3-child-blocked: ClassementModeTableComponent",
+    "R3-child-blocked: ClassementModeColumnsComponent",
+    "R3-child-blocked: SeeClassementComponent",
+    "R3-child-blocked: ClassementRankingDiffComponent",
+    "R3-child-blocked: ClassementGroupOptionComponent",
+    "R3-child-blocked: ClassementColOptionComponent",
+    "R3-child-blocked: ClassementSaveServerComponent",
+    "R3-child-blocked: ClassementImportTileComponent",
+    "R3-child-blocked: ClassementEditImageComponent"
+   ],
+   "decided_by_unknown_callback": false,
+   "base_unresolved": null,
+   "notes": [
+    "mutation-not-rendered-inside: groups.[].list.type (method); the template only binds groups",
+    "mutation-not-rendered-inside: groups.[].list.id (method); the template only binds groups",
+    "mutation-not-rendered-inside: groups.[].list.[].id (method); the template only binds groups",
+    "unknown-member: $safeNavigationMigration"
+   ]
+  },
+  "parents_shown": [],
+  "tool_previous": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R6-detect-changes: detectChanges @src/app/content/classement/classement-edit.component.ts:1543",
+    "R6-detect-changes: detectChanges @src/app/content/classement/classement-edit.component.ts:1589",
+    "R6-detect-changes: detectChanges @src/app/content/classement/classement-edit.component.ts:1601",
+    "R6-detect-changes: detectChanges @src/app/content/classement/classement-edit.component.ts:1858",
+    "R1-async-write: classement written in promise (.then) @src/app/content/classement/classement-edit.component.ts:1680",
+    "R1-async-write: id written in method via promise:call @src/app/content/classement/classement-edit.component.ts:993",
+    "R1-async-write: id written in promise (.then) @src/app/content/classement/classement-edit.component.ts:1677",
+    "R1-async-write: derivatives written in promise (.then) @src/app/content/classement/classement-edit.component.ts:980",
+    "R1-async-write: scrollArrows written in method via effect:call @src/app/content/classement/classement-edit.component.ts:439",
+    "R1-async-write: list written in method via promise:call @src/app/content/classement/classement-edit.component.ts:674",
+    "R1-async-write: list written in method via promise:call @src/app/content/classement/classement-edit.component.ts:1638",
+    "R1-async-write: list written in method via promise:call @src/app/content/classement/classement-edit.component.ts:1651",
+    "R1-async-write: list written in method via promise:call @src/app/content/classement/classement-edit.component.ts:1655",
+    "R1-async-write: list written in method via promise:call @src/app/content/classement/classement-edit.component.ts:1898",
+    "R1-async-write: list written in method via promise:call @src/app/content/classement/classement-edit.component.ts:1899",
+    "R1-async-write: list written in method via promise:call @src/app/content/classement/classement-edit.component.ts:1904",
+    "R1-async-write: size written in method via subscribe:call @src/app/content/classement/classement-edit.component.ts:1479",
+    "R1-async-write: logged written in subscribe (.subscribe) @src/app/content/classement/classement-edit.component.ts:389",
+    "R1-async-write: logged written in promise (.then) @src/app/content/classement/classement-edit.component.ts:530",
+    "R1-async-write: logged written in promise (.then) @src/app/content/classement/classement-edit.component.ts:558",
+    "R1-async-write: currentTile written in stored-callback ({ action: fn }) @src/app/content/classement/classement-edit.component.ts:474",
+    "R1-async-write: currentTile written in stored-callback ({ action: fn }) @src/app/content/classement/classement-edit.component.ts:492"
+   ],
+   "child_reasons": [
+    "R3-child-blocked: ClassementOptionsComponent",
+    "R3-child-blocked: ClassementModeTierlistComponent",
+    "R3-child-blocked: ClassementModeZoneComponent",
+    "R3-child-blocked: ClassementModeBingoComponent",
+    "R3-child-blocked: ClassementModeTableComponent",
+    "R3-child-blocked: ClassementModeColumnsComponent",
+    "R3-child-blocked: SeeClassementComponent",
+    "R3-child-blocked: ClassementRankingDiffComponent",
+    "R3-child-blocked: ClassementGroupOptionComponent",
+    "R3-child-blocked: ClassementColOptionComponent",
+    "R3-child-blocked: ClassementSaveServerComponent",
+    "R3-child-blocked: ImportJsonComponent",
+    "R3-child-blocked: ClassementImportTileComponent",
+    "R3-child-blocked: ClassementEditImageComponent",
+    "R3-child-blocked: ExternalTmdbComponent"
+   ],
+   "decided_by_unknown_callback": false,
+   "base_unresolved": null
+  }
+ },
+ "S004": {
+  "repo": "super-phenix/console-ui",
+  "class": "EipUpdateComponent",
+  "file": "src/app/03_products/03_network/03_eip/eip-update/eip-update.component.ts",
+  "line": 28,
+  "stratum": "blocked:R1",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    "R3-child-blocked: EipSecondStepComponent"
+   ],
+   "decided_by_unknown_callback": false,
+   "base_unresolved": null,
+   "notes": [
+    "form-status-signal: firstFormGroup (subscribe); the template reads only the form's status, a signal since Angular 19",
+    "form-status-signal: secondFormGroup (subscribe); the template reads only the form's status, a signal since Angular 19",
+    "form-status-signal: secondFormGroup (subscribe); the template reads only the form's status, a signal since Angular 19"
+   ]
+  },
+  "parents_shown": [],
+  "tool_previous": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: firstFormGroup written in subscribe (.subscribe) @src/app/03_products/03_network/03_eip/eip-update/eip-update.component.ts:96",
+    "R1-async-write: secondFormGroup written in subscribe (.subscribe) @src/app/03_products/03_network/03_eip/eip-update/eip-update.component.ts:103"
+   ],
+   "child_reasons": [
+    "R3-child-blocked: EipSecondStepComponent"
+   ],
+   "decided_by_unknown_callback": false,
+   "base_unresolved": null
+  }
+ },
+ "S005": {
+  "repo": "Zefling/classement-client",
+  "class": "SearchBarComponent",
+  "file": "src/app/components/search-bar/search-bar.component.ts",
+  "line": 15,
+  "stratum": "blocked:R1",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: categoriesList written in method via subscribe:call @src/app/components/search-bar/search-bar.component.ts:54"
+   ],
+   "child_reasons": [],
+   "decided_by_unknown_callback": false,
+   "base_unresolved": null,
+   "notes": [
+    "input-mutated-by-parent-not-read-inside: ClassementNavigateComponent mutates fields.searchKey bound to [data]; this template does not look at that inside data"
+   ]
+  },
+  "parents_shown": [
+   "src/app/content/classement/dialogs/classement-import-tile.component.ts",
+   "src/app/content/home/classement-home.component.ts"
+  ],
+  "tool_previous": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: categoriesList written in method via subscribe:call @src/app/components/search-bar/search-bar.component.ts:54"
+   ],
+   "child_reasons": [],
+   "decided_by_unknown_callback": false,
+   "base_unresolved": null
+  }
+ },
+ "S006": {
+  "repo": "Raphiiko/OyasumiVR",
+  "class": "DebugReportModalComponent",
+  "file": "src-ui/app/views/dashboard-view/views/settings-troubleshooting-view/debug-report-modal/debug-report-modal.component.ts",
+  "line": 25,
+  "stratum": "blocked:R1",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "decided_by_unknown_callback": false,
+   "base_unresolved": null,
+   "notes": []
+  },
+  "parents_shown": [],
+  "tool_previous": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: reportCode written in after-await @src-ui/app/views/dashboard-view/views/settings-troubleshooting-view/debug-report-modal/debug-report-modal.component.ts:78",
+    "R1-async-write: reportCreated written in after-await @src-ui/app/views/dashboard-view/views/settings-troubleshooting-view/debug-report-modal/debug-report-modal.component.ts:74"
+   ],
+   "child_reasons": [],
+   "decided_by_unknown_callback": false,
+   "base_unresolved": null
+  }
+ },
+ "S007": {
+  "repo": "apache/fineract-backoffice-ui",
+  "class": "GroupFormComponent",
+  "file": "src/app/features/groups/group-form.component.ts",
+  "line": 63,
+  "stratum": "blocked:R1",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: activationDate written in subscribe (.subscribe) @src/app/features/groups/group-form.component.ts:290"
+   ],
+   "child_reasons": [],
+   "decided_by_unknown_callback": false,
+   "base_unresolved": null,
+   "notes": []
+  },
+  "parents_shown": [],
+  "tool_previous": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: activationDate written in subscribe (.subscribe) @src/app/features/groups/group-form.component.ts:290"
+   ],
+   "child_reasons": [],
+   "decided_by_unknown_callback": false,
+   "base_unresolved": null
+  }
+ },
+ "S008": {
+  "repo": "Zefling/classement-client",
+  "class": "UserProfileComponent",
+  "file": "src/app/content/user/user-profile.component.ts",
+  "line": 33,
+  "stratum": "blocked:R1",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: user written in subscribe (.subscribe) @src/app/content/user/user-profile.component.ts:136",
+    "R1-async-write: user written in promise (.then) @src/app/content/user/user-profile.component.ts:309",
+    "R1-async-write: user written in promise (.then) @src/app/content/user/user-profile.component.ts:384",
+    "R1-async-write: user written in promise (.then) @src/app/content/user/user-profile.component.ts:385",
+    "R1-async-write: localSizeClassements written in promise (.then) @src/app/content/user/user-profile.component.ts:225",
+    "R1-async-write: localThemes written in promise (.then) @src/app/content/user/user-profile.component.ts:226",
+    "R1-async-write: usernameValidity written in promise (.then) @src/app/content/user/user-profile.component.ts:171",
+    "R1-async-write: usernameValidity written in promise (.catch) @src/app/content/user/user-profile.component.ts:181",
+    "R4-form-stream: usernameValidity written in a valueChanges/statusChanges subscription @src/app/content/user/user-profile.component.ts:185",
+    "R1-async-write: showError written in promise (.then) @src/app/content/user/user-profile.component.ts:172",
+    "R1-async-write: showError written in promise (.catch) @src/app/content/user/user-profile.component.ts:182",
+    "R4-form-stream: showError written in a valueChanges/statusChanges subscription @src/app/content/user/user-profile.component.ts:198",
+    "R1-async-write: showError written in promise (.then) @src/app/content/user/user-profile.component.ts:209",
+    "R1-async-write: showError written in promise (.catch) @src/app/content/user/user-profile.component.ts:213",
+    "R4-form-stream: showError written in a valueChanges/statusChanges subscription @src/app/content/user/user-profile.component.ts:217",
+    "R4-form-stream: strong written in a valueChanges/statusChanges subscription @src/app/content/user/user-password.ts:28",
+    "R4-form-stream: passedTests written in a valueChanges/statusChanges subscription @src/app/content/user/user-password.ts:27",
+    "R4-form-stream: confirm written in a valueChanges/statusChanges subscription @src/app/content/user/user-password.ts:31",
+    "R4-form-stream: emailOldValid written in a valueChanges/statusChanges subscription @src/app/content/user/user-profile.component.ts:197",
+    "R1-async-write: emailNewValid written in promise (.then) @src/app/content/user/user-profile.component.ts:208",
+    "R1-async-write: emailNewValid written in promise (.catch) @src/app/content/user/user-profile.component.ts:212",
+    "R4-form-stream: emailNewValid written in a valueChanges/statusChanges subscription @src/app/content/user/user-profile.component.ts:216"
+   ],
+   "child_reasons": [],
+   "decided_by_unknown_callback": false,
+   "base_unresolved": null,
+   "notes": [
+    "service-call-external: translate.translate()"
+   ]
+  },
+  "parents_shown": [],
+  "tool_previous": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: user written in subscribe (.subscribe) @src/app/content/user/user-profile.component.ts:136",
+    "R1-async-write: user written in promise (.then) @src/app/content/user/user-profile.component.ts:309",
+    "R1-async-write: user written in promise (.then) @src/app/content/user/user-profile.component.ts:384",
+    "R1-async-write: user written in promise (.then) @src/app/content/user/user-profile.component.ts:385",
+    "R1-async-write: localSizeClassements written in promise (.then) @src/app/content/user/user-profile.component.ts:225",
+    "R1-async-write: localThemes written in promise (.then) @src/app/content/user/user-profile.component.ts:226",
+    "R1-async-write: usernameValidity written in promise (.then) @src/app/content/user/user-profile.component.ts:171",
+    "R1-async-write: usernameValidity written in promise (.catch) @src/app/content/user/user-profile.component.ts:181",
+    "R4-form-stream: usernameValidity written in a valueChanges/statusChanges subscription @src/app/content/user/user-profile.component.ts:185",
+    "R1-async-write: showError written in promise (.then) @src/app/content/user/user-profile.component.ts:172",
+    "R1-async-write: showError written in promise (.catch) @src/app/content/user/user-profile.component.ts:182",
+    "R4-form-stream: showError written in a valueChanges/statusChanges subscription @src/app/content/user/user-profile.component.ts:198",
+    "R1-async-write: showError written in promise (.then) @src/app/content/user/user-profile.component.ts:209",
+    "R1-async-write: showError written in promise (.catch) @src/app/content/user/user-profile.component.ts:213",
+    "R4-form-stream: showError written in a valueChanges/statusChanges subscription @src/app/content/user/user-profile.component.ts:217",
+    "R4-form-stream: strong written in a valueChanges/statusChanges subscription @src/app/content/user/user-password.ts:28",
+    "R4-form-stream: passedTests written in a valueChanges/statusChanges subscription @src/app/content/user/user-password.ts:27",
+    "R4-form-stream: confirm written in a valueChanges/statusChanges subscription @src/app/content/user/user-password.ts:31",
+    "R4-form-stream: emailOldValid written in a valueChanges/statusChanges subscription @src/app/content/user/user-profile.component.ts:197",
+    "R1-async-write: emailNewValid written in promise (.then) @src/app/content/user/user-profile.component.ts:208",
+    "R1-async-write: emailNewValid written in promise (.catch) @src/app/content/user/user-profile.component.ts:212",
+    "R4-form-stream: emailNewValid written in a valueChanges/statusChanges subscription @src/app/content/user/user-profile.component.ts:216"
+   ],
+   "child_reasons": [],
+   "decided_by_unknown_callback": false,
+   "base_unresolved": null
+  }
+ },
+ "S009": {
+  "repo": "cacic-fct/event-manager",
+  "class": "AttendanceScanner",
+  "file": "apps/public/src/app/attendance/collection/scanner/scanner-page.ts",
+  "line": 40,
+  "stratum": "blocked:R1",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "decided_by_unknown_callback": false,
+   "base_unresolved": null,
+   "notes": [
+    "form-status-signal: manualForm (after-await); the template reads only the form's status, a signal since Angular 19",
+    "form-status-signal: manualForm (after-await); the template reads only the form's status, a signal since Angular 19",
+    "form-status-signal: manualForm (after-await); the template reads only the form's status, a signal since Angular 19"
+   ]
+  },
+  "parents_shown": [],
+  "tool_previous": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: manualForm written in after-await @apps/public/src/app/attendance/collection/scanner/scanner-page.ts:177",
+    "R1-async-write: manualForm written in after-await @apps/public/src/app/attendance/collection/scanner/scanner-page.ts:185",
+    "R1-async-write: manualForm written in after-await @apps/public/src/app/attendance/collection/scanner/scanner-page.ts:200"
+   ],
+   "child_reasons": [],
+   "decided_by_unknown_callback": false,
+   "base_unresolved": null
+  }
+ },
+ "S010": {
+  "repo": "Raphiiko/OyasumiVR",
+  "class": "SelectBoxComponent",
+  "file": "src-ui/app/components/select-box/select-box.component.ts",
+  "line": 14,
+  "stratum": "blocked:R2",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R2-input-mutated-by-parent: InviteRequestsTabComponent mutates presetOptions.[] bound to [items]=\"presetOptions\" @src-ui/app/views/dashboard-view/views/invite-and-invite-request-view/tabs/invite-requests-tab/invite-requests-tab.component.ts:188",
+    "R2-input-mutated-by-parent: InviteRequestsTabComponent mutates presetOptions.[] bound to [items]=\"presetOptions\" @src-ui/app/views/dashboard-view/views/invite-and-invite-request-view/tabs/invite-requests-tab/invite-requests-tab.component.ts:188",
+    "R2-input-mutated-by-parent: InviteRequestsTabComponent mutates presetOptions.[] bound to [items]=\"presetOptions\" @src-ui/app/views/dashboard-view/views/invite-and-invite-request-view/tabs/invite-requests-tab/invite-requests-tab.component.ts:188",
+    "R2-input-mutated-by-parent: WindowsPowerPolicyTabComponent mutates policyOptions bound to [items]=\"policyOptions\" @src-ui/app/views/dashboard-view/views/power-automations-view/tabs/windows-power-policy-tab/windows-power-policy-tab.component.ts:63",
+    "R2-input-mutated-by-parent: WindowsPowerPolicyTabComponent mutates policyOptions bound to [items]=\"policyOptions\" @src-ui/app/views/dashboard-view/views/power-automations-view/tabs/windows-power-policy-tab/windows-power-policy-tab.component.ts:63"
+   ],
+   "child_reasons": [],
+   "decided_by_unknown_callback": false,
+   "base_unresolved": null,
+   "notes": []
+  },
+  "parents_shown": [
+   "src-ui/app/views/dashboard-view/views/invite-and-invite-request-view/tabs/invite-requests-tab/invite-requests-tab.component.ts",
+   "src-ui/app/views/dashboard-view/views/power-automations-view/tabs/windows-power-policy-tab/windows-power-policy-tab.component.ts"
+  ],
+  "tool_previous": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R2-input-mutated-by-parent: InviteRequestsTabComponent mutates presetOptions.[] bound to [items]=\"presetOptions\" @src-ui/app/views/dashboard-view/views/invite-and-invite-request-view/tabs/invite-requests-tab/invite-requests-tab.component.ts:188",
+    "R2-input-mutated-by-parent: InviteRequestsTabComponent mutates presetOptions.[] bound to [items]=\"presetOptions\" @src-ui/app/views/dashboard-view/views/invite-and-invite-request-view/tabs/invite-requests-tab/invite-requests-tab.component.ts:188",
+    "R2-input-mutated-by-parent: InviteRequestsTabComponent mutates presetOptions.[] bound to [items]=\"presetOptions\" @src-ui/app/views/dashboard-view/views/invite-and-invite-request-view/tabs/invite-requests-tab/invite-requests-tab.component.ts:188",
+    "R2-input-mutated-by-parent: WindowsPowerPolicyTabComponent mutates policyOptions bound to [items]=\"policyOptions\" @src-ui/app/views/dashboard-view/views/power-automations-view/tabs/windows-power-policy-tab/windows-power-policy-tab.component.ts:63",
+    "R2-input-mutated-by-parent: WindowsPowerPolicyTabComponent mutates policyOptions bound to [items]=\"policyOptions\" @src-ui/app/views/dashboard-view/views/power-automations-view/tabs/windows-power-policy-tab/windows-power-policy-tab.component.ts:63"
+   ],
+   "child_reasons": [],
+   "decided_by_unknown_callback": false,
+   "base_unresolved": null
+  }
+ },
+ "S011": {
+  "repo": "cacic-fct/event-manager",
+  "class": "LecturerProfileComponent",
+  "file": "apps/public/src/app/profile/lecturer-profile/lecturer-profile.ts",
+  "line": 21,
+  "stratum": "blocked:R1",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: form written in method via rxjs-operator:call @apps/public/src/app/profile/lecturer-profile/lecturer-profile.ts:163"
+   ],
+   "child_reasons": [],
+   "decided_by_unknown_callback": false,
+   "base_unresolved": null,
+   "notes": []
+  },
+  "parents_shown": [],
+  "tool_previous": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: form written in method via rxjs-operator:call @apps/public/src/app/profile/lecturer-profile/lecturer-profile.ts:163"
+   ],
+   "child_reasons": [],
+   "decided_by_unknown_callback": false,
+   "base_unresolved": null
+  }
+ },
+ "S012": {
+  "repo": "apache/fineract-backoffice-ui",
+  "class": "SavingsAccountsListComponent",
+  "file": "src/app/features/products/savings-accounts-list.component.ts",
+  "line": 43,
+  "stratum": "blocked:R1",
+  "tool": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: totalRecords written in rxjs-operator (map) @src/app/features/products/savings-accounts-list.component.ts:223",
+    "R1-async-write: totalRecords written in rxjs-operator (map) @src/app/features/products/savings-accounts-list.component.ts:226",
+    "R1-async-write: isLoading written in rxjs-operator (switchMap) @src/app/features/products/savings-accounts-list.component.ts:185",
+    "R1-async-write: isLoading written in rxjs-operator (map) @src/app/features/products/savings-accounts-list.component.ts:209"
+   ],
+   "child_reasons": [],
+   "decided_by_unknown_callback": false,
+   "base_unresolved": null,
+   "notes": []
+  },
+  "parents_shown": [],
+  "tool_previous": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: totalRecords written in rxjs-operator (map) @src/app/features/products/savings-accounts-list.component.ts:223",
+    "R1-async-write: totalRecords written in rxjs-operator (map) @src/app/features/products/savings-accounts-list.component.ts:226",
+    "R1-async-write: isLoading written in rxjs-operator (switchMap) @src/app/features/products/savings-accounts-list.component.ts:185",
+    "R1-async-write: isLoading written in rxjs-operator (map) @src/app/features/products/savings-accounts-list.component.ts:209"
+   ],
+   "child_reasons": [],
+   "decided_by_unknown_callback": false,
+   "base_unresolved": null
+  }
+ },
+ "S013": {
+  "repo": "apache/fineract-backoffice-ui",
+  "class": "AccountTransferFormComponent",
+  "file": "src/app/features/transfers/account-transfer-form.component.ts",
+  "line": 65,
+  "stratum": "blocked:R1",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "decided_by_unknown_callback": false,
+   "base_unresolved": null,
+   "notes": [
+    "signal-written-in-same-callback: request.fromOfficeId with offices",
+    "signal-written-in-same-callback: request.toOfficeId with offices"
+   ]
+  },
+  "parents_shown": [],
+  "tool_previous": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: request written in subscribe (.subscribe) @src/app/features/transfers/account-transfer-form.component.ts:664",
+    "R1-async-write: request written in subscribe (.subscribe) @src/app/features/transfers/account-transfer-form.component.ts:668"
+   ],
+   "child_reasons": [],
+   "decided_by_unknown_callback": false,
+   "base_unresolved": null
+  }
+ },
+ "S014": {
+  "repo": "super-phenix/console-ui",
+  "class": "BaasUpdateComponent",
+  "file": "src/app/03_products/02_storage/03_baas/baas-update/baas-update.component.ts",
+  "line": 20,
+  "stratum": "blocked:R1",
+  "tool": {
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "decided_by_unknown_callback": false,
+   "base_unresolved": null,
+   "notes": [
+    "form-status-signal: firstFormGroup (method); the template reads only the form's status, a signal since Angular 19",
+    "signal-written-in-same-callback: secondFormGroup.controls.schedule with name, initLabels, isScheduled",
+    "signal-written-in-same-callback: secondFormGroup.controls.schedule with name, initLabels, isScheduled",
+    "signal-written-in-same-callback: secondFormGroup.controls.schedule with name, initLabels, isScheduled",
+    "signal-written-in-same-callback: secondFormGroup with name, initLabels, isScheduled"
+   ]
+  },
+  "parents_shown": [],
+  "tool_previous": {
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    "R1-async-write: secondFormGroup written in method via subscribe:call @src/app/03_products/02_storage/03_baas/baas-update/baas-update.component.ts:93",
+    "R1-async-write: secondFormGroup written in method via subscribe:call @src/app/03_products/02_storage/03_baas/baas-update/baas-update.component.ts:95"
+   ],
+   "child_reasons": [],
+   "decided_by_unknown_callback": false,
+   "base_unresolved": null
+  }
+ }
+}

@@ -1,0 +1,3099 @@
+{
+ "full_name": "Disane87/scrape-dojo",
+ "angular_major": 21,
+ "eager_only": false,
+ "main": true,
+ "results": [
+  {
+   "class": "App",
+   "file": "apps/ui/src/app/app.ts",
+   "line": 5,
+   "selector": "app-root",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ApiOfflineOverlayComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UserMenuComponent",
+   "file": "apps/ui/src/app/auth/components/user-menu/user-menu.component.ts",
+   "line": 19,
+   "selector": "app-user-menu",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "authService": "AuthService",
+    "themeService": "ThemeService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 15
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "authService",
+     "themeService"
+    ],
+    "unknown": [],
+    "safe": [
+     "currentLanguage",
+     "notificationsSupported",
+     "notificationsEnabled"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LoginComponent",
+   "file": "apps/ui/src/app/auth/pages/login/login.component.ts",
+   "line": 14,
+   "selector": "app-login",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "authService": "AuthService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 6
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "email",
+     "password"
+    ],
+    "service": [
+     "authService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MfaComponent",
+   "file": "apps/ui/src/app/auth/pages/mfa/mfa.component.ts",
+   "line": 20,
+   "selector": "app-mfa",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "apps/ui/src/app/auth/pages/mfa/mfa.component.ts",
+     "line": 297,
+     "snippet": "this.cdr.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "apps/ui/src/app/auth/pages/mfa/mfa.component.ts",
+     "line": 321,
+     "snippet": "this.cdr.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "apps/ui/src/app/auth/pages/mfa/mfa.component.ts",
+     "line": 336,
+     "snippet": "this.cdr.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorMessage written in rxjs-operator (catchError)",
+     "file": "apps/ui/src/app/auth/pages/mfa/mfa.component.ts",
+     "line": 307,
+     "snippet": "this.errorMessage = 'MFA setup request timed out. Please try again.'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorMessage written in rxjs-operator (catchError)",
+     "file": "apps/ui/src/app/auth/pages/mfa/mfa.component.ts",
+     "line": 312,
+     "snippet": "this.errorMessage = err?.error?.message || err?.message || this.transloco.translate('auth.mfa.setup_failed')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/auth/pages/mfa/mfa.component.ts",
+     "line": 360,
+     "snippet": "this.isLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/auth/pages/mfa/mfa.component.ts",
+     "line": 364,
+     "snippet": "this.isLoading = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 4
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "setupRequired",
+     "errorMessage",
+     "qrCodeDataUrl",
+     "isLoading",
+     "secret",
+     "code"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "OidcCallbackComponent",
+   "file": "apps/ui/src/app/auth/pages/oidc-callback/oidc-callback.component.ts",
+   "line": 13,
+   "selector": "app-oidc-callback",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isProcessing written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/auth/pages/oidc-callback/oidc-callback.component.ts",
+     "line": 164,
+     "snippet": "this.isProcessing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorMessage written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/auth/pages/oidc-callback/oidc-callback.component.ts",
+     "line": 161,
+     "snippet": "this.errorMessage = this.transloco.translate( 'auth.oidc_callback.profile_load_failed', )",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isProcessing",
+     "errorMessage"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RegisterComponent",
+   "file": "apps/ui/src/app/auth/pages/register/register.component.ts",
+   "line": 9,
+   "selector": "app-register",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "authService": "AuthService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 10
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "email",
+     "displayName",
+     "password",
+     "confirmPassword"
+    ],
+    "service": [
+     "authService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SetupComponent",
+   "file": "apps/ui/src/app/auth/pages/setup/setup.component.ts",
+   "line": 14,
+   "selector": "app-setup",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "authService": "AuthService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 9
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "email",
+     "displayName",
+     "password",
+     "confirmPassword"
+    ],
+    "service": [
+     "authService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ActionTreeComponent",
+   "file": "apps/ui/src/app/components/action-tree/action-tree.ts",
+   "line": 6,
+   "selector": "app-action-tree",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "transloco.translate()"
+    }
+   ],
+   "injected_types": {
+    "transloco": "TranslocoService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "transloco"
+    ],
+    "unknown": [],
+    "safe": [
+     "actions",
+     "depth",
+     "expandedLoops",
+     "runId",
+     "stepName",
+     "expandedIterations",
+     "expandedActions"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ApiDocsModalComponent",
+   "file": "apps/ui/src/app/components/api-docs-modal/api-docs-modal.ts",
+   "line": 7,
+   "selector": "app-api-docs-modal",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "isOpen"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ApiOfflineOverlayComponent",
+   "file": "apps/ui/src/app/components/api-offline-overlay/api-offline-overlay.component.ts",
+   "line": 6,
+   "selector": "app-api-offline-overlay",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "isOffline",
+     "errorMessage",
+     "lastChecked"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ArtifactViewerComponent",
+   "file": "apps/ui/src/app/components/artifact-viewer/artifact-viewer.component.ts",
+   "line": 12,
+   "selector": "app-artifact-viewer",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "CardArtifactComponent",
+     "TableArtifactComponent",
+     "JsonArtifactComponent",
+     "FileArtifactComponent",
+     "ImageArtifactComponent",
+     "LinkArtifactComponent",
+     "TextArtifactComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "artifact"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CardArtifactComponent",
+   "file": "apps/ui/src/app/components/artifact-viewer/components/card-artifact.component.ts",
+   "line": 13,
+   "selector": "app-card-artifact",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "sanitizer.bypassSecurityTrustHtml()"
+    }
+   ],
+   "injected_types": {
+    "sanitizer": "DomSanitizer"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "sanitizer"
+    ],
+    "unknown": [],
+    "safe": [
+     "artifact"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "BaseArtifactComponent"
+   ],
+   "base_files": [
+    "apps/ui/src/app/components/artifact-viewer/components/base-artifact.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "FileArtifactComponent",
+   "file": "apps/ui/src/app/components/artifact-viewer/components/file-artifact.component.ts",
+   "line": 6,
+   "selector": "app-file-artifact",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "artifact"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "BaseArtifactComponent"
+   ],
+   "base_files": [
+    "apps/ui/src/app/components/artifact-viewer/components/base-artifact.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "ImageArtifactComponent",
+   "file": "apps/ui/src/app/components/artifact-viewer/components/image-artifact.component.ts",
+   "line": 5,
+   "selector": "app-image-artifact",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "artifact"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "BaseArtifactComponent"
+   ],
+   "base_files": [
+    "apps/ui/src/app/components/artifact-viewer/components/base-artifact.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "JsonArtifactComponent",
+   "file": "apps/ui/src/app/components/artifact-viewer/components/json-artifact.component.ts",
+   "line": 5,
+   "selector": "app-json-artifact",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "artifact"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "BaseArtifactComponent"
+   ],
+   "base_files": [
+    "apps/ui/src/app/components/artifact-viewer/components/base-artifact.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "LinkArtifactComponent",
+   "file": "apps/ui/src/app/components/artifact-viewer/components/link-artifact.component.ts",
+   "line": 5,
+   "selector": "app-link-artifact",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "artifact"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "BaseArtifactComponent"
+   ],
+   "base_files": [
+    "apps/ui/src/app/components/artifact-viewer/components/base-artifact.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "TableArtifactComponent",
+   "file": "apps/ui/src/app/components/artifact-viewer/components/table-artifact.component.ts",
+   "line": 6,
+   "selector": "app-table-artifact",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "artifact"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "BaseArtifactComponent"
+   ],
+   "base_files": [
+    "apps/ui/src/app/components/artifact-viewer/components/base-artifact.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "TextArtifactComponent",
+   "file": "apps/ui/src/app/components/artifact-viewer/components/text-artifact.component.ts",
+   "line": 5,
+   "selector": "app-text-artifact",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "artifact"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "BaseArtifactComponent"
+   ],
+   "base_files": [
+    "apps/ui/src/app/components/artifact-viewer/components/base-artifact.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChangelogModalComponent",
+   "file": "apps/ui/src/app/components/changelog-modal/changelog-modal.ts",
+   "line": 18,
+   "selector": "app-changelog-modal",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "isOpen",
+     "changelogHtml"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CronBuilderComponent",
+   "file": "apps/ui/src/app/components/cron-builder/cron-builder.ts",
+   "line": 21,
+   "selector": "app-cron-builder",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "showPresets",
+     "presets",
+     "hours",
+     "minutes",
+     "daysOfWeek",
+     "daysOfMonthList"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "mode",
+     "cronExpression",
+     "scheduleType",
+     "selectedHour",
+     "selectedMinute",
+     "selectedDays",
+     "selectedDayOfMonth",
+     "minute",
+     "hour",
+     "dayOfMonth",
+     "month",
+     "dayOfWeek",
+     "humanReadable"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "JsonEditorComponent",
+   "file": "apps/ui/src/app/components/json-editor/json-editor.ts",
+   "line": 188,
+   "selector": "app-json-editor",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 11
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "fileName",
+     "readOnly"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "hasChanges",
+     "wordWrap",
+     "error",
+     "copied",
+     "isLoading"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LanguageSwitcherComponent",
+   "file": "apps/ui/src/app/components/language-switcher/language-switcher.component.ts",
+   "line": 13,
+   "selector": "app-language-switcher",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isDropdownOpen",
+     "languages",
+     "currentLanguage"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LogViewerComponent",
+   "file": "apps/ui/src/app/components/log-viewer/log-viewer.ts",
+   "line": 21,
+   "selector": "app-log-viewer",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 11
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "logLevels",
+     "Object"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "collapsible",
+     "isExpanded",
+     "currentHeight",
+     "isResizing",
+     "showHeader",
+     "title",
+     "filteredLogs",
+     "isLive",
+     "selectedLevels",
+     "groupByContext",
+     "groupedLogs",
+     "collapsedGroups",
+     "autoScroll",
+     "autoScrollPaused",
+     "filterMode"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NotificationModalComponent",
+   "file": "apps/ui/src/app/components/notification-modal/notification-modal.ts",
+   "line": 7,
+   "selector": "app-notification-modal",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ScrapeIconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "notification"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "OtpModalComponent",
+   "file": "apps/ui/src/app/components/otp-modal/otp-modal.ts",
+   "line": 19,
+   "selector": "app-otp-modal",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ModalComponent",
+     "ButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "isOpen",
+     "otpRequest",
+     "otpCode",
+     "alternatives",
+     "canSubmit"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RunDebugViewComponent",
+   "file": "apps/ui/src/app/components/run-debug-view/run-debug-view.ts",
+   "line": 18,
+   "selector": "app-run-debug-view",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ArtifactViewerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 4
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "artifacts",
+     "run",
+     "isLoading"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RunDialogComponent",
+   "file": "apps/ui/src/app/components/run-dialog/run-dialog.ts",
+   "line": 47,
+   "selector": "app-run-dialog",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "transloco.translate()"
+    }
+   ],
+   "injected_types": {
+    "transloco": "TranslocoService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 12
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "transloco"
+    ],
+    "unknown": [],
+    "safe": [
+     "isOpen",
+     "workflowName",
+     "workflowId",
+     "missingSecrets",
+     "error",
+     "variables",
+     "variableValues",
+     "secrets",
+     "hasRequiredVariables",
+     "requiredVariablesCount",
+     "submitting",
+     "canSubmit"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ScheduleModalComponent",
+   "file": "apps/ui/src/app/components/schedule-modal/schedule-modal.ts",
+   "line": 31,
+   "selector": "app-schedule-modal",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "transloco.getActiveLang()"
+    }
+   ],
+   "injected_types": {
+    "transloco": "TranslocoService"
+   },
+   "children": {
+    "resolved": [
+     "ModalComponent",
+     "SpinnerComponent",
+     "AlertComponent",
+     "ToggleComponent",
+     "CronBuilderComponent",
+     "ButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 4
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "transloco"
+    ],
+    "unknown": [],
+    "safe": [
+     "isOpen",
+     "loading",
+     "error",
+     "scrapeName",
+     "manualEnabled",
+     "scheduleEnabled",
+     "cronExpression",
+     "lastScheduledRun",
+     "nextScheduledRun",
+     "isValid",
+     "saving",
+     "hasChanges"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ScrapeIconComponent",
+   "file": "apps/ui/src/app/components/scrape-icon/scrape-icon.component.ts",
+   "line": 19,
+   "selector": "app-scrape-icon",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "isLucide",
+     "iconifyIcon",
+     "lucideClass",
+     "iconSize",
+     "icon",
+     "showFallback",
+     "currentSrc",
+     "alt",
+     "imgClass",
+     "svgClass"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SecretsManagerComponent",
+   "file": "apps/ui/src/app/components/secrets-manager/secrets-manager.ts",
+   "line": 25,
+   "selector": "app-secrets-manager",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ModalComponent",
+     "SpinnerComponent",
+     "AlertComponent",
+     "EmptyStateComponent",
+     "ButtonComponent",
+     "BadgeComponent",
+     "IconButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 4
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "showModal",
+     "loading",
+     "error",
+     "secrets",
+     "deletingId",
+     "showCreateEditModal",
+     "editingSecret",
+     "formError",
+     "formName",
+     "formValue",
+     "formDescription",
+     "saving"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SettingsModalComponent",
+   "file": "apps/ui/src/app/components/settings-modal/settings-modal.ts",
+   "line": 51,
+   "selector": "app-settings-modal",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "signal-written-in-same-callback",
+     "detail": "profileForm.username with profile, loadingProfile",
+     "line": 622
+    },
+    {
+     "note": "signal-written-in-same-callback",
+     "detail": "profileForm.displayName with profile, loadingProfile",
+     "line": 623
+    },
+    {
+     "note": "signal-written-in-same-callback",
+     "detail": "passwordForm with changingPassword",
+     "line": 672
+    },
+    {
+     "note": "signal-written-in-same-callback",
+     "detail": "apiKeyForm.name with creatingApiKey, loadingApiKeys",
+     "line": 807
+    },
+    {
+     "note": "service-call-external",
+     "detail": "transloco.translate()"
+    }
+   ],
+   "injected_types": {
+    "transloco": "TranslocoService"
+   },
+   "children": {
+    "resolved": [
+     "ModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 10
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "profileForm",
+     "passwordForm",
+     "apiKeyForm"
+    ],
+    "service": [
+     "transloco"
+    ],
+    "unknown": [],
+    "safe": [
+     "isOpen",
+     "activeTab",
+     "loadingProfile",
+     "profile",
+     "loadingApiKeys",
+     "creatingApiKey",
+     "apiKeys",
+     "revokingApiKeyId",
+     "devices",
+     "removingDevice",
+     "loadingDevices",
+     "savingProfile",
+     "changingPassword"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AlertComponent",
+   "file": "apps/ui/src/app/components/shared/alert/alert.ts",
+   "line": 14,
+   "selector": "app-alert",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IconButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "alertClasses",
+     "iconName",
+     "title",
+     "dismissible"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BadgeComponent",
+   "file": "apps/ui/src/app/components/shared/badge/badge.ts",
+   "line": 21,
+   "selector": "app-badge",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "toIconify"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "badgeClasses",
+     "dot",
+     "dotClasses",
+     "icon"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ButtonComponent",
+   "file": "apps/ui/src/app/components/shared/button/button.ts",
+   "line": 22,
+   "selector": "app-button",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 5
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "toIconify"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "type",
+     "buttonClasses",
+     "disabled",
+     "loading",
+     "title",
+     "iconSizeClass",
+     "icon",
+     "isIconify",
+     "iconOnly",
+     "iconRight",
+     "isIconifyRight"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CardComponent",
+   "file": "apps/ui/src/app/components/shared/card/card.ts",
+   "line": 7,
+   "selector": "app-card",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "cardClasses"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CopyButtonComponent",
+   "file": "apps/ui/src/app/components/shared/copy-button/copy-button.ts",
+   "line": 14,
+   "selector": "app-copy-button",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "buttonClasses",
+     "copied",
+     "iconSizeClass",
+     "showLabel",
+     "copiedLabel",
+     "label"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EmptyStateComponent",
+   "file": "apps/ui/src/app/components/shared/empty-state/empty-state.ts",
+   "line": 13,
+   "selector": "app-empty-state",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "toIconify"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "containerClasses",
+     "icon",
+     "iconClasses",
+     "size",
+     "titleClasses",
+     "title",
+     "description"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FormFieldComponent",
+   "file": "apps/ui/src/app/components/shared/form-field/form-field.ts",
+   "line": 6,
+   "selector": "app-form-field",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "label",
+     "labelClasses",
+     "for",
+     "required",
+     "hint",
+     "error"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconButtonComponent",
+   "file": "apps/ui/src/app/components/shared/icon-button/icon-button.ts",
+   "line": 14,
+   "selector": "app-icon-button",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "toIconify"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "buttonClasses",
+     "title",
+     "disabled",
+     "loading",
+     "iconSizeClass",
+     "icon"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InputComponent",
+   "file": "apps/ui/src/app/components/shared/input/input.ts",
+   "line": 28,
+   "selector": "app-input",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "_value written in cva-callback",
+     "file": "apps/ui/src/app/components/shared/input/input.ts",
+     "line": 125,
+     "snippet": "this._value = value || ''",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "toIconify",
+     "_value"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "fullWidth",
+     "icon",
+     "iconSizeClass",
+     "type",
+     "inputClasses",
+     "placeholder",
+     "disabled",
+     "readonly",
+     "iconRight"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ModalComponent",
+   "file": "apps/ui/src/app/components/shared/modal/modal.ts",
+   "line": 16,
+   "selector": "app-modal",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IconButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "toIconify"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "isOpen",
+     "modalClasses",
+     "icon",
+     "title",
+     "showFooter"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ProgressBarComponent",
+   "file": "apps/ui/src/app/components/shared/progress-bar/progress-bar.ts",
+   "line": 12,
+   "selector": "app-progress-bar",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "containerClasses",
+     "barClasses",
+     "percentage"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SectionLabelComponent",
+   "file": "apps/ui/src/app/components/shared/section-label/section-label.ts",
+   "line": 6,
+   "selector": "app-section-label",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "labelClasses"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SelectComponent",
+   "file": "apps/ui/src/app/components/shared/select/select.ts",
+   "line": 26,
+   "selector": "app-select",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "_value written in cva-callback",
+     "file": "apps/ui/src/app/components/shared/select/select.ts",
+     "line": 101,
+     "snippet": "this._value = value ?? ''",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "_value"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "fullWidth",
+     "selectClasses",
+     "disabled",
+     "placeholder",
+     "options"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SpinnerComponent",
+   "file": "apps/ui/src/app/components/shared/spinner/spinner.ts",
+   "line": 12,
+   "selector": "app-spinner",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "spinnerClasses"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "StatusDotComponent",
+   "file": "apps/ui/src/app/components/shared/status-dot/status-dot.ts",
+   "line": 14,
+   "selector": "app-status-dot",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "dotClasses",
+     "title"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TabComponent",
+   "file": "apps/ui/src/app/components/shared/tabs/tab.ts",
+   "line": 11,
+   "selector": "app-tab",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TabsComponent",
+   "file": "apps/ui/src/app/components/shared/tabs/tabs.ts",
+   "line": 14,
+   "selector": "app-tabs",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "toIconify"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "tabs",
+     "activeTab"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TextareaComponent",
+   "file": "apps/ui/src/app/components/shared/textarea/textarea.ts",
+   "line": 11,
+   "selector": "app-textarea",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "_value written in cva-callback",
+     "file": "apps/ui/src/app/components/shared/textarea/textarea.ts",
+     "line": 94,
+     "snippet": "this._value = value || ''",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "_value"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "textareaClasses",
+     "placeholder",
+     "rows",
+     "disabled",
+     "readonly"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ToggleComponent",
+   "file": "apps/ui/src/app/components/shared/toggle/toggle.ts",
+   "line": 14,
+   "selector": "app-toggle",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "isChecked",
+     "disabled",
+     "buttonClasses",
+     "knobClasses"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "StatusModalComponent",
+   "file": "apps/ui/src/app/components/status-modal/status-modal.ts",
+   "line": 18,
+   "selector": "app-status-modal",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "languageService": "LanguageService"
+   },
+   "children": {
+    "resolved": [
+     "ModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 6
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "uiVersion",
+     "gitCommit"
+    ],
+    "service": [
+     "languageService"
+    ],
+    "unknown": [],
+    "safe": [
+     "isOpen",
+     "apiOnline",
+     "apiVersion",
+     "systemStatus",
+     "isDocker",
+     "formattedUptime",
+     "memoryUsage",
+     "envEntries"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TopNavComponent",
+   "file": "apps/ui/src/app/components/top-nav/top-nav.ts",
+   "line": 9,
+   "selector": "app-top-nav",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ButtonComponent",
+     "UserMenuComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "WorkflowHeaderComponent",
+   "file": "apps/ui/src/app/components/workflow-header/workflow-header.ts",
+   "line": 22,
+   "selector": "app-workflow-header",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ScrapeIconComponent",
+     "ButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 8
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "metadata",
+     "scrapeId",
+     "isDisabled",
+     "isRunning",
+     "canSchedule",
+     "scheduleEnabled",
+     "getScheduleButtonTooltip",
+     "canRunManually",
+     "getRunButtonTooltip",
+     "activeTab",
+     "historyCount",
+     "liveOutputCount"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "WorkflowHistoryComponent",
+   "file": "apps/ui/src/app/components/workflow-history/workflow-history.ts",
+   "line": 25,
+   "selector": "app-workflow-history",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "transloco.translate()"
+    }
+   ],
+   "injected_types": {
+    "transloco": "TranslocoService"
+   },
+   "children": {
+    "resolved": [
+     "ActionTreeComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 19
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "transloco"
+    ],
+    "unknown": [],
+    "safe": [
+     "statusFilter",
+     "history",
+     "selectedRunId",
+     "expandedSteps"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "WorkflowSidebarComponent",
+   "file": "apps/ui/src/app/components/workflow-sidebar/workflow-sidebar.ts",
+   "line": 26,
+   "selector": "app-workflow-sidebar",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "languageService": "LanguageService"
+   },
+   "children": {
+    "resolved": [
+     "ScrapeIconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 12
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "languageService"
+    ],
+    "unknown": [],
+    "safe": [
+     "hasCategories",
+     "scrapes",
+     "groupedScrapes",
+     "appVersion",
+     "gitCommit",
+     "selectedScrape"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "WorkflowVariablesComponent",
+   "file": "apps/ui/src/app/components/workflow-variables/workflow-variables.component.ts",
+   "line": 23,
+   "selector": "app-workflow-variables",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "translocoService.getActiveLang()"
+    }
+   ],
+   "injected_types": {
+    "translocoService": "TranslocoService"
+   },
+   "children": {
+    "resolved": [
+     "ButtonComponent",
+     "EmptyStateComponent",
+     "IconButtonComponent",
+     "ModalComponent",
+     "AlertComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 8
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "translocoService"
+    ],
+    "unknown": [],
+    "safe": [
+     "workflowVariables",
+     "workflowDefinitions",
+     "deletingId",
+     "showDialog",
+     "editingVariable",
+     "formError",
+     "formData",
+     "saving"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "WorkflowVisualizerComponent",
+   "file": "apps/ui/src/app/components/workflow-visualizer/workflow-visualizer.ts",
+   "line": 26,
+   "selector": "app-workflow-visualizer",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "actionMetadata": "ActionMetadataService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 13
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "toIconify"
+    ],
+    "service": [
+     "actionMetadata"
+    ],
+    "unknown": [],
+    "safe": [
+     "visualNodes"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DashboardComponent",
+   "file": "apps/ui/src/app/pages/dashboard/dashboard.ts",
+   "line": 52,
+   "selector": "app-dashboard",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TopNavComponent",
+     "WorkflowSidebarComponent",
+     "WorkflowHeaderComponent",
+     "WorkflowHistoryComponent",
+     "RunDebugViewComponent",
+     "JsonEditorComponent",
+     "WorkflowVisualizerComponent",
+     "LogViewerComponent",
+     "WorkflowVariablesComponent",
+     "OtpModalComponent",
+     "NotificationModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "scrapes",
+     "appVersion",
+     "gitCommit"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "showServerLogs",
+     "serverLogsHeight",
+     "selectedScrape",
+     "selectedScrapeMetadata",
+     "isRunning",
+     "activeTab",
+     "filteredHistory",
+     "liveOutput",
+     "scheduleEnabled",
+     "nextScheduledRun",
+     "selectedRunId",
+     "statusFilter",
+     "selectedRun",
+     "selectedScrapeDefinition",
+     "otpRequest",
+     "otpCode",
+     "serverLogs"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DeviceSettingsComponent",
+   "file": "apps/ui/src/app/settings/pages/device-settings.component.ts",
+   "line": 21,
+   "selector": "app-device-settings",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "devices written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/settings/pages/device-settings.component.ts",
+     "line": 171,
+     "snippet": "this.devices = devices",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/settings/pages/device-settings.component.ts",
+     "line": 197,
+     "snippet": "this.isLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/settings/pages/device-settings.component.ts",
+     "line": 204,
+     "snippet": "this.isLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/settings/pages/device-settings.component.ts",
+     "line": 231,
+     "snippet": "this.isLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/settings/pages/device-settings.component.ts",
+     "line": 238,
+     "snippet": "this.isLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "successMessage written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/settings/pages/device-settings.component.ts",
+     "line": 194,
+     "snippet": "this.successMessage = this.transloco.translate( 'settings.devices.remove_success', )",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "successMessage written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/settings/pages/device-settings.component.ts",
+     "line": 228,
+     "snippet": "this.successMessage = this.transloco.translate( 'settings.devices.remove_all_success', )",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorMessage written in method via subscribe:call",
+     "file": "apps/ui/src/app/settings/pages/device-settings.component.ts",
+     "line": 167,
+     "snippet": "this.errorMessage = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorMessage written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/settings/pages/device-settings.component.ts",
+     "line": 175,
+     "snippet": "this.errorMessage = err?.error?.message || this.transloco.translate('settings.devices.load_error')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorMessage written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/settings/pages/device-settings.component.ts",
+     "line": 201,
+     "snippet": "this.errorMessage = err?.error?.message || this.transloco.translate('settings.devices.remove_error')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorMessage written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/settings/pages/device-settings.component.ts",
+     "line": 235,
+     "snippet": "this.errorMessage = err?.error?.message || this.transloco.translate('settings.devices.remove_all_error')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoadingDevices written in method via subscribe:call",
+     "file": "apps/ui/src/app/settings/pages/device-settings.component.ts",
+     "line": 166,
+     "snippet": "this.isLoadingDevices = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoadingDevices written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/settings/pages/device-settings.component.ts",
+     "line": 172,
+     "snippet": "this.isLoadingDevices = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoadingDevices written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/settings/pages/device-settings.component.ts",
+     "line": 178,
+     "snippet": "this.isLoadingDevices = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "transloco.translate()"
+    }
+   ],
+   "injected_types": {
+    "transloco": "TranslocoService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 10
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "devices",
+     "isLoading",
+     "successMessage",
+     "errorMessage",
+     "isLoadingDevices"
+    ],
+    "service": [
+     "transloco"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ProfileSettingsComponent",
+   "file": "apps/ui/src/app/settings/pages/profile-settings.component.ts",
+   "line": 14,
+   "selector": "app-profile-settings",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "successMessage written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/settings/pages/profile-settings.component.ts",
+     "line": 176,
+     "snippet": "this.successMessage = this.transloco.translate( 'settings.profile.save_success', )",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorMessage written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/settings/pages/profile-settings.component.ts",
+     "line": 157,
+     "snippet": "this.errorMessage = err?.error?.message || this.transloco.translate('settings.profile.load_error')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorMessage written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/settings/pages/profile-settings.component.ts",
+     "line": 184,
+     "snippet": "this.errorMessage = err?.error?.message || this.transloco.translate('settings.profile.save_error')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "profile written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/settings/pages/profile-settings.component.ts",
+     "line": 152,
+     "snippet": "this.profile = data",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "username written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/settings/pages/profile-settings.component.ts",
+     "line": 153,
+     "snippet": "this.username = data.username || ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "displayName written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/settings/pages/profile-settings.component.ts",
+     "line": 154,
+     "snippet": "this.displayName = data.displayName || ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/settings/pages/profile-settings.component.ts",
+     "line": 179,
+     "snippet": "this.isLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/settings/pages/profile-settings.component.ts",
+     "line": 187,
+     "snippet": "this.isLoading = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 6
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "successMessage",
+     "errorMessage",
+     "profile",
+     "username",
+     "displayName",
+     "isLoading"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SecuritySettingsComponent",
+   "file": "apps/ui/src/app/settings/pages/security-settings.component.ts",
+   "line": 27,
+   "selector": "app-security-settings",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "successMessage written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/settings/pages/security-settings.component.ts",
+     "line": 346,
+     "snippet": "this.successMessage = this.transloco.translate( 'settings.security.password_changed', )",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorMessage written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/settings/pages/security-settings.component.ts",
+     "line": 355,
+     "snippet": "this.errorMessage = err?.error?.message || this.transloco.translate('settings.security.password_error')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "currentPassword written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/settings/pages/security-settings.component.ts",
+     "line": 349,
+     "snippet": "this.currentPassword = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "newPassword written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/settings/pages/security-settings.component.ts",
+     "line": 350,
+     "snippet": "this.newPassword = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "confirmPassword written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/settings/pages/security-settings.component.ts",
+     "line": 351,
+     "snippet": "this.confirmPassword = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/settings/pages/security-settings.component.ts",
+     "line": 352,
+     "snippet": "this.isLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/settings/pages/security-settings.component.ts",
+     "line": 358,
+     "snippet": "this.isLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingApiKeys written in method via subscribe:call",
+     "file": "apps/ui/src/app/settings/pages/security-settings.component.ts",
+     "line": 364,
+     "snippet": "this.loadingApiKeys = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingApiKeys written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/settings/pages/security-settings.component.ts",
+     "line": 368,
+     "snippet": "this.loadingApiKeys = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingApiKeys written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/settings/pages/security-settings.component.ts",
+     "line": 371,
+     "snippet": "this.loadingApiKeys = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "apiKeyName written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/settings/pages/security-settings.component.ts",
+     "line": 385,
+     "snippet": "this.apiKeyName = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "creatingApiKey written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/settings/pages/security-settings.component.ts",
+     "line": 386,
+     "snippet": "this.creatingApiKey = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "creatingApiKey written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/settings/pages/security-settings.component.ts",
+     "line": 395,
+     "snippet": "this.creatingApiKey = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "apiKeys written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/settings/pages/security-settings.component.ts",
+     "line": 367,
+     "snippet": "this.apiKeys = (keys ?? []).filter((k) => !k.revokedAt)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "apiKeys written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/settings/pages/security-settings.component.ts",
+     "line": 409,
+     "snippet": "this.apiKeys = this.apiKeys.filter((k) => k.id !== apiKeyId)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "revokingApiKeyId written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/settings/pages/security-settings.component.ts",
+     "line": 410,
+     "snippet": "this.revokingApiKeyId = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "revokingApiKeyId written in subscribe (.subscribe)",
+     "file": "apps/ui/src/app/settings/pages/security-settings.component.ts",
+     "line": 413,
+     "snippet": "this.revokingApiKeyId = null",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 13
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "successMessage",
+     "errorMessage",
+     "showCurrentPassword",
+     "currentPassword",
+     "showNewPassword",
+     "newPassword",
+     "showConfirmPassword",
+     "confirmPassword",
+     "isLoading",
+     "loadingApiKeys",
+     "apiKeyName",
+     "creatingApiKey",
+     "apiKeys",
+     "revokingApiKeyId"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SettingsComponent",
+   "file": "apps/ui/src/app/settings/settings.component.ts",
+   "line": 7,
+   "selector": "app-settings",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 5
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "VariablesManagerComponent",
+   "file": "apps/ui/src/app/variables-manager/variables-manager.component.ts",
+   "line": 23,
+   "selector": "app-variables-manager",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "translocoService.getActiveLang()"
+    }
+   ],
+   "injected_types": {
+    "store": "StoreService",
+    "translocoService": "TranslocoService"
+   },
+   "children": {
+    "resolved": [
+     "ModalComponent",
+     "EmptyStateComponent",
+     "ButtonComponent",
+     "IconButtonComponent",
+     "AlertComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 4
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "store",
+     "translocoService"
+    ],
+    "unknown": [],
+    "safe": [
+     "showModal",
+     "deletingId",
+     "showDialog",
+     "editingVariable",
+     "formError",
+     "formData",
+     "saving"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

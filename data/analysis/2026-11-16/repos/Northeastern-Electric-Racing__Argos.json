@@ -1,0 +1,7612 @@
+{
+ "full_name": "Northeastern-Electric-Racing/Argos",
+ "angular_major": 22,
+ "eager_only": true,
+ "main": true,
+ "results": [
+  {
+   "class": "AppNavBarComponent",
+   "file": "angular-client/src/app/app-nav-bar/app-nav-bar.component.ts",
+   "line": 46,
+   "selector": "app-nav-bar",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedRoute written in subscribe (.subscribe)",
+     "file": "angular-client/src/app/app-nav-bar/app-nav-bar.component.ts",
+     "line": 101,
+     "snippet": "this.selectedRoute = event.url",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "CurrentRunDisplayComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MessagesPerSecondComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "UiDrawerComponent",
+     "TypographyComponent",
+     "SidebarChipComponent",
+     "UiIconComponent",
+     "HStackComponent",
+     "CurrentRunDisplayComponent",
+     "MessagesPerSecondComponent",
+     "NotificationBellComponent",
+     "NavOptionsMenuComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isMobile",
+     "allNavItems",
+     "selectedRoute",
+     "homeNavItem",
+     "onlyDesktopNavItems",
+     "navMenuItems"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "sidebarVisible",
+     "isWindowSmall",
+     "time$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NotificationBellComponent",
+   "file": "angular-client/src/app/app-nav-bar/notification-bell/notification-bell.component.ts",
+   "line": 23,
+   "selector": "notification-bell",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AppContextComponent",
+   "file": "angular-client/src/app/context/app-context.component.ts",
+   "line": 57,
+   "selector": "app-context",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "AppNavBarComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ToastHostComponent",
+     "AppNavBarComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AccelerationGraphsComponent",
+   "file": "angular-client/src/components/acceleration-graphs/acceleration-graphs.component.ts",
+   "line": 18,
+   "selector": "acceleration-graphs",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "xMax written in subscribe (.subscribe)",
+     "file": "angular-client/src/components/acceleration-graphs/acceleration-graphs.component.ts",
+     "line": 54,
+     "snippet": "this.xMax = Math.max(Math.abs(x1), this.xMax)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "yMax written in subscribe (.subscribe)",
+     "file": "angular-client/src/components/acceleration-graphs/acceleration-graphs.component.ts",
+     "line": 55,
+     "snippet": "this.yMax = Math.max(Math.abs(y1), this.yMax)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "xData (subscribe); the template only binds xData",
+     "line": 43
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "yData (subscribe); the template only binds yData",
+     "line": 48
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "VStackComponent",
+     "HStackComponent",
+     "GraphComponent",
+     "TypographyComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "xData",
+     "xMax",
+     "yData",
+     "yMax"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AccelerationOverTimeDisplayComponent",
+   "file": "angular-client/src/components/acceleration-over-time-display/acceleration-over-time-display.component.ts",
+   "line": 8,
+   "selector": "acceleration-over-time-display",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoGraphComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "data (subscribe); the template only binds data",
+     "line": 24
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoGraphComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ButtonComponent",
+   "file": "angular-client/src/components/argos-button/argos-button.component.ts",
+   "line": 12,
+   "selector": "argos-button",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "variant",
+     "size",
+     "disabled",
+     "ariaHaspopup",
+     "ariaExpanded",
+     "ariaPressed",
+     "label"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BatteryLevelIndicatorComponent",
+   "file": "angular-client/src/components/battery-level-indicator/battery-level-indicator.component.ts",
+   "line": 8,
+   "selector": "battery-level-indicator",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "fillHeight",
+     "fillColor"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BatteryPercentageComponent",
+   "file": "angular-client/src/components/battery-percentage/battery-percentage.component.ts",
+   "line": 11,
+   "selector": "battery-percentage",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "nubClass",
+     "clicked",
+     "nubHeight",
+     "nubWidth",
+     "roundCorner",
+     "heightpx",
+     "widthpx",
+     "level",
+     "fillColor",
+     "height",
+     "percentage",
+     "fillWidth",
+     "fillMarginBottom"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BrakePressureDisplayComponent",
+   "file": "angular-client/src/components/brake-pressure-display/brake-pressure-display.component.ts",
+   "line": 11,
+   "selector": "brake-pressure-display",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "brakePressureFront written in subscribe (.subscribe)",
+     "file": "angular-client/src/components/brake-pressure-display/brake-pressure-display.component.ts",
+     "line": 28,
+     "snippet": "this.brakePressureFront = parseInt(value.values[0])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "brakePressureBack written in subscribe (.subscribe)",
+     "file": "angular-client/src/components/brake-pressure-display/brake-pressure-display.component.ts",
+     "line": 34,
+     "snippet": "this.brakePressureBack = parseInt(value.values[0])",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "HStackComponent",
+     "VStackComponent",
+     "TypographyComponent",
+     "DividerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "brakePressureFront",
+     "brakePressureBack"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CarouselComponent",
+   "file": "angular-client/src/components/carousel/carousel.component.ts",
+   "line": 22,
+   "selector": "carousel",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "UiIconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "runs"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "currentRun",
+     "currentIndex",
+     "rotating",
+     "autoplay"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CircularPercentageComponent",
+   "file": "angular-client/src/components/circular-percentage/circular-percentage.component.ts",
+   "line": 10,
+   "selector": "circular-percentage",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "emptyAngle",
+     "valueClass",
+     "signClass"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "ringColor",
+     "percentage",
+     "dimension",
+     "innerCircleDimension",
+     "percentageFontSize",
+     "percentageSignFontSize",
+     "percentageSignOffset"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfigTableComponent",
+   "file": "angular-client/src/components/config-table/config-table.component.ts",
+   "line": 23,
+   "selector": "config-table",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "rows",
+     "columns",
+     "columnConfig"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConnectionDotWithMessageComponent",
+   "file": "angular-client/src/components/connection-dot-with-message/connection-dot-with-message.component.ts",
+   "line": 5,
+   "selector": "connection-dot-with-message",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "HStackComponent",
+     "TypographyComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "getStatusColor",
+     "getStatusMessage"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CurrentTotalTimerComponent",
+   "file": "angular-client/src/components/current-total-timer/current-total-timer.component.ts",
+   "line": 8,
+   "selector": "current-total-timer",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "VStackComponent",
+     "HStackComponent",
+     "TypographyComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "readout"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "currentTime",
+     "totalTime"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DividerComponent",
+   "file": "angular-client/src/components/divider/divider.ts",
+   "line": 7,
+   "selector": "divider",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DoubleLineGraphComponent",
+   "file": "angular-client/src/components/double-line-graph/double-line-graph.component.ts",
+   "line": 26,
+   "selector": "double-line-graph",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "chartData",
+     "chartOptions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "header"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DriverComponent",
+   "file": "angular-client/src/components/driver-component/driver-component.ts",
+   "line": 12,
+   "selector": "driver-component",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "driver written in subscribe (.subscribe)",
+     "file": "angular-client/src/components/driver-component/driver-component.ts",
+     "line": 29,
+     "snippet": "[this.driver] = value.values || ['No Driver']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "driver written in subscribe (.subscribe)",
+     "file": "angular-client/src/components/driver-component/driver-component.ts",
+     "line": 47,
+     "snippet": "this.driver = latestRun?.driverName === undefined || latestRun?.driverName === '' ? 'No Driver' : latestRun.driverName",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "VStackComponent",
+     "TypographyComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "driver"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ErrorPageComponent",
+   "file": "angular-client/src/components/error-page/error-page.component.ts",
+   "line": 8,
+   "selector": "error-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TypographyComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "errorMessage"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FormTemplateComponent",
+   "file": "angular-client/src/components/form-template/form-template.component.ts",
+   "line": 27,
+   "selector": "form-template",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "effect-driven-by-rendered-signals",
+     "detail": "form; the effect depends only on fields, formData",
+     "line": 79
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "classes",
+     "form"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "fields"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GaugeStatComponent",
+   "file": "angular-client/src/components/gauge-stat/gauge-stat.component.ts",
+   "line": 4,
+   "selector": "gauge-stat",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GlanceThermometerComponent",
+   "file": "angular-client/src/components/glance-thermometer/glance-thermometer.component.ts",
+   "line": 7,
+   "selector": "glance-thermometer",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "mercuryHeight",
+     "mercuryColor"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GraphComponent",
+   "file": "angular-client/src/components/graph/graph.component.ts",
+   "line": 26,
+   "selector": "graph-component",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "AccelerationGraphsComponent mutates xData bound to [data]; this template does not look at that inside data"
+    },
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "AccelerationGraphsComponent mutates yData bound to [data]; this template does not look at that inside data"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "chartData",
+     "chartOptions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "title"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GraphDialogComponent",
+   "file": "angular-client/src/components/graph-dialog/graph-dialog.component.ts",
+   "line": 7,
+   "selector": "graph-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "GraphComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "data",
+     "title",
+     "color"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GridLayoutComponent",
+   "file": "angular-client/src/components/grid-layout/grid-layout.component.ts",
+   "line": 14,
+   "selector": "grid-layout",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "gridTemplateColumns",
+     "gap"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HalfGaugeComponent",
+   "file": "angular-client/src/components/half-gauge/half-gauge.component.ts",
+   "line": 3,
+   "selector": "half-gauge",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HStackComponent",
+   "file": "angular-client/src/components/hstack/hstack.component.ts",
+   "line": 8,
+   "selector": "hstack",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "spacing",
+     "justifyContent",
+     "alignItems"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InfoBackgroundComponent",
+   "file": "angular-client/src/components/info-background/info-background.component.ts",
+   "line": 22,
+   "selector": "info-background",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SelectDropdownComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "UiIconComponent",
+     "TypographyComponent",
+     "HStackComponent",
+     "SelectDropdownComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "containerClass",
+     "backgroundColor",
+     "clipPath",
+     "title",
+     "slicedLeftCorner",
+     "slicePercentage",
+     "icon",
+     "svgIcon",
+     "button",
+     "selectorConfigs",
+     "topRightInfo",
+     "topRightInfoSize",
+     "onClick"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InfoGraphComponent",
+   "file": "angular-client/src/components/info-graph/info-graph.component.ts",
+   "line": 10,
+   "selector": "info-graph",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "AccelerationOverTimeDisplayComponent mutates data bound to [data]=\"data\"",
+     "file": "angular-client/src/components/acceleration-over-time-display/acceleration-over-time-display.component.ts",
+     "line": 24,
+     "snippet": "this.data.push({ x: new Date().getTime(), y: parseInt(value.values[0]) })"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "SpeedOverTimeDisplayComponent mutates data bound to [data]=\"data\"",
+     "file": "angular-client/src/components/speed-over-time-display/speed-over-time-display.component.ts",
+     "line": 24,
+     "snippet": "this.data.push({ x: new Date().getTime(), y: parseInt(value.values[0]) })"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "TypographyComponent",
+     "GraphComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "opener"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "icon",
+     "title",
+     "data",
+     "subTitle",
+     "color"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InfoPanelComponent",
+   "file": "angular-client/src/components/info-panel/info-panel.component.ts",
+   "line": 22,
+   "selector": "info-panel",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "UiIconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "panelClass",
+     "padding",
+     "backgroundColor",
+     "title",
+     "icon",
+     "svgIcon"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InfoValueDisplayComponent",
+   "file": "angular-client/src/components/info-value-dispaly/info-value-display.component.ts",
+   "line": 33,
+   "selector": "info-value-display",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "SegmentAtAGlanceComponent mutates thermometerConfigSegment.currentValue bound to [widget]=\"thermometerConfigSegment\"",
+     "file": "angular-client/src/pages/bms-debug-page/components/segment-at-a-glance/segment-at-a-glance.component.ts",
+     "line": 81,
+     "snippet": "this.thermometerConfigSegment.currentValue = this.temperature"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "SegmentAtAGlanceComponent mutates thermometerConfigAlphaChip.currentValue bound to [widget]=\"thermometerConfigAlphaChip\"",
+     "file": "angular-client/src/pages/bms-debug-page/components/segment-at-a-glance/segment-at-a-glance.component.ts",
+     "line": 88,
+     "snippet": "this.thermometerConfigAlphaChip.currentValue = this.alphaChipTemp"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "SegmentAtAGlanceComponent mutates thermometerConfigBetaChip.currentValue bound to [widget]=\"thermometerConfigBetaChip\"",
+     "file": "angular-client/src/pages/bms-debug-page/components/segment-at-a-glance/segment-at-a-glance.component.ts",
+     "line": 95,
+     "snippet": "this.thermometerConfigBetaChip.currentValue = this.betaChipTemp"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "VStackComponent",
+     "HStackComponent",
+     "TypographyComponent",
+     "ThermometerComponent",
+     "BatteryPercentageComponent",
+     "ConnectionDotWithMessageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "containerStyle",
+     "valueUnitContainerStyle",
+     "boolValue",
+     "valueStyle",
+     "unit",
+     "unitStyle",
+     "formattedValue",
+     "enableWidget",
+     "widget",
+     "subtitle",
+     "subtitleClass",
+     "subtitleStyle"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LatencyDisplayComponent",
+   "file": "angular-client/src/components/latency-display/latency-display.ts",
+   "line": 12,
+   "selector": "latency-display",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "latency written in subscribe (.subscribe)",
+     "file": "angular-client/src/components/latency-display/latency-display.ts",
+     "line": 32,
+     "snippet": "this.latency = parseInt(value.values[0])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "newLatency written in subscribe (.subscribe)",
+     "file": "angular-client/src/components/latency-display/latency-display.ts",
+     "line": 38,
+     "snippet": "this.newLatency = parseInt(value.values[0])",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "HStackComponent",
+     "VStackComponent",
+     "TypographyComponent",
+     "DividerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "latency",
+     "newLatency"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "medVal"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LoadingPageComponent",
+   "file": "angular-client/src/components/loading-page/loading-page.component.ts",
+   "line": 7,
+   "selector": "loading-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "spinnerClass"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MessagesPerSecondComponent",
+   "file": "angular-client/src/components/messages-per-second/messages-per-second.component.ts",
+   "line": 8,
+   "selector": "messages-per-second",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "messagesPerSecond written in subscribe (.subscribe)",
+     "file": "angular-client/src/components/messages-per-second/messages-per-second.component.ts",
+     "line": 26,
+     "snippet": "this.messagesPerSecond = parseInt(firstValue)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "VStackComponent",
+     "TypographyComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "messagesPerSecond"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "textClass"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MoreDetailsComponent",
+   "file": "angular-client/src/components/more-details/more-details.component.ts",
+   "line": 7,
+   "selector": "more-details",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "label"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "goToGraph"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MotorInfoComponent",
+   "file": "angular-client/src/components/motor-info/motor-info.component.ts",
+   "line": 16,
+   "selector": "motor-info",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "motorTemp written in subscribe (.subscribe)",
+     "file": "angular-client/src/components/motor-info/motor-info.component.ts",
+     "line": 58,
+     "snippet": "this.motorTemp = floatPipe(value.values[0])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "motorUsage written in subscribe (.subscribe)",
+     "file": "angular-client/src/components/motor-info/motor-info.component.ts",
+     "line": 65,
+     "snippet": "this.motorUsage = floatPipe(value.values[0])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "coolUsage written in subscribe (.subscribe)",
+     "file": "angular-client/src/components/motor-info/motor-info.component.ts",
+     "line": 72,
+     "snippet": "this.coolUsage = floatPipe(value.values[0])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "piechartData written in method via subscribe:call",
+     "file": "angular-client/src/components/motor-info/motor-info.component.ts",
+     "line": 111,
+     "snippet": "this.piechartData = [ { value: this.motorController, name: 'Motor Controller' }, { value: this.battboxFans, name: 'Battb",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "HStackComponent",
+     "VStackComponent",
+     "TypographyComponent",
+     "ThermometerComponent",
+     "DividerComponent",
+     "PieChartComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "layout",
+     "motorTemp",
+     "motorUsage",
+     "coolUsage",
+     "piechartData"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NavOptionsMenuComponent",
+   "file": "angular-client/src/components/nav-options-menu/nav-options-menu.component.ts",
+   "line": 13,
+   "selector": "app-nav-options-menu",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NotificationListComponent",
+   "file": "angular-client/src/components/notification-list/notification-list.component.ts",
+   "line": 12,
+   "selector": "notification-list",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PieChartComponent",
+   "file": "angular-client/src/components/pie-chart/pie-chart.component.ts",
+   "line": 16,
+   "selector": "pie-chart",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "backgroundColor",
+     "chartData",
+     "chartOptions",
+     "title"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RaspberryPiDesktopComponent",
+   "file": "angular-client/src/components/raspberry-pi/raspberry-pi-desktop-content/raspberry-pi-desktop.component.ts",
+   "line": 11,
+   "selector": "raspberry-pi-desktop",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "CircularPercentageComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "HStackComponent",
+     "VStackComponent",
+     "CircularPercentageComponent",
+     "TypographyComponent",
+     "DividerComponent",
+     "ThermometerComponent",
+     "UiIconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "colorRed",
+     "colorPurple",
+     "wifi"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "cpuUsage",
+     "cpuTemp",
+     "ramUsage",
+     "wifiRSSI",
+     "mcs"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RaspberryPiMobileComponent",
+   "file": "angular-client/src/components/raspberry-pi/raspberry-pi-mobile-content/raspberry-pi-mobile.component.ts",
+   "line": 11,
+   "selector": "raspberry-pi-mobile",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "CircularPercentageComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "VStackComponent",
+     "HStackComponent",
+     "CircularPercentageComponent",
+     "TypographyComponent",
+     "DividerComponent",
+     "ThermometerComponent",
+     "UiIconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "colorRed",
+     "colorPurple",
+     "wifi"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "cpuUsage",
+     "cpuTemp",
+     "mcs",
+     "ramUsage",
+     "wifiRSSI"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RasberryPiComponent",
+   "file": "angular-client/src/components/raspberry-pi/raspberry-pi.component.ts",
+   "line": 11,
+   "selector": "raspberry-pi",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "cpuTemp written in subscribe (.subscribe)",
+     "file": "angular-client/src/components/raspberry-pi/raspberry-pi.component.ts",
+     "line": 39,
+     "snippet": "this.cpuTemp = floatPipe(value.values[0])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cpuUsage written in subscribe (.subscribe)",
+     "file": "angular-client/src/components/raspberry-pi/raspberry-pi.component.ts",
+     "line": 33,
+     "snippet": "this.cpuUsage = floatPipe(value.values[0])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "ramUsage written in subscribe (.subscribe)",
+     "file": "angular-client/src/components/raspberry-pi/raspberry-pi.component.ts",
+     "line": 45,
+     "snippet": "this.ramUsage = Math.round((1 - floatPipe(value.values[0]) / 8000) * 100)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "wifiRSSI written in subscribe (.subscribe)",
+     "file": "angular-client/src/components/raspberry-pi/raspberry-pi.component.ts",
+     "line": 51,
+     "snippet": "this.wifiRSSI = floatPipe(value.values[0])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "mcs written in subscribe (.subscribe)",
+     "file": "angular-client/src/components/raspberry-pi/raspberry-pi.component.ts",
+     "line": 57,
+     "snippet": "this.mcs = floatPipe(value.values[0])",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "RaspberryPiMobileComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "RaspberryPiDesktopComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "RaspberryPiMobileComponent",
+     "RaspberryPiDesktopComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isMobile",
+     "cpuTemp",
+     "cpuUsage",
+     "ramUsage",
+     "wifiRSSI",
+     "mcs"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RunFormComponent",
+   "file": "angular-client/src/components/run-form/run-form.component.ts",
+   "line": 23,
+   "selector": "run-form",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SelectDropdownComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LoadingPageComponent",
+     "SelectDropdownComponent",
+     "FormTemplateComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "selectorConfig",
+     "inputFields"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "templateReady"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SectionHeaderComponent",
+   "file": "angular-client/src/components/section-header/section-header.component.ts",
+   "line": 4,
+   "selector": "section-header",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SelectDropdownComponent",
+   "file": "angular-client/src/components/select-dropdown/select-dropdown.component.ts",
+   "line": 17,
+   "selector": "select-dropdown",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedOption written in effect (effect)",
+     "file": "angular-client/src/components/select-dropdown/select-dropdown.component.ts",
+     "line": 52,
+     "snippet": "this.selectedOption = match",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedOption written in effect (effect)",
+     "file": "angular-client/src/components/select-dropdown/select-dropdown.component.ts",
+     "line": 55,
+     "snippet": "this.selectedOption = undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "SegmentSelectorComponent mutates selectorOptions bound to [options]=\"selectorOptions\"",
+     "file": "angular-client/src/pages/bms-debug-page/components/segment-selector/segment-selector.component.ts",
+     "line": 32,
+     "snippet": "this.selectorOptions.push( ...allSegments.map((segment) => { return { name: `Segment ${segment + 1}`, function: () => { "
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "UiSelectComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "selectedOption"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "options",
+     "placeholder",
+     "ariaLabel"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SidebarChipComponent",
+   "file": "angular-client/src/components/sidebar-chip/sidebar-chip.component.ts",
+   "line": 16,
+   "selector": "sidebar-chip",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "UiIconComponent",
+     "TypographyComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "classes"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "active",
+     "small",
+     "icon",
+     "value"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SidebarToggleComponent",
+   "file": "angular-client/src/components/sidebar-toggle/sidebar-toggle.component.ts",
+   "line": 6,
+   "selector": "sidebar-toggle",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "UiIconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SpeedDisplayComponent",
+   "file": "angular-client/src/components/speed-display/speed-display.component.ts",
+   "line": 8,
+   "selector": "speed-display",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "HalfGaugeComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SpeedOverTimeDisplayComponent",
+   "file": "angular-client/src/components/speed-over-time-display/speed-over-time-display.component.ts",
+   "line": 8,
+   "selector": "speed-over-time-display",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoGraphComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "data (subscribe); the template only binds data",
+     "line": 24
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoGraphComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "StatDisplayComponent",
+   "file": "angular-client/src/components/stat-display/stat-display.component.ts",
+   "line": 16,
+   "selector": "stat-display",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "StatDisplayListComponent",
+   "file": "angular-client/src/components/stat-display-list/stat-display-list.component.ts",
+   "line": 3,
+   "selector": "stat-display-list",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "StatSummaryComponent",
+   "file": "angular-client/src/components/stat-summary/stat-summary.component.ts",
+   "line": 10,
+   "selector": "stat-summary",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "configs"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "StatusBarComponent",
+   "file": "angular-client/src/components/status-bar/status-bar.component.ts",
+   "line": 15,
+   "selector": "status-bar",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SteeringAngleDisplayComponent",
+   "file": "angular-client/src/components/steering-angle-display/steering-angle-display.component.ts",
+   "line": 14,
+   "selector": "steering-angle-display",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "steeringAngle written in subscribe (.subscribe)",
+     "file": "angular-client/src/components/steering-angle-display/steering-angle-display.component.ts",
+     "line": 30,
+     "snippet": "this.steeringAngle = floatPipe(value.values[0])",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "TypographyComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "steeringAngle"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SwitchComponent",
+   "file": "angular-client/src/components/switch/switch.component.ts",
+   "line": 15,
+   "selector": "switch",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TypographyComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "trackClass",
+     "knobClass",
+     "chargingString"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ThermometerComponent",
+   "file": "angular-client/src/components/thermometer/thermometer.component.ts",
+   "line": 3,
+   "selector": "thermometer",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "temperature",
+     "min",
+     "max"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ToastButtonComponent",
+   "file": "angular-client/src/components/toast-button/toast-button.component.ts",
+   "line": 9,
+   "selector": "toast-button",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "variant",
+     "additionalStyles",
+     "buttonLabel"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TorqueDisplayComponent",
+   "file": "angular-client/src/components/torque-display/torque-display.component.ts",
+   "line": 9,
+   "selector": "torque-display",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "torque written in subscribe (.subscribe)",
+     "file": "angular-client/src/components/torque-display/torque-display.component.ts",
+     "line": 25,
+     "snippet": "this.torque = parseInt(value.values[0])",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "HStackComponent",
+     "TypographyComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "torque"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TypographyComponent",
+   "file": "angular-client/src/components/typography/typography.component.ts",
+   "line": 15,
+   "selector": "typography",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "classes",
+     "additionalStyles",
+     "content"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "VStackComponent",
+   "file": "angular-client/src/components/vstack/vstack.component.ts",
+   "line": 4,
+   "selector": "vstack",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "align",
+     "spacing"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BmsDebugPageComponent",
+   "file": "angular-client/src/pages/bms-debug-page/bms-debug-page.component.ts",
+   "line": 15,
+   "selector": "app-bms-debug-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "allSegSelectorConfig written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/bms-debug-page/bms-debug-page.component.ts",
+     "line": 71,
+     "snippet": "this.allSegSelectorConfig = { ...this.allSegSelectorConfig, defaultValue: formatAllSelectorName(view) }",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "BmsHeaderComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SegmentRowComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "BmsHeaderComponent",
+     "BmsAtAGlanceComponent",
+     "SectionHeaderComponent",
+     "SegmentRowComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isMobile",
+     "grid",
+     "tile",
+     "windowSize",
+     "allSegSelectorConfig",
+     "segments"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BmsSegmentViewComponent",
+   "file": "angular-client/src/pages/bms-debug-page/bms-segment-view/bms-segment-view.component.ts",
+   "line": 20,
+   "selector": "bms-segment-view",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "BmsHeaderComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SegmentAtAGlanceComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SegmentHeatmapComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ChipDiagnosticsComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ChipFaultsComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "BmsHeaderComponent",
+     "SegmentAtAGlanceComponent",
+     "InfoBackgroundComponent",
+     "SegmentHeatmapComponent",
+     "ChipDiagnosticsComponent",
+     "ChipFaultsComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "grid",
+     "tile",
+     "changeTitleSize",
+     "chipAlpha",
+     "chipBeta"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "segmentId",
+     "currentSegmentSelectorConfig",
+     "allSegSelectorConfig"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BmsAtAGlanceComponent",
+   "file": "angular-client/src/pages/bms-debug-page/components/bms-at-a-glance/bms-at-a-glance.component.ts",
+   "line": 19,
+   "selector": "bms-at-a-glance",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BmsHeaderComponent",
+   "file": "angular-client/src/pages/bms-debug-page/components/bms-header/bms-header.component.ts",
+   "line": 9,
+   "selector": "bms-header",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SegmentSelectorComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "CRCComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "BmsOverflowComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TypographyComponent",
+     "SegmentSelectorComponent",
+     "CRCComponent",
+     "BmsOverflowComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "grid",
+     "titleTile",
+     "tile"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "pageTitle"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BmsOverflowComponent",
+   "file": "angular-client/src/pages/bms-debug-page/components/bms-overflow/bms-overflow.component.ts",
+   "line": 10,
+   "selector": "bms-overflow",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "VStackComponent",
+     "TypographyComponent",
+     "ConnectionDotWithMessageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "getStatusColor",
+     "getStatusMessage"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CellViewComponent",
+   "file": "angular-client/src/pages/bms-debug-page/components/cell-view/cell-view.component.ts",
+   "line": 47,
+   "selector": "cell-view",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "angular-client/src/pages/bms-debug-page/components/cell-view/cell-view.component.ts",
+     "line": 72,
+     "snippet": "this.cdr.detectChanges()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ConfigTableComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "rows",
+     "cellsMap",
+     "columnConfig"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChipDiagnosticsComponent",
+   "file": "angular-client/src/pages/bms-debug-page/components/chip-diagnostics/chip-diagnostics.component.ts",
+   "line": 13,
+   "selector": "chip-diagnostics",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "vRef written in method via effect:call",
+     "file": "angular-client/src/pages/bms-debug-page/components/chip-diagnostics/chip-diagnostics.component.ts",
+     "line": 46,
+     "snippet": "this.vRef = undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "vRef written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/bms-debug-page/components/chip-diagnostics/chip-diagnostics.component.ts",
+     "line": 58,
+     "snippet": "this.vRef = parseFloat(data.values[0])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "vRes written in method via effect:call",
+     "file": "angular-client/src/pages/bms-debug-page/components/chip-diagnostics/chip-diagnostics.component.ts",
+     "line": 47,
+     "snippet": "this.vRes = undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "vRes written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/bms-debug-page/components/chip-diagnostics/chip-diagnostics.component.ts",
+     "line": 64,
+     "snippet": "this.vRes = parseFloat(data.values[0])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "vAnalog written in method via effect:call",
+     "file": "angular-client/src/pages/bms-debug-page/components/chip-diagnostics/chip-diagnostics.component.ts",
+     "line": 48,
+     "snippet": "this.vAnalog = undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "vAnalog written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/bms-debug-page/components/chip-diagnostics/chip-diagnostics.component.ts",
+     "line": 70,
+     "snippet": "this.vAnalog = parseFloat(data.values[0])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "vDigital written in method via effect:call",
+     "file": "angular-client/src/pages/bms-debug-page/components/chip-diagnostics/chip-diagnostics.component.ts",
+     "line": 49,
+     "snippet": "this.vDigital = undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "vDigital written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/bms-debug-page/components/chip-diagnostics/chip-diagnostics.component.ts",
+     "line": 76,
+     "snippet": "this.vDigital = parseFloat(data.values[0])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "boardTemp written in method via effect:call",
+     "file": "angular-client/src/pages/bms-debug-page/components/chip-diagnostics/chip-diagnostics.component.ts",
+     "line": 50,
+     "snippet": "this.boardTemp = undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "boardTemp written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/bms-debug-page/components/chip-diagnostics/chip-diagnostics.component.ts",
+     "line": 82,
+     "snippet": "this.boardTemp = parseFloat(data.values[0])",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoValueDisplayComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "HStackComponent",
+     "VStackComponent",
+     "InfoValueDisplayComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "title",
+     "vRef",
+     "vRes",
+     "vAnalog",
+     "vDigital",
+     "boardTemp"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChipFaultsComponent",
+   "file": "angular-client/src/pages/bms-debug-page/components/chip-faults/chip-faults.component.ts",
+   "line": 30,
+   "selector": "chip-faults",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "title",
+     "t",
+     "columns"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "chipFaults"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CRCComponent",
+   "file": "angular-client/src/pages/bms-debug-page/components/crc/crc.component.ts",
+   "line": 10,
+   "selector": "crc",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "VStackComponent",
+     "TypographyComponent",
+     "ConnectionDotWithMessageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "getStatusColor",
+     "getStatusMessage"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HexTileComponent",
+   "file": "angular-client/src/pages/bms-debug-page/components/hex-tile/hex-tile.component.ts",
+   "line": 69,
+   "selector": "hex-tile",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SegmentAtAGlanceComponent",
+   "file": "angular-client/src/pages/bms-debug-page/components/segment-at-a-glance/segment-at-a-glance.component.ts",
+   "line": 16,
+   "selector": "segment-at-a-glance",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "voltage written in method via effect:call",
+     "file": "angular-client/src/pages/bms-debug-page/components/segment-at-a-glance/segment-at-a-glance.component.ts",
+     "line": 62,
+     "snippet": "this.voltage = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "voltage written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/bms-debug-page/components/segment-at-a-glance/segment-at-a-glance.component.ts",
+     "line": 74,
+     "snippet": "this.voltage = parseFloat(value.values[0])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "temperature written in method via effect:call",
+     "file": "angular-client/src/pages/bms-debug-page/components/segment-at-a-glance/segment-at-a-glance.component.ts",
+     "line": 63,
+     "snippet": "this.temperature = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "temperature written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/bms-debug-page/components/segment-at-a-glance/segment-at-a-glance.component.ts",
+     "line": 80,
+     "snippet": "this.temperature = parseFloat(value.values[0])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "alphaChipTemp written in method via effect:call",
+     "file": "angular-client/src/pages/bms-debug-page/components/segment-at-a-glance/segment-at-a-glance.component.ts",
+     "line": 64,
+     "snippet": "this.alphaChipTemp = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "alphaChipTemp written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/bms-debug-page/components/segment-at-a-glance/segment-at-a-glance.component.ts",
+     "line": 87,
+     "snippet": "this.alphaChipTemp = parseFloat(value.values[0])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "betaChipTemp written in method via effect:call",
+     "file": "angular-client/src/pages/bms-debug-page/components/segment-at-a-glance/segment-at-a-glance.component.ts",
+     "line": 65,
+     "snippet": "this.betaChipTemp = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "betaChipTemp written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/bms-debug-page/components/segment-at-a-glance/segment-at-a-glance.component.ts",
+     "line": 94,
+     "snippet": "this.betaChipTemp = parseFloat(value.values[0])",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoValueDisplayComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "thermometerConfigSegment.currentValue (subscribe); the template only binds thermometerConfigSegment",
+     "line": 81
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "thermometerConfigAlphaChip.currentValue (subscribe); the template only binds thermometerConfigAlphaChip",
+     "line": 88
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "thermometerConfigBetaChip.currentValue (subscribe); the template only binds thermometerConfigBetaChip",
+     "line": 95
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "HStackComponent",
+     "InfoValueDisplayComponent",
+     "VStackComponent",
+     "ConnectionDotWithMessageComponent",
+     "TypographyComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "voltage",
+     "connectionDotConfig",
+     "enableWidgets",
+     "temperature",
+     "thermometerConfigSegment",
+     "alphaChipTemp",
+     "thermometerConfigAlphaChip",
+     "betaChipTemp",
+     "thermometerConfigBetaChip"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "getAlphaCrcColor",
+     "getBetaCrcColor"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SegmentHeatmapComponent",
+   "file": "angular-client/src/pages/bms-debug-page/components/segment-heatmap/segment-heatmap.component.ts",
+   "line": 51,
+   "selector": "segment-heatmap",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "view written in effect (effect)",
+     "file": "angular-client/src/pages/bms-debug-page/components/segment-heatmap/segment-heatmap.component.ts",
+     "line": 80,
+     "snippet": "this.view = viewSub.value",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "view written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/bms-debug-page/components/segment-heatmap/segment-heatmap.component.ts",
+     "line": 89,
+     "snippet": "this.view = view",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "betaCells written in effect (effect)",
+     "file": "angular-client/src/pages/bms-debug-page/components/segment-heatmap/segment-heatmap.component.ts",
+     "line": 75,
+     "snippet": "this.betaCells = this.cellService.getBetaCellsBySegment(this.segment())",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "alphaCells written in effect (effect)",
+     "file": "angular-client/src/pages/bms-debug-page/components/segment-heatmap/segment-heatmap.component.ts",
+     "line": 74,
+     "snippet": "this.alphaCells = this.cellService.getAlphaCellsBySegment(this.segment())",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "heatMapService.anySelected()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "heatMapService": "HeatMapService"
+   },
+   "children": {
+    "resolved": [
+     "HexTileComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "view",
+     "betaCells",
+     "alphaCells"
+    ],
+    "service": [
+     "heatMapService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SegmentOverviewComponent",
+   "file": "angular-client/src/pages/bms-debug-page/components/segment-overview/segment-overview.component.ts",
+   "line": 15,
+   "selector": "segment-overview",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "StatSummaryComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "statConfigs"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SegmentRowComponent",
+   "file": "angular-client/src/pages/bms-debug-page/components/segment-row/segment-row.component.ts",
+   "line": 31,
+   "selector": "segment-row",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "viewSelectorConfig written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/bms-debug-page/components/segment-row/segment-row.component.ts",
+     "line": 79,
+     "snippet": "this.viewSelectorConfig = { ...this.viewSelectorConfig, defaultValue: view !== undefined ? view : HeatMapView.Voltage.to",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SelectDropdownComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SegmentHeatmapComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SelectDropdownComponent",
+     "UiIconComponent",
+     "SegmentHeatmapComponent",
+     "SegmentOverviewComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "viewSelectorConfig",
+     "seeMoreClass"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "segment"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SegmentSelectorComponent",
+   "file": "angular-client/src/pages/bms-debug-page/components/segment-selector/segment-selector.component.ts",
+   "line": 12,
+   "selector": "segment-selector",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SelectDropdownComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "VStackComponent",
+     "TypographyComponent",
+     "SelectDropdownComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "selectorOptions",
+     "placeholder"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SegmentSummaryComponent",
+   "file": "angular-client/src/pages/bms-debug-page/components/segment-summary/segment-summary.component.ts",
+   "line": 14,
+   "selector": "segment-summary",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "temperature written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/bms-debug-page/components/segment-summary/segment-summary.component.ts",
+     "line": 41,
+     "snippet": "this.temperature = parseFloat(value.values[0])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "voltage written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/bms-debug-page/components/segment-summary/segment-summary.component.ts",
+     "line": 59,
+     "snippet": "this.voltage = parseFloat(value.values[0])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "alphaChipTemp written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/bms-debug-page/components/segment-summary/segment-summary.component.ts",
+     "line": 47,
+     "snippet": "this.alphaChipTemp = parseFloat(value.values[0])",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoValueDisplayComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "VStackComponent",
+     "InfoValueDisplayComponent",
+     "DividerComponent",
+     "ToastButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "temperature",
+     "voltage",
+     "alphaChipTemp"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "segmentNumber",
+     "openSegmentPage"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CameraPageComponent",
+   "file": "angular-client/src/pages/camera-page/camera-page.component.ts",
+   "line": 11,
+   "selector": "camera-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "urlAvailable written in after-await",
+     "file": "angular-client/src/pages/camera-page/camera-page.component.ts",
+     "line": 35,
+     "snippet": "this.urlAvailable = await this.checkConnection()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "videoUrls written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/camera-page/camera-page.component.ts",
+     "line": 55,
+     "snippet": "this.videoUrls = data.concat('Live Stream')",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "UiSelectComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "urlAvailable",
+     "videoUrls",
+     "selectedVideoName",
+     "liveStream",
+     "playbackVideoUrl"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CarCommandComponent",
+   "file": "angular-client/src/pages/car-command-page/car-command.component.ts",
+   "line": 43,
+   "selector": "car-command",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CommandCardComponent",
+   "file": "angular-client/src/pages/car-command-page/command-card/command-card.component.ts",
+   "line": 7,
+   "selector": "command-card",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CommandRowComponent",
+   "file": "angular-client/src/pages/car-command-page/command-card/command-row/command-row.component.ts",
+   "line": 19,
+   "selector": "command-row",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SettingInputComponent",
+   "file": "angular-client/src/pages/car-command-page/setting-input/setting-input.component.ts",
+   "line": 6,
+   "selector": "setting-input",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SettingToggleComponent",
+   "file": "angular-client/src/pages/car-command-page/setting-toggle/setting-toggle.component.ts",
+   "line": 7,
+   "selector": "setting-toggle",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChargingPageMobileComponent",
+   "file": "angular-client/src/pages/charging-page/charging-page-mobile/charging-page-mobile.component.ts",
+   "line": 22,
+   "selector": "charging-page-mobile",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "LatencyDisplayComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "CombinedStatusMobileComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "StateOfChargeDisplayComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "CurrentDisplayComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PackTempComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "CellTempDisplayComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "HighLowCellDisplayComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PackVoltageDisplayComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FaultDisplayComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SidebarToggleComponent",
+     "VStackComponent",
+     "TypographyComponent",
+     "HStackComponent",
+     "DividerComponent",
+     "LatencyDisplayComponent",
+     "CombinedStatusMobileComponent",
+     "StateOfChargeDisplayComponent",
+     "CurrentDisplayComponent",
+     "PackTempComponent",
+     "CellTempDisplayComponent",
+     "HighLowCellDisplayComponent",
+     "PackVoltageDisplayComponent",
+     "FaultDisplayComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "time"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChargingPageComponent",
+   "file": "angular-client/src/pages/charging-page/charging-page.component.ts",
+   "line": 22,
+   "selector": "charging-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ChargingPageMobileComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "CombinedStatusDisplayComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PackTempComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "StateOfChargeDisplayComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "CurrentDisplayComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FaultDisplayComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "CellTempDisplayComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "HighLowCellDisplayComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PackVoltageDisplayComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ChargingPageMobileComponent",
+     "CombinedStatusDisplayComponent",
+     "PackTempComponent",
+     "StateOfChargeDisplayComponent",
+     "CurrentDisplayComponent",
+     "FaultDisplayComponent",
+     "CellTempDisplayComponent",
+     "HighLowCellDisplayComponent",
+     "PackVoltageDisplayComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isMobile",
+     "grid",
+     "tiles"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BMSModeDisplayComponent",
+   "file": "angular-client/src/pages/charging-page/components/BMS-mode/BMS-mode-display.component.ts",
+   "line": 17,
+   "selector": "bms-mode-display",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "bmsMode written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/charging-page/components/BMS-mode/BMS-mode-display.component.ts",
+     "line": 40,
+     "snippet": "this.bmsMode = floatPipe(value.values[0]) as BMSMODE",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "VStackComponent",
+     "TypographyComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "colorMap",
+     "bmsMode"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ActiveStatusComponent",
+   "file": "angular-client/src/pages/charging-page/components/active-status/active-status.component.ts",
+   "line": 10,
+   "selector": "active-status",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "CurrentTotalTimerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "HStackComponent",
+     "CurrentTotalTimerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "currentSeconds",
+     "totalSeconds",
+     "displayLight",
+     "lightClass",
+     "isActive"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BalancingStatusComponent",
+   "file": "angular-client/src/pages/charging-page/components/balancing-status/balancing-status.component.ts",
+   "line": 10,
+   "selector": "balancing-status",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "CurrentTotalTimerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "HStackComponent",
+     "CurrentTotalTimerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "currentSeconds",
+     "totalSeconds",
+     "displayLight",
+     "lightClass",
+     "isBalancing"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CurrentDisplayComponent",
+   "file": "angular-client/src/pages/charging-page/components/battery-current/current-display/current-display.component.ts",
+   "line": 8,
+   "selector": "current-display",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "amps written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/charging-page/components/battery-current/current-display/current-display.component.ts",
+     "line": 24,
+     "snippet": "this.amps = parseFloat(value.values[0])",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "TypographyComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "amps"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BatteryInfoDesktopComponent",
+   "file": "angular-client/src/pages/charging-page/components/battery-info-display/battery-info-desktop/battery-info-desktop.component.ts",
+   "line": 10,
+   "selector": "battery-info-desktop",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "HStackComponent",
+     "VStackComponent",
+     "TypographyComponent",
+     "BatteryPercentageComponent",
+     "DividerComponent",
+     "ThermometerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "stateOfCharge",
+     "packTemp",
+     "voltage",
+     "chargeCurrentLimit",
+     "dischargeCurrentLimit"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BatteryInfoDisplayComponent",
+   "file": "angular-client/src/pages/charging-page/components/battery-info-display/battery-info-display.ts",
+   "line": 11,
+   "selector": "battery-info-display",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "voltage written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/charging-page/components/battery-info-display/battery-info-display.ts",
+     "line": 38,
+     "snippet": "this.voltage = parseFloat(value.values[0])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "chargeCurrentLimit written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/charging-page/components/battery-info-display/battery-info-display.ts",
+     "line": 50,
+     "snippet": "this.chargeCurrentLimit = floatPipe(value.values[0])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dischargeCurrentLimit written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/charging-page/components/battery-info-display/battery-info-display.ts",
+     "line": 56,
+     "snippet": "this.dischargeCurrentLimit = floatPipe(value.values[0])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "packTemp written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/charging-page/components/battery-info-display/battery-info-display.ts",
+     "line": 32,
+     "snippet": "this.packTemp = floatPipe(value.values[0])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "stateOfCharge written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/charging-page/components/battery-info-display/battery-info-display.ts",
+     "line": 44,
+     "snippet": "this.stateOfCharge = floatPipe(value.values[0])",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "BatteryInfoMobileComponent",
+     "BatteryInfoDesktopComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isMobile",
+     "voltage",
+     "chargeCurrentLimit",
+     "dischargeCurrentLimit",
+     "packTemp",
+     "stateOfCharge"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BatteryInfoMobileComponent",
+   "file": "angular-client/src/pages/charging-page/components/battery-info-display/battery-info-mobile/battery-info-mobile.component.ts",
+   "line": 10,
+   "selector": "battery-info-mobile",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "HStackComponent",
+     "VStackComponent",
+     "TypographyComponent",
+     "BatteryPercentageComponent",
+     "DividerComponent",
+     "ThermometerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "stateOfCharge",
+     "packTemp",
+     "voltage",
+     "chargeCurrentLimit",
+     "dischargeCurrentLimit"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CellTempDisplayComponent",
+   "file": "angular-client/src/pages/charging-page/components/cell-temp/cell-temp-display/cell-temp-display.component.ts",
+   "line": 16,
+   "selector": "cell-temp-display",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "avgTemp written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/charging-page/components/cell-temp/cell-temp-display/cell-temp-display.component.ts",
+     "line": 65,
+     "snippet": "this.avgTemp = floatPipe(value.values[0])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "maxTemp written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/charging-page/components/cell-temp/cell-temp-display/cell-temp-display.component.ts",
+     "line": 58,
+     "snippet": "this.maxTemp = floatPipe(value.values[0])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cellTempData written in stored-callback ({ onClick: fn })",
+     "file": "angular-client/src/pages/charging-page/components/cell-temp/cell-temp-display/cell-temp-display.component.ts",
+     "line": 40,
+     "snippet": "this.cellTempData = []",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "CellTempGraphComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "CellTempMobileComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "cellTempData (subscribe); the template only binds cellTempData",
+     "line": 59
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "HStackComponent",
+     "VStackComponent",
+     "TypographyComponent",
+     "DividerComponent",
+     "CellTempGraphComponent",
+     "CellTempMobileComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isDesktop",
+     "resetGraphButton",
+     "avgTemp",
+     "maxTemp",
+     "cellTempData"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CellTempMobileComponent",
+   "file": "angular-client/src/pages/charging-page/components/cell-temp/cell-temp-display/cell-temp-mobile/cell-temp-mobile.component.ts",
+   "line": 13,
+   "selector": "cell-temp-mobile",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "CellTempDisplayComponent mutates cellTempData bound to [cellTempData]=\"cellTempData\"",
+     "file": "angular-client/src/pages/charging-page/components/cell-temp/cell-temp-display/cell-temp-display.component.ts",
+     "line": 59,
+     "snippet": "this.cellTempData.push({ x: +value.time, y: this.maxTemp })"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "CellTempGraphComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "VStackComponent",
+     "HStackComponent",
+     "TypographyComponent",
+     "DividerComponent",
+     "CellTempGraphComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "resetGraphButton",
+     "avgTemp",
+     "maxTemp",
+     "cellTempData"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CellTempGraphComponent",
+   "file": "angular-client/src/pages/charging-page/components/cell-temp/cell-temp-graph/cell-temp-graph.component.ts",
+   "line": 6,
+   "selector": "cell-temp-graph",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "CellTempDisplayComponent mutates cellTempData bound to [maxCellTempData]=\"cellTempData\"",
+     "file": "angular-client/src/pages/charging-page/components/cell-temp/cell-temp-display/cell-temp-display.component.ts",
+     "line": 59,
+     "snippet": "this.cellTempData.push({ x: +value.time, y: this.maxTemp })"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "GraphComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "maxCellTempData"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChargingStatusComponent",
+   "file": "angular-client/src/pages/charging-page/components/charging-state/charging-status.component.ts",
+   "line": 10,
+   "selector": "charging-status",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "CurrentTotalTimerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "HStackComponent",
+     "CurrentTotalTimerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "currentSeconds",
+     "totalSeconds",
+     "displayLight",
+     "lightClass",
+     "isCharging"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CombinedStatusDisplayComponent",
+   "file": "angular-client/src/pages/charging-page/components/combined-status-display/combined-status-display.component.ts",
+   "line": 11,
+   "selector": "combined-status-display",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ActiveStatusComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FaultedStatusComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ChargingStatusComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "BalancingStatusComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "VStackComponent",
+     "ActiveStatusComponent",
+     "FaultedStatusComponent",
+     "DividerComponent",
+     "ChargingStatusComponent",
+     "BalancingStatusComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "lightsOn"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CombinedStatusMobileComponent",
+   "file": "angular-client/src/pages/charging-page/components/combined-status-display/mobile-view/combined-status-mobile.component.ts",
+   "line": 9,
+   "selector": "combined-status-mobile",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ActiveStatusComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FaultedStatusComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ChargingStatusComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "BalancingStatusComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "VStackComponent",
+     "ActiveStatusComponent",
+     "FaultedStatusComponent",
+     "ChargingStatusComponent",
+     "BalancingStatusComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FaultDisplayComponent",
+   "file": "angular-client/src/pages/charging-page/components/fault-display/fault-display.component.ts",
+   "line": 15,
+   "selector": "fault-display",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "VStackComponent",
+     "TypographyComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "resetButton"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "faults",
+     "faultsShifted"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FaultedStatusComponent",
+   "file": "angular-client/src/pages/charging-page/components/faulted-status/faulted-status.component.ts",
+   "line": 10,
+   "selector": "faulted-status",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "CurrentTotalTimerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "HStackComponent",
+     "CurrentTotalTimerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "currentSeconds",
+     "totalSeconds",
+     "displayLight",
+     "lightClass",
+     "isFaulted"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HighLowCellDisplayComponent",
+   "file": "angular-client/src/pages/charging-page/components/high-low-cell/high-low-cell-display/high-low-cell-display.component.ts",
+   "line": 16,
+   "selector": "high-low-cell-display",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "delta written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/charging-page/components/high-low-cell/high-low-cell-display/high-low-cell-display.component.ts",
+     "line": 62,
+     "snippet": "this.delta = decimalPipe((this.highCellVoltage - this.lowCellVoltage).toFixed(3), 3)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "delta written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/charging-page/components/high-low-cell/high-low-cell-display/high-low-cell-display.component.ts",
+     "line": 70,
+     "snippet": "this.delta = decimalPipe((this.highCellVoltage - this.lowCellVoltage).toFixed(3), 3)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "lowCellVoltage written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/charging-page/components/high-low-cell/high-low-cell-display/high-low-cell-display.component.ts",
+     "line": 61,
+     "snippet": "this.lowCellVoltage = decimalPipe(value.values[0], 3)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "highCellVoltage written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/charging-page/components/high-low-cell/high-low-cell-display/high-low-cell-display.component.ts",
+     "line": 69,
+     "snippet": "this.highCellVoltage = decimalPipe(value.values[0], 3)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "highVoltsData written in stored-callback ({ onClick: fn })",
+     "file": "angular-client/src/pages/charging-page/components/high-low-cell/high-low-cell-display/high-low-cell-display.component.ts",
+     "line": 45,
+     "snippet": "this.highVoltsData = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "lowVoltsData written in stored-callback ({ onClick: fn })",
+     "file": "angular-client/src/pages/charging-page/components/high-low-cell/high-low-cell-display/high-low-cell-display.component.ts",
+     "line": 46,
+     "snippet": "this.lowVoltsData = []",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "HighLowCellGraphComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "HighLowCellMobileComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "highVoltsData (subscribe); the template only binds highVoltsData",
+     "line": 71
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "lowVoltsData (subscribe); the template only binds lowVoltsData",
+     "line": 63
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "HStackComponent",
+     "VStackComponent",
+     "TypographyComponent",
+     "DividerComponent",
+     "HighLowCellGraphComponent",
+     "HighLowCellMobileComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isDesktop",
+     "resetGraphButton",
+     "delta",
+     "lowCellVoltage",
+     "highCellVoltage",
+     "highVoltsData",
+     "lowVoltsData"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HighLowCellMobileComponent",
+   "file": "angular-client/src/pages/charging-page/components/high-low-cell/high-low-cell-display/high-low-cell-mobile/high-low-cell-mobile.component.ts",
+   "line": 12,
+   "selector": "high-low-cell-mobile",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "HighLowCellDisplayComponent mutates highVoltsData bound to [highVoltsData]=\"highVoltsData\"",
+     "file": "angular-client/src/pages/charging-page/components/high-low-cell/high-low-cell-display/high-low-cell-display.component.ts",
+     "line": 71,
+     "snippet": "this.highVoltsData.push({ x: +value.time, y: this.highCellVoltage })"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "HighLowCellDisplayComponent mutates lowVoltsData bound to [lowVoltsData]=\"lowVoltsData\"",
+     "file": "angular-client/src/pages/charging-page/components/high-low-cell/high-low-cell-display/high-low-cell-display.component.ts",
+     "line": 63,
+     "snippet": "this.lowVoltsData.push({ x: +value.time, y: this.lowCellVoltage })"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "HighLowCellGraphComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "VStackComponent",
+     "HStackComponent",
+     "TypographyComponent",
+     "DividerComponent",
+     "HighLowCellGraphComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isDesktop"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "resetGraphButton",
+     "delta",
+     "lowCellVoltage",
+     "highCellVoltage",
+     "highVoltsData",
+     "lowVoltsData"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HighLowCellGraphComponent",
+   "file": "angular-client/src/pages/charging-page/components/high-low-cell/high-low-cell-graph/high-low-cell-graph.component.ts",
+   "line": 6,
+   "selector": "high-low-cell-graph",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "HighLowCellDisplayComponent mutates highVoltsData bound to [highVoltsData]=\"highVoltsData\"",
+     "file": "angular-client/src/pages/charging-page/components/high-low-cell/high-low-cell-display/high-low-cell-display.component.ts",
+     "line": 71,
+     "snippet": "this.highVoltsData.push({ x: +value.time, y: this.highCellVoltage })"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "HighLowCellDisplayComponent mutates lowVoltsData bound to [lowVoltsData]=\"lowVoltsData\"",
+     "file": "angular-client/src/pages/charging-page/components/high-low-cell/high-low-cell-display/high-low-cell-display.component.ts",
+     "line": 63,
+     "snippet": "this.lowVoltsData.push({ x: +value.time, y: this.lowCellVoltage })"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "DoubleLineGraphComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "highVoltsData",
+     "lowVoltsData"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PackTempComponent",
+   "file": "angular-client/src/pages/charging-page/components/pack-temp/pack-temp.component.ts",
+   "line": 11,
+   "selector": "pack-temp",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "packTemp written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/charging-page/components/pack-temp/pack-temp.component.ts",
+     "line": 27,
+     "snippet": "this.packTemp = floatPipe(value.values[0])",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "HStackComponent",
+     "ThermometerComponent",
+     "TypographyComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "packTemp"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PackVoltageDisplayComponent",
+   "file": "angular-client/src/pages/charging-page/components/pack-voltage/pack-voltage-display/pack-voltage-display.component.ts",
+   "line": 12,
+   "selector": "pack-voltage-display",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "voltage written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/charging-page/components/pack-voltage/pack-voltage-display/pack-voltage-display.component.ts",
+     "line": 51,
+     "snippet": "this.voltage = parseFloat(value.values[0])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "packVoltData written in stored-callback ({ onClick: fn })",
+     "file": "angular-client/src/pages/charging-page/components/pack-voltage/pack-voltage-display/pack-voltage-display.component.ts",
+     "line": 34,
+     "snippet": "this.packVoltData = []",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PackVoltageGraphComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PackVoltageMobileDisplayComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "packVoltData (subscribe); the template only binds packVoltData",
+     "line": 52
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "HStackComponent",
+     "TypographyComponent",
+     "PackVoltageGraphComponent",
+     "PackVoltageMobileDisplayComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isDesktop",
+     "resetGraphButton",
+     "voltage",
+     "packVoltData"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PackVoltageMobileDisplayComponent",
+   "file": "angular-client/src/pages/charging-page/components/pack-voltage/pack-voltage-display/pack-voltage-mobile/pack-voltage-mobile.component.ts",
+   "line": 10,
+   "selector": "pack-voltage-mobile",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "PackVoltageDisplayComponent mutates packVoltData bound to [packVoltData]=\"packVoltData\"",
+     "file": "angular-client/src/pages/charging-page/components/pack-voltage/pack-voltage-display/pack-voltage-display.component.ts",
+     "line": 52,
+     "snippet": "this.packVoltData.push({ x: +value.time, y: this.voltage })"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PackVoltageGraphComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "VStackComponent",
+     "HStackComponent",
+     "TypographyComponent",
+     "PackVoltageGraphComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "resetGraphButton",
+     "voltage",
+     "packVoltData"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PackVoltageGraphComponent",
+   "file": "angular-client/src/pages/charging-page/components/pack-voltage/pack-voltage-graph/pack-voltage-graph.component.ts",
+   "line": 6,
+   "selector": "pack-voltage-graph",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "PackVoltageDisplayComponent mutates packVoltData bound to [packVoltData]=\"packVoltData\"",
+     "file": "angular-client/src/pages/charging-page/components/pack-voltage/pack-voltage-display/pack-voltage-display.component.ts",
+     "line": 52,
+     "snippet": "this.packVoltData.push({ x: +value.time, y: this.voltage })"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "GraphComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "packVoltData"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "StartingSocTimerComponent",
+   "file": "angular-client/src/pages/charging-page/components/starting-soc/starting-soc-timer.component.ts",
+   "line": 10,
+   "selector": "starting-soc-timer",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "startingSoc written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/charging-page/components/starting-soc/starting-soc-timer.component.ts",
+     "line": 25,
+     "snippet": "this.startingSoc = floatPipe(value.values[0])",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "TypographyComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "startingSoc"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "StateOfChargeDisplayComponent",
+   "file": "angular-client/src/pages/charging-page/components/state-of-charge/state-of-charge-display/state-of-charge-display.component.ts",
+   "line": 11,
+   "selector": "state-of-charge-display",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "stateOfCharge written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/charging-page/components/state-of-charge/state-of-charge-display/state-of-charge-display.component.ts",
+     "line": 27,
+     "snippet": "this.stateOfCharge = floatPipe(value.values[0])",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "HStackComponent",
+     "BatteryPercentageComponent",
+     "TypographyComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "stateOfCharge"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EfuseCardComponent",
+   "file": "angular-client/src/pages/efuses-page/components/efuse-card/efuse-card.component.ts",
+   "line": 36,
+   "selector": "efuse-card",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "current written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/efuses-page/components/efuse-card/efuse-card.component.ts",
+     "line": 188,
+     "snippet": "this.current = decimalPipe(value.values[0], 2)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "voltage written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/efuses-page/components/efuse-card/efuse-card.component.ts",
+     "line": 180,
+     "snippet": "this.voltage = decimalPipe(value.values[0], 2)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "adcRaw written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/efuses-page/components/efuse-card/efuse-card.component.ts",
+     "line": 172,
+     "snippet": "this.adcRaw = parseInt(value.values[0])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isFaulted written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/efuses-page/components/efuse-card/efuse-card.component.ts",
+     "line": 196,
+     "snippet": "this.isFaulted = Number(value.values[0]) === 1",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isEnabled written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/efuses-page/components/efuse-card/efuse-card.component.ts",
+     "line": 204,
+     "snippet": "this.isEnabled = Number(value.values[0]) === 1",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "autoValue written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/efuses-page/components/efuse-card/efuse-card.component.ts",
+     "line": 236,
+     "snippet": "this.autoValue = decimalPipe(value.values[0], this.autoDecimals())",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "SevenSegmentDisplayComponent",
+     "IndicatorLightComponent",
+     "EfuseSwitchComponent",
+     "LockButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "current",
+     "voltage",
+     "displayLabelClass",
+     "adcRaw",
+     "isFaulted",
+     "isEnabled",
+     "autoValue"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "efuseName",
+     "maxCurrent",
+     "notice",
+     "largeDisplayFontSize",
+     "largeDisplayUnitFontSize",
+     "smallDisplayFontSize",
+     "smallDisplayUnitFontSize",
+     "smallDisplayPaddingBottom",
+     "smallDisplayPaddingLeft",
+     "smallDisplayPaddingRight",
+     "smallDisplayPaddingTop",
+     "controlRowClass",
+     "switchOptions",
+     "switchState",
+     "effectivelyLocked",
+     "showsLockButton",
+     "isLocked",
+     "controlStateDisplay",
+     "controlDisplayFontSize",
+     "controlDisplayPaddingBottom",
+     "controlDisplayPaddingLeft",
+     "controlDisplayPaddingRight",
+     "controlDisplayPaddingTop",
+     "hasAutoMode",
+     "autoDecimals",
+     "autoDigits",
+     "autoUnit",
+     "autoLabel"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EfuseSwitchComponent",
+   "file": "angular-client/src/pages/efuses-page/components/efuse-switch/efuse-switch.component.ts",
+   "line": 49,
+   "selector": "efuse-switch",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "groupClass"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "ariaLabel",
+     "orderedOptions",
+     "classFor",
+     "selected",
+     "fontSize",
+     "disabled"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IndicatorLightComponent",
+   "file": "angular-client/src/pages/efuses-page/components/indicator-light/indicator-light.component.ts",
+   "line": 25,
+   "selector": "indicator-light",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "legendClass"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "plateClass",
+     "fontSize",
+     "label",
+     "active"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LockButtonComponent",
+   "file": "angular-client/src/pages/efuses-page/components/lock-button/lock-button.component.ts",
+   "line": 11,
+   "selector": "lock-button",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "UiIconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "groupClass",
+     "buttonClass"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "locked",
+     "ariaLabel"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LvBatteryChipComponent",
+   "file": "angular-client/src/pages/efuses-page/components/lv-battery-chip/lv-battery-chip.component.ts",
+   "line": 18,
+   "selector": "lv-battery-chip",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RtdsDebugCardComponent",
+   "file": "angular-client/src/pages/efuses-page/components/rtds-debug-card/rtds-debug-card.component.ts",
+   "line": 33,
+   "selector": "rtds-debug-card",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "shutdown written in unknown-callback (.subscribeState)",
+     "file": "angular-client/src/pages/efuses-page/components/rtds-debug-card/rtds-debug-card.component.ts",
+     "line": 71,
+     "snippet": "this.shutdown = value !== 0",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "LockButtonComponent",
+     "SevenSegmentDisplayComponent",
+     "IndicatorLightComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "groupClass",
+     "commands",
+     "displays",
+     "shutdown"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "isLocked"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": true,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SevenSegmentDisplayComponent",
+   "file": "angular-client/src/pages/efuses-page/components/seven-segment-display/seven-segment-display.component.ts",
+   "line": 15,
+   "selector": "seven-segment-display",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "fontSize",
+     "paddingLeft",
+     "paddingRight",
+     "paddingTop",
+     "paddingBottom",
+     "stackAlign",
+     "textAlign",
+     "backgroundText",
+     "foregroundText",
+     "unit",
+     "unitFontSize"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EfusesPageComponent",
+   "file": "angular-client/src/pages/efuses-page/efuses-page.component.ts",
+   "line": 26,
+   "selector": "efuses-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "EfuseCardComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "RtdsDebugCardComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "StatusBarComponent",
+     "LvBatteryChipComponent",
+     "GridLayoutComponent",
+     "EfuseCardComponent",
+     "RtdsDebugCardComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "zone",
+     "EfuseLockMode",
+     "topics"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "voltage",
+     "faulted"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FaultPageComponent",
+   "file": "angular-client/src/pages/fault-page/fault-page.component.ts",
+   "line": 29,
+   "selector": "fault-page",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CustomGraphComponent",
+   "file": "angular-client/src/pages/graph-page/graph/graph.component.ts",
+   "line": 59,
+   "selector": "graph",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "GraphPageComponent mutates selectedDataTypeValuesSubject.[] bound to [valuesSubject]=\"selectedDataTypeValuesSubject\"",
+     "file": "angular-client/src/pages/graph-page/graph-page.component.ts",
+     "line": 542,
+     "snippet": "target = { label: dataType.name, updates: new BehaviorSubject<GraphData[][]>([]) }"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "GraphPageComponent mutates selectedDataTypeValuesSubject bound to [valuesSubject]=\"selectedDataTypeValuesSubject\"",
+     "file": "angular-client/src/pages/graph-page/graph-page.component.ts",
+     "line": 543,
+     "snippet": "this.selectedDataTypeValuesSubject.push(target)"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FaultButtonsComponent",
+   "file": "angular-client/src/pages/graph-page/graph-caption/fault-buttons/fault-buttons.component.ts",
+   "line": 4,
+   "selector": "fault-buttons",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "onClearData"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FaultDisplayInfoComponent",
+   "file": "angular-client/src/pages/graph-page/graph-caption/fault-display-info/fault-display-info.component.ts",
+   "line": 8,
+   "selector": "fault-display-info",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedFault written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/graph-page/graph-caption/fault-display-info/fault-display-info.component.ts",
+     "line": 22,
+     "snippet": "this.selectedFault = fault",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "selectedFault"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GeneralButtonsComponent",
+   "file": "angular-client/src/pages/graph-page/graph-caption/general-buttons/general-buttons.component.ts",
+   "line": 44,
+   "selector": "general-buttons",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GeneralDisplayInfoComponent",
+   "file": "angular-client/src/pages/graph-page/graph-caption/general-display-info/general-display-info.component.ts",
+   "line": 4,
+   "selector": "general-display-info",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "run"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GraphInfoComponent",
+   "file": "angular-client/src/pages/graph-page/graph-caption/graph-caption.component.ts",
+   "line": 18,
+   "selector": "graph-caption",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "dataTypeName written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/graph-page/graph-caption/graph-caption.component.ts",
+     "line": 39,
+     "snippet": "this.dataTypeName = dataType?.at(0)?.name",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataTypeUnit written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/graph-page/graph-caption/graph-caption.component.ts",
+     "line": 40,
+     "snippet": "this.dataTypeUnit = dataType?.at(0)?.unit",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "dataTypeName",
+     "value",
+     "dataTypeUnit"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "rightInfo",
+     "buttons"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RunSelectorComponent",
+   "file": "angular-client/src/pages/graph-page/graph-caption/run-selector/run-selector.component.ts",
+   "line": 12,
+   "selector": "run-selector",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "label"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "openDialog"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GraphHeaderComponent",
+   "file": "angular-client/src/pages/graph-page/graph-header/graph-header.component.ts",
+   "line": 9,
+   "selector": "graph-header",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SidebarToggleComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isMobile"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "rightHeader"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GraphPageComponent",
+   "file": "angular-client/src/pages/graph-page/graph-page.component.ts",
+   "line": 38,
+   "selector": "graph-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "angular-client/src/pages/graph-page/graph-page.component.ts",
+     "line": 399,
+     "snippet": "this.cdr.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataTypesIsError written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/graph-page/graph-page.component.ts",
+     "line": 403,
+     "snippet": "this.dataTypesIsError = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataTypesError written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/graph-page/graph-page.component.ts",
+     "line": 404,
+     "snippet": "this.dataTypesError = error",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataTypes written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/graph-page/graph-page.component.ts",
+     "line": 409,
+     "snippet": "this.dataTypes = data",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedDataTypes written in method via subscribe:call",
+     "file": "angular-client/src/pages/graph-page/graph-page.component.ts",
+     "line": 559,
+     "snippet": "this.selectedDataTypes = dataTypes",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedDataTypeValuesSubject written in method via subscribe:call",
+     "file": "angular-client/src/pages/graph-page/graph-page.component.ts",
+     "line": 561,
+     "snippet": "this.selectedDataTypeValuesSubject = dataTypes.map((dt) => ({ label: dt.name, updates: new BehaviorSubject<GraphData[][]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedDataTypeValuesSubject written in method via subscribe:call",
+     "file": "angular-client/src/pages/graph-page/graph-page.component.ts",
+     "line": 589,
+     "snippet": "this.selectedDataTypeValuesSubject = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "clearGraph written in method via subscribe:call",
+     "file": "angular-client/src/pages/graph-page/graph-page.component.ts",
+     "line": 595,
+     "snippet": "this.clearGraph++",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "GraphSidebarComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "selectedDataTypeValuesSubject.[] (subscribe); the template only binds selectedDataTypeValuesSubject",
+     "line": 542
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "selectedDataTypeValuesSubject (subscribe); the template only binds selectedDataTypeValuesSubject",
+     "line": 543
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ErrorPageComponent",
+     "LoadingPageComponent",
+     "ButtonComponent",
+     "FaultButtonsComponent",
+     "GeneralButtonsComponent",
+     "LiveValueStripComponent",
+     "GraphSidebarComponent",
+     "CustomGraphComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "dataTypesIsError",
+     "dataTypesError",
+     "dataTypes",
+     "dataTypesIsLoading",
+     "showSideBar",
+     "showMultiYaxis",
+     "realTime",
+     "isPaused",
+     "rangeMode",
+     "rangeInputClass",
+     "timeRangeSeconds",
+     "dataPoints",
+     "yAxisInputClass",
+     "yAxisMin",
+     "yAxisMax",
+     "onFaultPage",
+     "run",
+     "rangePresets",
+     "rightHeader",
+     "selectedDataTypes",
+     "selectedDataTypeValuesSubject",
+     "clearGraph",
+     "graphConfig"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "toggleSideBar",
+     "toggleMultiYaxis",
+     "togglePause",
+     "toggleRangeMode",
+     "clearDataType",
+     "onRunSelected",
+     "onSetRealtime",
+     "historicalRangeActive",
+     "selectedPresetMinutes",
+     "customRangeActive",
+     "customRangeCaption",
+     "customLastXMinutes",
+     "customDateRange",
+     "onSelectPreset",
+     "onApplyCustomLastX",
+     "onApplyCustomDateRange"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GraphSidebarDesktopComponent",
+   "file": "angular-client/src/pages/graph-page/graph-sidebar/graph-sidebar-desktop/graph-sidebar-desktop.component.ts",
+   "line": 41,
+   "selector": "graph-sidebar-desktop",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SelectDropdownComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SelectDropdownComponent",
+     "ButtonComponent",
+     "UiSwitchComponent",
+     "TopicTreeComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "presetSelectorConfig",
+     "activePresetName",
+     "openPresetsDialog",
+     "clearSelections",
+     "selectedOnly",
+     "flattenMode",
+     "activeNodes",
+     "selectedKeys"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GraphSidebarMobileComponent",
+   "file": "angular-client/src/pages/graph-page/graph-sidebar/graph-sidebar-mobile/graph-sidebar-mobile.component.ts",
+   "line": 43,
+   "selector": "graph-sidebar-mobile",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GraphSidebarComponent",
+   "file": "angular-client/src/pages/graph-page/graph-sidebar/graph-sidebar.component.ts",
+   "line": 12,
+   "selector": "graph-sidebar",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "GraphSidebarDesktopComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "GraphSidebarMobileComponent",
+     "GraphSidebarDesktopComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isMobile"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "dataTypes"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NodeDisplayComponent",
+   "file": "angular-client/src/pages/graph-page/graph-sidebar/node-display/node-display.component.ts",
+   "line": 13,
+   "selector": "node-display",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SidebarCardComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "row",
+     "centred",
+     "indented"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "isDesktop",
+     "node",
+     "searchFilter"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SidebarCardComponent",
+   "file": "angular-client/src/pages/graph-page/graph-sidebar/sidebar-card/sidebar-card.component.ts",
+   "line": 13,
+   "selector": "sidebar-card",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "UiIconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "titleWithIcon",
+     "titleCentred"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "title",
+     "dropDown",
+     "iconId",
+     "open",
+     "dataValue"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TopicTreeComponent",
+   "file": "angular-client/src/pages/graph-page/graph-sidebar/topic-tree/topic-tree.component.ts",
+   "line": 40,
+   "selector": "topic-tree",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "UiIconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "height",
+     "filterPlaceholder",
+     "filter",
+     "selectedKeys",
+     "visibleNodes"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LiveValueStripComponent",
+   "file": "angular-client/src/pages/graph-page/live-value-strip/live-value-strip.component.ts",
+   "line": 15,
+   "selector": "live-value-strip",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PresetDialogComponent",
+   "file": "angular-client/src/pages/graph-page/preset-dialog/preset-dialog.component.ts",
+   "line": 22,
+   "selector": "preset-dialog",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConnectionDisplayComponent",
+   "file": "angular-client/src/pages/landing-page/components/connection-display/connection-display.component.ts",
+   "line": 9,
+   "selector": "connection-display",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "TypographyComponent",
+     "ConnectionDotWithMessageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "getConnectedColor",
+     "getConnectedStatus"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CurrentRunDisplayComponent",
+   "file": "angular-client/src/pages/landing-page/components/current-run-display/current-run-display.component.ts",
+   "line": 9,
+   "selector": "current-run-display",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "currentRun written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/landing-page/components/current-run-display/current-run-display.component.ts",
+     "line": 28,
+     "snippet": "this.currentRun = runId",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "HStackComponent",
+     "TypographyComponent",
+     "InfoBackgroundComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "currentRun"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "navBarStyle",
+     "small"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DateLocationComponent",
+   "file": "angular-client/src/pages/landing-page/components/date-location-display/date-location.component.ts",
+   "line": 15,
+   "selector": "date-location",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "time written in timer (setInterval)",
+     "file": "angular-client/src/pages/landing-page/components/date-location-display/date-location.component.ts",
+     "line": 37,
+     "snippet": "this.time = new Date()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "location written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/landing-page/components/date-location-display/date-location.component.ts",
+     "line": 52,
+     "snippet": "this.location = run?.locationName || 'No Location Set'",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "VStackComponent",
+     "TypographyComponent",
+     "DividerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "time",
+     "location"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ViewerDisplayComponent",
+   "file": "angular-client/src/pages/landing-page/components/viewer-display/viewer-display.component.ts",
+   "line": 8,
+   "selector": "viewer-display",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "numViewers written in subscribe (.subscribe)",
+     "file": "angular-client/src/pages/landing-page/components/viewer-display/viewer-display.component.ts",
+     "line": 24,
+     "snippet": "this.numViewers = parseInt(value.values[0])",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfoBackgroundComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoBackgroundComponent",
+     "TypographyComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "numViewers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LandingPageMobileComponent",
+   "file": "angular-client/src/pages/landing-page/landing-page-mobile/landing-page-mobile.component.ts",
+   "line": 15,
+   "selector": "landing-page-mobile",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LandingPageComponent",
+   "file": "angular-client/src/pages/landing-page/landing-page.component.ts",
+   "line": 27,
+   "selector": "landing-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "time written in timer (setInterval)",
+     "file": "angular-client/src/pages/landing-page/landing-page.component.ts",
+     "line": 89,
+     "snippet": "this.time = new Date()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DateLocationComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ConnectionDisplayComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "CurrentRunDisplayComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ViewerDisplayComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "LatencyDisplayComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "TorqueDisplayComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MotorInfoComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DriverComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SpeedOverTimeDisplayComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "AccelerationGraphsComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "AccelerationOverTimeDisplayComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "RasberryPiComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "BrakePressureDisplayComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LandingPageMobileComponent",
+     "DateLocationComponent",
+     "ConnectionDisplayComponent",
+     "CurrentRunDisplayComponent",
+     "ViewerDisplayComponent",
+     "LatencyDisplayComponent",
+     "TorqueDisplayComponent",
+     "MotorInfoComponent",
+     "DriverComponent",
+     "SpeedOverTimeDisplayComponent",
+     "AccelerationGraphsComponent",
+     "AccelerationOverTimeDisplayComponent",
+     "RasberryPiComponent",
+     "BrakePressureDisplayComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isMobile",
+     "time",
+     "grid",
+     "tiles"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LapTimerPageComponent",
+   "file": "angular-client/src/pages/lap-timer-page/lap-timer-page.component.ts",
+   "line": 14,
+   "selector": "lap-timer-page",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LapsTableComponent",
+   "file": "angular-client/src/pages/lap-timer-page/laps-table/laps-table.component.ts",
+   "line": 21,
+   "selector": "laps-table",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SessionSummaryComponent",
+   "file": "angular-client/src/pages/lap-timer-page/session-summary/session-summary.component.ts",
+   "line": 11,
+   "selector": "session-summary",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SessionMenuComponent",
+   "file": "angular-client/src/pages/lap-timer-page/sessions-panel/session-menu/session-menu.component.ts",
+   "line": 11,
+   "selector": "session-menu",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SessionsPanelComponent",
+   "file": "angular-client/src/pages/lap-timer-page/sessions-panel/sessions-panel.component.ts",
+   "line": 25,
+   "selector": "sessions-panel",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TimerHeroComponent",
+   "file": "angular-client/src/pages/lap-timer-page/timer-hero/timer-hero.component.ts",
+   "line": 20,
+   "selector": "timer-hero",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MapCanvasComponent",
+   "file": "angular-client/src/pages/map/map-canvas/map-canvas.component.ts",
+   "line": 21,
+   "selector": "map-canvas",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MapComponent",
+   "file": "angular-client/src/pages/map/map.component.ts",
+   "line": 63,
+   "selector": "map",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NotificationLogPageComponent",
+   "file": "angular-client/src/pages/notification-log-page/notification-log-page.component.ts",
+   "line": 12,
+   "selector": "notification-log-page",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AddRuleDialogComponent",
+   "file": "angular-client/src/pages/notification-rules-page/add-rule-dialog/add-rule-dialog.component.ts",
+   "line": 30,
+   "selector": "add-rule-dialog",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EditRuleDialogComponent",
+   "file": "angular-client/src/pages/notification-rules-page/edit-rule-dialog/edit-rule-dialog.component.ts",
+   "line": 13,
+   "selector": "edit-rule-dialog",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NotificationRulesPageComponent",
+   "file": "angular-client/src/pages/notification-rules-page/notification-rules-page.component.ts",
+   "line": 37,
+   "selector": "notification-rules-page",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RulesTableComponent",
+   "file": "angular-client/src/pages/notification-rules-page/rules-table/rules-table.component.ts",
+   "line": 43,
+   "selector": "rules-table",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UploadConfirmDialogComponent",
+   "file": "angular-client/src/pages/notification-rules-page/upload-confirm-dialog/upload-confirm-dialog.component.ts",
+   "line": 8,
+   "selector": "upload-confirm-dialog",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfirmDialogComponent",
+   "file": "angular-client/src/ui/confirm/confirm-dialog.component.ts",
+   "line": 14,
+   "selector": "ui-confirm-dialog",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UiDateTimeInputComponent",
+   "file": "angular-client/src/ui/datetime/datetime-input.component.ts",
+   "line": 21,
+   "selector": "ui-datetime-input",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UiDialogContainerComponent",
+   "file": "angular-client/src/ui/dialog/dialog-container.component.ts",
+   "line": 16,
+   "selector": "ui-dialog-container",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UiPanelComponent",
+   "file": "angular-client/src/ui/dialog/panel.component.ts",
+   "line": 45,
+   "selector": "ui-panel",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UiDrawerComponent",
+   "file": "angular-client/src/ui/drawer/drawer.component.ts",
+   "line": 37,
+   "selector": "ui-drawer",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UiIconComponent",
+   "file": "angular-client/src/ui/icon/icon.component.ts",
+   "line": 22,
+   "selector": "ui-icon",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UiPopoverComponent",
+   "file": "angular-client/src/ui/popover/popover.component.ts",
+   "line": 24,
+   "selector": "ui-popover",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UiSelectComponent",
+   "file": "angular-client/src/ui/select/select.component.ts",
+   "line": 45,
+   "selector": "ui-select",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UiSwitchComponent",
+   "file": "angular-client/src/ui/switch/switch.component.ts",
+   "line": 14,
+   "selector": "ui-switch",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ToastHostComponent",
+   "file": "angular-client/src/ui/toast/toast-host.component.ts",
+   "line": 47,
+   "selector": "ui-toast-host",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

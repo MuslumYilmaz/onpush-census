@@ -1,0 +1,3936 @@
+{
+ "full_name": "custompbx/custompbx",
+ "angular_major": 21,
+ "eager_only": false,
+ "main": true,
+ "results": [
+  {
+   "class": "AppComponent",
+   "file": "src/cweb-app/src/app/app.component.ts",
+   "line": 19,
+   "selector": "app-root",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "login written in subscribe (.subscribe)",
+     "file": "src/cweb-app/src/app/app.component.ts",
+     "line": 52,
+     "snippet": "this.login = event.urlAfterRedirects.startsWith('/login')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "menuOpen written in subscribe (.subscribe)",
+     "file": "src/cweb-app/src/app/app.component.ts",
+     "line": 54,
+     "snippet": "this.menuOpen = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showRightNav written in subscribe (.subscribe)",
+     "file": "src/cweb-app/src/app/app.component.ts",
+     "line": 53,
+     "snippet": "this.showRightNav = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SidenavComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ConversationsComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "userService": "UserService"
+   },
+   "children": {
+    "resolved": [
+     "ServiceStatusComponent",
+     "ToastContainerComponent",
+     "ConfirmationDialogComponent",
+     "HeaderComponent",
+     "SidenavComponent",
+     "ConversationsComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "login",
+     "currentComponent",
+     "menuOpen",
+     "showRightNav"
+    ],
+    "service": [
+     "userService"
+    ],
+    "unknown": [],
+    "safe": [
+     "compact"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CdrComponent",
+   "file": "src/cweb-app/src/app/components/cdr/cdr.component.ts",
+   "line": 28,
+   "selector": "app-cdr",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "signal-written-in-same-callback",
+     "detail": "pageTotal with columns",
+     "line": 111
+    },
+    {
+     "note": "signal-written-in-same-callback",
+     "detail": "pageTotal with columns",
+     "line": 117
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InnerHeaderComponent",
+     "TabNavComponent",
+     "PaginatorComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "operands",
+     "sortColumns",
+     "fieldFileServeColumn",
+     "pageTotal",
+     "paginationScale",
+     "fieldModule",
+     "moduleOptions",
+     "fieldTable",
+     "fieldFileServerPath"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "selectedTab",
+     "filter",
+     "columns",
+     "filters",
+     "toEditFilter",
+     "sortObject",
+     "list",
+     "settings",
+     "pageEvent"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CodeEditorComponent",
+   "file": "src/cweb-app/src/app/components/code-editor/code-editor.component.ts",
+   "line": 15,
+   "selector": "app-code-editor",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "content"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AclComponent",
+   "file": "src/cweb-app/src/app/components/configuration/acl/acl.component.ts",
+   "line": 35,
+   "selector": "app-acl",
+   "strategy": "OnPush",
+   "angular_major": 21,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AlsaComponent",
+   "file": "src/cweb-app/src/app/components/configuration/alsa/alsa.component.ts",
+   "line": 19,
+   "selector": "app-alsa",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SimpleConfigPageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "globalSettingsDispatchers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AmrComponent",
+   "file": "src/cweb-app/src/app/components/configuration/amr/amr.component.ts",
+   "line": 19,
+   "selector": "app-amr",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SimpleConfigPageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "moduleName",
+     "globalSettingsDispatchers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AmrwbComponent",
+   "file": "src/cweb-app/src/app/components/configuration/amrwb/amrwb.component.ts",
+   "line": 19,
+   "selector": "app-amrwb",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SimpleConfigPageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "globalSettingsDispatchers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AvmdComponent",
+   "file": "src/cweb-app/src/app/components/configuration/avmd/avmd.component.ts",
+   "line": 19,
+   "selector": "app-avmd",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SimpleConfigPageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "globalSettingsDispatchers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CallcenterComponent",
+   "file": "src/cweb-app/src/app/components/configuration/callcenter/callcenter.component.ts",
+   "line": 53,
+   "selector": "app-callcenter",
+   "strategy": "OnPush",
+   "angular_major": 21,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CdrMongodbComponent",
+   "file": "src/cweb-app/src/app/components/configuration/cdr-mongodb/cdr-mongodb.component.ts",
+   "line": 19,
+   "selector": "app-cdr-mongodb",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SimpleConfigPageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "globalSettingsDispatchers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CdrPgCsvComponent",
+   "file": "src/cweb-app/src/app/components/configuration/cdr-pg-csv/cdr-pg-csv.component.ts",
+   "line": 23,
+   "selector": "app-cdr-pg-csv",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InnerHeaderComponent",
+     "ModuleNotExistsBannerComponent",
+     "KeyValuePad2Component"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "globalSettingsDispatchers",
+     "schemaDispatchers",
+     "schemaFieldMask"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CepstralComponent",
+   "file": "src/cweb-app/src/app/components/configuration/cepstral/cepstral.component.ts",
+   "line": 19,
+   "selector": "app-cepstral",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SimpleConfigPageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "globalSettingsDispatchers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CidlookupComponent",
+   "file": "src/cweb-app/src/app/components/configuration/cidlookup/cidlookup.component.ts",
+   "line": 19,
+   "selector": "app-cidlookup",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SimpleConfigPageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "globalSettingsDispatchers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConferenceComponent",
+   "file": "src/cweb-app/src/app/components/configuration/conference/conference.component.ts",
+   "line": 81,
+   "selector": "app-conference",
+   "strategy": "OnPush",
+   "angular_major": 21,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfigPageShellComponent",
+   "file": "src/cweb-app/src/app/components/configuration/config-page-shell/config-page-shell.component.ts",
+   "line": 6,
+   "selector": "app-config-page-shell",
+   "strategy": "OnPush",
+   "angular_major": 21,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CurlComponent",
+   "file": "src/cweb-app/src/app/components/configuration/curl/curl.component.ts",
+   "line": 19,
+   "selector": "app-curl",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SimpleConfigPageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "globalSettingsDispatchers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DbComponent",
+   "file": "src/cweb-app/src/app/components/configuration/db/db.component.ts",
+   "line": 19,
+   "selector": "app-db",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SimpleConfigPageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "moduleName",
+     "globalSettingsDispatchers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DialplanDirectoryComponent",
+   "file": "src/cweb-app/src/app/components/configuration/dialplan-directory/dialplan-directory.component.ts",
+   "line": 19,
+   "selector": "app-dialplan-directory",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SimpleConfigPageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "moduleName",
+     "globalSettingsDispatchers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DirectoryComponent",
+   "file": "src/cweb-app/src/app/components/configuration/directory/directory.component.ts",
+   "line": 29,
+   "selector": "app-directory",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InnerHeaderComponent",
+     "ModuleNotExistsBannerComponent",
+     "TabNavComponent",
+     "DisclosureComponent",
+     "KeyValuePad2Component"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "selectedIndex",
+     "globalSettingsDispatchers",
+     "panelCloser",
+     "toCopyProfile",
+     "profileSettingsDispatchers",
+     "newProfileName"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list",
+     "trackByFn"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DistributorComponent",
+   "file": "src/cweb-app/src/app/components/configuration/distributor/distributor.component.ts",
+   "line": 26,
+   "selector": "app-distributor",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedIndex written in effect (effect)",
+     "file": "src/cweb-app/src/app/components/configuration/distributor/distributor.component.ts",
+     "line": 56,
+     "snippet": "this.selectedIndex = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "newItemName written in effect (effect)",
+     "file": "src/cweb-app/src/app/components/configuration/distributor/distributor.component.ts",
+     "line": 55,
+     "snippet": "this.newItemName = ''",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InnerHeaderComponent",
+     "ModuleNotExistsBannerComponent",
+     "TabNavComponent",
+     "DisclosureComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "selectedIndex",
+     "expandedLists",
+     "newItemName"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "statusText",
+     "statusTone",
+     "errorMessage",
+     "list",
+     "trackByFn"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EasyrouteComponent",
+   "file": "src/cweb-app/src/app/components/configuration/easyroute/easyroute.component.ts",
+   "line": 19,
+   "selector": "app-easyroute",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SimpleConfigPageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "moduleName",
+     "globalSettingsDispatchers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ErlangEventComponent",
+   "file": "src/cweb-app/src/app/components/configuration/erlang-event/erlang-event.component.ts",
+   "line": 19,
+   "selector": "app-erlang-event",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SimpleConfigPageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "moduleName",
+     "globalSettingsDispatchers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EventMulticastComponent",
+   "file": "src/cweb-app/src/app/components/configuration/event-multicast/event-multicast.component.ts",
+   "line": 19,
+   "selector": "app-event-multicast",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SimpleConfigPageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "moduleName",
+     "globalSettingsDispatchers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FaxComponent",
+   "file": "src/cweb-app/src/app/components/configuration/fax/fax.component.ts",
+   "line": 19,
+   "selector": "app-fax",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SimpleConfigPageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "moduleName",
+     "globalSettingsDispatchers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FifoComponent",
+   "file": "src/cweb-app/src/app/components/configuration/fifo/fifo.component.ts",
+   "line": 28,
+   "selector": "app-fifo",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "newFifoName written in effect (effect)",
+     "file": "src/cweb-app/src/app/components/configuration/fifo/fifo.component.ts",
+     "line": 62,
+     "snippet": "this.newFifoName = ''",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InnerHeaderComponent",
+     "ModuleNotExistsBannerComponent",
+     "TabNavComponent",
+     "DisclosureComponent",
+     "KeyValuePad2Component"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "selectedIndex",
+     "settingsExpanded",
+     "globalSettingsDispatchers",
+     "panelCloser",
+     "toCopyFifo",
+     "fifoSettingsDispatchers",
+     "memberMask",
+     "newFifoName"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "statusText",
+     "statusTone",
+     "errorMessage",
+     "list",
+     "trackByFn"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HttpCacheComponent",
+   "file": "src/cweb-app/src/app/components/configuration/http-cache/http-cache.component.ts",
+   "line": 38,
+   "selector": "app-http-cache",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "newProfileName written in effect (effect)",
+     "file": "src/cweb-app/src/app/components/configuration/http-cache/http-cache.component.ts",
+     "line": 70,
+     "snippet": "this.newProfileName = ''",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "access_key_id, secret_access_key, base_domain, region, expires"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InnerHeaderComponent",
+     "ModuleNotExistsBannerComponent",
+     "TabNavComponent",
+     "KeyValuePad2Component",
+     "DisclosureComponent",
+     "KeyValuePadPositionComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "selectedIndex",
+     "globalSettingsDispatchers",
+     "panelCloser",
+     "ProfileDomainsDispatchers",
+     "ProfileDomainsMask",
+     "newProfileName"
+    ],
+    "service": [],
+    "unknown": [
+     "access_key_id",
+     "secret_access_key",
+     "base_domain",
+     "region",
+     "expires",
+     "toCopyProfile"
+    ],
+    "safe": [
+     "loadCounter",
+     "statusText",
+     "statusTone",
+     "errorMessage",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LcrComponent",
+   "file": "src/cweb-app/src/app/components/configuration/lcr/lcr.component.ts",
+   "line": 28,
+   "selector": "app-lcr",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "newProfileName written in effect (effect)",
+     "file": "src/cweb-app/src/app/components/configuration/lcr/lcr.component.ts",
+     "line": 61,
+     "snippet": "this.newProfileName = ''",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InnerHeaderComponent",
+     "ModuleNotExistsBannerComponent",
+     "TabNavComponent",
+     "DisclosureComponent",
+     "KeyValuePad2Component"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "selectedIndex",
+     "settingsExpanded",
+     "globalSettingsDispatchers",
+     "panelCloser",
+     "toCopyProfile",
+     "profileSettingsDispatchers",
+     "newProfileName"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "statusText",
+     "statusTone",
+     "errorMessage",
+     "list",
+     "trackByFn"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LuaComponent",
+   "file": "src/cweb-app/src/app/components/configuration/lua/lua.component.ts",
+   "line": 19,
+   "selector": "app-lua",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SimpleConfigPageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "moduleName",
+     "globalSettingsDispatchers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MemcacheComponent",
+   "file": "src/cweb-app/src/app/components/configuration/memcache/memcache.component.ts",
+   "line": 19,
+   "selector": "app-memcache",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SimpleConfigPageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "moduleName",
+     "globalSettingsDispatchers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ModuleNotExistsBannerComponent",
+   "file": "src/cweb-app/src/app/components/configuration/module-not-exists-banner/module-not-exists-banner.component.ts",
+   "line": 6,
+   "selector": "app-module-not-exists-banner",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "list"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ModulesComponent",
+   "file": "src/cweb-app/src/app/components/configuration/modules/modules.component.ts",
+   "line": 25,
+   "selector": "app-modules",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InnerHeaderComponent",
+     "TabNavComponent",
+     "DisclosureComponent",
+     "CodeEditorComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "selectedTab",
+     "list",
+     "autoload",
+     "XMLBody",
+     "editorInited"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MongoComponent",
+   "file": "src/cweb-app/src/app/components/configuration/mongo/mongo.component.ts",
+   "line": 19,
+   "selector": "app-mongo",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SimpleConfigPageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "moduleName",
+     "globalSettingsDispatchers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MsrpComponent",
+   "file": "src/cweb-app/src/app/components/configuration/msrp/msrp.component.ts",
+   "line": 19,
+   "selector": "app-msrp",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SimpleConfigPageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "moduleName",
+     "globalSettingsDispatchers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NibblebillComponent",
+   "file": "src/cweb-app/src/app/components/configuration/nibblebill/nibblebill.component.ts",
+   "line": 19,
+   "selector": "app-nibblebill",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SimpleConfigPageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "moduleName",
+     "globalSettingsDispatchers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "OdbcCdrComponent",
+   "file": "src/cweb-app/src/app/components/configuration/odbc-cdr/odbc-cdr.component.ts",
+   "line": 28,
+   "selector": "app-odbc-cdr",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InnerHeaderComponent",
+     "ModuleNotExistsBannerComponent",
+     "TabNavComponent",
+     "KeyValuePad2Component",
+     "DisclosureComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "selectedIndex",
+     "globalSettingsDispatchers",
+     "panelCloser",
+     "fieldsDispatchers",
+     "tableFieldMask",
+     "newTableName"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "OpalComponent",
+   "file": "src/cweb-app/src/app/components/configuration/opal/opal.component.ts",
+   "line": 27,
+   "selector": "app-opal",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InnerHeaderComponent",
+     "ModuleNotExistsBannerComponent",
+     "TabNavComponent",
+     "DisclosureComponent",
+     "KeyValuePad2Component"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "selectedIndex",
+     "globalSettingsDispatchers",
+     "panelCloser",
+     "toCopyListener",
+     "listenerSettingsDispatchers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list",
+     "newListenerName"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "OpusComponent",
+   "file": "src/cweb-app/src/app/components/configuration/opus/opus.component.ts",
+   "line": 19,
+   "selector": "app-opus",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SimpleConfigPageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "moduleName",
+     "globalSettingsDispatchers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "OrekaComponent",
+   "file": "src/cweb-app/src/app/components/configuration/oreka/oreka.component.ts",
+   "line": 19,
+   "selector": "app-oreka",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SimpleConfigPageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "moduleName",
+     "globalSettingsDispatchers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "OspComponent",
+   "file": "src/cweb-app/src/app/components/configuration/osp/osp.component.ts",
+   "line": 28,
+   "selector": "app-osp",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "newProfileName written in effect (effect)",
+     "file": "src/cweb-app/src/app/components/configuration/osp/osp.component.ts",
+     "line": 61,
+     "snippet": "this.newProfileName = ''",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InnerHeaderComponent",
+     "ModuleNotExistsBannerComponent",
+     "TabNavComponent",
+     "DisclosureComponent",
+     "KeyValuePad2Component"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "selectedIndex",
+     "settingsExpanded",
+     "globalSettingsDispatchers",
+     "panelCloser",
+     "toCopyProfile",
+     "profileSettingsDispatchers",
+     "newProfileName"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "statusText",
+     "statusTone",
+     "errorMessage",
+     "list",
+     "trackByFn"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PerlComponent",
+   "file": "src/cweb-app/src/app/components/configuration/perl/perl.component.ts",
+   "line": 19,
+   "selector": "app-perl",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SimpleConfigPageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "moduleName",
+     "globalSettingsDispatchers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PocketsphinxComponent",
+   "file": "src/cweb-app/src/app/components/configuration/pocketsphinx/pocketsphinx.component.ts",
+   "line": 19,
+   "selector": "app-pocketsphinx",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SimpleConfigPageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "moduleName",
+     "globalSettingsDispatchers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PostLoadModulesComponent",
+   "file": "src/cweb-app/src/app/components/configuration/post-load-modules/post-load-modules.component.ts",
+   "line": 20,
+   "selector": "app-post-load-modules",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InnerHeaderComponent",
+     "KeyValuePad2Component"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "globalSettingsDispatchers",
+     "globalSettingsMask"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PostLoadSwitchComponent",
+   "file": "src/cweb-app/src/app/components/configuration/post-load-switch/post-load-switch.component.ts",
+   "line": 33,
+   "selector": "app-post-load-switch",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InnerHeaderComponent",
+     "ModuleNotExistsBannerComponent",
+     "KeyValuePad2Component"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "globalSettingsDispatchers",
+     "cliKeybindingsDispatchers",
+     "defaultPtimesDispatchers",
+     "defaultPtimesMask"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PythonComponent",
+   "file": "src/cweb-app/src/app/components/configuration/python/python.component.ts",
+   "line": 19,
+   "selector": "app-python",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SimpleConfigPageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "moduleName",
+     "globalSettingsDispatchers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RedisComponent",
+   "file": "src/cweb-app/src/app/components/configuration/redis/redis.component.ts",
+   "line": 19,
+   "selector": "app-redis",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SimpleConfigPageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "moduleName",
+     "globalSettingsDispatchers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SangomaCodecComponent",
+   "file": "src/cweb-app/src/app/components/configuration/sangoma-codec/sangoma-codec.component.ts",
+   "line": 19,
+   "selector": "app-sangoma-codec",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SimpleConfigPageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "moduleName",
+     "globalSettingsDispatchers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ShoutComponent",
+   "file": "src/cweb-app/src/app/components/configuration/shout/shout.component.ts",
+   "line": 19,
+   "selector": "app-shout",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SimpleConfigPageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "moduleName",
+     "globalSettingsDispatchers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SimpleConfigPageComponent",
+   "file": "src/cweb-app/src/app/components/configuration/simple-config-page/simple-config-page.component.ts",
+   "line": 7,
+   "selector": "app-simple-config-page",
+   "strategy": "OnPush",
+   "angular_major": 21,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SndfileComponent",
+   "file": "src/cweb-app/src/app/components/configuration/sndfile/sndfile.component.ts",
+   "line": 19,
+   "selector": "app-sndfile",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SimpleConfigPageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "moduleName",
+     "globalSettingsDispatchers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SofiaComponent",
+   "file": "src/cweb-app/src/app/components/configuration/sofia/sofia.component.ts",
+   "line": 76,
+   "selector": "app-sofia",
+   "strategy": "OnPush",
+   "angular_major": 21,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TtsCommandlineComponent",
+   "file": "src/cweb-app/src/app/components/configuration/tts-commandline/tts-commandline.component.ts",
+   "line": 19,
+   "selector": "app-tts-commandline",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SimpleConfigPageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "moduleName",
+     "globalSettingsDispatchers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UnicallComponent",
+   "file": "src/cweb-app/src/app/components/configuration/unicall/unicall.component.ts",
+   "line": 27,
+   "selector": "app-unicall",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "newSpanId written in effect (effect)",
+     "file": "src/cweb-app/src/app/components/configuration/unicall/unicall.component.ts",
+     "line": 65,
+     "snippet": "this.newSpanId = ''",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InnerHeaderComponent",
+     "ModuleNotExistsBannerComponent",
+     "TabNavComponent",
+     "DisclosureComponent",
+     "KeyValuePad2Component"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "selectedIndex",
+     "globalSettingsDispatchers",
+     "panelCloser",
+     "toCopySpan",
+     "spanSettingsDispatchers",
+     "newSpanId"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "VertoComponent",
+   "file": "src/cweb-app/src/app/components/configuration/verto/verto.component.ts",
+   "line": 28,
+   "selector": "app-verto",
+   "strategy": "OnPush",
+   "angular_major": 21,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "VoicemailComponent",
+   "file": "src/cweb-app/src/app/components/configuration/voicemail/voicemail.component.ts",
+   "line": 36,
+   "selector": "app-voicemail",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "newProfileName written in effect (effect)",
+     "file": "src/cweb-app/src/app/components/configuration/voicemail/voicemail.component.ts",
+     "line": 73,
+     "snippet": "this.newProfileName = ''",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InnerHeaderComponent",
+     "ModuleNotExistsBannerComponent",
+     "TabNavComponent",
+     "DisclosureComponent",
+     "KeyValuePad2Component"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "selectedIndex",
+     "globalSettingsDispatchers",
+     "toCopyProfile",
+     "profileSettingsDispatchers",
+     "newProfileName"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "XmlCdrComponent",
+   "file": "src/cweb-app/src/app/components/configuration/xml-cdr/xml-cdr.component.ts",
+   "line": 19,
+   "selector": "app-xml-cdr",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SimpleConfigPageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "moduleName",
+     "globalSettingsDispatchers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "XmlRpcComponent",
+   "file": "src/cweb-app/src/app/components/configuration/xml-rpc/xml-rpc.component.ts",
+   "line": 19,
+   "selector": "app-xml-rpc",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SimpleConfigPageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "moduleName",
+     "globalSettingsDispatchers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ZeroconfComponent",
+   "file": "src/cweb-app/src/app/components/configuration/zeroconf/zeroconf.component.ts",
+   "line": 19,
+   "selector": "app-zeroconf",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SimpleConfigPageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "moduleName",
+     "globalSettingsDispatchers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfirmationDialogComponent",
+   "file": "src/cweb-app/src/app/components/confirmation-dialog/confirmation-dialog.component.ts",
+   "line": 4,
+   "selector": "app-confirmation-dialog",
+   "strategy": "OnPush",
+   "angular_major": 21,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConversationsComponent",
+   "file": "src/cweb-app/src/app/components/conversations/conversations.component.ts",
+   "line": 44,
+   "selector": "app-conversations",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "inConversationsCall written in effect (effect)",
+     "file": "src/cweb-app/src/app/components/conversations/conversations.component.ts",
+     "line": 150,
+     "snippet": "this.inConversationsCall = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isInbound written in effect (effect)",
+     "file": "src/cweb-app/src/app/components/conversations/conversations.component.ts",
+     "line": 145,
+     "snippet": "this.isInbound = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "signal-written-in-same-callback",
+     "detail": "isInbound with currentVoice, toChat",
+     "line": 213
+    }
+   ],
+   "injected_types": {
+    "localeService": "LocaleService"
+   },
+   "children": {
+    "resolved": [
+     "LoadingBarComponent",
+     "IconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "searchUser",
+     "inConversationsCall",
+     "isInbound",
+     "newMsg"
+    ],
+    "service": [
+     "localeService"
+    ],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "userList",
+     "currentChat",
+     "user",
+     "currentVoice",
+     "toChat",
+     "totalTime",
+     "inCall",
+     "isRinging",
+     "showItems"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DashboardComponent",
+   "file": "src/cweb-app/src/app/components/dashboard/dashboard.component.ts",
+   "line": 36,
+   "selector": "app-dashboard",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InnerHeaderComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "cards",
+     "pieChartLegend",
+     "barChartPlugins",
+     "barChartLegend",
+     "barChartColors"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "configsState",
+     "list",
+     "pieData",
+     "barData"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DialplanApplicationRowComponent",
+   "file": "src/cweb-app/src/app/components/dialplan/application-row/dialplan-application-row.component.ts",
+   "line": 12,
+   "selector": "app-dialplan-application-row",
+   "strategy": "OnPush",
+   "angular_major": 21,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DialplanConditionEditorComponent",
+   "file": "src/cweb-app/src/app/components/dialplan/condition-editor/dialplan-condition-editor.component.ts",
+   "line": 18,
+   "selector": "app-dialplan-condition-editor",
+   "strategy": "OnPush",
+   "angular_major": 21,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ContextsComponent",
+   "file": "src/cweb-app/src/app/components/dialplan/contexts/contexts.component.ts",
+   "line": 84,
+   "selector": "app-contexts",
+   "strategy": "OnPush",
+   "angular_major": 21,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DomainsComponent",
+   "file": "src/cweb-app/src/app/components/directory/domains/domains.component.ts",
+   "line": 38,
+   "selector": "app-domains",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InnerHeaderComponent",
+     "TabNavComponent",
+     "DisclosureComponent",
+     "KeyValuePadComponent",
+     "CodeEditorComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "selectedIndex",
+     "toCopy",
+     "domainParamDispatchers",
+     "domainVarDispatchers",
+     "XMLBody",
+     "editorInited"
+    ],
+    "service": [
+     "store"
+    ],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "domainsList",
+     "listDetails",
+     "newDomainName"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GatewaysComponent",
+   "file": "src/cweb-app/src/app/components/directory/gateways/gateways.component.ts",
+   "line": 43,
+   "selector": "app-gateways",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "signal-written-in-same-callback",
+     "detail": "selectedIndex with newGatewayName",
+     "line": 125
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InnerHeaderComponent",
+     "TabNavComponent",
+     "DisclosureComponent",
+     "IconComponent",
+     "KeyValuePadComponent",
+     "KeyValuePad2Component"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "selectedIndex",
+     "toCopy",
+     "gatewayParamDispatchers",
+     "gatewayVariableDispatchers",
+     "gatewayVariableMask",
+     "domainId",
+     "userId"
+    ],
+    "service": [
+     "store"
+    ],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list",
+     "userList",
+     "gatewayList",
+     "listDetails",
+     "newGatewayName"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GroupsComponent",
+   "file": "src/cweb-app/src/app/components/directory/groups/groups.component.ts",
+   "line": 28,
+   "selector": "app-groups",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "signal-written-in-same-callback",
+     "detail": "selectedIndex with newGroupName",
+     "line": 114
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InnerHeaderComponent",
+     "TabNavComponent",
+     "DisclosureComponent",
+     "IconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "selectedIndex",
+     "Number",
+     "manageGroup",
+     "domainId"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list",
+     "groupList",
+     "listGroupUsers",
+     "listDomainUsers",
+     "bound",
+     "newGroupName"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UsersComponent",
+   "file": "src/cweb-app/src/app/components/directory/users/users.component.ts",
+   "line": 47,
+   "selector": "app-users",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InnerHeaderComponent",
+     "TabNavComponent",
+     "DisclosureComponent",
+     "IconComponent",
+     "KeyValuePadComponent",
+     "CodeEditorComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "selectedIndex",
+     "toCopy",
+     "userParamDispatchers",
+     "userVarDispatchers",
+     "domainId",
+     "bulkUsers",
+     "XMLBody",
+     "editorInited"
+    ],
+    "service": [
+     "store"
+    ],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list",
+     "domainIds",
+     "filteredDomains",
+     "userList",
+     "newUserName",
+     "usersTemplates",
+     "templatesItems"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DisclosureComponent",
+   "file": "src/cweb-app/src/app/components/disclosure/disclosure.component.ts",
+   "line": 5,
+   "selector": "app-disclosure",
+   "strategy": "OnPush",
+   "angular_major": 21,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EditableTableComponent",
+   "file": "src/cweb-app/src/app/components/editable-table/editable-table.component.ts",
+   "line": 14,
+   "selector": "app-editable-table",
+   "strategy": "OnPush",
+   "angular_major": 21,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FsCliComponent",
+   "file": "src/cweb-app/src/app/components/fs-cli/fs-cli.component.ts",
+   "line": 14,
+   "selector": "app-fs-cli",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InnerHeaderComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "command",
+     "list"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GlobalVariablesComponent",
+   "file": "src/cweb-app/src/app/components/global-variables/global-variables.component.ts",
+   "line": 29,
+   "selector": "app-global-variables",
+   "strategy": "OnPush",
+   "angular_major": 21,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HeaderComponent",
+   "file": "src/cweb-app/src/app/components/header/header.component.ts",
+   "line": 23,
+   "selector": "app-header",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "localeService": "LocaleService"
+   },
+   "children": {
+    "resolved": [
+     "IconComponent",
+     "PhoneComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "currentComponent"
+    ],
+    "service": [
+     "localeService"
+    ],
+    "unknown": [],
+    "safe": [
+     "user",
+     "hidePhone",
+     "startPhone"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HepComponent",
+   "file": "src/cweb-app/src/app/components/hep/hep.component.ts",
+   "line": 97,
+   "selector": "app-hep",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InnerHeaderComponent",
+     "TabNavComponent",
+     "PaginatorComponent",
+     "SvgSeqDiagramComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "selectedIndex",
+     "columns",
+     "operands",
+     "sortColumns",
+     "paginationScale"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "toView",
+     "filter",
+     "filters",
+     "toEditFilter",
+     "sortObject",
+     "list",
+     "pageTotal",
+     "pageEvent",
+     "showMsg"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconComponent",
+   "file": "src/cweb-app/src/app/components/icon/icon.component.ts",
+   "line": 3,
+   "selector": "app-icon",
+   "strategy": "OnPush",
+   "angular_major": 21,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InnerHeaderComponent",
+   "file": "src/cweb-app/src/app/components/inner-header/inner-header.component.ts",
+   "line": 6,
+   "selector": "app-inner-header",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "loadCounter",
+     "translationKey",
+     "name",
+     "status",
+     "statusTone",
+     "subtitleKey",
+     "subtitle",
+     "errorMessage"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InstancesComponent",
+   "file": "src/cweb-app/src/app/components/instances/instances.component.ts",
+   "line": 16,
+   "selector": "app-instances",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InnerHeaderComponent",
+     "TabNavComponent",
+     "IconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "selectedIndex"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list",
+     "currentInstanceId"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "KeyValuePadComponent",
+   "file": "src/cweb-app/src/app/components/key-value-pad/key-value-pad.component.ts",
+   "line": 5,
+   "selector": "app-key-value-pad",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "KeyValuePad2Component"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "exist",
+     "items",
+     "newItems",
+     "id",
+     "toCopy",
+     "dispatchersCallbacks",
+     "fieldsMask"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "KeyValuePad2Component",
+   "file": "src/cweb-app/src/app/components/key-value-pad-2/key-value-pad-2.component.ts",
+   "line": 23,
+   "selector": "app-key-value-pad-2",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "transloco.translate()"
+    }
+   ],
+   "injected_types": {
+    "transloco": "TranslocoService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "exist",
+     "items",
+     "sortable",
+     "filterText",
+     "fieldsMask",
+     "fieldSlots",
+     "newItems",
+     "pending",
+     "toCopy",
+     "id"
+    ],
+    "service": [
+     "transloco"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "KeyValuePadPositionComponent",
+   "file": "src/cweb-app/src/app/components/key-value-pad-position/key-value-pad-position.component.ts",
+   "line": 4,
+   "selector": "app-key-value-pad-position",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "KeyValuePad2Component"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "exist",
+     "items",
+     "newItems",
+     "id",
+     "toCopy",
+     "dispatchersCallbacks",
+     "fieldsMask",
+     "grandParentId",
+     "pending"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LoadingBarComponent",
+   "file": "src/cweb-app/src/app/components/loading-bar/loading-bar.component.ts",
+   "line": 3,
+   "selector": "app-loading-bar",
+   "strategy": "OnPush",
+   "angular_major": 21,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LoginComponent",
+   "file": "src/cweb-app/src/app/components/login/login.component.ts",
+   "line": 13,
+   "selector": "app-login",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "userService": "UserService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "user"
+    ],
+    "service": [
+     "userService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LogsComponent",
+   "file": "src/cweb-app/src/app/components/logs/logs.component.ts",
+   "line": 27,
+   "selector": "app-logs",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InnerHeaderComponent",
+     "PaginatorComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "columns",
+     "operands",
+     "sortColumns",
+     "colors",
+     "paginationScale"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "filter",
+     "filters",
+     "toEditFilter",
+     "sortObject",
+     "list",
+     "pageTotal",
+     "pageEvent"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UsersPanelComponent",
+   "file": "src/cweb-app/src/app/components/monitoring/users-panel/users-panel.component.ts",
+   "line": 27,
+   "selector": "app-users-panel",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InnerHeaderComponent",
+     "TabNavComponent",
+     "IconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "selectedIndex",
+     "domainIds",
+     "chosenUserStatuses",
+     "userStatuses",
+     "agentsListEnabled",
+     "agentsListOnly",
+     "Number",
+     "queueIds",
+     "chosenAgentStatuses",
+     "agentStatuses"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "list",
+     "userList",
+     "additionalData",
+     "refreshTrigger",
+     "agentsList",
+     "phoneStatus",
+     "phoneUser",
+     "queuesList",
+     "tiersList",
+     "agentsListByName",
+     "usersListByAgentId"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NotFoundComponent",
+   "file": "src/cweb-app/src/app/components/not-found/not-found.component.ts",
+   "line": 4,
+   "selector": "app-not-found",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PaginatorComponent",
+   "file": "src/cweb-app/src/app/components/paginator/paginator.component.ts",
+   "line": 10,
+   "selector": "app-paginator",
+   "strategy": "OnPush",
+   "angular_major": 21,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PhoneComponent",
+   "file": "src/cweb-app/src/app/components/phone/phone.component.ts",
+   "line": 18,
+   "selector": "app-phone",
+   "strategy": "OnPush",
+   "angular_major": 21,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ProfileComponent",
+   "file": "src/cweb-app/src/app/components/profile/profile.component.ts",
+   "line": 20,
+   "selector": "app-profile",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "localeService": "LocaleService"
+   },
+   "children": {
+    "resolved": [
+     "InnerHeaderComponent",
+     "IconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "technicalLabels"
+    ],
+    "service": [
+     "localeService"
+    ],
+    "unknown": [],
+    "safe": [
+     "user",
+     "password",
+     "ws",
+     "vertoWs",
+     "stun",
+     "acceptFile"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ServiceStatusComponent",
+   "file": "src/cweb-app/src/app/components/service-status/service-status.component.ts",
+   "line": 16,
+   "selector": "app-service-status",
+   "strategy": "OnPush",
+   "angular_major": 21,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SettingsComponent",
+   "file": "src/cweb-app/src/app/components/settings/settings.component.ts",
+   "line": 57,
+   "selector": "app-settings",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "localeService": "LocaleService"
+   },
+   "children": {
+    "resolved": [
+     "InnerHeaderComponent",
+     "DisclosureComponent",
+     "TabNavComponent",
+     "IconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "webUsersTabIndex",
+     "userLocales",
+     "acceptFile",
+     "webUserTemplatesTabIndex",
+     "domainId",
+     "templateName"
+    ],
+    "service": [
+     "localeService"
+    ],
+    "unknown": [],
+    "safe": [
+     "loadCounter",
+     "settings",
+     "users",
+     "usersGroups",
+     "directoryDomains",
+     "directoryUsersSignal",
+     "usersTemplates",
+     "usersTemplateParameters",
+     "newParameters",
+     "usersTemplateVariables",
+     "newVariables"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SidenavComponent",
+   "file": "src/cweb-app/src/app/components/sidenav/sidenav.component.ts",
+   "line": 11,
+   "selector": "app-sidenav",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "menuItems written in effect (effect)",
+     "file": "src/cweb-app/src/app/components/sidenav/sidenav.component.ts",
+     "line": 41,
+     "snippet": "this.menuItems = this.getMenuItems(user?.group_id)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "router.isActive()"
+    }
+   ],
+   "injected_types": {
+    "router": "Router"
+   },
+   "children": {
+    "resolved": [
+     "IconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "menuItems",
+     "collapsed"
+    ],
+    "service": [
+     "router"
+    ],
+    "unknown": [],
+    "safe": [
+     "currentUrl"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SvgSeqDiagramComponent",
+   "file": "src/cweb-app/src/app/components/svg-seq-diagram/svg-seq-diagram.component.ts",
+   "line": 32,
+   "selector": "app-svg-seq-diagram",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data",
+     "nodes",
+     "endY",
+     "startY"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TabNavComponent",
+   "file": "src/cweb-app/src/app/components/tab-nav/tab-nav.component.ts",
+   "line": 4,
+   "selector": "app-tab-nav",
+   "strategy": "OnPush",
+   "angular_major": 21,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ToastContainerComponent",
+   "file": "src/cweb-app/src/app/components/toast-container/toast-container.component.ts",
+   "line": 5,
+   "selector": "app-toast-container",
+   "strategy": "OnPush",
+   "angular_major": 21,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UiStatePanelComponent",
+   "file": "src/cweb-app/src/app/components/ui-state-panel/ui-state-panel.component.ts",
+   "line": 4,
+   "selector": "app-ui-state-panel",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "IconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "tone",
+     "icon",
+     "title",
+     "message"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

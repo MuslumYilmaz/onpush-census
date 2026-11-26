@@ -1,0 +1,1 @@
+{"label": "blocked", "decisive_code": "src/app/system/org/roles/form/form.ts:getData", "reason": "getData's subscribe callback calls this.form.patchValue(data) without markForCheck, which can change form.valid from false to true, and the template's [disabled]=\"!form.valid\" binding would not refresh under OnPush, so the submit button stays disabled in edit mode."}

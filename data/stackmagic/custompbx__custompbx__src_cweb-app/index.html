@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>OnPush migration report</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #f6f7f9;
+  --text: #1c2128;
+  --muted: #5f6b7a;
+  --border: #dde1e6;
+  --accent: #2457c5;
+  --row-hover: #f0f4fb;
+  --eager-bg: #fdf0d5;
+  --eager-text: #8a4b00;
+  --onpush-bg: #dcf3e3;
+  --onpush-text: #1a6b3a;
+  --ready-bg: #dde8fd;
+  --ready-text: #1f4fa8;
+  --ambiguous-bg: #f1e4fb;
+  --ambiguous-text: #6c2c96;
+  --bar: #4f7fd9;
+  --shadow: 0 6px 24px rgb(15 23 42 / 0.16);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171c;
+    --surface: #1c2027;
+    --text: #e3e7ec;
+    --muted: #97a1ad;
+    --border: #2f3540;
+    --accent: #8ab4ff;
+    --row-hover: #1f2631;
+    --eager-bg: #47320d;
+    --eager-text: #f7c96b;
+    --onpush-bg: #173a25;
+    --onpush-text: #7fdc9f;
+    --ready-bg: #1d3157;
+    --ready-text: #a9c6ff;
+    --ambiguous-bg: #3b2450;
+    --ambiguous-text: #d7b0f5;
+    --bar: #5d8ee8;
+    --shadow: 0 6px 24px rgb(0 0 0 / 0.5);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+code {
+  font: 12.5px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+h1 .muted {
+  font-weight: 400;
+}
+
+h2 {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+
+h3 {
+  font-size: 14px;
+  margin: 24px 0 8px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.page-header,
+main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.page-header {
+  padding-top: 20px;
+  padding-bottom: 12px;
+}
+
+main {
+  padding-bottom: 48px;
+}
+
+.page-header p {
+  margin: 4px 0 0;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+  align-content: start;
+}
+
+.stat,
+.waves {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+button.stat {
+  display: flex;
+  flex-direction: column;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+button.stat:hover {
+  border-color: var(--accent);
+}
+
+button.stat:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button.stat[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  background: var(--row-hover);
+}
+
+.stat-value,
+.stat-label {
+  display: block;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  color: var(--muted);
+}
+
+.meter,
+.wave-bar {
+  display: block;
+  height: 6px;
+  margin-top: 6px;
+  border-radius: 3px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.meter span,
+.wave-bar span {
+  display: block;
+  height: 100%;
+  background: var(--bar);
+}
+
+.meter span {
+  background: var(--onpush-text);
+}
+
+.wave-row {
+  display: grid;
+  grid-template-columns: 56px 1fr 40px;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wave-row .wave-bar {
+  height: 10px;
+  margin: 0;
+}
+
+.filters td {
+  background: var(--surface);
+  vertical-align: middle;
+}
+
+.filters input,
+.filters select {
+  font: inherit;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.name-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.name-filters input {
+  flex: 1 1 160px;
+}
+
+.name-filters select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+#match-count {
+  white-space: nowrap;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 6px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.components {
+  min-width: 860px;
+}
+
+.components thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.components thead th {
+  background: var(--surface);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+th.group {
+  text-align: center;
+  color: var(--muted);
+  font-weight: 500;
+  border-bottom: none;
+}
+
+th button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+th[aria-sort] button {
+  color: var(--accent);
+}
+
+th[aria-sort="ascending"] button::after {
+  content: " \25B2";
+  font-size: 10px;
+}
+
+th[aria-sort="descending"] button::after {
+  content: " \25BC";
+  font-size: 10px;
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.components tbody tr:hover {
+  background: var(--row-hover);
+}
+
+.name .sub,
+.edges .sub {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.badge,
+.tag {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.badge.eager {
+  background: var(--eager-bg);
+  color: var(--eager-text);
+}
+
+.badge.onpush {
+  background: var(--onpush-bg);
+  color: var(--onpush-text);
+}
+
+.badge.ready {
+  background: var(--ready-bg);
+  color: var(--ready-text);
+}
+
+.tag {
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.tag.ambiguous {
+  border-color: transparent;
+  background: var(--ambiguous-bg);
+  color: var(--ambiguous-text);
+}
+
+button.count {
+  font: inherit;
+  color: var(--accent);
+  background: none;
+  border: none;
+  border-bottom: 1px dotted var(--accent);
+  padding: 0;
+  cursor: pointer;
+}
+
+.popover {
+  position: fixed;
+  z-index: 10;
+  width: 400px;
+  max-width: calc(100vw - 16px);
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 8px 0;
+  text-align: left;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.popover-title {
+  padding: 0 12px 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.popover ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.popover li {
+  padding: 2px 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.popover .more {
+  display: block;
+  padding: 4px 12px 0;
+}
+
+.empty {
+  padding: 24px 0;
+  text-align: center;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.detail-title {
+  font-size: 20px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+  margin: 12px 0 0;
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 0 32px;
+}
+
+.edges {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.edges li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.warnings th {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+@media (max-width: 760px) {
+  .summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+<body>
+<header class="page-header">
+  <h1><span id="workspace"></span> <span class="muted">OnPush migration</span></h1>
+  <p id="meta" class="muted"></p>
+</header>
+<main>
+  <section id="list-view">
+    <div id="summary" class="summary"></div>
+    <table class="components">
+      <thead>
+        <tr>
+          <th rowspan="2"><button type="button" data-sort="name">Component</button></th>
+          <th rowspan="2"><button type="button" data-sort="state">State</button></th>
+          <th rowspan="2"><button type="button" data-sort="ready">Ready</button></th>
+          <th rowspan="2" class="num"><button type="button" data-sort="wave">Wave</button></th>
+          <th colspan="2" class="group">Dependents</th>
+          <th colspan="2" class="group">Dependencies</th>
+          <th rowspan="2" class="num"><button type="button" data-sort="warnings">Warnings</button></th>
+        </tr>
+        <tr>
+          <th class="num"><button type="button" data-sort="dependents">direct</button></th>
+          <th class="num"><button type="button" data-sort="transitiveDependents">transitive</button></th>
+          <th class="num"><button type="button" data-sort="dependencies">direct</button></th>
+          <th class="num"><button type="button" data-sort="transitiveDependencies">transitive</button></th>
+        </tr>
+        <tr id="filters" class="filters">
+          <td>
+            <div class="name-filters">
+              <input id="query" type="search" placeholder="Search name, selector or file" aria-label="Search name, selector or file">
+              <select id="project" aria-label="Project">
+                <option value="">All projects</option>
+              </select>
+            </div>
+          </td>
+          <td>
+            <select id="state" aria-label="Change detection">
+              <option value="">All states</option>
+              <option value="eager">Eager</option>
+              <option value="onpush">OnPush</option>
+            </select>
+          </td>
+          <td>
+            <select id="ready" aria-label="Ready to migrate">
+              <option value="">All</option>
+              <option value="ready">Ready</option>
+              <option value="not-ready">Not ready</option>
+            </select>
+          </td>
+          <td colspan="6" class="num"><output id="match-count" class="muted"></output></td>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="empty" class="empty muted" hidden>No components match the filters.</p>
+  </section>
+  <section id="detail-view" hidden></section>
+</main>
+<script id="report-data" type="application/json">{"meta":{"generatedAt":"2026-11-18T15:22:31.346Z","workspace":"cweb-app","angularVersion":"21.2.18","gitCommit":"d52d2281beeb028707a344f54f547f5dba7721ce","counts":{"total":94,"eager":73,"onpush":21,"ready":43,"perWave":{"0":43,"1":26,"2":4},"cycles":0}},"components":[{"id":"src/app/app.component.ts#AppComponent","name":"AppComponent","file":"src/app/app.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-root","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/app.component.html","line":1},"dependencies":[{"to":"src/app/components/confirmation-dialog/confirmation-dialog.component.ts#ConfirmationDialogComponent","kind":"template","ambiguous":false},{"to":"src/app/components/conversations/conversations.component.ts#ConversationsComponent","kind":"template","ambiguous":false},{"to":"src/app/components/header/header.component.ts#HeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/components/service-status/service-status.component.ts#ServiceStatusComponent","kind":"template","ambiguous":false},{"to":"src/app/components/sidenav/sidenav.component.ts#SidenavComponent","kind":"template","ambiguous":false},{"to":"src/app/components/toast-container/toast-container.component.ts#ToastContainerComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":9,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["router-outlet"],"warnings":[{"kind":"service-state-in-template","message":"template reads userService.isAuthenticated from an injected service; OnPush will not see its changes (also lines 9, 11, 22)","line":4,"file":"src/app/app.component.html"},{"kind":"async-assignment","message":"this.login assigned inside subscribe() callback without markForCheck","line":52,"file":"src/app/app.component.ts"},{"kind":"async-assignment","message":"this.showRightNav assigned inside subscribe() callback without markForCheck","line":53,"file":"src/app/app.component.ts"},{"kind":"async-assignment","message":"this.menuOpen assigned inside subscribe() callback without markForCheck","line":54,"file":"src/app/app.component.ts"}]},{"id":"src/app/components/cdr/cdr.component.ts#CdrComponent","name":"CdrComponent","file":"src/app/components/cdr/cdr.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-cdr","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/cdr/cdr.component.html","line":1},"dependencies":[{"to":"src/app/components/inner-header/inner-header.component.ts#InnerHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/components/paginator/paginator.component.ts#PaginatorComponent","kind":"template","ambiguous":false},{"to":"src/app/components/tab-nav/tab-nav.component.ts#TabNavComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/code-editor/code-editor.component.ts#CodeEditorComponent","name":"CodeEditorComponent","file":"src/app/components/code-editor/code-editor.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-code-editor","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/code-editor/code-editor.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/components/configuration/modules/modules.component.ts#ModulesComponent","kind":"template","ambiguous":false},{"from":"src/app/components/directory/domains/domains.component.ts#DomainsComponent","kind":"template","ambiguous":false},{"from":"src/app/components/directory/users/users.component.ts#UsersComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":3,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/acl/acl.component.ts#AclComponent","name":"AclComponent","file":"src/app/components/configuration/acl/acl.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-acl","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/acl/acl.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/config-page-shell/config-page-shell.component.ts#ConfigPageShellComponent","kind":"template","ambiguous":false},{"to":"src/app/components/disclosure/disclosure.component.ts#DisclosureComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":6,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/alsa/alsa.component.ts#AlsaComponent","name":"AlsaComponent","file":"src/app/components/configuration/alsa/alsa.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-alsa","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/alsa/alsa.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts#SimpleConfigPageComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/amr/amr.component.ts#AmrComponent","name":"AmrComponent","file":"src/app/components/configuration/amr/amr.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-amr","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/amr/amr.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts#SimpleConfigPageComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/amrwb/amrwb.component.ts#AmrwbComponent","name":"AmrwbComponent","file":"src/app/components/configuration/amrwb/amrwb.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-amrwb","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/amrwb/amrwb.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts#SimpleConfigPageComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/avmd/avmd.component.ts#AvmdComponent","name":"AvmdComponent","file":"src/app/components/configuration/avmd/avmd.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-avmd","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/avmd/avmd.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts#SimpleConfigPageComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/callcenter/callcenter.component.ts#CallcenterComponent","name":"CallcenterComponent","file":"src/app/components/configuration/callcenter/callcenter.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-callcenter","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/callcenter/callcenter.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/config-page-shell/config-page-shell.component.ts#ConfigPageShellComponent","kind":"template","ambiguous":false},{"to":"src/app/components/disclosure/disclosure.component.ts#DisclosureComponent","kind":"template","ambiguous":false},{"to":"src/app/components/editable-table/editable-table.component.ts#EditableTableComponent","kind":"template","ambiguous":false},{"to":"src/app/components/key-value-pad-2/key-value-pad-2.component.ts#KeyValuePad2Component","kind":"template","ambiguous":false},{"to":"src/app/components/paginator/paginator.component.ts#PaginatorComponent","kind":"template","ambiguous":false},{"to":"src/app/components/tab-nav/tab-nav.component.ts#TabNavComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":9,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/cdr-mongodb/cdr-mongodb.component.ts#CdrMongodbComponent","name":"CdrMongodbComponent","file":"src/app/components/configuration/cdr-mongodb/cdr-mongodb.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-cdr-mongodb","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/cdr-mongodb/cdr-mongodb.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts#SimpleConfigPageComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/cdr-pg-csv/cdr-pg-csv.component.ts#CdrPgCsvComponent","name":"CdrPgCsvComponent","file":"src/app/components/configuration/cdr-pg-csv/cdr-pg-csv.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-cdr-pg-csv","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/cdr-pg-csv/cdr-pg-csv.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/module-not-exists-banner/module-not-exists-banner.component.ts#ModuleNotExistsBannerComponent","kind":"template","ambiguous":false},{"to":"src/app/components/inner-header/inner-header.component.ts#InnerHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/components/key-value-pad-2/key-value-pad-2.component.ts#KeyValuePad2Component","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/cepstral/cepstral.component.ts#CepstralComponent","name":"CepstralComponent","file":"src/app/components/configuration/cepstral/cepstral.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-cepstral","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/cepstral/cepstral.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts#SimpleConfigPageComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/cidlookup/cidlookup.component.ts#CidlookupComponent","name":"CidlookupComponent","file":"src/app/components/configuration/cidlookup/cidlookup.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-cidlookup","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/cidlookup/cidlookup.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts#SimpleConfigPageComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/conference/conference.component.ts#ConferenceComponent","name":"ConferenceComponent","file":"src/app/components/configuration/conference/conference.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-conference","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/conference/conference.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/config-page-shell/config-page-shell.component.ts#ConfigPageShellComponent","kind":"template","ambiguous":false},{"to":"src/app/components/disclosure/disclosure.component.ts#DisclosureComponent","kind":"template","ambiguous":false},{"to":"src/app/components/key-value-pad-2/key-value-pad-2.component.ts#KeyValuePad2Component","kind":"template","ambiguous":false},{"to":"src/app/components/tab-nav/tab-nav.component.ts#TabNavComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":7,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/config-page-shell/config-page-shell.component.ts#ConfigPageShellComponent","name":"ConfigPageShellComponent","file":"src/app/components/configuration/config-page-shell/config-page-shell.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-config-page-shell","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/config-page-shell/config-page-shell.component.ts","line":11},"dependencies":[{"to":"src/app/components/configuration/module-not-exists-banner/module-not-exists-banner.component.ts#ModuleNotExistsBannerComponent","kind":"template","ambiguous":false},{"to":"src/app/components/inner-header/inner-header.component.ts#InnerHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/components/tab-nav/tab-nav.component.ts#TabNavComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/components/configuration/acl/acl.component.ts#AclComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/callcenter/callcenter.component.ts#CallcenterComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/conference/conference.component.ts#ConferenceComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/sofia/sofia.component.ts#SofiaComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/verto/verto.component.ts#VertoComponent","kind":"template","ambiguous":false}],"transitiveDependencies":4,"transitiveDependents":5,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/curl/curl.component.ts#CurlComponent","name":"CurlComponent","file":"src/app/components/configuration/curl/curl.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-curl","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/curl/curl.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts#SimpleConfigPageComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/db/db.component.ts#DbComponent","name":"DbComponent","file":"src/app/components/configuration/db/db.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-db","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/db/db.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts#SimpleConfigPageComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/dialplan-directory/dialplan-directory.component.ts#DialplanDirectoryComponent","name":"DialplanDirectoryComponent","file":"src/app/components/configuration/dialplan-directory/dialplan-directory.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-dialplan-directory","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/dialplan-directory/dialplan-directory.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts#SimpleConfigPageComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/directory/directory.component.ts#DirectoryComponent","name":"DirectoryComponent","file":"src/app/components/configuration/directory/directory.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-directory","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/directory/directory.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/module-not-exists-banner/module-not-exists-banner.component.ts#ModuleNotExistsBannerComponent","kind":"template","ambiguous":false},{"to":"src/app/components/disclosure/disclosure.component.ts#DisclosureComponent","kind":"template","ambiguous":false},{"to":"src/app/components/inner-header/inner-header.component.ts#InnerHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/components/key-value-pad-2/key-value-pad-2.component.ts#KeyValuePad2Component","kind":"template","ambiguous":false},{"to":"src/app/components/tab-nav/tab-nav.component.ts#TabNavComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":6,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/distributor/distributor.component.ts#DistributorComponent","name":"DistributorComponent","file":"src/app/components/configuration/distributor/distributor.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-distributor","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/distributor/distributor.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/module-not-exists-banner/module-not-exists-banner.component.ts#ModuleNotExistsBannerComponent","kind":"template","ambiguous":false},{"to":"src/app/components/disclosure/disclosure.component.ts#DisclosureComponent","kind":"template","ambiguous":false},{"to":"src/app/components/inner-header/inner-header.component.ts#InnerHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/components/tab-nav/tab-nav.component.ts#TabNavComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/easyroute/easyroute.component.ts#EasyrouteComponent","name":"EasyrouteComponent","file":"src/app/components/configuration/easyroute/easyroute.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-easyroute","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/easyroute/easyroute.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts#SimpleConfigPageComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/erlang-event/erlang-event.component.ts#ErlangEventComponent","name":"ErlangEventComponent","file":"src/app/components/configuration/erlang-event/erlang-event.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-erlang-event","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/erlang-event/erlang-event.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts#SimpleConfigPageComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/event-multicast/event-multicast.component.ts#EventMulticastComponent","name":"EventMulticastComponent","file":"src/app/components/configuration/event-multicast/event-multicast.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-event-multicast","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/event-multicast/event-multicast.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts#SimpleConfigPageComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/fax/fax.component.ts#FaxComponent","name":"FaxComponent","file":"src/app/components/configuration/fax/fax.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-fax","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/fax/fax.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts#SimpleConfigPageComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/fifo/fifo.component.ts#FifoComponent","name":"FifoComponent","file":"src/app/components/configuration/fifo/fifo.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-fifo","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/fifo/fifo.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/module-not-exists-banner/module-not-exists-banner.component.ts#ModuleNotExistsBannerComponent","kind":"template","ambiguous":false},{"to":"src/app/components/disclosure/disclosure.component.ts#DisclosureComponent","kind":"template","ambiguous":false},{"to":"src/app/components/inner-header/inner-header.component.ts#InnerHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/components/key-value-pad-2/key-value-pad-2.component.ts#KeyValuePad2Component","kind":"template","ambiguous":false},{"to":"src/app/components/tab-nav/tab-nav.component.ts#TabNavComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":6,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/http-cache/http-cache.component.ts#HttpCacheComponent","name":"HttpCacheComponent","file":"src/app/components/configuration/http-cache/http-cache.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-http-cache","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/http-cache/http-cache.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/module-not-exists-banner/module-not-exists-banner.component.ts#ModuleNotExistsBannerComponent","kind":"template","ambiguous":false},{"to":"src/app/components/disclosure/disclosure.component.ts#DisclosureComponent","kind":"template","ambiguous":false},{"to":"src/app/components/inner-header/inner-header.component.ts#InnerHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/components/key-value-pad-2/key-value-pad-2.component.ts#KeyValuePad2Component","kind":"template","ambiguous":false},{"to":"src/app/components/key-value-pad-position/key-value-pad-position.component.ts#KeyValuePadPositionComponent","kind":"template","ambiguous":false},{"to":"src/app/components/tab-nav/tab-nav.component.ts#TabNavComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":7,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/lcr/lcr.component.ts#LcrComponent","name":"LcrComponent","file":"src/app/components/configuration/lcr/lcr.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-lcr","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/lcr/lcr.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/module-not-exists-banner/module-not-exists-banner.component.ts#ModuleNotExistsBannerComponent","kind":"template","ambiguous":false},{"to":"src/app/components/disclosure/disclosure.component.ts#DisclosureComponent","kind":"template","ambiguous":false},{"to":"src/app/components/inner-header/inner-header.component.ts#InnerHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/components/key-value-pad-2/key-value-pad-2.component.ts#KeyValuePad2Component","kind":"template","ambiguous":false},{"to":"src/app/components/tab-nav/tab-nav.component.ts#TabNavComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":6,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/lua/lua.component.ts#LuaComponent","name":"LuaComponent","file":"src/app/components/configuration/lua/lua.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-lua","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/lua/lua.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts#SimpleConfigPageComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/memcache/memcache.component.ts#MemcacheComponent","name":"MemcacheComponent","file":"src/app/components/configuration/memcache/memcache.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-memcache","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/memcache/memcache.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts#SimpleConfigPageComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/module-not-exists-banner/module-not-exists-banner.component.ts#ModuleNotExistsBannerComponent","name":"ModuleNotExistsBannerComponent","file":"src/app/components/configuration/module-not-exists-banner/module-not-exists-banner.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-module-not-exists-banner","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/module-not-exists-banner/module-not-exists-banner.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/components/configuration/cdr-pg-csv/cdr-pg-csv.component.ts#CdrPgCsvComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/config-page-shell/config-page-shell.component.ts#ConfigPageShellComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/directory/directory.component.ts#DirectoryComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/distributor/distributor.component.ts#DistributorComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/fifo/fifo.component.ts#FifoComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/http-cache/http-cache.component.ts#HttpCacheComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/lcr/lcr.component.ts#LcrComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/odbc-cdr/odbc-cdr.component.ts#OdbcCdrComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/opal/opal.component.ts#OpalComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/osp/osp.component.ts#OspComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/post-load-switch/post-load-switch.component.ts#PostLoadSwitchComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts#SimpleConfigPageComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/unicall/unicall.component.ts#UnicallComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/voicemail/voicemail.component.ts#VoicemailComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":51,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/modules/modules.component.ts#ModulesComponent","name":"ModulesComponent","file":"src/app/components/configuration/modules/modules.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-modules","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/modules/modules.component.html","line":1},"dependencies":[{"to":"src/app/components/code-editor/code-editor.component.ts#CodeEditorComponent","kind":"template","ambiguous":false},{"to":"src/app/components/disclosure/disclosure.component.ts#DisclosureComponent","kind":"template","ambiguous":false},{"to":"src/app/components/inner-header/inner-header.component.ts#InnerHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/components/tab-nav/tab-nav.component.ts#TabNavComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/mongo/mongo.component.ts#MongoComponent","name":"MongoComponent","file":"src/app/components/configuration/mongo/mongo.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-mongo","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/mongo/mongo.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts#SimpleConfigPageComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/msrp/msrp.component.ts#MsrpComponent","name":"MsrpComponent","file":"src/app/components/configuration/msrp/msrp.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-msrp","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/msrp/msrp.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts#SimpleConfigPageComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/nibblebill/nibblebill.component.ts#NibblebillComponent","name":"NibblebillComponent","file":"src/app/components/configuration/nibblebill/nibblebill.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-nibblebill","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/nibblebill/nibblebill.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts#SimpleConfigPageComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/odbc-cdr/odbc-cdr.component.ts#OdbcCdrComponent","name":"OdbcCdrComponent","file":"src/app/components/configuration/odbc-cdr/odbc-cdr.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-odbc-cdr","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/odbc-cdr/odbc-cdr.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/module-not-exists-banner/module-not-exists-banner.component.ts#ModuleNotExistsBannerComponent","kind":"template","ambiguous":false},{"to":"src/app/components/disclosure/disclosure.component.ts#DisclosureComponent","kind":"template","ambiguous":false},{"to":"src/app/components/inner-header/inner-header.component.ts#InnerHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/components/key-value-pad-2/key-value-pad-2.component.ts#KeyValuePad2Component","kind":"template","ambiguous":false},{"to":"src/app/components/tab-nav/tab-nav.component.ts#TabNavComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":6,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/opal/opal.component.ts#OpalComponent","name":"OpalComponent","file":"src/app/components/configuration/opal/opal.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-opal","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/opal/opal.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/module-not-exists-banner/module-not-exists-banner.component.ts#ModuleNotExistsBannerComponent","kind":"template","ambiguous":false},{"to":"src/app/components/disclosure/disclosure.component.ts#DisclosureComponent","kind":"template","ambiguous":false},{"to":"src/app/components/inner-header/inner-header.component.ts#InnerHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/components/key-value-pad-2/key-value-pad-2.component.ts#KeyValuePad2Component","kind":"template","ambiguous":false},{"to":"src/app/components/tab-nav/tab-nav.component.ts#TabNavComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":6,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/opus/opus.component.ts#OpusComponent","name":"OpusComponent","file":"src/app/components/configuration/opus/opus.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-opus","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/opus/opus.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts#SimpleConfigPageComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/oreka/oreka.component.ts#OrekaComponent","name":"OrekaComponent","file":"src/app/components/configuration/oreka/oreka.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-oreka","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/oreka/oreka.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts#SimpleConfigPageComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/osp/osp.component.ts#OspComponent","name":"OspComponent","file":"src/app/components/configuration/osp/osp.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-osp","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/osp/osp.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/module-not-exists-banner/module-not-exists-banner.component.ts#ModuleNotExistsBannerComponent","kind":"template","ambiguous":false},{"to":"src/app/components/disclosure/disclosure.component.ts#DisclosureComponent","kind":"template","ambiguous":false},{"to":"src/app/components/inner-header/inner-header.component.ts#InnerHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/components/key-value-pad-2/key-value-pad-2.component.ts#KeyValuePad2Component","kind":"template","ambiguous":false},{"to":"src/app/components/tab-nav/tab-nav.component.ts#TabNavComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":6,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/perl/perl.component.ts#PerlComponent","name":"PerlComponent","file":"src/app/components/configuration/perl/perl.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-perl","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/perl/perl.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts#SimpleConfigPageComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/pocketsphinx/pocketsphinx.component.ts#PocketsphinxComponent","name":"PocketsphinxComponent","file":"src/app/components/configuration/pocketsphinx/pocketsphinx.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-pocketsphinx","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/pocketsphinx/pocketsphinx.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts#SimpleConfigPageComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/post-load-modules/post-load-modules.component.ts#PostLoadModulesComponent","name":"PostLoadModulesComponent","file":"src/app/components/configuration/post-load-modules/post-load-modules.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-post-load-modules","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/post-load-modules/post-load-modules.component.html","line":1},"dependencies":[{"to":"src/app/components/inner-header/inner-header.component.ts#InnerHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/components/key-value-pad-2/key-value-pad-2.component.ts#KeyValuePad2Component","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":3,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/post-load-switch/post-load-switch.component.ts#PostLoadSwitchComponent","name":"PostLoadSwitchComponent","file":"src/app/components/configuration/post-load-switch/post-load-switch.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-post-load-switch","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/post-load-switch/post-load-switch.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/module-not-exists-banner/module-not-exists-banner.component.ts#ModuleNotExistsBannerComponent","kind":"template","ambiguous":false},{"to":"src/app/components/inner-header/inner-header.component.ts#InnerHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/components/key-value-pad-2/key-value-pad-2.component.ts#KeyValuePad2Component","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/python/python.component.ts#PythonComponent","name":"PythonComponent","file":"src/app/components/configuration/python/python.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-python","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/python/python.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts#SimpleConfigPageComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/redis/redis.component.ts#RedisComponent","name":"RedisComponent","file":"src/app/components/configuration/redis/redis.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-redis","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/redis/redis.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts#SimpleConfigPageComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/sangoma-codec/sangoma-codec.component.ts#SangomaCodecComponent","name":"SangomaCodecComponent","file":"src/app/components/configuration/sangoma-codec/sangoma-codec.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-sangoma-codec","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/sangoma-codec/sangoma-codec.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts#SimpleConfigPageComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/shout/shout.component.ts#ShoutComponent","name":"ShoutComponent","file":"src/app/components/configuration/shout/shout.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-shout","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/shout/shout.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts#SimpleConfigPageComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts#SimpleConfigPageComponent","name":"SimpleConfigPageComponent","file":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-simple-config-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/simple-config-page/simple-config-page.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/module-not-exists-banner/module-not-exists-banner.component.ts#ModuleNotExistsBannerComponent","kind":"template","ambiguous":false},{"to":"src/app/components/inner-header/inner-header.component.ts#InnerHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/components/key-value-pad-2/key-value-pad-2.component.ts#KeyValuePad2Component","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/components/configuration/alsa/alsa.component.ts#AlsaComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/amr/amr.component.ts#AmrComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/amrwb/amrwb.component.ts#AmrwbComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/avmd/avmd.component.ts#AvmdComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/cdr-mongodb/cdr-mongodb.component.ts#CdrMongodbComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/cepstral/cepstral.component.ts#CepstralComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/cidlookup/cidlookup.component.ts#CidlookupComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/curl/curl.component.ts#CurlComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/db/db.component.ts#DbComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/dialplan-directory/dialplan-directory.component.ts#DialplanDirectoryComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/easyroute/easyroute.component.ts#EasyrouteComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/erlang-event/erlang-event.component.ts#ErlangEventComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/event-multicast/event-multicast.component.ts#EventMulticastComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/fax/fax.component.ts#FaxComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/lua/lua.component.ts#LuaComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/memcache/memcache.component.ts#MemcacheComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/mongo/mongo.component.ts#MongoComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/msrp/msrp.component.ts#MsrpComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/nibblebill/nibblebill.component.ts#NibblebillComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/opus/opus.component.ts#OpusComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/oreka/oreka.component.ts#OrekaComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/perl/perl.component.ts#PerlComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/pocketsphinx/pocketsphinx.component.ts#PocketsphinxComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/python/python.component.ts#PythonComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/redis/redis.component.ts#RedisComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/sangoma-codec/sangoma-codec.component.ts#SangomaCodecComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/shout/shout.component.ts#ShoutComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/sndfile/sndfile.component.ts#SndfileComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/tts-commandline/tts-commandline.component.ts#TtsCommandlineComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/xml-cdr/xml-cdr.component.ts#XmlCdrComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/xml-rpc/xml-rpc.component.ts#XmlRpcComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/zeroconf/zeroconf.component.ts#ZeroconfComponent","kind":"template","ambiguous":false}],"transitiveDependencies":4,"transitiveDependents":32,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/sndfile/sndfile.component.ts#SndfileComponent","name":"SndfileComponent","file":"src/app/components/configuration/sndfile/sndfile.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-sndfile","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/sndfile/sndfile.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts#SimpleConfigPageComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/sofia/sofia.component.ts#SofiaComponent","name":"SofiaComponent","file":"src/app/components/configuration/sofia/sofia.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-sofia","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/sofia/sofia.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/config-page-shell/config-page-shell.component.ts#ConfigPageShellComponent","kind":"template","ambiguous":false},{"to":"src/app/components/disclosure/disclosure.component.ts#DisclosureComponent","kind":"template","ambiguous":false},{"to":"src/app/components/key-value-pad-2/key-value-pad-2.component.ts#KeyValuePad2Component","kind":"template","ambiguous":false},{"to":"src/app/components/tab-nav/tab-nav.component.ts#TabNavComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":7,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/tts-commandline/tts-commandline.component.ts#TtsCommandlineComponent","name":"TtsCommandlineComponent","file":"src/app/components/configuration/tts-commandline/tts-commandline.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-tts-commandline","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/tts-commandline/tts-commandline.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts#SimpleConfigPageComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/unicall/unicall.component.ts#UnicallComponent","name":"UnicallComponent","file":"src/app/components/configuration/unicall/unicall.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-unicall","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/unicall/unicall.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/module-not-exists-banner/module-not-exists-banner.component.ts#ModuleNotExistsBannerComponent","kind":"template","ambiguous":false},{"to":"src/app/components/disclosure/disclosure.component.ts#DisclosureComponent","kind":"template","ambiguous":false},{"to":"src/app/components/inner-header/inner-header.component.ts#InnerHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/components/key-value-pad-2/key-value-pad-2.component.ts#KeyValuePad2Component","kind":"template","ambiguous":false},{"to":"src/app/components/tab-nav/tab-nav.component.ts#TabNavComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":6,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/verto/verto.component.ts#VertoComponent","name":"VertoComponent","file":"src/app/components/configuration/verto/verto.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-verto","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/verto/verto.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/config-page-shell/config-page-shell.component.ts#ConfigPageShellComponent","kind":"template","ambiguous":false},{"to":"src/app/components/disclosure/disclosure.component.ts#DisclosureComponent","kind":"template","ambiguous":false},{"to":"src/app/components/key-value-pad-2/key-value-pad-2.component.ts#KeyValuePad2Component","kind":"template","ambiguous":false},{"to":"src/app/components/key-value-pad-position/key-value-pad-position.component.ts#KeyValuePadPositionComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":8,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/voicemail/voicemail.component.ts#VoicemailComponent","name":"VoicemailComponent","file":"src/app/components/configuration/voicemail/voicemail.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-voicemail","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/voicemail/voicemail.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/module-not-exists-banner/module-not-exists-banner.component.ts#ModuleNotExistsBannerComponent","kind":"template","ambiguous":false},{"to":"src/app/components/disclosure/disclosure.component.ts#DisclosureComponent","kind":"template","ambiguous":false},{"to":"src/app/components/inner-header/inner-header.component.ts#InnerHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/components/key-value-pad-2/key-value-pad-2.component.ts#KeyValuePad2Component","kind":"template","ambiguous":false},{"to":"src/app/components/tab-nav/tab-nav.component.ts#TabNavComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":6,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/xml-cdr/xml-cdr.component.ts#XmlCdrComponent","name":"XmlCdrComponent","file":"src/app/components/configuration/xml-cdr/xml-cdr.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-xml-cdr","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/xml-cdr/xml-cdr.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts#SimpleConfigPageComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/xml-rpc/xml-rpc.component.ts#XmlRpcComponent","name":"XmlRpcComponent","file":"src/app/components/configuration/xml-rpc/xml-rpc.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-xml-rpc","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/xml-rpc/xml-rpc.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts#SimpleConfigPageComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/configuration/zeroconf/zeroconf.component.ts#ZeroconfComponent","name":"ZeroconfComponent","file":"src/app/components/configuration/zeroconf/zeroconf.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-zeroconf","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/configuration/zeroconf/zeroconf.component.html","line":1},"dependencies":[{"to":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts#SimpleConfigPageComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/confirmation-dialog/confirmation-dialog.component.ts#ConfirmationDialogComponent","name":"ConfirmationDialogComponent","file":"src/app/components/confirmation-dialog/confirmation-dialog.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-confirmation-dialog","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/confirmation-dialog/confirmation-dialog.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/app.component.ts#AppComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/conversations/conversations.component.ts#ConversationsComponent","name":"ConversationsComponent","file":"src/app/components/conversations/conversations.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-conversations","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/conversations/conversations.component.html","line":1},"dependencies":[{"to":"src/app/components/icon/icon.component.ts#IconComponent","kind":"template","ambiguous":false},{"to":"src/app/components/loading-bar/loading-bar.component.ts#LoadingBarComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/app.component.ts#AppComponent","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/dashboard/dashboard.component.ts#DashboardComponent","name":"DashboardComponent","file":"src/app/components/dashboard/dashboard.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-dashboard","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/dashboard/dashboard.component.html","line":1},"dependencies":[{"to":"src/app/components/inner-header/inner-header.component.ts#InnerHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/dialplan/application-row/dialplan-application-row.component.ts#DialplanApplicationRowComponent","name":"DialplanApplicationRowComponent","file":"src/app/components/dialplan/application-row/dialplan-application-row.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-dialplan-application-row","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/dialplan/application-row/dialplan-application-row.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/components/dialplan/condition-editor/dialplan-condition-editor.component.ts#DialplanConditionEditorComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/dialplan/condition-editor/dialplan-condition-editor.component.ts#DialplanConditionEditorComponent","name":"DialplanConditionEditorComponent","file":"src/app/components/dialplan/condition-editor/dialplan-condition-editor.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-dialplan-condition-editor","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/dialplan/condition-editor/dialplan-condition-editor.component.html","line":1},"dependencies":[{"to":"src/app/components/dialplan/application-row/dialplan-application-row.component.ts#DialplanApplicationRowComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/components/dialplan/contexts/contexts.component.ts#ContextsComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[{"kind":"input-mutation","message":"input condition mutated in place; assign a new value instead","line":72,"file":"src/app/components/dialplan/condition-editor/dialplan-condition-editor.component.ts"}]},{"id":"src/app/components/dialplan/contexts/contexts.component.ts#ContextsComponent","name":"ContextsComponent","file":"src/app/components/dialplan/contexts/contexts.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-contexts","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/dialplan/contexts/contexts.component.html","line":1},"dependencies":[{"to":"src/app/components/dialplan/condition-editor/dialplan-condition-editor.component.ts#DialplanConditionEditorComponent","kind":"template","ambiguous":false},{"to":"src/app/components/disclosure/disclosure.component.ts#DisclosureComponent","kind":"template","ambiguous":false},{"to":"src/app/components/inner-header/inner-header.component.ts#InnerHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/components/tab-nav/tab-nav.component.ts#TabNavComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":6,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/directory/domains/domains.component.ts#DomainsComponent","name":"DomainsComponent","file":"src/app/components/directory/domains/domains.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-domains","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/directory/domains/domains.component.html","line":1},"dependencies":[{"to":"src/app/components/code-editor/code-editor.component.ts#CodeEditorComponent","kind":"template","ambiguous":false},{"to":"src/app/components/disclosure/disclosure.component.ts#DisclosureComponent","kind":"template","ambiguous":false},{"to":"src/app/components/inner-header/inner-header.component.ts#InnerHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/components/key-value-pad/key-value-pad.component.ts#KeyValuePadComponent","kind":"template","ambiguous":false},{"to":"src/app/components/tab-nav/tab-nav.component.ts#TabNavComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":7,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/directory/gateways/gateways.component.ts#GatewaysComponent","name":"GatewaysComponent","file":"src/app/components/directory/gateways/gateways.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-gateways","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/directory/gateways/gateways.component.html","line":1},"dependencies":[{"to":"src/app/components/disclosure/disclosure.component.ts#DisclosureComponent","kind":"template","ambiguous":false},{"to":"src/app/components/icon/icon.component.ts#IconComponent","kind":"template","ambiguous":false},{"to":"src/app/components/inner-header/inner-header.component.ts#InnerHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/components/key-value-pad-2/key-value-pad-2.component.ts#KeyValuePad2Component","kind":"template","ambiguous":false},{"to":"src/app/components/key-value-pad/key-value-pad.component.ts#KeyValuePadComponent","kind":"template","ambiguous":false},{"to":"src/app/components/tab-nav/tab-nav.component.ts#TabNavComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":6,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/directory/groups/groups.component.ts#GroupsComponent","name":"GroupsComponent","file":"src/app/components/directory/groups/groups.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-groups","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/directory/groups/groups.component.html","line":1},"dependencies":[{"to":"src/app/components/disclosure/disclosure.component.ts#DisclosureComponent","kind":"template","ambiguous":false},{"to":"src/app/components/icon/icon.component.ts#IconComponent","kind":"template","ambiguous":false},{"to":"src/app/components/inner-header/inner-header.component.ts#InnerHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/components/tab-nav/tab-nav.component.ts#TabNavComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/directory/users/users.component.ts#UsersComponent","name":"UsersComponent","file":"src/app/components/directory/users/users.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-users","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/directory/users/users.component.html","line":1},"dependencies":[{"to":"src/app/components/code-editor/code-editor.component.ts#CodeEditorComponent","kind":"template","ambiguous":false},{"to":"src/app/components/disclosure/disclosure.component.ts#DisclosureComponent","kind":"template","ambiguous":false},{"to":"src/app/components/icon/icon.component.ts#IconComponent","kind":"template","ambiguous":false},{"to":"src/app/components/inner-header/inner-header.component.ts#InnerHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/components/key-value-pad/key-value-pad.component.ts#KeyValuePadComponent","kind":"template","ambiguous":false},{"to":"src/app/components/tab-nav/tab-nav.component.ts#TabNavComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":7,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/disclosure/disclosure.component.ts#DisclosureComponent","name":"DisclosureComponent","file":"src/app/components/disclosure/disclosure.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-disclosure","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/disclosure/disclosure.component.ts","line":12},"dependencies":[],"dependents":[{"from":"src/app/components/configuration/acl/acl.component.ts#AclComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/callcenter/callcenter.component.ts#CallcenterComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/conference/conference.component.ts#ConferenceComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/directory/directory.component.ts#DirectoryComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/distributor/distributor.component.ts#DistributorComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/fifo/fifo.component.ts#FifoComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/http-cache/http-cache.component.ts#HttpCacheComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/lcr/lcr.component.ts#LcrComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/modules/modules.component.ts#ModulesComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/odbc-cdr/odbc-cdr.component.ts#OdbcCdrComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/opal/opal.component.ts#OpalComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/osp/osp.component.ts#OspComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/sofia/sofia.component.ts#SofiaComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/unicall/unicall.component.ts#UnicallComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/verto/verto.component.ts#VertoComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/voicemail/voicemail.component.ts#VoicemailComponent","kind":"template","ambiguous":false},{"from":"src/app/components/dialplan/contexts/contexts.component.ts#ContextsComponent","kind":"template","ambiguous":false},{"from":"src/app/components/directory/domains/domains.component.ts#DomainsComponent","kind":"template","ambiguous":false},{"from":"src/app/components/directory/gateways/gateways.component.ts#GatewaysComponent","kind":"template","ambiguous":false},{"from":"src/app/components/directory/groups/groups.component.ts#GroupsComponent","kind":"template","ambiguous":false},{"from":"src/app/components/directory/users/users.component.ts#UsersComponent","kind":"template","ambiguous":false},{"from":"src/app/components/settings/settings.component.ts#SettingsComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":22,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/editable-table/editable-table.component.ts#EditableTableComponent","name":"EditableTableComponent","file":"src/app/components/editable-table/editable-table.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-editable-table","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/editable-table/editable-table.component.html","line":1},"dependencies":[{"to":"src/app/components/icon/icon.component.ts#IconComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/components/configuration/callcenter/callcenter.component.ts#CallcenterComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/fs-cli/fs-cli.component.ts#FsCliComponent","name":"FsCliComponent","file":"src/app/components/fs-cli/fs-cli.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-fs-cli","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/fs-cli/fs-cli.component.html","line":1},"dependencies":[{"to":"src/app/components/inner-header/inner-header.component.ts#InnerHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/global-variables/global-variables.component.ts#GlobalVariablesComponent","name":"GlobalVariablesComponent","file":"src/app/components/global-variables/global-variables.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-global-variables","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/global-variables/global-variables.component.html","line":1},"dependencies":[{"to":"src/app/components/inner-header/inner-header.component.ts#InnerHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/header/header.component.ts#HeaderComponent","name":"HeaderComponent","file":"src/app/components/header/header.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-header","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/header/header.component.html","line":1},"dependencies":[{"to":"src/app/components/icon/icon.component.ts#IconComponent","kind":"template","ambiguous":false},{"to":"src/app/components/phone/phone.component.ts#PhoneComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/app.component.ts#AppComponent","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[{"kind":"service-state-in-template","message":"template reads localeService.supportedLocales from an injected service; OnPush will not see its changes","line":37,"file":"src/app/components/header/header.component.html"}]},{"id":"src/app/components/hep/hep.component.ts#HepComponent","name":"HepComponent","file":"src/app/components/hep/hep.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-hep","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/hep/hep.component.html","line":1},"dependencies":[{"to":"src/app/components/inner-header/inner-header.component.ts#InnerHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/components/paginator/paginator.component.ts#PaginatorComponent","kind":"template","ambiguous":false},{"to":"src/app/components/svg-seq-diagram/svg-seq-diagram.component.ts#SvgSeqDiagramComponent","kind":"template","ambiguous":false},{"to":"src/app/components/tab-nav/tab-nav.component.ts#TabNavComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/icon/icon.component.ts#IconComponent","name":"IconComponent","file":"src/app/components/icon/icon.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-icon","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/icon/icon.component.ts","line":6},"dependencies":[],"dependents":[{"from":"src/app/components/conversations/conversations.component.ts#ConversationsComponent","kind":"template","ambiguous":false},{"from":"src/app/components/directory/gateways/gateways.component.ts#GatewaysComponent","kind":"template","ambiguous":false},{"from":"src/app/components/directory/groups/groups.component.ts#GroupsComponent","kind":"template","ambiguous":false},{"from":"src/app/components/directory/users/users.component.ts#UsersComponent","kind":"template","ambiguous":false},{"from":"src/app/components/editable-table/editable-table.component.ts#EditableTableComponent","kind":"template","ambiguous":false},{"from":"src/app/components/header/header.component.ts#HeaderComponent","kind":"template","ambiguous":false},{"from":"src/app/components/inner-header/inner-header.component.ts#InnerHeaderComponent","kind":"template","ambiguous":false},{"from":"src/app/components/instances/instances.component.ts#InstancesComponent","kind":"template","ambiguous":false},{"from":"src/app/components/monitoring/users-panel/users-panel.component.ts#UsersPanelComponent","kind":"template","ambiguous":false},{"from":"src/app/components/phone/phone.component.ts#PhoneComponent","kind":"template","ambiguous":false},{"from":"src/app/components/profile/profile.component.ts#ProfileComponent","kind":"template","ambiguous":false},{"from":"src/app/components/service-status/service-status.component.ts#ServiceStatusComponent","kind":"template","ambiguous":false},{"from":"src/app/components/settings/settings.component.ts#SettingsComponent","kind":"template","ambiguous":false},{"from":"src/app/components/sidenav/sidenav.component.ts#SidenavComponent","kind":"template","ambiguous":false},{"from":"src/app/components/ui-state-panel/ui-state-panel.component.ts#UiStatePanelComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":77,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/inner-header/inner-header.component.ts#InnerHeaderComponent","name":"InnerHeaderComponent","file":"src/app/components/inner-header/inner-header.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-inner-header","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/inner-header/inner-header.component.html","line":1},"dependencies":[{"to":"src/app/components/icon/icon.component.ts#IconComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/components/cdr/cdr.component.ts#CdrComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/cdr-pg-csv/cdr-pg-csv.component.ts#CdrPgCsvComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/config-page-shell/config-page-shell.component.ts#ConfigPageShellComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/directory/directory.component.ts#DirectoryComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/distributor/distributor.component.ts#DistributorComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/fifo/fifo.component.ts#FifoComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/http-cache/http-cache.component.ts#HttpCacheComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/lcr/lcr.component.ts#LcrComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/modules/modules.component.ts#ModulesComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/odbc-cdr/odbc-cdr.component.ts#OdbcCdrComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/opal/opal.component.ts#OpalComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/osp/osp.component.ts#OspComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/post-load-modules/post-load-modules.component.ts#PostLoadModulesComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/post-load-switch/post-load-switch.component.ts#PostLoadSwitchComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts#SimpleConfigPageComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/unicall/unicall.component.ts#UnicallComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/voicemail/voicemail.component.ts#VoicemailComponent","kind":"template","ambiguous":false},{"from":"src/app/components/dashboard/dashboard.component.ts#DashboardComponent","kind":"template","ambiguous":false},{"from":"src/app/components/dialplan/contexts/contexts.component.ts#ContextsComponent","kind":"template","ambiguous":false},{"from":"src/app/components/directory/domains/domains.component.ts#DomainsComponent","kind":"template","ambiguous":false},{"from":"src/app/components/directory/gateways/gateways.component.ts#GatewaysComponent","kind":"template","ambiguous":false},{"from":"src/app/components/directory/groups/groups.component.ts#GroupsComponent","kind":"template","ambiguous":false},{"from":"src/app/components/directory/users/users.component.ts#UsersComponent","kind":"template","ambiguous":false},{"from":"src/app/components/fs-cli/fs-cli.component.ts#FsCliComponent","kind":"template","ambiguous":false},{"from":"src/app/components/global-variables/global-variables.component.ts#GlobalVariablesComponent","kind":"template","ambiguous":false},{"from":"src/app/components/hep/hep.component.ts#HepComponent","kind":"template","ambiguous":false},{"from":"src/app/components/instances/instances.component.ts#InstancesComponent","kind":"template","ambiguous":false},{"from":"src/app/components/logs/logs.component.ts#LogsComponent","kind":"template","ambiguous":false},{"from":"src/app/components/monitoring/users-panel/users-panel.component.ts#UsersPanelComponent","kind":"template","ambiguous":false},{"from":"src/app/components/profile/profile.component.ts#ProfileComponent","kind":"template","ambiguous":false},{"from":"src/app/components/settings/settings.component.ts#SettingsComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":68,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/instances/instances.component.ts#InstancesComponent","name":"InstancesComponent","file":"src/app/components/instances/instances.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-instances","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/instances/instances.component.html","line":1},"dependencies":[{"to":"src/app/components/icon/icon.component.ts#IconComponent","kind":"template","ambiguous":false},{"to":"src/app/components/inner-header/inner-header.component.ts#InnerHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/components/tab-nav/tab-nav.component.ts#TabNavComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":3,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/key-value-pad-2/key-value-pad-2.component.ts#KeyValuePad2Component","name":"KeyValuePad2Component","file":"src/app/components/key-value-pad-2/key-value-pad-2.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-key-value-pad-2","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/key-value-pad-2/key-value-pad-2.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/components/configuration/callcenter/callcenter.component.ts#CallcenterComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/cdr-pg-csv/cdr-pg-csv.component.ts#CdrPgCsvComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/conference/conference.component.ts#ConferenceComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/directory/directory.component.ts#DirectoryComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/fifo/fifo.component.ts#FifoComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/http-cache/http-cache.component.ts#HttpCacheComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/lcr/lcr.component.ts#LcrComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/odbc-cdr/odbc-cdr.component.ts#OdbcCdrComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/opal/opal.component.ts#OpalComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/osp/osp.component.ts#OspComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/post-load-modules/post-load-modules.component.ts#PostLoadModulesComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/post-load-switch/post-load-switch.component.ts#PostLoadSwitchComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/simple-config-page/simple-config-page.component.ts#SimpleConfigPageComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/sofia/sofia.component.ts#SofiaComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/unicall/unicall.component.ts#UnicallComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/verto/verto.component.ts#VertoComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/voicemail/voicemail.component.ts#VoicemailComponent","kind":"template","ambiguous":false},{"from":"src/app/components/directory/gateways/gateways.component.ts#GatewaysComponent","kind":"template","ambiguous":false},{"from":"src/app/components/key-value-pad-position/key-value-pad-position.component.ts#KeyValuePadPositionComponent","kind":"template","ambiguous":false},{"from":"src/app/components/key-value-pad/key-value-pad.component.ts#KeyValuePadComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":54,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/key-value-pad-position/key-value-pad-position.component.ts#KeyValuePadPositionComponent","name":"KeyValuePadPositionComponent","file":"src/app/components/key-value-pad-position/key-value-pad-position.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-key-value-pad-position","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/key-value-pad-position/key-value-pad-position.component.html","line":1},"dependencies":[{"to":"src/app/components/key-value-pad-2/key-value-pad-2.component.ts#KeyValuePad2Component","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/components/configuration/http-cache/http-cache.component.ts#HttpCacheComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/verto/verto.component.ts#VertoComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/key-value-pad/key-value-pad.component.ts#KeyValuePadComponent","name":"KeyValuePadComponent","file":"src/app/components/key-value-pad/key-value-pad.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-key-value-pad","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/key-value-pad/key-value-pad.component.html","line":1},"dependencies":[{"to":"src/app/components/key-value-pad-2/key-value-pad-2.component.ts#KeyValuePad2Component","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/components/directory/domains/domains.component.ts#DomainsComponent","kind":"template","ambiguous":false},{"from":"src/app/components/directory/gateways/gateways.component.ts#GatewaysComponent","kind":"template","ambiguous":false},{"from":"src/app/components/directory/users/users.component.ts#UsersComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":3,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/loading-bar/loading-bar.component.ts#LoadingBarComponent","name":"LoadingBarComponent","file":"src/app/components/loading-bar/loading-bar.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-loading-bar","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/loading-bar/loading-bar.component.ts","line":7},"dependencies":[],"dependents":[{"from":"src/app/components/conversations/conversations.component.ts#ConversationsComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/login/login.component.ts#LoginComponent","name":"LoginComponent","file":"src/app/components/login/login.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-login","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/login/login.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[{"kind":"service-state-in-template","message":"template reads userService.errorMessage from an injected service; OnPush will not see its changes (also lines 29)","line":27,"file":"src/app/components/login/login.component.html"}]},{"id":"src/app/components/logs/logs.component.ts#LogsComponent","name":"LogsComponent","file":"src/app/components/logs/logs.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-logs","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/logs/logs.component.html","line":1},"dependencies":[{"to":"src/app/components/inner-header/inner-header.component.ts#InnerHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/components/paginator/paginator.component.ts#PaginatorComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":3,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/monitoring/users-panel/users-panel.component.ts#UsersPanelComponent","name":"UsersPanelComponent","file":"src/app/components/monitoring/users-panel/users-panel.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-users-panel","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/monitoring/users-panel/users-panel.component.html","line":1},"dependencies":[{"to":"src/app/components/icon/icon.component.ts#IconComponent","kind":"template","ambiguous":false},{"to":"src/app/components/inner-header/inner-header.component.ts#InnerHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/components/tab-nav/tab-nav.component.ts#TabNavComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":3,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/not-found/not-found.component.ts#NotFoundComponent","name":"NotFoundComponent","file":"src/app/components/not-found/not-found.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-not-found","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/not-found/not-found.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/paginator/paginator.component.ts#PaginatorComponent","name":"PaginatorComponent","file":"src/app/components/paginator/paginator.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-paginator","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/paginator/paginator.component.ts","line":14},"dependencies":[],"dependents":[{"from":"src/app/components/cdr/cdr.component.ts#CdrComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/callcenter/callcenter.component.ts#CallcenterComponent","kind":"template","ambiguous":false},{"from":"src/app/components/hep/hep.component.ts#HepComponent","kind":"template","ambiguous":false},{"from":"src/app/components/logs/logs.component.ts#LogsComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":4,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/phone/phone.component.ts#PhoneComponent","name":"PhoneComponent","file":"src/app/components/phone/phone.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-phone","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/phone/phone.component.html","line":1},"dependencies":[{"to":"src/app/components/icon/icon.component.ts#IconComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/components/header/header.component.ts#HeaderComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/profile/profile.component.ts#ProfileComponent","name":"ProfileComponent","file":"src/app/components/profile/profile.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-profile","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/profile/profile.component.html","line":1},"dependencies":[{"to":"src/app/components/icon/icon.component.ts#IconComponent","kind":"template","ambiguous":false},{"to":"src/app/components/inner-header/inner-header.component.ts#InnerHeaderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[{"kind":"service-state-in-template","message":"template reads localeService.supportedLocales from an injected service; OnPush will not see its changes","line":29,"file":"src/app/components/profile/profile.component.html"}]},{"id":"src/app/components/service-status/service-status.component.ts#ServiceStatusComponent","name":"ServiceStatusComponent","file":"src/app/components/service-status/service-status.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-service-status","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/service-status/service-status.component.html","line":1},"dependencies":[{"to":"src/app/components/icon/icon.component.ts#IconComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/app.component.ts#AppComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/settings/settings.component.ts#SettingsComponent","name":"SettingsComponent","file":"src/app/components/settings/settings.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-settings","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/settings/settings.component.html","line":1},"dependencies":[{"to":"src/app/components/disclosure/disclosure.component.ts#DisclosureComponent","kind":"template","ambiguous":false},{"to":"src/app/components/icon/icon.component.ts#IconComponent","kind":"template","ambiguous":false},{"to":"src/app/components/inner-header/inner-header.component.ts#InnerHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/components/tab-nav/tab-nav.component.ts#TabNavComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/sidenav/sidenav.component.ts#SidenavComponent","name":"SidenavComponent","file":"src/app/components/sidenav/sidenav.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-sidenav","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/sidenav/sidenav.component.html","line":1},"dependencies":[{"to":"src/app/components/icon/icon.component.ts#IconComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/app.component.ts#AppComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/svg-seq-diagram/svg-seq-diagram.component.ts#SvgSeqDiagramComponent","name":"SvgSeqDiagramComponent","file":"src/app/components/svg-seq-diagram/svg-seq-diagram.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-svg-seq-diagram","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/svg-seq-diagram/svg-seq-diagram.component.svg","line":1},"dependencies":[],"dependents":[{"from":"src/app/components/hep/hep.component.ts#HepComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/tab-nav/tab-nav.component.ts#TabNavComponent","name":"TabNavComponent","file":"src/app/components/tab-nav/tab-nav.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-tab-nav","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/tab-nav/tab-nav.component.ts","line":9},"dependencies":[],"dependents":[{"from":"src/app/components/cdr/cdr.component.ts#CdrComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/callcenter/callcenter.component.ts#CallcenterComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/conference/conference.component.ts#ConferenceComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/config-page-shell/config-page-shell.component.ts#ConfigPageShellComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/directory/directory.component.ts#DirectoryComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/distributor/distributor.component.ts#DistributorComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/fifo/fifo.component.ts#FifoComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/http-cache/http-cache.component.ts#HttpCacheComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/lcr/lcr.component.ts#LcrComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/modules/modules.component.ts#ModulesComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/odbc-cdr/odbc-cdr.component.ts#OdbcCdrComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/opal/opal.component.ts#OpalComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/osp/osp.component.ts#OspComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/sofia/sofia.component.ts#SofiaComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/unicall/unicall.component.ts#UnicallComponent","kind":"template","ambiguous":false},{"from":"src/app/components/configuration/voicemail/voicemail.component.ts#VoicemailComponent","kind":"template","ambiguous":false},{"from":"src/app/components/dialplan/contexts/contexts.component.ts#ContextsComponent","kind":"template","ambiguous":false},{"from":"src/app/components/directory/domains/domains.component.ts#DomainsComponent","kind":"template","ambiguous":false},{"from":"src/app/components/directory/gateways/gateways.component.ts#GatewaysComponent","kind":"template","ambiguous":false},{"from":"src/app/components/directory/groups/groups.component.ts#GroupsComponent","kind":"template","ambiguous":false},{"from":"src/app/components/directory/users/users.component.ts#UsersComponent","kind":"template","ambiguous":false},{"from":"src/app/components/hep/hep.component.ts#HepComponent","kind":"template","ambiguous":false},{"from":"src/app/components/instances/instances.component.ts#InstancesComponent","kind":"template","ambiguous":false},{"from":"src/app/components/monitoring/users-panel/users-panel.component.ts#UsersPanelComponent","kind":"template","ambiguous":false},{"from":"src/app/components/settings/settings.component.ts#SettingsComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":27,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/toast-container/toast-container.component.ts#ToastContainerComponent","name":"ToastContainerComponent","file":"src/app/components/toast-container/toast-container.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-toast-container","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/toast-container/toast-container.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/app.component.ts#AppComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/ui-state-panel/ui-state-panel.component.ts#UiStatePanelComponent","name":"UiStatePanelComponent","file":"src/app/components/ui-state-panel/ui-state-panel.component.ts","project":"cweb-app","projectAssigned":true,"selector":"app-ui-state-panel","standalone":true,"changeDetection":"eager","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/ui-state-panel/ui-state-panel.component.ts","line":8},"dependencies":[{"to":"src/app/components/icon/icon.component.ts#IconComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]}],"cycles":[]}</script>
+<script type="module">
+const report = JSON.parse(document.getElementById("report-data").textContent);
+const { components } = report;
+const byId = new Map(components.map((component) => [component.id, component]));
+
+const POPOVER_LIMIT = 50;
+const STATE_LABELS = { eager: "Eager", onpush: "OnPush" };
+const STATE_ORDER = { eager: 0, onpush: 1 };
+
+const $ = (selector) => document.querySelector(selector);
+const listView = $("#list-view");
+const detailView = $("#detail-view");
+const tbody = $("#rows");
+const filters = {
+  query: $("#query"),
+  project: $("#project"),
+  state: $("#state"),
+  ready: $("#ready"),
+};
+
+/** Filter values set by the summary boxes; "all" resets every filter. */
+const PRESETS = {
+  all: { query: "", project: "", state: "", ready: "" },
+  onpush: { state: "onpush", ready: "" },
+  eager: { state: "eager", ready: "" },
+  ready: { state: "", ready: "ready" },
+};
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
+}
+
+function detailHref(id) {
+  return `#/c/${encodeURIComponent(id)}`;
+}
+
+function stateBadge(component) {
+  return `<span class="badge ${component.changeDetection}">${STATE_LABELS[component.changeDetection]}</span>`;
+}
+
+function componentLink(component) {
+  return `<a href="${detailHref(component.id)}" title="${escapeHtml(component.file)}">${escapeHtml(component.name)}</a>`;
+}
+
+function byStateThenName(a, b) {
+  return STATE_ORDER[a.changeDetection] - STATE_ORDER[b.changeDetection] || compareValues(a.name, b.name) || compareValues(a.id, b.id);
+}
+
+function compareValues(a, b) {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
+function distinctComponents(ids) {
+  return [...new Set(ids)].map((id) => byId.get(id)).sort(byStateThenName);
+}
+
+/** Neighbour components, eager first; edges to one component with several kinds count once. */
+const neighbours = new Map(
+  components.map((component) => [
+    component.id,
+    {
+      dependents: distinctComponents(component.dependents.map(({ from }) => from)),
+      dependencies: distinctComponents(component.dependencies.map(({ to }) => to)),
+    },
+  ]),
+);
+
+const searchText = new Map(
+  components.map((component) => [
+    component.id,
+    `${component.name}\n${component.selector ?? ""}\n${component.file}`.toLowerCase(),
+  ]),
+);
+
+function renderHeader() {
+  const { meta } = report;
+  document.title = `${meta.workspace} - OnPush migration`;
+  $("#workspace").textContent = meta.workspace;
+  const commit = meta.gitCommit === null
+    ? "not a git repository"
+    : `commit <code title="${escapeHtml(meta.gitCommit)}">${escapeHtml(meta.gitCommit.slice(0, 10))}</code>`;
+  $("#meta").innerHTML = [
+    `Angular ${escapeHtml(meta.angularVersion)}`,
+    commit,
+    `generated ${escapeHtml(new Date(meta.generatedAt).toLocaleString())}`,
+  ].join(" &middot; ");
+}
+
+function renderSummary() {
+  const { total, eager, onpush, ready, perWave, cycles } = report.meta.counts;
+  const percent = total === 0 ? 0 : Math.round((onpush / total) * 100);
+  const statContent = (label, value, note) =>
+    `<span class="stat-value">${value}</span><span class="stat-label">${label}</span>${note}`;
+  const stat = (label, value) => `<div class="stat">${statContent(label, value, "")}</div>`;
+  const presetStat = (preset, label, value, note = "") =>
+    `<button type="button" class="stat" data-preset="${preset}">${statContent(label, value, note)}</button>`;
+  const waves = Object.entries(perWave).sort(([a], [b]) => Number(a) - Number(b));
+  const largestWave = Math.max(1, ...waves.map(([, count]) => count));
+  const waveRows = waves
+    .map(
+      ([wave, count]) =>
+        `<div class="wave-row"><span>Wave ${wave}</span><span class="wave-bar"><span style="width:${(count / largestWave) * 100}%"></span></span><span class="num">${count}</span></div>`,
+    )
+    .join("");
+  $("#summary").innerHTML = `
+    <div class="stats">
+      ${presetStat("all", "components", total)}
+      ${presetStat("onpush", "OnPush", `${percent}%`, `<span class="meter" title="${onpush} of ${total} OnPush"><span style="width:${percent}%"></span></span>`)}
+      ${presetStat("eager", "eager", eager)}
+      ${presetStat("ready", "ready now", ready)}
+      ${stat("cycle groups", cycles)}
+    </div>
+    <div class="waves">
+      <h2>Eager components per migration wave</h2>
+      ${waveRows || '<p class="muted">No eager components left.</p>'}
+    </div>`;
+}
+
+function countCell(component, list) {
+  const count = neighbours.get(component.id)[list].length;
+  const content = count === 0
+    ? '<span class="muted">0</span>'
+    : `<button type="button" class="count" data-list="${list}" aria-haspopup="true">${count}</button>`;
+  return `<td class="num">${content}</td>`;
+}
+
+function rowHtml(component) {
+  return `<tr data-id="${escapeHtml(component.id)}">
+    <td class="name">${componentLink(component)}<span class="sub">${escapeHtml(component.project)}</span></td>
+    <td>${stateBadge(component)}</td>
+    <td>${component.ready ? '<span class="badge ready">ready</span>' : ""}</td>
+    <td class="num">${component.wave ?? ""}</td>
+    ${countCell(component, "dependents")}
+    <td class="num">${component.transitiveDependents}</td>
+    ${countCell(component, "dependencies")}
+    <td class="num">${component.transitiveDependencies}</td>
+    <td class="num">${component.warnings.length || ""}</td>
+  </tr>`;
+}
+
+const rows = (() => {
+  const template = document.createElement("template");
+  template.innerHTML = components.map(rowHtml).join("");
+  return new Map([...template.content.children].map((row) => [row.dataset.id, row]));
+})();
+
+/** `value` may return null for "not applicable", which sorts last in both directions. */
+const SORTS = {
+  name: { value: (c) => c.name, firstDirection: 1 },
+  state: { value: (c) => STATE_ORDER[c.changeDetection], firstDirection: 1 },
+  ready: { value: (c) => (c.ready ? 1 : 0), firstDirection: -1 },
+  wave: { value: (c) => c.wave, firstDirection: 1 },
+  dependents: { value: (c) => neighbours.get(c.id).dependents.length, firstDirection: -1 },
+  transitiveDependents: { value: (c) => c.transitiveDependents, firstDirection: -1 },
+  dependencies: { value: (c) => neighbours.get(c.id).dependencies.length, firstDirection: -1 },
+  transitiveDependencies: { value: (c) => c.transitiveDependencies, firstDirection: -1 },
+  warnings: { value: (c) => c.warnings.length, firstDirection: -1 },
+};
+
+const sort = { key: "ready", direction: -1 };
+
+function comparator({ key, direction }) {
+  const { value } = SORTS[key];
+  return (a, b) => {
+    const va = value(a);
+    const vb = value(b);
+    if (va !== vb) {
+      if (va === null) return 1;
+      if (vb === null) return -1;
+      return compareValues(va, vb) * direction;
+    }
+    // Among equals, the components that unblock the most others come first.
+    return b.transitiveDependents - a.transitiveDependents || compareValues(a.name, b.name) || compareValues(a.id, b.id);
+  };
+}
+
+// Already-migrated components are neither ready nor blocked, so "not ready" means eager and blocked.
+function matchesReadiness(component) {
+  switch (filters.ready.value) {
+    case "ready":
+      return component.ready;
+    case "not-ready":
+      return component.changeDetection === "eager" && !component.ready;
+    default:
+      return true;
+  }
+}
+
+function matchesFilters(component) {
+  const query = filters.query.value.trim().toLowerCase();
+  return (
+    (filters.state.value === "" || component.changeDetection === filters.state.value) &&
+    (filters.project.value === "" || component.project === filters.project.value) &&
+    matchesReadiness(component) &&
+    (query === "" || searchText.get(component.id).includes(query))
+  );
+}
+
+function renderRows() {
+  hidePopover();
+  const shown = components.filter(matchesFilters).sort(comparator(sort));
+  tbody.replaceChildren(...shown.map((component) => rows.get(component.id)));
+  $("#match-count").textContent = `${shown.length} of ${components.length} components`;
+  $("#empty").hidden = shown.length > 0;
+  for (const button of document.querySelectorAll("thead [data-sort]")) {
+    const th = button.parentElement;
+    if (button.dataset.sort === sort.key) {
+      th.setAttribute("aria-sort", sort.direction === 1 ? "ascending" : "descending");
+    } else {
+      th.removeAttribute("aria-sort");
+    }
+  }
+  for (const box of document.querySelectorAll("[data-preset]")) {
+    const preset = Object.entries(PRESETS[box.dataset.preset]);
+    box.setAttribute("aria-pressed", String(preset.every(([filter, value]) => filters[filter].value === value)));
+  }
+}
+
+function renderProjectOptions() {
+  const counts = new Map();
+  for (const { project } of components) {
+    counts.set(project, (counts.get(project) ?? 0) + 1);
+  }
+  const options = [...counts].sort(([a], [b]) => compareValues(a, b)).map(([project, count]) => {
+    const option = document.createElement("option");
+    option.value = project;
+    option.textContent = `${project} (${count})`;
+    return option;
+  });
+  filters.project.append(...options);
+}
+
+const popover = document.createElement("div");
+popover.className = "popover";
+popover.hidden = true;
+let popoverAnchor = null;
+let hideTimer;
+
+function showPopover(button) {
+  clearTimeout(hideTimer);
+  if (popoverAnchor === button && !popover.hidden) return;
+  const component = byId.get(button.closest("tr").dataset.id);
+  const list = button.dataset.list;
+  const related = neighbours.get(component.id)[list];
+  const items = related
+    .slice(0, POPOVER_LIMIT)
+    .map((other) => `<li>${stateBadge(other)} ${componentLink(other)} <span class="muted">${escapeHtml(other.project)}</span></li>`)
+    .join("");
+  const more = related.length > POPOVER_LIMIT
+    ? `<a class="more" href="${detailHref(component.id)}">+${related.length - POPOVER_LIMIT} more in the details</a>`
+    : "";
+  const title = `${list === "dependents" ? "Used by" : "Uses"} ${related.length} ${related.length === 1 ? "component" : "components"}`;
+  popover.innerHTML = `<div class="popover-title">${title}</div><ul>${items}</ul>${more}`;
+  popoverAnchor = button;
+  // Inside the cell so that Tab moves from the count into the list.
+  button.after(popover);
+  popover.hidden = false;
+  placePopover(button);
+}
+
+function placePopover(button) {
+  const anchor = button.getBoundingClientRect();
+  const margin = 8;
+  const { offsetWidth: width, offsetHeight: height } = popover;
+  const left = Math.max(margin, Math.min(anchor.right - width, window.innerWidth - width - margin));
+  const fitsBelow = anchor.bottom + height + margin <= window.innerHeight;
+  popover.style.left = `${left}px`;
+  popover.style.top = `${fitsBelow ? anchor.bottom + 4 : Math.max(margin, anchor.top - height - 4)}px`;
+}
+
+function hidePopover() {
+  clearTimeout(hideTimer);
+  popover.hidden = true;
+  popoverAnchor = null;
+}
+
+function scheduleHidePopover() {
+  clearTimeout(hideTimer);
+  hideTimer = setTimeout(hidePopover, 200);
+}
+
+function onPopoverTarget(event, handler) {
+  const button = event.target.closest(".count");
+  if (button !== null) {
+    handler(button);
+  } else if (event.target.closest(".popover") !== null) {
+    clearTimeout(hideTimer);
+  }
+}
+
+function attachListListeners() {
+  $("#filters").addEventListener("input", renderRows);
+  $("#summary").addEventListener("click", (event) => {
+    const preset = event.target.closest("[data-preset]")?.dataset.preset;
+    if (preset === undefined) return;
+    for (const [filter, value] of Object.entries(PRESETS[preset])) {
+      filters[filter].value = value;
+    }
+    renderRows();
+  });
+  $("thead").addEventListener("click", (event) => {
+    const key = event.target.closest("[data-sort]")?.dataset.sort;
+    if (key === undefined) return;
+    sort.direction = sort.key === key ? -sort.direction : SORTS[key].firstDirection;
+    sort.key = key;
+    renderRows();
+  });
+  tbody.addEventListener("mouseover", (event) => onPopoverTarget(event, showPopover));
+  tbody.addEventListener("focusin", (event) => onPopoverTarget(event, showPopover));
+  tbody.addEventListener("click", (event) => onPopoverTarget(event, showPopover));
+  tbody.addEventListener("mouseout", (event) => {
+    if (event.target.closest(".count, .popover") !== null) scheduleHidePopover();
+  });
+  tbody.addEventListener("focusout", scheduleHidePopover);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && popoverAnchor !== null) {
+      // Focus first: focusing the anchor while the popover is hidden would show it again.
+      popoverAnchor.focus();
+      hidePopover();
+    }
+  });
+  const followAnchor = () => {
+    if (popoverAnchor !== null) placePopover(popoverAnchor);
+  };
+  window.addEventListener("scroll", followAnchor, { passive: true });
+  window.addEventListener("resize", followAnchor);
+}
+
+function edgeList(edges, otherId, emptyText) {
+  if (edges.length === 0) return `<p class="muted">${emptyText}</p>`;
+  const items = edges
+    .map((edge) => ({ edge, other: byId.get(otherId(edge)) }))
+    .sort((a, b) => byStateThenName(a.other, b.other) || compareValues(a.edge.kind, b.edge.kind))
+    .map(({ edge, other }) => {
+      const ambiguous = edge.ambiguous
+        ? ' <span class="tag ambiguous" title="The template element also matches other components\' selectors">ambiguous</span>'
+        : "";
+      return `<li>${stateBadge(other)} ${componentLink(other)} <span class="tag">${edge.kind}</span>${ambiguous}<span class="sub">${escapeHtml(other.project)}</span></li>`;
+    })
+    .join("");
+  return `<ul class="edges">${items}</ul>`;
+}
+
+function readiness(component) {
+  if (component.changeDetection === "onpush") return "already OnPush";
+  if (component.ready) {
+    return component.cycleId === null
+      ? "yes, all dependencies are OnPush"
+      : "yes, together with its cycle group: all dependencies outside the group are OnPush";
+  }
+  const blockers = component.dependencies
+    .map(({ to }) => byId.get(to))
+    .filter((other) => other.changeDetection === "eager" && (component.cycleId === null || other.cycleId !== component.cycleId));
+  const count = new Set(blockers).size;
+  return count === 0 ? "no" : `no, waiting for ${count} eager ${count === 1 ? "dependency" : "dependencies"}`;
+}
+
+function detailHtml(component) {
+  const fact = (label, value) => `<dt>${label}</dt><dd>${value}</dd>`;
+  const code = (text) => `<code>${escapeHtml(text)}</code>`;
+  const { dependents, dependencies } = neighbours.get(component.id);
+  const cycle = component.cycleId === null
+    ? ""
+    : `<h3>Cycle group ${component.cycleId}</h3><p class="muted">Members migrate together.</p><ul class="edges">${report.cycles[component.cycleId]
+        .map((id) => byId.get(id))
+        .map((member) => `<li>${stateBadge(member)} ${componentLink(member)}</li>`)
+        .join("")}</ul>`;
+  const warnings = component.warnings.length === 0
+    ? '<p class="muted">None.</p>'
+    : `<table class="warnings"><thead><tr><th>Kind</th><th>Message</th><th>Location</th></tr></thead><tbody>${component.warnings
+        .map((w) => `<tr><td><span class="tag">${escapeHtml(w.kind)}</span></td><td>${escapeHtml(w.message)}</td><td>${code(`${w.file}:${w.line}`)}</td></tr>`)
+        .join("")}</tbody></table>`;
+  const unmatched = component.unmatchedElements.length === 0
+    ? ""
+    : `<h3>Unmatched elements</h3><p class="muted">Custom elements in the template that match no component selector.</p><p>${component.unmatchedElements.map(code).join(" ")}</p>`;
+  const explicit = component.changeDetectionExplicit ? "explicit" : "implicit default";
+  return `
+    <a class="back" href="#/">&larr; All components</a>
+    <h2 class="detail-title">${escapeHtml(component.name)} ${stateBadge(component)}${component.ready ? ' <span class="badge ready">ready</span>' : ""}</h2>
+    <dl class="facts">
+      ${fact("Change detection", `${STATE_LABELS[component.changeDetection]} (${explicit})`)}
+      ${fact("Ready to migrate", readiness(component))}
+      ${fact("Wave", component.wave ?? "-")}
+      ${fact("Project", `${escapeHtml(component.project)}${component.projectAssigned ? "" : ' <span class="muted">(not in angular.json)</span>'}`)}
+      ${fact("File", code(component.file))}
+      ${fact("Selector", component.selector === null ? '<span class="muted">none</span>' : code(component.selector))}
+      ${fact("Template", code(`${component.template.file}:${component.template.line}`))}
+      ${fact("Standalone", component.standalone ? "yes" : "no")}
+      ${fact("Dependents", `${dependents.length} direct, ${component.transitiveDependents} transitive`)}
+      ${fact("Dependencies", `${dependencies.length} direct, ${component.transitiveDependencies} transitive`)}
+    </dl>
+    ${cycle}
+    <h3>Warnings (${component.warnings.length})</h3>
+    ${warnings}
+    ${unmatched}
+    <div class="columns">
+      <div><h3>Dependencies (${dependencies.length})</h3>${edgeList(component.dependencies, (edge) => edge.to, "Uses no other components.")}</div>
+      <div><h3>Dependents (${dependents.length})</h3>${edgeList(component.dependents, (edge) => edge.from, "Not used by other components.")}</div>
+    </div>`;
+}
+
+let listScrollY = 0;
+
+function route() {
+  hidePopover();
+  const match = /^#\/c\/(.+)$/.exec(location.hash);
+  if (match === null) {
+    detailView.hidden = true;
+    listView.hidden = false;
+    window.scrollTo(0, listScrollY);
+    return;
+  }
+  if (!listView.hidden) listScrollY = window.scrollY;
+  const id = decodeURIComponent(match[1]);
+  const component = byId.get(id);
+  detailView.innerHTML = component === undefined
+    ? `<a class="back" href="#/">&larr; All components</a><p>No component with id ${escapeHtml(id)} in this report.</p>`
+    : detailHtml(component);
+  listView.hidden = true;
+  detailView.hidden = false;
+  window.scrollTo(0, 0);
+}
+
+history.scrollRestoration = "manual";
+renderHeader();
+renderSummary();
+renderProjectOptions();
+renderRows();
+attachListListeners();
+window.addEventListener("hashchange", route);
+route();
+
+</script>
+</body>
+</html>

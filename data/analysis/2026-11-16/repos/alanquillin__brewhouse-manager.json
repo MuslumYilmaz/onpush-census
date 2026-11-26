@@ -1,0 +1,3368 @@
+{
+ "full_name": "alanquillin/brewhouse-manager",
+ "angular_major": 22,
+ "eager_only": true,
+ "main": false,
+ "results": [
+  {
+   "class": "FileUploaderComponent",
+   "file": "ui/src/app/_components/file-uploader/file-uploader.component.ts",
+   "line": 27,
+   "selector": "app-file-uploader",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "uploading written in subscribe (.subscribe)",
+     "file": "ui/src/app/_components/file-uploader/file-uploader.component.ts",
+     "line": 109,
+     "snippet": "this.uploading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "uploading written in subscribe (.subscribe)",
+     "file": "ui/src/app/_components/file-uploader/file-uploader.component.ts",
+     "line": 122,
+     "snippet": "this.uploading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "uploading written in subscribe (.subscribe)",
+     "file": "ui/src/app/_components/file-uploader/file-uploader.component.ts",
+     "line": 125,
+     "snippet": "this.uploading = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "uploading",
+     "_",
+     "files"
+    ],
+    "service": [],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FooterComponent",
+   "file": "ui/src/app/_components/footer/footer.component.ts",
+   "line": 4,
+   "selector": "app-footer",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "appVersion"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HeaderComponent",
+   "file": "ui/src/app/_components/header/header.component.ts",
+   "line": 13,
+   "selector": "app-header",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "userInfo written in subscribe (.subscribe)",
+     "file": "ui/src/app/_components/header/header.component.ts",
+     "line": 36,
+     "snippet": "this.userInfo = userInfo",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "settingsService.getSetting()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "settingsService": "SettingsService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 17,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "userInfo"
+    ],
+    "service": [
+     "settingsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FileUploadDialogComponent",
+   "file": "ui/src/app/_dialogs/file-upload-dialog/file-upload-dialog.component.ts",
+   "line": 9,
+   "selector": "app-file-upload-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FileUploaderComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "FileUploaderComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "imageType",
+     "allowMultiple"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LocationImageDialogComponent",
+   "file": "ui/src/app/_dialogs/image-preview-dialog/image-preview-dialog.component.ts",
+   "line": 5,
+   "selector": "app-image-preview-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ImageSelectorDialogComponent",
+   "file": "ui/src/app/_dialogs/image-selector-dialog/image-selector-dialog.component.ts",
+   "line": 8,
+   "selector": "app-image-selector-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/_dialogs/image-selector-dialog/image-selector-dialog.component.ts",
+     "line": 46,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/_dialogs/image-selector-dialog/image-selector-dialog.component.ts",
+     "line": 50,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "images written in subscribe (.subscribe)",
+     "file": "ui/src/app/_dialogs/image-selector-dialog/image-selector-dialog.component.ts",
+     "line": 45,
+     "snippet": "this.images = images",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "processing",
+     "images",
+     "selectedImage",
+     "currentImage",
+     "isNilOrEmpty"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "KegtronGen1ResetDialogComponent",
+   "file": "ui/src/app/_dialogs/kegtron-gen1-reset-dialog/kegtron-gen1-reset-dialog.component.ts",
+   "line": 7,
+   "selector": "app-kegtron-gen1-reset-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/_dialogs/kegtron-gen1-reset-dialog/kegtron-gen1-reset-dialog.component.ts",
+     "line": 57,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/_dialogs/kegtron-gen1-reset-dialog/kegtron-gen1-reset-dialog.component.ts",
+     "line": 63,
+     "snippet": "this.processing = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 12,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "kegSize",
+     "processing",
+     "startVolume",
+     "volumeUnit",
+     "volumeUnits",
+     "isNilOrEmpty",
+     "showSkip"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "KegtronResetDialogComponent",
+   "file": "ui/src/app/_dialogs/kegtron-reset-dialog/kegtron-reset-dialog.component.ts",
+   "line": 7,
+   "selector": "app-kegtron-reset-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/_dialogs/kegtron-reset-dialog/kegtron-reset-dialog.component.ts",
+     "line": 60,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/_dialogs/kegtron-reset-dialog/kegtron-reset-dialog.component.ts",
+     "line": 66,
+     "snippet": "this.processing = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 10,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "volumeSize",
+     "processing",
+     "volumeUnit",
+     "volumeUnits",
+     "isNilOrEmpty",
+     "showSkip"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LocationQRCodeDialogComponent",
+   "file": "ui/src/app/_dialogs/qrcode-dialog/qrcode-dialog.component.ts",
+   "line": 8,
+   "selector": "app-qrcode-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isNilOrEmpty",
+     "title",
+     "url",
+     "width"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AppComponent",
+   "file": "ui/src/app/app.component.ts",
+   "line": 12,
+   "selector": "app-root",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "hideHeader written in method via rxjs-operator:call",
+     "file": "ui/src/app/app.component.ts",
+     "line": 33,
+     "snippet": "this.hideHeader = toBoolean(_.get(data, 'hideHeader', false))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "emptyHeader written in method via rxjs-operator:call",
+     "file": "ui/src/app/app.component.ts",
+     "line": 34,
+     "snippet": "this.emptyHeader = toBoolean(_.get(data, 'emptyHeader', false))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "title written in method via rxjs-operator:call",
+     "file": "ui/src/app/app.component.ts",
+     "line": 32,
+     "snippet": "this.title = _.get(data, 'title', 'brewhouse-manager')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "hideFooter written in method via rxjs-operator:call",
+     "file": "ui/src/app/app.component.ts",
+     "line": 35,
+     "snippet": "this.hideFooter = toBoolean(_.get(data, 'hideFooter', false))",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "HeaderComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "HeaderComponent",
+     "FooterComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "hideHeader",
+     "emptyHeader",
+     "title",
+     "hideFooter"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ErrorsComponent",
+   "file": "ui/src/app/errors/errors.component.ts",
+   "line": 13,
+   "selector": "app-errors",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "ui/src/app/errors/errors.component.ts",
+     "line": 47,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "ui/src/app/errors/errors.component.ts",
+     "line": 51,
+     "snippet": "this.loading = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "loading",
+     "errorType"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LocationComponent",
+   "file": "ui/src/app/location/location.component.ts",
+   "line": 73,
+   "selector": "app-location",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in method via unknown-callback:call",
+     "file": "ui/src/app/location/location.component.ts",
+     "line": 140,
+     "snippet": "this.isLoading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in subscribe (.subscribe)",
+     "file": "ui/src/app/location/location.component.ts",
+     "line": 183,
+     "snippet": "this.isLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "serviceAvailable written in subscribe (.subscribe)",
+     "file": "ui/src/app/location/location.component.ts",
+     "line": 121,
+     "snippet": "this.serviceAvailable = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "serviceAvailable written in subscribe (.subscribe)",
+     "file": "ui/src/app/location/location.component.ts",
+     "line": 129,
+     "snippet": "this.serviceAvailable = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "lastServiceAvailDT written in subscribe (.subscribe)",
+     "file": "ui/src/app/location/location.component.ts",
+     "line": 122,
+     "snippet": "this.lastServiceAvailDT = new Date(Date.now())",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "locations written in subscribe (.subscribe)",
+     "file": "ui/src/app/location/location.component.ts",
+     "line": 166,
+     "snippet": "this.locations = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "userInfo written in subscribe (.subscribe)",
+     "file": "ui/src/app/location/location.component.ts",
+     "line": 145,
+     "snippet": "this.userInfo = userInfo",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "taps written in method via unknown-callback:call",
+     "file": "ui/src/app/location/location.component.ts",
+     "line": 141,
+     "snippet": "this.taps = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "taps written in subscribe (.subscribe)",
+     "file": "ui/src/app/location/location.component.ts",
+     "line": 172,
+     "snippet": "this.taps = []",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "locations (subscribe); the same function just assigned locations",
+     "line": 170
+    },
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "taps (subscribe); the same function just assigned taps",
+     "line": 177
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 18,
+    "library_unknown": 3
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isLoading",
+     "serviceAvailable",
+     "lastServiceAvailDT",
+     "enableFullscreen",
+     "isFullscreen",
+     "locations",
+     "userInfo",
+     "isNilOrEmpty",
+     "taps",
+     "_"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": true,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LocationSelectorComponent",
+   "file": "ui/src/app/location-selector/location-selector.component.ts",
+   "line": 10,
+   "selector": "app-location-selector",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "ui/src/app/location-selector/location-selector.component.ts",
+     "line": 44,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "locations written in subscribe (.subscribe)",
+     "file": "ui/src/app/location-selector/location-selector.component.ts",
+     "line": 35,
+     "snippet": "this.locations = _.sortBy(locations, l => { return l.description; })",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "loading",
+     "locations"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LoginComponent",
+   "file": "ui/src/app/login/login.component.ts",
+   "line": 14,
+   "selector": "app-login",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/login/login.component.ts",
+     "line": 76,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "settingsService.getSetting()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "settingsService": "SettingsService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 10,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "loginFormGroup",
+     "email",
+     "password",
+     "processing"
+    ],
+    "service": [
+     "settingsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ManageBeerComponent",
+   "file": "ui/src/app/manage/beer/beer.component.ts",
+   "line": 35,
+   "selector": "app-beer",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "editing written in method via subscribe:call",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 431,
+     "snippet": "this.editing = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "editing written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 471,
+     "snippet": "this.editing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "editing written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 482,
+     "snippet": "this.editing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "editing written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 502,
+     "snippet": "this.editing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "adding written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 412,
+     "snippet": "this.adding = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "editingBatch written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 1066,
+     "snippet": "this.editingBatch = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "editingBatch written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 1112,
+     "snippet": "this.editingBatch = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "addingBatch written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 1032,
+     "snippet": "this.addingBatch = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 318,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 333,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 569,
+     "snippet": "this.loading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 571,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 1175,
+     "snippet": "this.loading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 1177,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 1196,
+     "snippet": "this.loading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 1198,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredBeers written in method via subscribe:call",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 623,
+     "snippet": "this.filteredBeers = filteredData",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "beerBatches written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 246,
+     "snippet": "this.beerBatches[beer.id] = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "beerBatches written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 251,
+     "snippet": "this.beerBatches[beer.id].push(batch)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "beerBatches written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 410,
+     "snippet": "this.beerBatches[_beer.id] = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "beerBatches written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 1218,
+     "snippet": "this.beerBatches[this.modifyBeer.id] = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "beerBatches written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 1220,
+     "snippet": "this.beerBatches[this.modifyBeer.id].push(new Batch(_batch))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "modifyBeerFormGroup written in method via subscribe:call",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 433,
+     "snippet": "this.modifyBeerFormGroup.reset()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "modifyBeer written in method via subscribe:call",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 429,
+     "snippet": "this.modifyBeer = beer",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 414,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 418,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 458,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 468,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 479,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 488,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 499,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 528,
+     "snippet": "this.processing = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in method via subscribe:call",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 565,
+     "snippet": "this.processing = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 568,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 576,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 1029,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 1038,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 1063,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 1095,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 1109,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 1118,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in unknown-callback (.clearNextTap)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 1151,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 1162,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in method via subscribe:call",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 1168,
+     "snippet": "this.processing = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 1174,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 1183,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 1195,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 1204,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "imageTransitionsToDelete written in method via subscribe:call",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 430,
+     "snippet": "this.imageTransitionsToDelete = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "imageTransitionsToDelete written in method via subscribe:call",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 447,
+     "snippet": "this.imageTransitionsToDelete.pop()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingBatches written in method via subscribe:call",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 1169,
+     "snippet": "this.loadingBatches = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingBatches written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 1178,
+     "snippet": "this.loadingBatches = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingBatches written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 1184,
+     "snippet": "this.loadingBatches = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingBatches written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 1199,
+     "snippet": "this.loadingBatches = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingBatches written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 1205,
+     "snippet": "this.loadingBatches = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingBatches written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 1222,
+     "snippet": "this.loadingBatches = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingBatches written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 1226,
+     "snippet": "this.loadingBatches = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "locations written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beer/beer.component.ts",
+     "line": 232,
+     "snippet": "this.locations = []",
+     "inherited": null
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#popupNameDetailsBeer -> <mat-icon [ngbPopover]>"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#popupNameDetailsBatch -> <mat-icon [ngbPopover]>"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "locations (subscribe); the same function just assigned locations",
+     "line": 238
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 122,
+    "library_unknown": 26
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "editing",
+     "adding",
+     "editingBatch",
+     "addingBatch",
+     "loading",
+     "filteredBeers",
+     "isNilOrEmpty",
+     "beerBatches",
+     "_",
+     "modifyBeerFormGroup",
+     "modifyBeer",
+     "externalBrewingTools",
+     "processing",
+     "imageTransitionsToDelete",
+     "showArchivedBatches",
+     "loadingBatches",
+     "locations",
+     "selectedBatchBeer",
+     "modifyBatchFormGroup",
+     "modifyBatch"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": true,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ManageBeverageComponent",
+   "file": "ui/src/app/manage/beverage/beverage.component.ts",
+   "line": 36,
+   "selector": "app-beverages",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "editingBeverage written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 376,
+     "snippet": "this.editingBeverage = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "editingBeverage written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 388,
+     "snippet": "this.editingBeverage = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "editingBeverage written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 408,
+     "snippet": "this.editingBeverage = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "addingBeverage written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 319,
+     "snippet": "this.addingBeverage = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 254,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 268,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 476,
+     "snippet": "this.loading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 478,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 915,
+     "snippet": "this.loading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 917,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 936,
+     "snippet": "this.loading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 938,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredBeverages written in method via subscribe:call",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 531,
+     "snippet": "this.filteredBeverages = filteredData",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "beverageBatches written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 168,
+     "snippet": "this.beverageBatches[beverage.id] = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "beverageBatches written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 175,
+     "snippet": "this.beverageBatches[beverage.id].push(batch)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "beverageBatches written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 958,
+     "snippet": "this.beverageBatches[this.modifyBeverage.id] = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "beverageBatches written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 960,
+     "snippet": "this.beverageBatches[this.modifyBeverage.id].push(new Batch(_batch))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "editingBatch written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 805,
+     "snippet": "this.editingBatch = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "editingBatch written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 851,
+     "snippet": "this.editingBatch = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "addingBatch written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 771,
+     "snippet": "this.addingBatch = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "supportedTypes written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 150,
+     "snippet": "this.supportedTypes = data.beverages.supportedTypes",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 316,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 325,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 363,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 373,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 385,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 394,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 405,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 436,
+     "snippet": "this.processing = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 475,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 483,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 768,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 777,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 802,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 834,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 848,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 857,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 873,
+     "snippet": "this.processing = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in unknown-callback (.clearNextTap)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 891,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 902,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in method via subscribe:call",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 908,
+     "snippet": "this.processing = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 914,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 923,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 935,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 944,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "imageTransitionsToDelete written in method via subscribe:call",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 352,
+     "snippet": "this.imageTransitionsToDelete.pop()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingBatches written in method via subscribe:call",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 909,
+     "snippet": "this.loadingBatches = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingBatches written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 918,
+     "snippet": "this.loadingBatches = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingBatches written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 924,
+     "snippet": "this.loadingBatches = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingBatches written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 939,
+     "snippet": "this.loadingBatches = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingBatches written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 945,
+     "snippet": "this.loadingBatches = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingBatches written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 962,
+     "snippet": "this.loadingBatches = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingBatches written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 966,
+     "snippet": "this.loadingBatches = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "locations written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/beverage/beverage.component.ts",
+     "line": 154,
+     "snippet": "this.locations = []",
+     "inherited": null
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#popupNameDetailsBeverage -> <mat-icon [ngbPopover]>"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#popupNameDetailsBatch -> <mat-icon [ngbPopover]>"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "locations (subscribe); the same function just assigned locations",
+     "line": 160
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 85,
+    "library_unknown": 17
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "editingBeverage",
+     "addingBeverage",
+     "loading",
+     "filteredBeverages",
+     "beverageBatches",
+     "isNilOrEmpty",
+     "editingBatch",
+     "addingBatch",
+     "modifyBeverageFormGroup",
+     "modifyBeverage",
+     "supportedTypes",
+     "processing",
+     "imageTransitionsToDelete",
+     "showArchivedBatches",
+     "loadingBatches",
+     "locations",
+     "selectedBatchBeverage",
+     "modifyBatchFormGroup",
+     "modifyBatch"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": true,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ManageLocationsComponent",
+   "file": "ui/src/app/manage/locations/locations.component.ts",
+   "line": 12,
+   "selector": "app-locations",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "adding written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/locations/locations.component.ts",
+     "line": 167,
+     "snippet": "this.adding = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/locations/locations.component.ts",
+     "line": 94,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/locations/locations.component.ts",
+     "line": 101,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/locations/locations.component.ts",
+     "line": 122,
+     "snippet": "this.loading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/locations/locations.component.ts",
+     "line": 124,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "locations written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/locations/locations.component.ts",
+     "line": 56,
+     "snippet": "this.locations = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/locations/locations.component.ts",
+     "line": 121,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/locations/locations.component.ts",
+     "line": 164,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/locations/locations.component.ts",
+     "line": 172,
+     "snippet": "this.processing = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "locations (subscribe); the template only binds locations",
+     "line": 66
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 17,
+    "library_unknown": 4
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "adding",
+     "loading",
+     "locations",
+     "nameFormControl",
+     "descriptionFormControl",
+     "displayedColumns",
+     "addFormGroup",
+     "addLocation",
+     "processing"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": true,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ManageComponent",
+   "file": "ui/src/app/manage/manage.component.ts",
+   "line": 12,
+   "selector": "app-manage",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "userInfo written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/manage.component.ts",
+     "line": 38,
+     "snippet": "this.userInfo = userInfo",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "settingsService.getSetting()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "settingsService": "SettingsService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 7,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "userInfo"
+    ],
+    "service": [
+     "settingsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ManagePlaatoKegComponent",
+   "file": "ui/src/app/manage/plaato-keg/plaato-keg.component.ts",
+   "line": 12,
+   "selector": "app-plaato-keg",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "editing written in unknown-callback (._refreshModifyDevice)",
+     "file": "ui/src/app/manage/plaato-keg/plaato-keg.component.ts",
+     "line": 153,
+     "snippet": "this.editing = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "setupMode written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/plaato-keg/plaato-keg.component.ts",
+     "line": 430,
+     "snippet": "this.setupMode = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in unknown-callback (.refreshAll)",
+     "file": "ui/src/app/manage/plaato-keg/plaato-keg.component.ts",
+     "line": 91,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/plaato-keg/plaato-keg.component.ts",
+     "line": 98,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in unknown-callback (.refreshAll)",
+     "file": "ui/src/app/manage/plaato-keg/plaato-keg.component.ts",
+     "line": 120,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in unknown-callback (._refreshModifyDevice)",
+     "file": "ui/src/app/manage/plaato-keg/plaato-keg.component.ts",
+     "line": 127,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in unknown-callback (._refreshModifyDevice)",
+     "file": "ui/src/app/manage/plaato-keg/plaato-keg.component.ts",
+     "line": 155,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/plaato-keg/plaato-keg.component.ts",
+     "line": 181,
+     "snippet": "this.loading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in unknown-callback (.refreshAll)",
+     "file": "ui/src/app/manage/plaato-keg/plaato-keg.component.ts",
+     "line": 184,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredDevices written in method via subscribe:call",
+     "file": "ui/src/app/manage/plaato-keg/plaato-keg.component.ts",
+     "line": 217,
+     "snippet": "this.filteredDevices = filtered",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "modifyDevice written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/plaato-keg/plaato-keg.component.ts",
+     "line": 138,
+     "snippet": "this.modifyDevice = new PlaatoKegDevice(device)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in unknown-callback (._refreshModifyDevice)",
+     "file": "ui/src/app/manage/plaato-keg/plaato-keg.component.ts",
+     "line": 166,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/plaato-keg/plaato-keg.component.ts",
+     "line": 171,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/plaato-keg/plaato-keg.component.ts",
+     "line": 182,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/plaato-keg/plaato-keg.component.ts",
+     "line": 189,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processingModeChange written in unknown-callback (._refreshModifyDevice)",
+     "file": "ui/src/app/manage/plaato-keg/plaato-keg.component.ts",
+     "line": 244,
+     "snippet": "this.processingModeChange = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processingModeChange written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/plaato-keg/plaato-keg.component.ts",
+     "line": 250,
+     "snippet": "this.processingModeChange = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processingSetEmptyKegWeight written in unknown-callback (._refreshModifyDevice)",
+     "file": "ui/src/app/manage/plaato-keg/plaato-keg.component.ts",
+     "line": 297,
+     "snippet": "this.processingSetEmptyKegWeight = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processingSetEmptyKegWeight written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/plaato-keg/plaato-keg.component.ts",
+     "line": 303,
+     "snippet": "this.processingSetEmptyKegWeight = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processingSetMaxKegVolume written in unknown-callback (._refreshModifyDevice)",
+     "file": "ui/src/app/manage/plaato-keg/plaato-keg.component.ts",
+     "line": 316,
+     "snippet": "this.processingSetMaxKegVolume = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processingSetMaxKegVolume written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/plaato-keg/plaato-keg.component.ts",
+     "line": 322,
+     "snippet": "this.processingSetMaxKegVolume = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processingUnitModeChange written in unknown-callback (._refreshModifyDevice)",
+     "file": "ui/src/app/manage/plaato-keg/plaato-keg.component.ts",
+     "line": 278,
+     "snippet": "this.processingUnitModeChange = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processingUnitModeChange written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/plaato-keg/plaato-keg.component.ts",
+     "line": 284,
+     "snippet": "this.processingUnitModeChange = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processingUnitTypeChange written in unknown-callback (._refreshModifyDevice)",
+     "file": "ui/src/app/manage/plaato-keg/plaato-keg.component.ts",
+     "line": 261,
+     "snippet": "this.processingUnitTypeChange = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processingUnitTypeChange written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/plaato-keg/plaato-keg.component.ts",
+     "line": 267,
+     "snippet": "this.processingUnitTypeChange = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "setupDevice written in method via subscribe:call",
+     "file": "ui/src/app/manage/plaato-keg/plaato-keg.component.ts",
+     "line": 350,
+     "snippet": "this.setupDevice = new PlaatoKegDevice()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "setupDevice written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/plaato-keg/plaato-keg.component.ts",
+     "line": 374,
+     "snippet": "this.setupDevice = new PlaatoKegDevice(dev)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processingNewDevice written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/plaato-keg/plaato-keg.component.ts",
+     "line": 375,
+     "snippet": "this.processingNewDevice = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processingNewDevice written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/plaato-keg/plaato-keg.component.ts",
+     "line": 379,
+     "snippet": "this.processingNewDevice = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "deviceConfig written in method via subscribe:call",
+     "file": "ui/src/app/manage/plaato-keg/plaato-keg.component.ts",
+     "line": 351,
+     "snippet": "this.deviceConfig = {}",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processingDeviceConfig written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/plaato-keg/plaato-keg.component.ts",
+     "line": 420,
+     "snippet": "this.processingDeviceConfig = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processingDeviceConfig written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/plaato-keg/plaato-keg.component.ts",
+     "line": 429,
+     "snippet": "this.processingDeviceConfig = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processingDeviceConfig written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/plaato-keg/plaato-keg.component.ts",
+     "line": 437,
+     "snippet": "this.processingDeviceConfig = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "modifyFormGroup (unknown-callback); the template only binds modifyFormGroup",
+     "line": 154
+    },
+    {
+     "note": "form-status-signal",
+     "detail": "setupFormGroup (method); the template reads only the form's status, a signal since Angular 19, next to a form directive that subscribes to it",
+     "line": 352
+    },
+    {
+     "note": "form-status-signal",
+     "detail": "configureDeviceFormGroup (method); the template reads only the form's status, a signal since Angular 19, next to a form directive that subscribes to it",
+     "line": 353
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 88,
+    "library_unknown": 10
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "editing",
+     "setupMode",
+     "loading",
+     "filteredDevices",
+     "isNilOrEmpty",
+     "modifyDevice",
+     "modifyFormGroup",
+     "processing",
+     "processingModeChange",
+     "processingSetEmptyKegWeight",
+     "processingSetMaxKegVolume",
+     "processingUnitModeChange",
+     "processingUnitTypeChange",
+     "setupDevice",
+     "setupFormGroup",
+     "processingNewDevice",
+     "configureDeviceFormGroup",
+     "deviceConfig",
+     "showWifiPassword",
+     "processingDeviceConfig",
+     "deviceConnectionVerified"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": true,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ManageTapMonitorsComponent",
+   "file": "ui/src/app/manage/tap-monitors/tap-monitors.component.ts",
+   "line": 25,
+   "selector": "app-tap-monitors",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "editing written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/tap-monitors/tap-monitors.component.ts",
+     "line": 350,
+     "snippet": "this.editing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "adding written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/tap-monitors/tap-monitors.component.ts",
+     "line": 242,
+     "snippet": "this.adding = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in unknown-callback (.refreshAll)",
+     "file": "ui/src/app/manage/tap-monitors/tap-monitors.component.ts",
+     "line": 162,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in unknown-callback (.refreshAll)",
+     "file": "ui/src/app/manage/tap-monitors/tap-monitors.component.ts",
+     "line": 176,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/tap-monitors/tap-monitors.component.ts",
+     "line": 372,
+     "snippet": "this.loading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/tap-monitors/tap-monitors.component.ts",
+     "line": 374,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "locations written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/tap-monitors/tap-monitors.component.ts",
+     "line": 117,
+     "snippet": "this.locations = _.sortBy(locations, [ (l: Location) => { return l.description; }, ])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredTapMonitors written in method via subscribe:call",
+     "file": "ui/src/app/manage/tap-monitors/tap-monitors.component.ts",
+     "line": 424,
+     "snippet": "this.filteredTapMonitors = filteredData",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tapMonitorDiscoveryProcessing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/tap-monitors/tap-monitors.component.ts",
+     "line": 451,
+     "snippet": "this.tapMonitorDiscoveryProcessing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tapMonitorDiscoveryProcessing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/tap-monitors/tap-monitors.component.ts",
+     "line": 455,
+     "snippet": "this.tapMonitorDiscoveryProcessing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "monitorTypes written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/tap-monitors/tap-monitors.component.ts",
+     "line": 124,
+     "snippet": "this.monitorTypes = _.orderBy(monitorTypes, ['type'])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedDiscoveredTapMonitorId written in unknown-callback (.discoverTapMonitors)",
+     "file": "ui/src/app/manage/tap-monitors/tap-monitors.component.ts",
+     "line": 269,
+     "snippet": "this.selectedDiscoveredTapMonitorId = _.get( this.modifyTapMonitor.editValues.meta, 'deviceId' )",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedDiscoveredTapMonitorId written in unknown-callback (.discoverTapMonitors)",
+     "file": "ui/src/app/manage/tap-monitors/tap-monitors.component.ts",
+     "line": 276,
+     "snippet": "this.selectedDiscoveredTapMonitorId = deviceId + '|' + portNum",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedDiscoveredTapMonitorId written in unknown-callback (.discoverTapMonitors)",
+     "file": "ui/src/app/manage/tap-monitors/tap-monitors.component.ts",
+     "line": 280,
+     "snippet": "this.selectedDiscoveredTapMonitorId = deviceId + '|' + portIndex",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedDiscoveredTapMonitorId written in unknown-callback (.discoverTapMonitors)",
+     "file": "ui/src/app/manage/tap-monitors/tap-monitors.component.ts",
+     "line": 282,
+     "snippet": "this.selectedDiscoveredTapMonitorId = _.get( this.modifyTapMonitor.editValues.meta, 'deviceId' )",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tapMonitorDiscoveryData written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/tap-monitors/tap-monitors.component.ts",
+     "line": 447,
+     "snippet": "this.tapMonitorDiscoveryData = data",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/tap-monitors/tap-monitors.component.ts",
+     "line": 239,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/tap-monitors/tap-monitors.component.ts",
+     "line": 248,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/tap-monitors/tap-monitors.component.ts",
+     "line": 331,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in method via subscribe:call",
+     "file": "ui/src/app/manage/tap-monitors/tap-monitors.component.ts",
+     "line": 341,
+     "snippet": "this.processing = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/tap-monitors/tap-monitors.component.ts",
+     "line": 347,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/tap-monitors/tap-monitors.component.ts",
+     "line": 356,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/tap-monitors/tap-monitors.component.ts",
+     "line": 371,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/tap-monitors/tap-monitors.component.ts",
+     "line": 379,
+     "snippet": "this.processing = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "selectedLocationFilters (subscribe); the template only binds selectedLocationFilters",
+     "line": 158
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 35,
+    "library_unknown": 6
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "editing",
+     "adding",
+     "loading",
+     "locations",
+     "selectedLocationFilters",
+     "filteredTapMonitors",
+     "_",
+     "modifyFormGroup",
+     "modifyTapMonitor",
+     "tapMonitorDiscoveryProcessing",
+     "monitorTypes",
+     "selectedDiscoveredTapMonitorId",
+     "tapMonitorDiscoveryData",
+     "processing"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": true,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ManageTapsComponent",
+   "file": "ui/src/app/manage/taps/taps.component.ts",
+   "line": 19,
+   "selector": "app-taps",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "editing written in unknown-callback (.refresh)",
+     "file": "ui/src/app/manage/taps/taps.component.ts",
+     "line": 437,
+     "snippet": "this.editing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "adding written in unknown-callback (.refresh)",
+     "file": "ui/src/app/manage/taps/taps.component.ts",
+     "line": 303,
+     "snippet": "this.adding = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in unknown-callback (._refreshAll)",
+     "file": "ui/src/app/manage/taps/taps.component.ts",
+     "line": 239,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in unknown-callback (._refreshAll)",
+     "file": "ui/src/app/manage/taps/taps.component.ts",
+     "line": 253,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/taps/taps.component.ts",
+     "line": 463,
+     "snippet": "this.loading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in unknown-callback (.refresh)",
+     "file": "ui/src/app/manage/taps/taps.component.ts",
+     "line": 465,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/taps/taps.component.ts",
+     "line": 622,
+     "snippet": "this.loading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in unknown-callback (.refresh)",
+     "file": "ui/src/app/manage/taps/taps.component.ts",
+     "line": 624,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "locations written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/taps/taps.component.ts",
+     "line": 131,
+     "snippet": "this.locations = _.sortBy(locations, [ (l: Location) => { return l.description; }, ])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredTaps written in method via subscribe:call",
+     "file": "ui/src/app/manage/taps/taps.component.ts",
+     "line": 508,
+     "snippet": "this.filteredTaps = filteredData",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tapMonitors written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/taps/taps.component.ts",
+     "line": 147,
+     "snippet": "this.tapMonitors = tapMonitors",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "batches written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/taps/taps.component.ts",
+     "line": 156,
+     "snippet": "this.batches = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "batches written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/taps/taps.component.ts",
+     "line": 165,
+     "snippet": "this.batches.push(b)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in unknown-callback (.refresh)",
+     "file": "ui/src/app/manage/taps/taps.component.ts",
+     "line": 300,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/taps/taps.component.ts",
+     "line": 309,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in method via subscribe:call",
+     "file": "ui/src/app/manage/taps/taps.component.ts",
+     "line": 428,
+     "snippet": "this.processing = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in unknown-callback (.refresh)",
+     "file": "ui/src/app/manage/taps/taps.component.ts",
+     "line": 434,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/taps/taps.component.ts",
+     "line": 443,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/taps/taps.component.ts",
+     "line": 462,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/taps/taps.component.ts",
+     "line": 470,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/taps/taps.component.ts",
+     "line": 621,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/taps/taps.component.ts",
+     "line": 629,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#popupNameDetails -> <mat-icon [ngbPopover]>"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "selectedLocationFilters (subscribe); the template only binds selectedLocationFilters",
+     "line": 235
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 45,
+    "library_unknown": 9
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "editing",
+     "adding",
+     "loading",
+     "locations",
+     "selectedLocationFilters",
+     "filteredTaps",
+     "_",
+     "tapMonitors",
+     "isNilOrEmpty",
+     "modifyFormGroup",
+     "modifyTap",
+     "batches",
+     "processing"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": true,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ManageUsersComponent",
+   "file": "ui/src/app/manage/users/users.component.ts",
+   "line": 15,
+   "selector": "app-users",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "editing written in method via subscribe:call",
+     "file": "ui/src/app/manage/users/users.component.ts",
+     "line": 216,
+     "snippet": "this.editing = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "editing written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/users/users.component.ts",
+     "line": 235,
+     "snippet": "this.editing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "editing written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/users/users.component.ts",
+     "line": 251,
+     "snippet": "this.editing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "adding written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/users/users.component.ts",
+     "line": 197,
+     "snippet": "this.adding = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "changePassword written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/users/users.component.ts",
+     "line": 405,
+     "snippet": "this.changePassword = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/users/users.component.ts",
+     "line": 149,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/users/users.component.ts",
+     "line": 161,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/users/users.component.ts",
+     "line": 298,
+     "snippet": "this.loading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/users/users.component.ts",
+     "line": 300,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredUsers written in method via subscribe:call",
+     "file": "ui/src/app/manage/users/users.component.ts",
+     "line": 329,
+     "snippet": "this.filteredUsers = filteredData",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "me written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/users/users.component.ts",
+     "line": 147,
+     "snippet": "this.me = me ? new UserInfo(me) : new UserInfo()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "modifyUser written in method via subscribe:call",
+     "file": "ui/src/app/manage/users/users.component.ts",
+     "line": 215,
+     "snippet": "this.modifyUser = user",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "locations written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/users/users.component.ts",
+     "line": 85,
+     "snippet": "this.locations = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedLocations written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/users/users.component.ts",
+     "line": 91,
+     "snippet": "this.selectedLocations[l.id] = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedLocations written in method via subscribe:call",
+     "file": "ui/src/app/manage/users/users.component.ts",
+     "line": 221,
+     "snippet": "this.selectedLocations[l.id] = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedLocations written in method via subscribe:call",
+     "file": "ui/src/app/manage/users/users.component.ts",
+     "line": 378,
+     "snippet": "this.selectedLocations[l.id] = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/users/users.component.ts",
+     "line": 194,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/users/users.component.ts",
+     "line": 204,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/users/users.component.ts",
+     "line": 232,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in unknown-callback (._refresh)",
+     "file": "ui/src/app/manage/users/users.component.ts",
+     "line": 248,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/users/users.component.ts",
+     "line": 258,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in method via subscribe:call",
+     "file": "ui/src/app/manage/users/users.component.ts",
+     "line": 268,
+     "snippet": "this.processing = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/users/users.component.ts",
+     "line": 282,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/users/users.component.ts",
+     "line": 297,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/users/users.component.ts",
+     "line": 305,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/users/users.component.ts",
+     "line": 406,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/users/users.component.ts",
+     "line": 410,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/users/users.component.ts",
+     "line": 425,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/manage/users/users.component.ts",
+     "line": 429,
+     "snippet": "this.processing = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "form-status-signal",
+     "detail": "modifyFormGroup (method); the template reads only the form's status, a signal since Angular 19, next to a form directive that subscribes to it",
+     "line": 217
+    },
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "locations (subscribe); the same function just assigned locations",
+     "line": 92
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 32,
+    "library_unknown": 9
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "editing",
+     "adding",
+     "changePassword",
+     "loading",
+     "filteredUsers",
+     "isNilOrEmpty",
+     "_",
+     "me",
+     "displayedColumns",
+     "modifyFormGroup",
+     "modifyUser",
+     "hidePassword",
+     "locations",
+     "selectedLocations",
+     "processing",
+     "changePasswordFormGroup",
+     "newPassword",
+     "confirmNewPassword"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": true,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ProfileComponent",
+   "file": "ui/src/app/profile/profile.component.ts",
+   "line": 15,
+   "selector": "app-profile",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "userInfo written in subscribe (.subscribe)",
+     "file": "ui/src/app/profile/profile.component.ts",
+     "line": 65,
+     "snippet": "this.userInfo = new UserInfo(userInfo)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "userInfo written in subscribe (.subscribe)",
+     "file": "ui/src/app/profile/profile.component.ts",
+     "line": 110,
+     "snippet": "this.userInfo = new UserInfo(data)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "userInfo written in subscribe (.subscribe)",
+     "file": "ui/src/app/profile/profile.component.ts",
+     "line": 140,
+     "snippet": "this.userInfo = new UserInfo(data)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "userInfo written in subscribe (.subscribe)",
+     "file": "ui/src/app/profile/profile.component.ts",
+     "line": 160,
+     "snippet": "this.userInfo = new UserInfo(data)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "userInfo written in subscribe (.subscribe)",
+     "file": "ui/src/app/profile/profile.component.ts",
+     "line": 206,
+     "snippet": "this.userInfo.apiKey = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "editing written in subscribe (.subscribe)",
+     "file": "ui/src/app/profile/profile.component.ts",
+     "line": 111,
+     "snippet": "this.editing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "editing written in subscribe (.subscribe)",
+     "file": "ui/src/app/profile/profile.component.ts",
+     "line": 161,
+     "snippet": "this.editing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "changePassword written in subscribe (.subscribe)",
+     "file": "ui/src/app/profile/profile.component.ts",
+     "line": 141,
+     "snippet": "this.changePassword = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/profile/profile.component.ts",
+     "line": 66,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/profile/profile.component.ts",
+     "line": 76,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/profile/profile.component.ts",
+     "line": 112,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/profile/profile.component.ts",
+     "line": 117,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/profile/profile.component.ts",
+     "line": 142,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/profile/profile.component.ts",
+     "line": 146,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/profile/profile.component.ts",
+     "line": 162,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/profile/profile.component.ts",
+     "line": 166,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/profile/profile.component.ts",
+     "line": 177,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/profile/profile.component.ts",
+     "line": 181,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/profile/profile.component.ts",
+     "line": 207,
+     "snippet": "this.processing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processing written in subscribe (.subscribe)",
+     "file": "ui/src/app/profile/profile.component.ts",
+     "line": 211,
+     "snippet": "this.processing = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 22,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "userInfo",
+     "editing",
+     "changePassword",
+     "isNilOrEmpty",
+     "processing",
+     "editFormGroup",
+     "changePasswordFormGroup",
+     "newPassword",
+     "confirmNewPassword"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "VolumeCalculatorComponent",
+   "file": "ui/src/app/tools/volume-calculator/volume-calculator.component.ts",
+   "line": 15,
+   "selector": "app-volume-calculator",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 27,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "calType",
+     "volCalcFormGroup",
+     "resultsL",
+     "_",
+     "resultsG",
+     "resultsKgs",
+     "resultsLbs"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

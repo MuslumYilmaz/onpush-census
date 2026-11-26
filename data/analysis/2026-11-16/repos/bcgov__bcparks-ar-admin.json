@@ -1,0 +1,4247 @@
+{
+ "full_name": "bcgov/bcparks-ar-admin",
+ "angular_major": 19,
+ "eager_only": false,
+ "main": true,
+ "results": [
+  {
+   "class": "AppComponent",
+   "file": "src/app/app.component.ts",
+   "line": 8,
+   "selector": "app-root",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "showSideBar written in subscribe (.subscribe)",
+     "file": "src/app/app.component.ts",
+     "line": 34,
+     "snippet": "this.showSideBar = routeData['showSideBar'] !== false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showBreadCrumb written in subscribe (.subscribe)",
+     "file": "src/app/app.component.ts",
+     "line": 35,
+     "snippet": "this.showBreadCrumb = routeData['showBreadCrumb'] !== false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "HeaderComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InfiniteLoadingBarComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SidebarComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "BreadcrumbComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "HeaderComponent",
+     "InfiniteLoadingBarComponent",
+     "SidebarComponent",
+     "ToggleButtonComponent",
+     "BreadcrumbComponent",
+     "FooterComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "showSideBar",
+     "showBreadCrumb"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AccordionManagerComponent",
+   "file": "src/app/enter-data/accordion-manager/accordion-manager.component.ts",
+   "line": 6,
+   "selector": "app-accordion-manager",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "accordions written in method via subscribe:call",
+     "file": "src/app/enter-data/accordion-manager/accordion-manager.component.ts",
+     "line": 88,
+     "snippet": "this.accordions = { frontcountryCamping: false, frontcountryCabins: false, backcountryCamping: false, backcountryCabins:",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "accordions written in method via subscribe:call",
+     "file": "src/app/enter-data/accordion-manager/accordion-manager.component.ts",
+     "line": 128,
+     "snippet": "this.accordions.frontcountryCamping = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "accordions written in method via subscribe:call",
+     "file": "src/app/enter-data/accordion-manager/accordion-manager.component.ts",
+     "line": 131,
+     "snippet": "this.accordions.frontcountryCabins = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "accordions written in method via subscribe:call",
+     "file": "src/app/enter-data/accordion-manager/accordion-manager.component.ts",
+     "line": 134,
+     "snippet": "this.accordions.backcountryCamping = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "accordions written in method via subscribe:call",
+     "file": "src/app/enter-data/accordion-manager/accordion-manager.component.ts",
+     "line": 137,
+     "snippet": "this.accordions.backcountryCabins = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "accordions written in method via subscribe:call",
+     "file": "src/app/enter-data/accordion-manager/accordion-manager.component.ts",
+     "line": 140,
+     "snippet": "this.accordions.groupCamping = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "accordions written in method via subscribe:call",
+     "file": "src/app/enter-data/accordion-manager/accordion-manager.component.ts",
+     "line": 143,
+     "snippet": "this.accordions.dayUse = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "accordions written in method via subscribe:call",
+     "file": "src/app/enter-data/accordion-manager/accordion-manager.component.ts",
+     "line": 146,
+     "snippet": "this.accordions.boating = true",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FrontcountryCampingAccordionComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FrontcountryCabinsAccordionComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "GroupCampingAccordionComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DayUseAccordionComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "BackcountryCampingAccordionComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "BackcountryCabinsAccordionComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "BoatingAccordionComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "FrontcountryCampingAccordionComponent",
+     "FrontcountryCabinsAccordionComponent",
+     "GroupCampingAccordionComponent",
+     "DayUseAccordionComponent",
+     "BackcountryCampingAccordionComponent",
+     "BackcountryCabinsAccordionComponent",
+     "BoatingAccordionComponent",
+     "CenteredTextBlockComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "accordions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BackcountryCabinsAccordionComponent",
+   "file": "src/app/enter-data/accordion-manager/backcountry-cabins-accordion/backcountry-cabins-accordion.component.ts",
+   "line": 11,
+   "selector": "app-backcountry-cabins-accordion",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "data written in subscribe (.subscribe)",
+     "file": "src/app/enter-data/accordion-manager/backcountry-cabins-accordion/backcountry-cabins-accordion.component.ts",
+     "line": 37,
+     "snippet": "this.data = res",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "summaries written in method via subscribe:call",
+     "file": "src/app/enter-data/accordion-manager/backcountry-cabins-accordion/backcountry-cabins-accordion.component.ts",
+     "line": 61,
+     "snippet": "this.summaries = [ { isLegacy: this.data?.isLegacy, attendanceLabel: 'Total People', attendanceItems: [ { itemName: 'Adu",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "AccordionComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "AccordionComponent",
+     "AccordionSummariesComponent",
+     "AccordionNotesComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "icons",
+     "data",
+     "variance",
+     "summaries"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BackcountryCampingAccordionComponent",
+   "file": "src/app/enter-data/accordion-manager/backcountry-camping-accordion/backcountry-camping-accordion.component.ts",
+   "line": 11,
+   "selector": "app-backcountry-camping-accordion",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "data written in subscribe (.subscribe)",
+     "file": "src/app/enter-data/accordion-manager/backcountry-camping-accordion/backcountry-camping-accordion.component.ts",
+     "line": 37,
+     "snippet": "this.data = res",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "summaries written in method via subscribe:call",
+     "file": "src/app/enter-data/accordion-manager/backcountry-camping-accordion/backcountry-camping-accordion.component.ts",
+     "line": 65,
+     "snippet": "this.summaries = [ { title: 'Non-resident revenue', revenueLabel: 'NET REVENUE', revenueItems: [ { itemName: 'Gross non-",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "summaries written in method via subscribe:call",
+     "file": "src/app/enter-data/accordion-manager/backcountry-camping-accordion/backcountry-camping-accordion.component.ts",
+     "line": 102,
+     "snippet": "this.summaries = [ { attendanceItems: [ { itemName: 'Adults (16+)', value: this.data?.peopleAdult, variance: this.varian",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "AccordionComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "AccordionComponent",
+     "AccordionSummariesComponent",
+     "AccordionNotesComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "icons",
+     "data",
+     "variance",
+     "summaries"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BoatingAccordionComponent",
+   "file": "src/app/enter-data/accordion-manager/boating-accordion/boating-accordion.component.ts",
+   "line": 11,
+   "selector": "app-boating-accordion",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "data written in subscribe (.subscribe)",
+     "file": "src/app/enter-data/accordion-manager/boating-accordion/boating-accordion.component.ts",
+     "line": 37,
+     "snippet": "this.data = res",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "summaries written in method via subscribe:call",
+     "file": "src/app/enter-data/accordion-manager/boating-accordion/boating-accordion.component.ts",
+     "line": 61,
+     "snippet": "this.summaries = [ { attendanceLabel: 'Boat Attendance', attendanceItems: [ { itemName: 'Nights on dock', value: this.da",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "AccordionComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "AccordionComponent",
+     "AccordionSummariesComponent",
+     "AccordionNotesComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "icons",
+     "data",
+     "variance",
+     "summaries"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DayUseAccordionComponent",
+   "file": "src/app/enter-data/accordion-manager/day-use-accordion/day-use-accordion.component.ts",
+   "line": 11,
+   "selector": "app-day-use-accordion",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "data written in subscribe (.subscribe)",
+     "file": "src/app/enter-data/accordion-manager/day-use-accordion/day-use-accordion.component.ts",
+     "line": 40,
+     "snippet": "this.data = res",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "summaries written in method via subscribe:call",
+     "file": "src/app/enter-data/accordion-manager/day-use-accordion/day-use-accordion.component.ts",
+     "line": 64,
+     "snippet": "this.summaries = [ { isLegacy: this.data?.isLegacy, title: 'People and vehicles', attendanceLabel: 'Total attendance (Pe",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "newSummaries written in method via subscribe:call",
+     "file": "src/app/enter-data/accordion-manager/day-use-accordion/day-use-accordion.component.ts",
+     "line": 130,
+     "snippet": "this.newSummaries = [{ title: 'Hot springs', attendanceItems: [ { itemName: 'Hot springs people', value: this.data?.othe",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "legacyNotes written in method via subscribe:call",
+     "file": "src/app/enter-data/accordion-manager/day-use-accordion/day-use-accordion.component.ts",
+     "line": 156,
+     "snippet": "this.legacyNotes = this.data?.legacyData?.legacy_dayUsePicnicShelterVarianceNote",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "miscSummaries written in method via subscribe:call",
+     "file": "src/app/enter-data/accordion-manager/day-use-accordion/day-use-accordion.component.ts",
+     "line": 157,
+     "snippet": "this.miscSummaries = [ { isLegacy: true, title: 'Miscellaneous Day Use', revenueItems: [ { itemName: 'Gross misc revenue",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "AccordionComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "AccordionComponent",
+     "AccordionSummariesComponent",
+     "AccordionNotesComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "icons",
+     "data",
+     "variance",
+     "summaries",
+     "newSummaries",
+     "legacyNotes",
+     "miscSummaries"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FrontcountryCabinsAccordionComponent",
+   "file": "src/app/enter-data/accordion-manager/frontcountry-cabins-accordion/frontcountry-cabins-accordion.component.ts",
+   "line": 11,
+   "selector": "app-frontcountry-cabins-accordion",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "data written in subscribe (.subscribe)",
+     "file": "src/app/enter-data/accordion-manager/frontcountry-cabins-accordion/frontcountry-cabins-accordion.component.ts",
+     "line": 37,
+     "snippet": "this.data = res",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "summaries written in method via subscribe:call",
+     "file": "src/app/enter-data/accordion-manager/frontcountry-cabins-accordion/frontcountry-cabins-accordion.component.ts",
+     "line": 62,
+     "snippet": "this.summaries = [ { isLegacy: true, title: 'Non-resident revenue', revenueLabel: 'NET REVENUE', revenueItems: [ { itemN",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "summaries written in method via subscribe:call",
+     "file": "src/app/enter-data/accordion-manager/frontcountry-cabins-accordion/frontcountry-cabins-accordion.component.ts",
+     "line": 98,
+     "snippet": "this.summaries = [ { attendanceLabel: 'Total attendance', attendanceItems: [ { itemName: 'Parties', value: this.data?.to",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "AccordionComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "AccordionComponent",
+     "AccordionSummariesComponent",
+     "AccordionNotesComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "icons",
+     "data",
+     "variance",
+     "summaries"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FrontcountryCampingAccordionComponent",
+   "file": "src/app/enter-data/accordion-manager/frontcountry-camping-accordion/frontcountry-camping-accordion.component.ts",
+   "line": 11,
+   "selector": "app-frontcountry-camping-accordion",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "data written in subscribe (.subscribe)",
+     "file": "src/app/enter-data/accordion-manager/frontcountry-camping-accordion/frontcountry-camping-accordion.component.ts",
+     "line": 37,
+     "snippet": "this.data = res",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "summaries written in method via subscribe:call",
+     "file": "src/app/enter-data/accordion-manager/frontcountry-camping-accordion/frontcountry-camping-accordion.component.ts",
+     "line": 61,
+     "snippet": "this.summaries = [ { isLegacy: this.data?.isLegacy || false, title: 'Camping party nights', subtitle: 'Winter rate parti",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "AccordionComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "AccordionComponent",
+     "AccordionSummariesComponent",
+     "AccordionNotesComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "icons",
+     "data",
+     "variance",
+     "summaries"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GroupCampingAccordionComponent",
+   "file": "src/app/enter-data/accordion-manager/group-camping-accordion/group-camping-accordion.component.ts",
+   "line": 11,
+   "selector": "app-group-camping-accordion",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "data written in subscribe (.subscribe)",
+     "file": "src/app/enter-data/accordion-manager/group-camping-accordion/group-camping-accordion.component.ts",
+     "line": 37,
+     "snippet": "this.data = res",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "summaries written in method via subscribe:call",
+     "file": "src/app/enter-data/accordion-manager/group-camping-accordion/group-camping-accordion.component.ts",
+     "line": 63,
+     "snippet": "this.summaries = [ { isLegacy: true, title: 'Standard rate groups', attendanceItems: [ { itemName: 'Standard group night",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "summaries written in method via subscribe:call",
+     "file": "src/app/enter-data/accordion-manager/group-camping-accordion/group-camping-accordion.component.ts",
+     "line": 133,
+     "snippet": "this.summaries = [ { title: 'Standard rate groups', attendanceLabel: 'Total People', attendanceItems: [ { itemName: 'Sta",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "AccordionComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "AccordionComponent",
+     "AccordionSummariesComponent",
+     "AccordionNotesComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "icons",
+     "data",
+     "variance",
+     "summaries"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EnterDataComponent",
+   "file": "src/app/enter-data/enter-data.component.ts",
+   "line": 10,
+   "selector": "app-enter-data",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "onChildRoute written in subscribe (.subscribe)",
+     "file": "src/app/enter-data/enter-data.component.ts",
+     "line": 41,
+     "snippet": "this.onChildRoute = event.url.split('?')[0] !== '/enter-data' ? true : false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "subAreaData written in subscribe (.subscribe)",
+     "file": "src/app/enter-data/enter-data.component.ts",
+     "line": 33,
+     "snippet": "this.subAreaData = res",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "urlParams written in subscribe (.subscribe)",
+     "file": "src/app/enter-data/enter-data.component.ts",
+     "line": 49,
+     "snippet": "this.urlParams = res",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SubAreaSearchComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "AccordionManagerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SubAreaSearchComponent",
+     "CenteredTextBlockComponent",
+     "AccordionManagerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "onChildRoute",
+     "subAreaData",
+     "text",
+     "urlParams"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SubAreaSearchComponent",
+   "file": "src/app/enter-data/sub-area-search/sub-area-search.component.ts",
+   "line": 11,
+   "selector": "app-sub-area-search",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/enter-data/sub-area-search/sub-area-search.component.ts",
+     "line": 60,
+     "snippet": "this.form?.controls?.['subArea']?.reset()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in timer (setTimeout)",
+     "file": "src/app/enter-data/sub-area-search/sub-area-search.component.ts",
+     "line": 98,
+     "snippet": "this.form.controls['subArea'].setValue(this.getLocalStorageSubAreaById(keys.subAreaId))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in timer (setTimeout)",
+     "file": "src/app/enter-data/sub-area-search/sub-area-search.component.ts",
+     "line": 110,
+     "snippet": "this.form.controls['park'].setValue(this.getLocalStorageParkById(keys.orcs))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/enter-data/sub-area-search/sub-area-search.component.ts",
+     "line": 54,
+     "snippet": "this.loading = res",
+     "inherited": null
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#historicalPill -> <ngds-typeahead-input [selectionListTemplate]>"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "TextToLoadingSpinnerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TextToLoadingSpinnerComponent",
+     "HistoricalPillComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 3
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form",
+     "maxDate",
+     "tz",
+     "_parks",
+     "_subAreas",
+     "loading"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ExportReportsComponent",
+   "file": "src/app/export-reports/export-reports.component.ts",
+   "line": 20,
+   "selector": "app-export-reports",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/export-reports/export-reports.component.ts",
+     "line": 417,
+     "snippet": "this.cd.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/export-reports/export-reports.component.ts",
+     "line": 98,
+     "snippet": "this.form.controls['year'].setValue( [ startDate.toFormat(this.dateFormat), endDate.toFormat(this.dateFormat), ], { emit",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/export-reports/export-reports.component.ts",
+     "line": 114,
+     "snippet": "this.form.controls['dateRange'].setValue( [ startDate.toFormat(this.dateFormat), endDate.toFormat(this.dateFormat), ], {",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/export-reports/export-reports.component.ts",
+     "line": 147,
+     "snippet": "this.form.controls['park'].setValue( this.getLocalStorageParkById(changes.orcs), )",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/export-reports/export-reports.component.ts",
+     "line": 163,
+     "snippet": "this.form.get('dateRange').disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/export-reports/export-reports.component.ts",
+     "line": 164,
+     "snippet": "this.form.controls['dateRange'].setValue(null)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/export-reports/export-reports.component.ts",
+     "line": 166,
+     "snippet": "this.form.get('dateRange').enable()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/export-reports/export-reports.component.ts",
+     "line": 173,
+     "snippet": "this.form.get('park').disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/export-reports/export-reports.component.ts",
+     "line": 174,
+     "snippet": "this.form.controls['park'].setValue('')",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/export-reports/export-reports.component.ts",
+     "line": 176,
+     "snippet": "this.form.get('park').enable()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 7
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "form",
+     "dateFormat",
+     "maxDate",
+     "duration",
+     "_parks",
+     "status",
+     "progressBarColour",
+     "percentageComplete",
+     "animated",
+     "progressBarTextOverride",
+     "activeTab",
+     "currentState",
+     "exportMessage",
+     "dateGenerated"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FooterComponent",
+   "file": "src/app/footer/footer.component.ts",
+   "line": 3,
+   "selector": "app-footer",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BackcountryCabinsComponent",
+   "file": "src/app/forms/backcountry-cabins/backcountry-cabins.component.ts",
+   "line": 13,
+   "selector": "app-backcountry-cabins",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "varianceData written in subscribe (.subscribe)",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 60,
+     "snippet": "this.varianceData = res",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "varianceData written in subscribe (.subscribe)",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 107,
+     "snippet": "this.varianceData = res.fields",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 86,
+     "snippet": "this.form?.controls?.['notes']?.setValue(res)",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 89,
+     "snippet": "this.form?.controls?.['notes']?.reset()",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 96,
+     "snippet": "this.form?.controls?.['notes']?.setValue(res)",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 110,
+     "snippet": "this.form?.controls[field].markAsTouched()",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in after-await",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 152,
+     "snippet": "this.form.controls[field].defaultValue = this.data[field]",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in after-await",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 155,
+     "snippet": "this.form.reset()",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in after-await",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 196,
+     "snippet": "this?.form?.controls[field].markAsTouched()",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 53,
+     "snippet": "this.loading = res",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "attendanceTotal written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/forms/backcountry-cabins/backcountry-cabins.component.ts",
+     "line": 51,
+     "snippet": "this.attendanceTotal = this.formulaService.backcountryCabinsAttendance( [this.form.controls['peopleAdult'].value, this.f",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "revenueTotal written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/forms/backcountry-cabins/backcountry-cabins.component.ts",
+     "line": 56,
+     "snippet": "this.revenueTotal = this.formulaService.basicNetRevenue([ this.form.controls['revenueFamily'].value ])",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "nonResidentRevenueTotal written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/forms/backcountry-cabins/backcountry-cabins.component.ts",
+     "line": 59,
+     "snippet": "this.nonResidentRevenueTotal = this.formulaService.nonResidentNetRevenue([ this.form.controls['otherRevenueGrossNonResid",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showVarianceModal written in after-await",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 198,
+     "snippet": "this.showVarianceModal = true",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#popover -> <app-non-resident-revenue [popoverTemplate]>"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ParkHeaderComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "SubmitButtonComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ParkHeaderComponent",
+     "CalculationDisplayComponent",
+     "NonResidentRevenueComponent",
+     "CancelButtonComponent",
+     "SubmitButtonComponent",
+     "VarianceWarningModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 7
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "varianceData",
+     "form",
+     "invalidConfig",
+     "loading",
+     "attendanceTotal",
+     "revenueTotal",
+     "nonResidentRevenueTotal",
+     "varianceReasonsForm",
+     "varianceReasons",
+     "showVarianceModal"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "RootFormComponent"
+   ],
+   "base_files": [
+    "src/app/forms/root-form/root-form.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "BackcountryCampingComponent",
+   "file": "src/app/forms/backcountry-camping/backcountry-camping.component.ts",
+   "line": 13,
+   "selector": "app-backcountry-camping",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "varianceData written in subscribe (.subscribe)",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 60,
+     "snippet": "this.varianceData = res",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "varianceData written in subscribe (.subscribe)",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 107,
+     "snippet": "this.varianceData = res.fields",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 86,
+     "snippet": "this.form?.controls?.['notes']?.setValue(res)",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 89,
+     "snippet": "this.form?.controls?.['notes']?.reset()",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 96,
+     "snippet": "this.form?.controls?.['notes']?.setValue(res)",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 110,
+     "snippet": "this.form?.controls[field].markAsTouched()",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in after-await",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 152,
+     "snippet": "this.form.controls[field].defaultValue = this.data[field]",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in after-await",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 155,
+     "snippet": "this.form.reset()",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in after-await",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 196,
+     "snippet": "this?.form?.controls[field].markAsTouched()",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 53,
+     "snippet": "this.loading = res",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "revenueTotal written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/forms/backcountry-camping/backcountry-camping.component.ts",
+     "line": 50,
+     "snippet": "this.revenueTotal = this.formulaService.basicNetRevenue([ this.form.controls['grossCampingRevenue'].value ])",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "nonResidentRevenueTotal written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/forms/backcountry-camping/backcountry-camping.component.ts",
+     "line": 53,
+     "snippet": "this.nonResidentRevenueTotal = this.formulaService.nonResidentNetRevenue([ this.form.controls['otherRevenueGrossNonResid",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showVarianceModal written in after-await",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 198,
+     "snippet": "this.showVarianceModal = true",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#popover -> <app-non-resident-revenue [popoverTemplate]>"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ParkHeaderComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "SubmitButtonComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ParkHeaderComponent",
+     "CalculationDisplayComponent",
+     "NonResidentRevenueComponent",
+     "CancelButtonComponent",
+     "SubmitButtonComponent",
+     "VarianceWarningModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 6
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "varianceData",
+     "form",
+     "invalidConfig",
+     "loading",
+     "revenueTotal",
+     "nonResidentRevenueTotal",
+     "varianceReasonsForm",
+     "varianceReasons",
+     "showVarianceModal"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "RootFormComponent"
+   ],
+   "base_files": [
+    "src/app/forms/root-form/root-form.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "BoatingComponent",
+   "file": "src/app/forms/boating/boating.component.ts",
+   "line": 13,
+   "selector": "app-boating",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "varianceData written in subscribe (.subscribe)",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 60,
+     "snippet": "this.varianceData = res",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "varianceData written in subscribe (.subscribe)",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 107,
+     "snippet": "this.varianceData = res.fields",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 86,
+     "snippet": "this.form?.controls?.['notes']?.setValue(res)",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 89,
+     "snippet": "this.form?.controls?.['notes']?.reset()",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 96,
+     "snippet": "this.form?.controls?.['notes']?.setValue(res)",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 110,
+     "snippet": "this.form?.controls[field].markAsTouched()",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in after-await",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 152,
+     "snippet": "this.form.controls[field].defaultValue = this.data[field]",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in after-await",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 155,
+     "snippet": "this.form.reset()",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in after-await",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 196,
+     "snippet": "this?.form?.controls[field].markAsTouched()",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 53,
+     "snippet": "this.loading = res",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "attendanceTotal written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/forms/boating/boating.component.ts",
+     "line": 52,
+     "snippet": "this.attendanceTotal = this.formulaService.boatingAttendance( [ this.form.controls['boatAttendanceNightsOnDock'].value, ",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "revenueTotal written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/forms/boating/boating.component.ts",
+     "line": 60,
+     "snippet": "this.revenueTotal = this.formulaService.basicNetRevenue([ this.form.controls['boatRevenueGross'].value ])",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "nonResidentRevenueTotal written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/forms/boating/boating.component.ts",
+     "line": 63,
+     "snippet": "this.nonResidentRevenueTotal = this.formulaService.nonResidentNetRevenue([ this.form.controls['otherRevenueGrossNonResid",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showVarianceModal written in after-await",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 198,
+     "snippet": "this.showVarianceModal = true",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#popover -> <app-non-resident-revenue [popoverTemplate]>"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ParkHeaderComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "SubmitButtonComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ParkHeaderComponent",
+     "CalculationDisplayComponent",
+     "NonResidentRevenueComponent",
+     "CancelButtonComponent",
+     "SubmitButtonComponent",
+     "VarianceWarningModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 7
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "varianceData",
+     "form",
+     "invalidConfig",
+     "loading",
+     "attendanceTotal",
+     "revenueTotal",
+     "nonResidentRevenueTotal",
+     "varianceReasonsForm",
+     "varianceReasons",
+     "showVarianceModal"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "RootFormComponent"
+   ],
+   "base_files": [
+    "src/app/forms/root-form/root-form.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "CancelButtonComponent",
+   "file": "src/app/forms/cancel-button/cancel-button.component.ts",
+   "line": 8,
+   "selector": "app-cancel-button",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "disabled"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DayUseComponent",
+   "file": "src/app/forms/day-use/day-use.component.ts",
+   "line": 13,
+   "selector": "app-day-use",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "varianceData written in subscribe (.subscribe)",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 60,
+     "snippet": "this.varianceData = res",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "varianceData written in subscribe (.subscribe)",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 107,
+     "snippet": "this.varianceData = res.fields",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 86,
+     "snippet": "this.form?.controls?.['notes']?.setValue(res)",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 89,
+     "snippet": "this.form?.controls?.['notes']?.reset()",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 96,
+     "snippet": "this.form?.controls?.['notes']?.setValue(res)",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 110,
+     "snippet": "this.form?.controls[field].markAsTouched()",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in after-await",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 152,
+     "snippet": "this.form.controls[field].defaultValue = this.data[field]",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in after-await",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 155,
+     "snippet": "this.form.reset()",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in after-await",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 196,
+     "snippet": "this?.form?.controls[field].markAsTouched()",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 53,
+     "snippet": "this.loading = res",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "attendanceTotal written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/forms/day-use/day-use.component.ts",
+     "line": 55,
+     "snippet": "this.attendanceTotal = this.formulaService.dayUseVehicleAttendance( [this.form.controls['peopleAndVehiclesTrail'].value]",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "picnicRevenueTotal written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/forms/day-use/day-use.component.ts",
+     "line": 62,
+     "snippet": "this.picnicRevenueTotal = this.formulaService.basicNetRevenue([ this.form.controls['picnicRevenueGross'].value ])",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "otherRevenueTotal written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/forms/day-use/day-use.component.ts",
+     "line": 65,
+     "snippet": "this.otherRevenueTotal = this.formulaService.basicNetRevenue([ this.form.controls['otherDayUseRevenueHotSprings'].value ",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showVarianceModal written in after-await",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 198,
+     "snippet": "this.showVarianceModal = true",
+     "inherited": "RootFormComponent"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ParkHeaderComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "SubmitButtonComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ParkHeaderComponent",
+     "InfoTextComponent",
+     "CalculationDisplayComponent",
+     "CancelButtonComponent",
+     "SubmitButtonComponent",
+     "VarianceWarningModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 11
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "varianceData",
+     "form",
+     "invalidConfig",
+     "loading",
+     "attendanceTotal",
+     "picnicRevenueTotal",
+     "otherRevenueTotal",
+     "varianceReasonsForm",
+     "varianceReasons",
+     "showVarianceModal"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "RootFormComponent"
+   ],
+   "base_files": [
+    "src/app/forms/root-form/root-form.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "FrontcountryCabinsComponent",
+   "file": "src/app/forms/frontcountry-cabins/frontcountry-cabins.component.ts",
+   "line": 12,
+   "selector": "app-frontcountry-cabins",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "varianceData written in subscribe (.subscribe)",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 60,
+     "snippet": "this.varianceData = res",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "varianceData written in subscribe (.subscribe)",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 107,
+     "snippet": "this.varianceData = res.fields",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 86,
+     "snippet": "this.form?.controls?.['notes']?.setValue(res)",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 89,
+     "snippet": "this.form?.controls?.['notes']?.reset()",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 96,
+     "snippet": "this.form?.controls?.['notes']?.setValue(res)",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 110,
+     "snippet": "this.form?.controls[field].markAsTouched()",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in after-await",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 152,
+     "snippet": "this.form.controls[field].defaultValue = this.data[field]",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in after-await",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 155,
+     "snippet": "this.form.reset()",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in after-await",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 196,
+     "snippet": "this?.form?.controls[field].markAsTouched()",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 53,
+     "snippet": "this.loading = res",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "attendanceTotal written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/forms/frontcountry-cabins/frontcountry-cabins.component.ts",
+     "line": 48,
+     "snippet": "this.attendanceTotal = this.formulaService.frontcountryCabinsAttendance( [ this.form.controls['totalAttendanceParties'].",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "revenueTotal written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/forms/frontcountry-cabins/frontcountry-cabins.component.ts",
+     "line": 54,
+     "snippet": "this.revenueTotal = this.formulaService.basicNetRevenue([ this.form.controls['revenueGrossCamping'] .value ])",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "nonResidentRevenueTotal written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/forms/frontcountry-cabins/frontcountry-cabins.component.ts",
+     "line": 58,
+     "snippet": "this.nonResidentRevenueTotal = this.formulaService.nonResidentNetRevenue([ this.form.controls['otherRevenueGrossNonResid",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showVarianceModal written in after-await",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 198,
+     "snippet": "this.showVarianceModal = true",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#popover -> <app-non-resident-revenue [popoverTemplate]>"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ParkHeaderComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "SubmitButtonComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ParkHeaderComponent",
+     "InfoTextComponent",
+     "CalculationDisplayComponent",
+     "NonResidentRevenueComponent",
+     "CancelButtonComponent",
+     "SubmitButtonComponent",
+     "VarianceWarningModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 5
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "varianceData",
+     "form",
+     "invalidConfig",
+     "loading",
+     "attendanceTotal",
+     "revenueTotal",
+     "nonResidentRevenueTotal",
+     "varianceReasonsForm",
+     "varianceReasons",
+     "showVarianceModal"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "RootFormComponent"
+   ],
+   "base_files": [
+    "src/app/forms/root-form/root-form.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "FrontcountryCampingComponent",
+   "file": "src/app/forms/frontcountry-camping/frontcountry-camping.component.ts",
+   "line": 14,
+   "selector": "app-frontcountry-camping",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "winter written in subscribe (.subscribe)",
+     "file": "src/app/forms/frontcountry-camping/frontcountry-camping.component.ts",
+     "line": 91,
+     "snippet": "this.winter = value",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "winter written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/forms/frontcountry-camping/frontcountry-camping.component.ts",
+     "line": 97,
+     "snippet": "this.winter = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "varianceData written in subscribe (.subscribe)",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 60,
+     "snippet": "this.varianceData = res",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "varianceData written in subscribe (.subscribe)",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 107,
+     "snippet": "this.varianceData = res.fields",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 86,
+     "snippet": "this.form?.controls?.['notes']?.setValue(res)",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 89,
+     "snippet": "this.form?.controls?.['notes']?.reset()",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 96,
+     "snippet": "this.form?.controls?.['notes']?.setValue(res)",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 110,
+     "snippet": "this.form?.controls[field].markAsTouched()",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in after-await",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 152,
+     "snippet": "this.form.controls[field].defaultValue = this.data[field]",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in after-await",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 155,
+     "snippet": "this.form.reset()",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in after-await",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 196,
+     "snippet": "this?.form?.controls[field].markAsTouched()",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 53,
+     "snippet": "this.loading = res",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "offSeason written in subscribe (.subscribe)",
+     "file": "src/app/forms/frontcountry-camping/frontcountry-camping.component.ts",
+     "line": 113,
+     "snippet": "this.offSeason = value",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "offSeason written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/forms/frontcountry-camping/frontcountry-camping.component.ts",
+     "line": 119,
+     "snippet": "this.offSeason = true",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "partyAttendanceTotal written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/forms/frontcountry-camping/frontcountry-camping.component.ts",
+     "line": 126,
+     "snippet": "this.partyAttendanceTotal = this.formulaService.frontcountryCampingPartyAttendance( [ this.form.controls['winterCampingP",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "partyRevenueTotal written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/forms/frontcountry-camping/frontcountry-camping.component.ts",
+     "line": 147,
+     "snippet": "this.partyRevenueTotal = this.formulaService.basicNetRevenue([ this.form.controls['campingPartyNightsRevenueGross'].valu",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "vehicleAttendanceTotal written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/forms/frontcountry-camping/frontcountry-camping.component.ts",
+     "line": 141,
+     "snippet": "this.vehicleAttendanceTotal = this.formulaService.frontcountryCampingSecondCarAttendance([ this.form.controls['secondCar",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "vehicleRevenueTotal written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/forms/frontcountry-camping/frontcountry-camping.component.ts",
+     "line": 150,
+     "snippet": "this.vehicleRevenueTotal = this.formulaService.basicNetRevenue([ this.form.controls['secondCarsRevenueGross'].value ])",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "nonResidentRevenueTotal written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/forms/frontcountry-camping/frontcountry-camping.component.ts",
+     "line": 160,
+     "snippet": "this.nonResidentRevenueTotal = this.formulaService.nonResidentNetRevenue([ this.form.controls['otherRevenueGrossNonResid",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "otherRevenueTotal written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/forms/frontcountry-camping/frontcountry-camping.component.ts",
+     "line": 153,
+     "snippet": "this.otherRevenueTotal = this.formulaService.basicNetRevenue([ this.form.controls['otherRevenueGrossSani'].value, this.f",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showVarianceModal written in after-await",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 198,
+     "snippet": "this.showVarianceModal = true",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#popover -> <app-non-resident-revenue [popoverTemplate]>"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ParkHeaderComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "SubmitButtonComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ParkHeaderComponent",
+     "InfoTextComponent",
+     "CalculationDisplayComponent",
+     "NonResidentRevenueComponent",
+     "CancelButtonComponent",
+     "SubmitButtonComponent",
+     "VarianceWarningModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 20
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "winter",
+     "varianceData",
+     "form",
+     "invalidConfig",
+     "loading",
+     "offSeason",
+     "partyAttendanceTotal",
+     "partyRevenueTotal",
+     "vehicleAttendanceTotal",
+     "vehicleRevenueTotal",
+     "nonResidentRevenueTotal",
+     "otherRevenueTotal",
+     "varianceReasonsForm",
+     "varianceReasons",
+     "showVarianceModal"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "RootFormComponent"
+   ],
+   "base_files": [
+    "src/app/forms/root-form/root-form.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "GroupCampingComponent",
+   "file": "src/app/forms/group-camping/group-camping.component.ts",
+   "line": 13,
+   "selector": "app-group-camping",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "varianceData written in subscribe (.subscribe)",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 60,
+     "snippet": "this.varianceData = res",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "varianceData written in subscribe (.subscribe)",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 107,
+     "snippet": "this.varianceData = res.fields",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 86,
+     "snippet": "this.form?.controls?.['notes']?.setValue(res)",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 89,
+     "snippet": "this.form?.controls?.['notes']?.reset()",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 96,
+     "snippet": "this.form?.controls?.['notes']?.setValue(res)",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 110,
+     "snippet": "this.form?.controls[field].markAsTouched()",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in after-await",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 152,
+     "snippet": "this.form.controls[field].defaultValue = this.data[field]",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in after-await",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 155,
+     "snippet": "this.form.reset()",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in after-await",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 196,
+     "snippet": "this?.form?.controls[field].markAsTouched()",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 53,
+     "snippet": "this.loading = res",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "attendanceTotal written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/forms/group-camping/group-camping.component.ts",
+     "line": 57,
+     "snippet": "this.attendanceTotal = this.formulaService.groupCampingStandardAttendance([ this.form.controls['standardRateGroupsTotalP",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "standardRevenueTotal written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/forms/group-camping/group-camping.component.ts",
+     "line": 62,
+     "snippet": "this.standardRevenueTotal = this.formulaService.basicNetRevenue([ this.form.controls['standardRateGroupsRevenueGross'].v",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "youthRevenueTotal written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/forms/group-camping/group-camping.component.ts",
+     "line": 65,
+     "snippet": "this.youthRevenueTotal = this.formulaService.basicNetRevenue([ this.form.controls['youthRateGroupsRevenueGross'].value ]",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "nonResidentRevenueTotal written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/forms/group-camping/group-camping.component.ts",
+     "line": 68,
+     "snippet": "this.nonResidentRevenueTotal = this.formulaService.nonResidentNetRevenue([ this.form.controls['otherRevenueGrossNonResid",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showVarianceModal written in after-await",
+     "file": "src/app/forms/root-form/root-form.component.ts",
+     "line": 198,
+     "snippet": "this.showVarianceModal = true",
+     "inherited": "RootFormComponent"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#popover -> <app-non-resident-revenue [popoverTemplate]>"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ParkHeaderComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "SubmitButtonComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ParkHeaderComponent",
+     "CalculationDisplayComponent",
+     "InfoTextComponent",
+     "NonResidentRevenueComponent",
+     "CancelButtonComponent",
+     "SubmitButtonComponent",
+     "VarianceWarningModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 11
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "varianceData",
+     "form",
+     "invalidConfig",
+     "loading",
+     "attendanceTotal",
+     "standardRevenueTotal",
+     "youthRevenueTotal",
+     "nonResidentRevenueTotal",
+     "varianceReasonsForm",
+     "varianceReasons",
+     "showVarianceModal"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "RootFormComponent"
+   ],
+   "base_files": [
+    "src/app/forms/root-form/root-form.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "ParkHeaderComponent",
+   "file": "src/app/forms/park-header/park-header.component.ts",
+   "line": 7,
+   "selector": "app-park-header",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "parkName written in subscribe (.subscribe)",
+     "file": "src/app/forms/park-header/park-header.component.ts",
+     "line": 27,
+     "snippet": "this.parkName = res.parkName",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "subAreaName written in subscribe (.subscribe)",
+     "file": "src/app/forms/park-header/park-header.component.ts",
+     "line": 28,
+     "snippet": "this.subAreaName = res.subAreaName",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "date written in subscribe (.subscribe)",
+     "file": "src/app/forms/park-header/park-header.component.ts",
+     "line": 29,
+     "snippet": "this.date = res.date ? this.utils.convertYYYYMMToMMMMYYYY(res.date) : '-'",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "parkName",
+     "subAreaName",
+     "date"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RootFormComponent",
+   "file": "src/app/forms/root-form/root-form.component.ts",
+   "line": 13,
+   "selector": "app-root-form",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SubmitButtonComponent",
+   "file": "src/app/forms/submit-button/submit-button.component.ts",
+   "line": 3,
+   "selector": "app-submit-button",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "probable",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "TextToLoadingSpinnerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TextToLoadingSpinnerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "disabled"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "VarianceWarningModalComponent",
+   "file": "src/app/forms/variance-warning-modal/variance-warning-modal.component.ts",
+   "line": 4,
+   "selector": "app-variance-warning-modal",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HeaderComponent",
+   "file": "src/app/header/header.component.ts",
+   "line": 7,
+   "selector": "app-header",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "currentRoute written in subscribe (.subscribe)",
+     "file": "src/app/header/header.component.ts",
+     "line": 46,
+     "snippet": "this.currentRoute = event",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "showSideBar",
+     "isAuthorized",
+     "welcomeMsg",
+     "isMenuCollapsed",
+     "routes",
+     "currentRoute",
+     "showBanner",
+     "envName"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HomeComponent",
+   "file": "src/app/home/home.component.ts",
+   "line": 4,
+   "selector": "app-home",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "NavCardComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "cardConfig"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FiscalYearLockTableComponent",
+   "file": "src/app/lock-records/fiscal-year-lock-table/fiscal-year-lock-table.component.ts",
+   "line": 8,
+   "selector": "app-fiscal-year-lock-table",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "tableRows written in subscribe (.subscribe)",
+     "file": "src/app/lock-records/fiscal-year-lock-table/fiscal-year-lock-table.component.ts",
+     "line": 27,
+     "snippet": "this.tableRows = this.filterLockedYears(res)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TableComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "columnSchema",
+     "tableRows"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FiscalYearUnlockerComponent",
+   "file": "src/app/lock-records/fiscal-year-lock-table/fiscal-year-unlocker/fiscal-year-unlocker.component.ts",
+   "line": 4,
+   "selector": "app-fiscal-year-unlocker",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LockRecordsComponent",
+   "file": "src/app/lock-records/lock-records.component.ts",
+   "line": 9,
+   "selector": "app-lock-records",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/lock-records/lock-records.component.ts",
+     "line": 46,
+     "snippet": "this.form.controls['year'].setValue([ startDate.toFormat(this.dateFormat), endDate.toFormat(this.dateFormat), ], { emitE",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "fiscalYearsList written in subscribe (.subscribe)",
+     "file": "src/app/lock-records/lock-records.component.ts",
+     "line": 39,
+     "snippet": "this.fiscalYearsList = res",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "TextToLoadingSpinnerComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FiscalYearLockTableComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TextToLoadingSpinnerComponent",
+     "FiscalYearLockTableComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form",
+     "duration",
+     "dateFormat",
+     "maxDate",
+     "fiscalYearsList"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LoginComponent",
+   "file": "src/app/login/login.component.ts",
+   "line": 5,
+   "selector": "app-login",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AddSubareaComponent",
+   "file": "src/app/manage-subareas/add-subarea/add-subarea.component.ts",
+   "line": 3,
+   "selector": "app-add-subarea",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SubareaFormComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SubareaFormComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EditSubareaComponent",
+   "file": "src/app/manage-subareas/edit-subarea/edit-subarea.component.ts",
+   "line": 9,
+   "selector": "app-edit-subarea",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "src/app/manage-subareas/edit-subarea/edit-subarea.component.ts",
+     "line": 45,
+     "snippet": "this.form.controls['parkName'].setValue(null)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "src/app/manage-subareas/edit-subarea/edit-subarea.component.ts",
+     "line": 61,
+     "snippet": "this.form.controls['subAreaName'].setValue(null)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/manage-subareas/edit-subarea/edit-subarea.component.ts",
+     "line": 72,
+     "snippet": "this.form.controls['subAreaName'].setValue(null)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SubareaFormComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SubareaFormComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form",
+     "_parks",
+     "_subareas",
+     "_selectedSubarea"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ManageSubareasComponent",
+   "file": "src/app/manage-subareas/manage-subareas.component.ts",
+   "line": 5,
+   "selector": "app-manage-subareas",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "AddSubareaComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "EditSubareaComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "AddSubareaComponent",
+     "EditSubareaComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "_activeTab"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ReviewModalComponent",
+   "file": "src/app/manage-subareas/review-modal/review-modal.component.ts",
+   "line": 4,
+   "selector": "app-review-modal",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "newData written in method via after-view-hook:call",
+     "file": "src/app/manage-subareas/review-modal/review-modal.component.ts",
+     "line": 61,
+     "snippet": "this.newData.splice(this.newData.indexOf(activities), 1)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "newData written in method via after-view-hook:call",
+     "file": "src/app/manage-subareas/review-modal/review-modal.component.ts",
+     "line": 62,
+     "snippet": "this.newData.push({ label: 'Activities', value: convertedActivities.join(', ') })",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "title",
+     "editMode",
+     "newData",
+     "oldData"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SubareaFormComponent",
+   "file": "src/app/manage-subareas/subarea-form/subarea-form.component.ts",
+   "line": 9,
+   "selector": "app-subarea-form",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/manage-subareas/subarea-form/subarea-form.component.ts",
+     "line": 118,
+     "snippet": "this.form.controls['parkName'].setValue(value)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/manage-subareas/subarea-form/subarea-form.component.ts",
+     "line": 119,
+     "snippet": "this.form.controls['orcs'].markAsDirty()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/manage-subareas/subarea-form/subarea-form.component.ts",
+     "line": 120,
+     "snippet": "this.form.controls['parkName'].markAsDirty()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/manage-subareas/subarea-form/subarea-form.component.ts",
+     "line": 131,
+     "snippet": "this.form.controls['orcs'].setValue(value)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/manage-subareas/subarea-form/subarea-form.component.ts",
+     "line": 132,
+     "snippet": "this.form.controls['orcs'].markAsDirty()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/manage-subareas/subarea-form/subarea-form.component.ts",
+     "line": 133,
+     "snippet": "this.form.controls['parkName'].markAsDirty()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/manage-subareas/subarea-form/subarea-form.component.ts",
+     "line": 195,
+     "snippet": "this.form.controls['section'].setValue(null)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/manage-subareas/subarea-form/subarea-form.component.ts",
+     "line": 213,
+     "snippet": "this.form.controls['managementArea'].setValue(null)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in after-await",
+     "file": "src/app/manage-subareas/subarea-form/subarea-form.component.ts",
+     "line": 326,
+     "snippet": "this.form.reset()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "src/app/manage-subareas/subarea-form/subarea-form.component.ts",
+     "line": 359,
+     "snippet": "this.form.controls['orcs'].setValue(park.value)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "src/app/manage-subareas/subarea-form/subarea-form.component.ts",
+     "line": 369,
+     "snippet": "this.form.controls['bundle'].setValue(this.matchDataString(data.bundle, this._bundles))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "src/app/manage-subareas/subarea-form/subarea-form.component.ts",
+     "line": 389,
+     "snippet": "this.form.controls['managementArea'].setValue(this.matchDataString(data.managementArea, this._managementAreas))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "src/app/manage-subareas/subarea-form/subarea-form.component.ts",
+     "line": 392,
+     "snippet": "this.form.controls['section'].setValue(this.matchDataString(data.section, this._sections))",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ReviewModalComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ReviewModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 8
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form",
+     "_parks",
+     "editMode",
+     "_parkNames",
+     "_regions",
+     "_sections",
+     "_managementAreas",
+     "_bundles",
+     "activities",
+     "showReviewModal",
+     "newData",
+     "oldData"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NotAuthorizedComponent",
+   "file": "src/app/not-authorized/not-authorized.component.ts",
+   "line": 5,
+   "selector": "app-not-authorized",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AccordionNotesComponent",
+   "file": "src/app/shared/components/accordion/accordion-notes/accordion-notes.component.ts",
+   "line": 3,
+   "selector": "app-accordion-notes",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "notes",
+     "label"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AccordionSummariesComponent",
+   "file": "src/app/shared/components/accordion/accordion-summaries/accordion-summaries.component.ts",
+   "line": 4,
+   "selector": "app-accordion-summaries",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SummarySectionComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "summaries"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AccordionComponent",
+   "file": "src/app/shared/components/accordion/accordion.component.ts",
+   "line": 16,
+   "selector": "app-accordion",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/shared/components/accordion/accordion.component.ts",
+     "line": 72,
+     "snippet": "this.cd.detectChanges()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isFiscalYearLocked",
+     "recordLock",
+     "id",
+     "icon",
+     "title",
+     "isLegacy",
+     "variance",
+     "secondaryText"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "iconSize"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SummarySectionComponent",
+   "file": "src/app/shared/components/accordion/summary-section/summary-section.component.ts",
+   "line": 25,
+   "selector": "app-summary-section",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "formulaService": "FormulaService"
+   },
+   "children": {
+    "resolved": [
+     "CalculationDisplayComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "section"
+    ],
+    "service": [
+     "formulaService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BreadcrumbComponent",
+   "file": "src/app/shared/components/breadcrumb/breadcrumb.component.ts",
+   "line": 8,
+   "selector": "app-breadcrumb",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "breadcrumbs written in subscribe (.subscribe)",
+     "file": "src/app/shared/components/breadcrumb/breadcrumb.component.ts",
+     "line": 31,
+     "snippet": "this.breadcrumbs = res",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "lastBreadcrumb written in subscribe (.subscribe)",
+     "file": "src/app/shared/components/breadcrumb/breadcrumb.component.ts",
+     "line": 32,
+     "snippet": "this.lastBreadcrumb = this.breadcrumbs.pop()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "breadcrumbs (subscribe); the same function just assigned breadcrumbs",
+     "line": 32
+    },
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "breadcrumbs (subscribe); the same function just assigned breadcrumbs",
+     "line": 34
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "breadcrumbs",
+     "lastBreadcrumb"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CenteredTextBlockComponent",
+   "file": "src/app/shared/components/centered-text-block/centered-text-block.component.ts",
+   "line": 3,
+   "selector": "app-centered-text-block",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "text"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CalculationDisplayComponent",
+   "file": "src/app/shared/components/forms/calculation-display/calculation-display.component.ts",
+   "line": 4,
+   "selector": "app-calculation-display",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "formulaService": "FormulaService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "colorClass",
+     "label",
+     "value",
+     "subtext"
+    ],
+    "service": [
+     "formulaService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HistoricalPillComponent",
+   "file": "src/app/shared/components/historical-pill/historical-pill.component.ts",
+   "line": 3,
+   "selector": "app-historical-pill",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "matches",
+     "typeaheadTemplateMethods",
+     "query"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InfiniteLoadingBarComponent",
+   "file": "src/app/shared/components/infinite-loading-bar/infinite-loading-bar.component.ts",
+   "line": 5,
+   "selector": "app-infinite-loading-bar",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/shared/components/infinite-loading-bar/infinite-loading-bar.component.ts",
+     "line": 19,
+     "snippet": "this.loading = res",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "loading"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InfoTextComponent",
+   "file": "src/app/shared/components/info-text/info-text.component.ts",
+   "line": 3,
+   "selector": "app-info-text",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "text"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NavCardComponent",
+   "file": "src/app/shared/components/nav-card/nav-card.component.ts",
+   "line": 4,
+   "selector": "app-nav-card",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "cardHeader",
+     "cardTitle",
+     "cardText"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NonResidentRevenueComponent",
+   "file": "src/app/shared/components/non-resident-revenue/non-resident-revenue.component.ts",
+   "line": 5,
+   "selector": "app-non-resident-revenue",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "BackcountryCabinsComponent mutates form.controls.[] bound to [control]; this template does not look at that inside control"
+    },
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "BackcountryCampingComponent mutates form.controls.[] bound to [control]; this template does not look at that inside control"
+    },
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "BoatingComponent mutates form.controls.[] bound to [control]; this template does not look at that inside control"
+    },
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "FrontcountryCabinsComponent mutates form.controls.[] bound to [control]; this template does not look at that inside control"
+    },
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "FrontcountryCampingComponent mutates form.controls.[] bound to [control]; this template does not look at that inside control"
+    },
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "GroupCampingComponent mutates form.controls.[] bound to [control]; this template does not look at that inside control"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoTextComponent",
+     "CalculationDisplayComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "popoverData",
+     "popoverTemplate",
+     "control",
+     "invalidConfig",
+     "loading",
+     "total"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SidebarComponent",
+   "file": "src/app/shared/components/sidebar/sidebar.component.ts",
+   "line": 9,
+   "selector": "app-sidebar",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "hide written in subscribe (.subscribe)",
+     "file": "src/app/shared/components/sidebar/sidebar.component.ts",
+     "line": 56,
+     "snippet": "this.hide = hide",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "currentRoute written in subscribe (.subscribe)",
+     "file": "src/app/shared/components/sidebar/sidebar.component.ts",
+     "line": 50,
+     "snippet": "this.currentRoute = this.getPathFromUrl(event['url'])",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "hide",
+     "routes",
+     "currentRoute"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TableRowComponent",
+   "file": "src/app/shared/components/table/table-row/table-row.component.ts",
+   "line": 11,
+   "selector": "[app-table-row]",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "instance-assignment-unresolved",
+     "detail": "cellTemplateComponent.instance.data = this.rowData",
+     "line": 53
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "columnSchema",
+     "rowData"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TableComponent",
+   "file": "src/app/shared/components/table/table.component.ts",
+   "line": 13,
+   "selector": "app-table",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TableRowComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "columnSchema",
+     "rows",
+     "emptyTableMsg"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TextToLoadingSpinnerComponent",
+   "file": "src/app/shared/components/text-to-loading-spinner/text-to-loading-spinner.component.ts",
+   "line": 13,
+   "selector": "app-text-to-loading-spinner",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/shared/components/text-to-loading-spinner/text-to-loading-spinner.component.ts",
+     "line": 42,
+     "snippet": "this.cdr.detectChanges()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "_loading",
+     "text"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ToggleButtonComponent",
+   "file": "src/app/shared/components/toggle-button/toggle-button.component.ts",
+   "line": 4,
+   "selector": "app-toggle-button",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "closed"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "VarianceFiltersComponent",
+   "file": "src/app/variance-search/variance-filters/variance-filters.component.ts",
+   "line": 12,
+   "selector": "app-variance-filters",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/variance-search/variance-filters/variance-filters.component.ts",
+     "line": 77,
+     "snippet": "this.form?.controls?.['subArea']?.reset()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "src/app/variance-search/variance-filters/variance-filters.component.ts",
+     "line": 86,
+     "snippet": "this.form?.controls?.['activity']?.reset()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in timer (setTimeout)",
+     "file": "src/app/variance-search/variance-filters/variance-filters.component.ts",
+     "line": 123,
+     "snippet": "this.form.controls['activity'].setValue(keys.activity)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in timer (setTimeout)",
+     "file": "src/app/variance-search/variance-filters/variance-filters.component.ts",
+     "line": 131,
+     "snippet": "this.form.controls['subArea'].setValue(this.getLocalStorageSubAreaById(keys.subAreaId))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in timer (setTimeout)",
+     "file": "src/app/variance-search/variance-filters/variance-filters.component.ts",
+     "line": 141,
+     "snippet": "this.form.controls['park'].setValue(this.getLocalStorageParkById(keys.orcs))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in timer (setTimeout)",
+     "file": "src/app/variance-search/variance-filters/variance-filters.component.ts",
+     "line": 142,
+     "snippet": "this.form.controls['park'].markAsDirty()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in method via subscribe:call",
+     "file": "src/app/variance-search/variance-filters/variance-filters.component.ts",
+     "line": 260,
+     "snippet": "delete formValues.resolved",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in method via subscribe:call",
+     "file": "src/app/variance-search/variance-filters/variance-filters.component.ts",
+     "line": 262,
+     "snippet": "formValues.resolved = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in method via subscribe:call",
+     "file": "src/app/variance-search/variance-filters/variance-filters.component.ts",
+     "line": 264,
+     "snippet": "formValues.resolved = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in method via subscribe:call",
+     "file": "src/app/variance-search/variance-filters/variance-filters.component.ts",
+     "line": 266,
+     "snippet": "formValues.lastEvaluatedKey = this.lastEvaluatedKey",
+     "inherited": null
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#historicalPill -> <ngds-typeahead-input [selectionListTemplate]>"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "HistoricalPillComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 5
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form",
+     "_parks",
+     "_subAreas",
+     "_activities",
+     "maxDate",
+     "tz",
+     "statusOptions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "VarianceAccordionComponent",
+   "file": "src/app/variance-search/variance-list/variance-accordion/variance-accordion.component.ts",
+   "line": 7,
+   "selector": "app-variance-accordion",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "keycloakService.isAdmin()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "loadingService.loading"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "keycloakService": "KeycloakService",
+    "loadingService": "LoadingService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isHeader",
+     "rowSchema",
+     "rowData"
+    ],
+    "service": [
+     "keycloakService",
+     "loadingService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "VarianceListComponent",
+   "file": "src/app/variance-search/variance-list/variance-list.component.ts",
+   "line": 10,
+   "selector": "app-variance-list",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/variance-search/variance-list/variance-list.component.ts",
+     "line": 111,
+     "snippet": "this.cd.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/variance-search/variance-list/variance-list.component.ts",
+     "line": 39,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "variances written in subscribe (.subscribe)",
+     "file": "src/app/variance-search/variance-list/variance-list.component.ts",
+     "line": 46,
+     "snippet": "this.variances = res",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "variances written in subscribe (.subscribe)",
+     "file": "src/app/variance-search/variance-list/variance-list.component.ts",
+     "line": 49,
+     "snippet": "this.variances = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "lastEvaluatedKey written in subscribe (.subscribe)",
+     "file": "src/app/variance-search/variance-list/variance-list.component.ts",
+     "line": 56,
+     "snippet": "this.lastEvaluatedKey = res",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "VarianceAccordionComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "VarianceAccordionComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "rowSchema",
+     "loading",
+     "variances",
+     "resolvedStatusTemplate",
+     "lastEvaluatedKey"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "VarianceSearchComponent",
+   "file": "src/app/variance-search/variance-search.component.ts",
+   "line": 3,
+   "selector": "app-variance-search",
+   "strategy": "unspecified",
+   "angular_major": 19,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "VarianceFiltersComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "VarianceListComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "VarianceFiltersComponent",
+     "VarianceListComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

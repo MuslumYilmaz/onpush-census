@@ -1,0 +1,1714 @@
+{
+ "full_name": "softrams/bulwark",
+ "angular_major": 18,
+ "eager_only": false,
+ "main": false,
+ "results": [
+  {
+   "class": "AdministrationComponent",
+   "file": "frontend/src/app/administration/administration.component.ts",
+   "line": 6,
+   "selector": "app-administration",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SettingsComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "UserManagementComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ApikeyManagementComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "TeamComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SettingsComponent",
+     "UserManagementComponent",
+     "ApikeyManagementComponent",
+     "TeamComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InviteUserComponent",
+   "file": "frontend/src/app/administration/invite-user/invite-user.component.ts",
+   "line": 7,
+   "selector": "app-invite-user",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "inviteForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SettingsComponent",
+   "file": "frontend/src/app/administration/settings/settings.component.ts",
+   "line": 10,
+   "selector": "app-settings",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "settingsForm written in method via subscribe:call",
+     "file": "frontend/src/app/administration/settings/settings.component.ts",
+     "line": 39,
+     "snippet": "this.settingsForm = this.fb.group({ fromEmail: [{ value: '', disabled: !this.isEdit }], fromEmailPassword: [{ value: '',",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "settingsForm written in method via subscribe:call",
+     "file": "frontend/src/app/administration/settings/settings.component.ts",
+     "line": 47,
+     "snippet": "this.settingsForm.reset({ fromEmail: this.settings?.fromEmail, fromEmailPassword: this.settings?.fromEmailPassword, comp",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "settingsForm written in subscribe (.subscribe)",
+     "file": "frontend/src/app/administration/settings/settings.component.ts",
+     "line": 63,
+     "snippet": "this.settingsForm.disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isEdit written in subscribe (.subscribe)",
+     "file": "frontend/src/app/administration/settings/settings.component.ts",
+     "line": 62,
+     "snippet": "this.isEdit = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "settingsForm",
+     "isEdit",
+     "keyPlaceholder"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AlertComponent",
+   "file": "frontend/src/app/alert/alert/alert.component.ts",
+   "line": 6,
+   "selector": "app-alert",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "alerts written in subscribe (.subscribe)",
+     "file": "frontend/src/app/alert/alert/alert.component.ts",
+     "line": 22,
+     "snippet": "this.alerts = []",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "alerts (subscribe); the same function just assigned alerts",
+     "line": 25
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "alerts"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ApikeyManagementComponent",
+   "file": "frontend/src/app/apikey-management/apikey-management.component.ts",
+   "line": 6,
+   "selector": "app-apikey-management",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "apiKeys written in subscribe (.subscribe)",
+     "file": "frontend/src/app/apikey-management/apikey-management.component.ts",
+     "line": 24,
+     "snippet": "this.apiKeys = res",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 3
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "apiKeys"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AppComponent",
+   "file": "frontend/src/app/app.component.ts",
+   "line": 3,
+   "selector": "app-root",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "AlertComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "NavbarComponent",
+     "AlertComponent",
+     "FooterComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AssessmentFormComponent",
+   "file": "frontend/src/app/assessment-form/assessment-form.component.ts",
+   "line": 9,
+   "selector": "app-assessment-form",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "assessmentForm written in subscribe (.subscribe)",
+     "file": "frontend/src/app/assessment-form/assessment-form.component.ts",
+     "line": 37,
+     "snippet": "this.assessmentForm.disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "assessmentForm written in subscribe (.subscribe)",
+     "file": "frontend/src/app/assessment-form/assessment-form.component.ts",
+     "line": 48,
+     "snippet": "this.assessmentForm.patchValue(result.assessment.assessment)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "testers written in subscribe (.subscribe)",
+     "file": "frontend/src/app/assessment-form/assessment-form.component.ts",
+     "line": 47,
+     "snippet": "this.testers = result.testers",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "testers written in subscribe (.subscribe)",
+     "file": "frontend/src/app/assessment-form/assessment-form.component.ts",
+     "line": 50,
+     "snippet": "this.testers = result",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "readOnly written in subscribe (.subscribe)",
+     "file": "frontend/src/app/assessment-form/assessment-form.component.ts",
+     "line": 35,
+     "snippet": "this.readOnly = result.assessment.readOnly",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "assessmentForm",
+     "testers",
+     "readOnly"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AssessmentsComponent",
+   "file": "frontend/src/app/assessments/assessments.component.ts",
+   "line": 16,
+   "selector": "app-assessments",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "assessmentAry written in subscribe (.subscribe)",
+     "file": "frontend/src/app/assessments/assessments.component.ts",
+     "line": 74,
+     "snippet": "this.assessmentAry = assessments.assessments",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "assessmentAry written in promise (.then)",
+     "file": "frontend/src/app/assessments/assessments.component.ts",
+     "line": 159,
+     "snippet": "this.assessmentAry = res",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "testers written in subscribe (.subscribe)",
+     "file": "frontend/src/app/assessments/assessments.component.ts",
+     "line": 82,
+     "snippet": "this.testers = testers.map((tester) => ({ ...tester, name: this.formatName(tester), }))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "readOnly written in subscribe (.subscribe)",
+     "file": "frontend/src/app/assessments/assessments.component.ts",
+     "line": 73,
+     "snippet": "this.readOnly = assessments.readOnly",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 5
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "assessmentAry",
+     "cols",
+     "testers",
+     "readOnly"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AssetFormComponent",
+   "file": "frontend/src/app/asset-form/asset-form.component.ts",
+   "line": 8,
+   "selector": "app-asset-form",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "assetForm written in subscribe (.subscribe)",
+     "file": "frontend/src/app/asset-form/asset-form.component.ts",
+     "line": 38,
+     "snippet": "this.assetForm.disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "assetForm written in method via subscribe:call",
+     "file": "frontend/src/app/asset-form/asset-form.component.ts",
+     "line": 79,
+     "snippet": "this.assetForm.reset({ name: this.assetModel.name, jira: { username: this.assetModel?.jira?.username, host: this.assetMo",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "canAddApiKey written in subscribe (.subscribe)",
+     "file": "frontend/src/app/asset-form/asset-form.component.ts",
+     "line": 42,
+     "snippet": "this.canAddApiKey = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "canAddApiKey written in subscribe (.subscribe)",
+     "file": "frontend/src/app/asset-form/asset-form.component.ts",
+     "line": 44,
+     "snippet": "this.canAddApiKey = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "canAddApiKey written in subscribe (.subscribe)",
+     "file": "frontend/src/app/asset-form/asset-form.component.ts",
+     "line": 119,
+     "snippet": "this.canAddApiKey = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isAdmin written in subscribe (.subscribe)",
+     "file": "frontend/src/app/asset-form/asset-form.component.ts",
+     "line": 34,
+     "snippet": "this.isAdmin = this.authService.isAdmin()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "assetForm",
+     "canAddApiKey",
+     "keyPlaceholder",
+     "isAdmin"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DashboardComponent",
+   "file": "frontend/src/app/dashboard/dashboard.component.ts",
+   "line": 9,
+   "selector": "app-dashboard",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "orgAry written in promise (.then)",
+     "file": "frontend/src/app/dashboard/dashboard.component.ts",
+     "line": 39,
+     "snippet": "this.orgAry = res",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "orgAry written in promise (.then)",
+     "file": "frontend/src/app/dashboard/dashboard.component.ts",
+     "line": 51,
+     "snippet": "this.orgAry = res",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isArchive written in promise (.then)",
+     "file": "frontend/src/app/dashboard/dashboard.component.ts",
+     "line": 38,
+     "snippet": "this.isArchive = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isArchive written in promise (.then)",
+     "file": "frontend/src/app/dashboard/dashboard.component.ts",
+     "line": 50,
+     "snippet": "this.isArchive = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isAdmin written in promise (.then)",
+     "file": "frontend/src/app/dashboard/dashboard.component.ts",
+     "line": 40,
+     "snippet": "this.isAdmin = this.authService.isAdmin()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 3
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "orgAry",
+     "isArchive",
+     "isAdmin"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EmailValidateComponent",
+   "file": "frontend/src/app/email-validate/email-validate.component.ts",
+   "line": 7,
+   "selector": "app-email-validate",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "emailUpdateForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FooterComponent",
+   "file": "frontend/src/app/footer/footer.component.ts",
+   "line": 3,
+   "selector": "app-footer",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ForgotPasswordComponent",
+   "file": "frontend/src/app/forgot-password/forgot-password.component.ts",
+   "line": 7,
+   "selector": "app-forgot-password",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "pwdResetForm written in subscribe (.subscribe)",
+     "file": "frontend/src/app/forgot-password/forgot-password.component.ts",
+     "line": 35,
+     "snippet": "this.pwdResetForm.reset()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "pwdResetForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LoginComponent",
+   "file": "frontend/src/app/login/login.component.ts",
+   "line": 7,
+   "selector": "app-login",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "loginForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NavbarComponent",
+   "file": "frontend/src/app/navbar/navbar.component.ts",
+   "line": 6,
+   "selector": "app-navbar",
+   "strategy": "OnPush",
+   "angular_major": 18,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "OrgFormComponent",
+   "file": "frontend/src/app/org-form/org-form.component.ts",
+   "line": 8,
+   "selector": "app-org-form",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "orgForm written in method via subscribe:call",
+     "file": "frontend/src/app/org-form/org-form.component.ts",
+     "line": 63,
+     "snippet": "this.orgForm.reset({ name: this.orgModel.name, })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "orgForm written in method via subscribe:call",
+     "file": "frontend/src/app/org-form/org-form.component.ts",
+     "line": 69,
+     "snippet": "this.orgForm.disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isAdmin written in subscribe (.subscribe)",
+     "file": "frontend/src/app/org-form/org-form.component.ts",
+     "line": 32,
+     "snippet": "this.isAdmin = this.authService.isAdmin()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "orgForm",
+     "isAdmin"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "OrganizationComponent",
+   "file": "frontend/src/app/organization/organization.component.ts",
+   "line": 8,
+   "selector": "app-organization",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "assetAry written in subscribe (.subscribe)",
+     "file": "frontend/src/app/organization/organization.component.ts",
+     "line": 42,
+     "snippet": "this.assetAry = assets",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "assetAry written in promise (.then)",
+     "file": "frontend/src/app/organization/organization.component.ts",
+     "line": 62,
+     "snippet": "this.assetAry = activeAssets",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "assetAry written in subscribe (.subscribe)",
+     "file": "frontend/src/app/organization/organization.component.ts",
+     "line": 73,
+     "snippet": "this.assetAry = archivedAssets",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isArchive written in promise (.then)",
+     "file": "frontend/src/app/organization/organization.component.ts",
+     "line": 63,
+     "snippet": "this.isArchive = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isArchive written in subscribe (.subscribe)",
+     "file": "frontend/src/app/organization/organization.component.ts",
+     "line": 74,
+     "snippet": "this.isArchive = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isAdmin written in subscribe (.subscribe)",
+     "file": "frontend/src/app/organization/organization.component.ts",
+     "line": 43,
+     "snippet": "this.isAdmin = this.authService.isAdmin()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "openVulns written in subscribe (.subscribe)",
+     "file": "frontend/src/app/organization/organization.component.ts",
+     "line": 120,
+     "snippet": "this.openVulns = openVulns",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 13
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "assetAry",
+     "isArchive",
+     "isAdmin",
+     "assetNameHeader",
+     "displayOpenVulnModal",
+     "openVulns",
+     "risks"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PageNotFoundComponent",
+   "file": "frontend/src/app/page-not-found/page-not-found.component.ts",
+   "line": 3,
+   "selector": "app-page-not-found",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PasswordResetComponent",
+   "file": "frontend/src/app/password-reset/password-reset.component.ts",
+   "line": 7,
+   "selector": "app-password-reset",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "pwdResetForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RegisterComponent",
+   "file": "frontend/src/app/register/register.component.ts",
+   "line": 7,
+   "selector": "app-register",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "registerForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ReportComponent",
+   "file": "frontend/src/app/report/report.component.ts",
+   "line": 6,
+   "selector": "app-report",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "report written in subscribe (.subscribe)",
+     "file": "frontend/src/app/report/report.component.ts",
+     "line": 35,
+     "snippet": "this.report = report",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "numOfDays written in subscribe (.subscribe)",
+     "file": "frontend/src/app/report/report.component.ts",
+     "line": 37,
+     "snippet": "this.numOfDays = Math.floor( (Date.parse(this.report.assessment.endDate) - Date.parse(this.report.assessment.startDate))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "pluralDays written in subscribe (.subscribe)",
+     "file": "frontend/src/app/report/report.component.ts",
+     "line": 42,
+     "snippet": "this.pluralDays = this.numOfDays > 1 || this.numOfDays === 0 ? 'days' : 'day'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "pieData written in method via subscribe:call",
+     "file": "frontend/src/app/report/report.component.ts",
+     "line": 87,
+     "snippet": "this.pieData = { labels: [ `Informational (${infoVulns})`, `Low (${lowVulns})`, `Medium (${mediumVulns})`, `High (${high",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "radarData written in method via subscribe:call",
+     "file": "frontend/src/app/report/report.component.ts",
+     "line": 120,
+     "snippet": "this.radarData = { labels: ['Open', 'Resolved', 'On Hold'], datasets: [ { label: 'Finding Status', backgroundColor: 'rgb",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "showButtons",
+     "report",
+     "numOfDays",
+     "pluralDays",
+     "pieData",
+     "radarData"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TeamComponent",
+   "file": "frontend/src/app/team/team.component.ts",
+   "line": 9,
+   "selector": "app-team",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "teams written in subscribe (.subscribe)",
+     "file": "frontend/src/app/team/team.component.ts",
+     "line": 30,
+     "snippet": "this.teams = teams",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 6
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "teams"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TeamFormComponent",
+   "file": "frontend/src/app/team-form/team-form.component.ts",
+   "line": 15,
+   "selector": "app-team-form",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "teamForm written in promise (.then)",
+     "file": "frontend/src/app/team-form/team-form.component.ts",
+     "line": 49,
+     "snippet": "this.teamForm.controls['organization'].setValue( this.organizations[0] )",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "teamForm written in subscribe (.subscribe)",
+     "file": "frontend/src/app/team-form/team-form.component.ts",
+     "line": 68,
+     "snippet": "this.teamForm.patchValue(team)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "teamForm written in subscribe (.subscribe)",
+     "file": "frontend/src/app/team-form/team-form.component.ts",
+     "line": 127,
+     "snippet": "this.teamForm.reset()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "teamForm written in subscribe (.subscribe)",
+     "file": "frontend/src/app/team-form/team-form.component.ts",
+     "line": 134,
+     "snippet": "this.teamForm.reset()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "activeUsers written in subscribe (.subscribe)",
+     "file": "frontend/src/app/team-form/team-form.component.ts",
+     "line": 43,
+     "snippet": "this.activeUsers = result.activeUsers",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "organizations written in subscribe (.subscribe)",
+     "file": "frontend/src/app/team-form/team-form.component.ts",
+     "line": 42,
+     "snippet": "this.organizations = result.organizations",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "assets written in promise (.then)",
+     "file": "frontend/src/app/team-form/team-form.component.ts",
+     "line": 52,
+     "snippet": "this.assets = assets",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "assets written in promise (.then)",
+     "file": "frontend/src/app/team-form/team-form.component.ts",
+     "line": 73,
+     "snippet": "this.assets = assets",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "assets written in promise (.then)",
+     "file": "frontend/src/app/team-form/team-form.component.ts",
+     "line": 148,
+     "snippet": "this.assets = assets",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isCreate written in subscribe (.subscribe)",
+     "file": "frontend/src/app/team-form/team-form.component.ts",
+     "line": 61,
+     "snippet": "this.isCreate = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 5
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "teamForm",
+     "activeUsers",
+     "roles",
+     "organizations",
+     "assets",
+     "isCreate"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UserFormComponent",
+   "file": "frontend/src/app/user-form/user-form.component.ts",
+   "line": 10,
+   "selector": "app-user-form",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "userForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UserManagementComponent",
+   "file": "frontend/src/app/user-management/user-management.component.ts",
+   "line": 8,
+   "selector": "app-user-management",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "users written in subscribe (.subscribe)",
+     "file": "frontend/src/app/user-management/user-management.component.ts",
+     "line": 29,
+     "snippet": "this.users = fetchedUsers",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 5
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "users"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UserProfileComponent",
+   "file": "frontend/src/app/user-profile/user-profile.component.ts",
+   "line": 10,
+   "selector": "app-user-profile",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "userForm written in method via subscribe:call",
+     "file": "frontend/src/app/user-profile/user-profile.component.ts",
+     "line": 78,
+     "snippet": "this.userForm.reset({ firstName: this.user.firstName, lastName: this.user.lastName, title: this.user.title, })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "userForm written in subscribe (.subscribe)",
+     "file": "frontend/src/app/user-profile/user-profile.component.ts",
+     "line": 112,
+     "snippet": "this.userForm.disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isEdit written in subscribe (.subscribe)",
+     "file": "frontend/src/app/user-profile/user-profile.component.ts",
+     "line": 111,
+     "snippet": "this.isEdit = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "emailForm written in method via subscribe:call",
+     "file": "frontend/src/app/user-profile/user-profile.component.ts",
+     "line": 94,
+     "snippet": "this.emailForm.reset({ email: this.user.email, newEmail: '', })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "emailForm written in subscribe (.subscribe)",
+     "file": "frontend/src/app/user-profile/user-profile.component.ts",
+     "line": 148,
+     "snippet": "this.emailForm.disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "emailForm written in subscribe (.subscribe)",
+     "file": "frontend/src/app/user-profile/user-profile.component.ts",
+     "line": 159,
+     "snippet": "this.emailForm.disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isEmailEdit written in subscribe (.subscribe)",
+     "file": "frontend/src/app/user-profile/user-profile.component.ts",
+     "line": 147,
+     "snippet": "this.isEmailEdit = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isEmailEdit written in subscribe (.subscribe)",
+     "file": "frontend/src/app/user-profile/user-profile.component.ts",
+     "line": 158,
+     "snippet": "this.isEmailEdit = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "user written in subscribe (.subscribe)",
+     "file": "frontend/src/app/user-profile/user-profile.component.ts",
+     "line": 37,
+     "snippet": "this.user = user",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "securityForm written in method via subscribe:call",
+     "file": "frontend/src/app/user-profile/user-profile.component.ts",
+     "line": 86,
+     "snippet": "this.securityForm.reset({ oldPassword: '', newPassword: '', confirmNewPassword: '', })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "securityForm written in subscribe (.subscribe)",
+     "file": "frontend/src/app/user-profile/user-profile.component.ts",
+     "line": 131,
+     "snippet": "this.securityForm.disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "securityForm written in subscribe (.subscribe)",
+     "file": "frontend/src/app/user-profile/user-profile.component.ts",
+     "line": 132,
+     "snippet": "this.securityForm.reset()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isSecurityEdit written in subscribe (.subscribe)",
+     "file": "frontend/src/app/user-profile/user-profile.component.ts",
+     "line": 130,
+     "snippet": "this.isSecurityEdit = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "userApiKeyInfo written in subscribe (.subscribe)",
+     "file": "frontend/src/app/user-profile/user-profile.component.ts",
+     "line": 180,
+     "snippet": "this.userApiKeyInfo = res",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 6
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "userForm",
+     "isEdit",
+     "emailForm",
+     "isEmailEdit",
+     "user",
+     "securityForm",
+     "isSecurityEdit",
+     "userApiKeyInfo"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "VulnFormComponent",
+   "file": "frontend/src/app/vuln-form/vuln-form.component.ts",
+   "line": 10,
+   "selector": "app-vuln-form",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "vulnForm written in subscribe (.subscribe)",
+     "file": "frontend/src/app/vuln-form/vuln-form.component.ts",
+     "line": 98,
+     "snippet": "this.vulnForm.disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "vulnForm written in subscribe (.subscribe)",
+     "file": "frontend/src/app/vuln-form/vuln-form.component.ts",
+     "line": 130,
+     "snippet": "this.vulnForm.patchValue(vulnInfo.vulnerability)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "vulnForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "frontend/src/app/vuln-form/vuln-form.component.ts",
+     "line": 438,
+     "snippet": "this.vulnForm.patchValue({ risk: 'Critical', })",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "vulnForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "frontend/src/app/vuln-form/vuln-form.component.ts",
+     "line": 442,
+     "snippet": "this.vulnForm.patchValue({ risk: 'High', })",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "vulnForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "frontend/src/app/vuln-form/vuln-form.component.ts",
+     "line": 446,
+     "snippet": "this.vulnForm.patchValue({ risk: 'Medium', })",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "vulnForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "frontend/src/app/vuln-form/vuln-form.component.ts",
+     "line": 450,
+     "snippet": "this.vulnForm.patchValue({ risk: 'Low', })",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "vulnForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "frontend/src/app/vuln-form/vuln-form.component.ts",
+     "line": 454,
+     "snippet": "this.vulnForm.patchValue({ risk: 'Informational', })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "readOnly written in subscribe (.subscribe)",
+     "file": "frontend/src/app/vuln-form/vuln-form.component.ts",
+     "line": 96,
+     "snippet": "this.readOnly = vulnInfo.readOnly",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tempScreenshots written in method via subscribe:call",
+     "file": "frontend/src/app/vuln-form/vuln-form.component.ts",
+     "line": 289,
+     "snippet": "this.tempScreenshots.push(screenshot)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tempScreenshots written in method via subscribe:call",
+     "file": "frontend/src/app/vuln-form/vuln-form.component.ts",
+     "line": 297,
+     "snippet": "this.tempScreenshots.push(screenshot)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "vulnId written in subscribe (.subscribe)",
+     "file": "frontend/src/app/vuln-form/vuln-form.component.ts",
+     "line": 137,
+     "snippet": "this.vulnId = params.vulnId",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "faEyeSlash"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "vulnForm",
+     "readOnly",
+     "previewDescription",
+     "previewDetailedDesc",
+     "previewRemediation",
+     "tempScreenshots",
+     "vulnId"
+    ],
+    "service": [],
+    "unknown": [
+     "faEyeSlash"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "VulnerabilityComponent",
+   "file": "frontend/src/app/vulnerability/vulnerability.component.ts",
+   "line": 8,
+   "selector": "app-vulnerability",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "vulnAry written in subscribe (.subscribe)",
+     "file": "frontend/src/app/vulnerability/vulnerability.component.ts",
+     "line": 38,
+     "snippet": "this.vulnAry = vulnerabilities.vulnerabilities",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "vulnAry written in subscribe (.subscribe)",
+     "file": "frontend/src/app/vulnerability/vulnerability.component.ts",
+     "line": 86,
+     "snippet": "this.vulnAry = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "vulnAry written in subscribe (.subscribe)",
+     "file": "frontend/src/app/vulnerability/vulnerability.component.ts",
+     "line": 87,
+     "snippet": "this.vulnAry = vulns",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "readOnly written in subscribe (.subscribe)",
+     "file": "frontend/src/app/vulnerability/vulnerability.component.ts",
+     "line": 39,
+     "snippet": "this.readOnly = vulnerabilities.readOnly",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 7
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "vulnAry",
+     "risks",
+     "statuses",
+     "readOnly"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

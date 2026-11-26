@@ -1,0 +1,5163 @@
+{
+ "full_name": "yannic-md/clank-bot-dashboard",
+ "angular_major": 20,
+ "eager_only": false,
+ "main": true,
+ "results": [
+  {
+   "class": "AppComponent",
+   "file": "src/app/app.component.ts",
+   "line": 9,
+   "selector": "app-root",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "probable",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "PageLoaderComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "PageLoaderComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DashboardComponent",
+   "file": "src/app/pages/dashboard/dashboard.component.ts",
+   "line": 19,
+   "selector": "app-dashboard",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "disabledCacheBtn written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/dashboard.component.ts",
+     "line": 110,
+     "snippet": "this.disabledCacheBtn = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataLoading written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/dashboard.component.ts",
+     "line": 69,
+     "snippet": "this.dataLoading = { moduleProgress: true, guildList: true }",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataLoading written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/dashboard.component.ts",
+     "line": 92,
+     "snippet": "this.dataLoading.moduleProgress = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataLoading written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/dashboard.component.ts",
+     "line": 96,
+     "snippet": "this.dataLoading.guildList = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tasks written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/dashboard.component.ts",
+     "line": 195,
+     "snippet": "task.finished = status.finished",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tasks written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/dashboard.component.ts",
+     "line": 199,
+     "snippet": "subtask.finished = matchingSubtask.finished",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "servers written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/dashboard.component.ts",
+     "line": 131,
+     "snippet": "this.servers = guildUsage",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DashboardLayoutComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "dataService": "DataHolderService"
+   },
+   "children": {
+    "resolved": [
+     "DashboardLayoutComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 4
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "localStorage",
+     "Number",
+     "faTruckMedical",
+     "faDiscord",
+     "disabledCacheBtn",
+     "faRefresh",
+     "window",
+     "dataLoading",
+     "tasks",
+     "faChevronRight",
+     "expandedTasks",
+     "servers",
+     "Intl"
+    ],
+    "service": [
+     "dataService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SimpleErrorComponent",
+   "file": "src/app/pages/dashboard/errors/simple-error.component.ts",
+   "line": 12,
+   "selector": "app-simple-error",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "invite_url written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/errors/simple-error.component.ts",
+     "line": 49,
+     "snippet": "this.invite_url = 'https://discord.com/oauth2/authorize?client_id=775415193760169995 ' + '&permissions=10430293995255&in",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "router.url"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "dataService.error_title, error_desc"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "ThemeSwitchButtonComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "router": "Router",
+    "dataService": "DataHolderService"
+   },
+   "children": {
+    "resolved": [
+     "LangSwitchButtonComponent",
+     "ThemeSwitchButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 3
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "faHome",
+     "invite_url",
+     "faLink",
+     "faDiscord"
+    ],
+    "service": [
+     "router",
+     "dataService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ActiveGiveawaysComponent",
+   "file": "src/app/pages/dashboard/events/active-giveaways/active-giveaways.component.ts",
+   "line": 23,
+   "selector": "app-active-giveaways",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "disableSendBtn written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/events/active-giveaways/active-giveaways.component.ts",
+     "line": 185,
+     "snippet": "this.disableSendBtn = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "disableSendBtn written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/events/active-giveaways/active-giveaways.component.ts",
+     "line": 207,
+     "snippet": "this.disableSendBtn = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "disabledCacheBtn written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/events/active-giveaways/active-giveaways.component.ts",
+     "line": 414,
+     "snippet": "this.disabledCacheBtn = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataLoading written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/events/active-giveaways/active-giveaways.component.ts",
+     "line": 66,
+     "snippet": "this.dataLoading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataLoading written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/events/active-giveaways/active-giveaways.component.ts",
+     "line": 90,
+     "snippet": "this.dataLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredEvents written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/events/active-giveaways/active-giveaways.component.ts",
+     "line": 112,
+     "snippet": "this.filteredEvents = this.events",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredEvents written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/events/active-giveaways/active-giveaways.component.ts",
+     "line": 123,
+     "snippet": "this.filteredEvents = this.events",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredEvents written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/events/active-giveaways/active-giveaways.component.ts",
+     "line": 183,
+     "snippet": "this.filteredEvents = this.sortEvents([...this.events])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredEvents written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/events/active-giveaways/active-giveaways.component.ts",
+     "line": 248,
+     "snippet": "this.filteredEvents = this.sortEvents([...this.events])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredEvents written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/events/active-giveaways/active-giveaways.component.ts",
+     "line": 258,
+     "snippet": "this.filteredEvents = this.sortEvents([...this.events])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredEvents written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/events/active-giveaways/active-giveaways.component.ts",
+     "line": 300,
+     "snippet": "this.filteredEvents = this.sortEvents([...this.events])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredEvents written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/events/active-giveaways/active-giveaways.component.ts",
+     "line": 339,
+     "snippet": "this.filteredEvents = this.sortEvents([...this.events])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredEvents written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/events/active-giveaways/active-giveaways.component.ts",
+     "line": 370,
+     "snippet": "this.filteredEvents = this.sortEvents([...this.events])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "events written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/events/active-giveaways/active-giveaways.component.ts",
+     "line": 111,
+     "snippet": "this.events = response.giveaways",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "events written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/events/active-giveaways/active-giveaways.component.ts",
+     "line": 122,
+     "snippet": "this.events = response.giveaways",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "events written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/events/active-giveaways/active-giveaways.component.ts",
+     "line": 182,
+     "snippet": "this.events.push(created_giveaway)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "events written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/events/active-giveaways/active-giveaways.component.ts",
+     "line": 247,
+     "snippet": "this.events[index] = giveaway",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "events written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/events/active-giveaways/active-giveaways.component.ts",
+     "line": 258,
+     "snippet": "this.events.splice(index, 1)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "events written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/events/active-giveaways/active-giveaways.component.ts",
+     "line": 300,
+     "snippet": "this.events.splice(index, 1)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "events written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/events/active-giveaways/active-giveaways.component.ts",
+     "line": 338,
+     "snippet": "this.events[index] = giveaway",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "events written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/events/active-giveaways/active-giveaways.component.ts",
+     "line": 370,
+     "snippet": "this.events.splice(index, 1)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "dataService.showAlertBox, isFetching, getGuildChannels(), active_guild, error_color"
+    },
+    {
+     "rule": "R4-query-state",
+     "detail": "modal.hideModal (ModalComponent)"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DashboardLayoutComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ModalComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "AlertBoxComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DataTableComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "translate.instant()"
+    }
+   ],
+   "injected_types": {
+    "dataService": "DataHolderService",
+    "comService": "ComService",
+    "apiService": "ApiService",
+    "translate": "TranslateService"
+   },
+   "children": {
+    "resolved": [
+     "DashboardLayoutComponent",
+     "ModalComponent",
+     "PageThumbComponent",
+     "AlertBoxComponent",
+     "DataTableComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 3
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "modalType",
+     "modalObj",
+     "faSearch",
+     "disableSendBtn",
+     "faGift",
+     "disabledCacheBtn",
+     "faRefresh",
+     "dataLoading",
+     "filteredEvents",
+     "initGiveaway",
+     "events",
+     "markdownPipe"
+    ],
+    "service": [
+     "dataService",
+     "comService",
+     "apiService",
+     "translate"
+    ],
+    "unknown": [],
+    "safe": [
+     "addGuildEvent",
+     "editGuildEvent"
+    ],
+    "query_state": [
+     "modal"
+    ]
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EmbedDesignComponent",
+   "file": "src/app/pages/dashboard/events/embed-design/embed-design.component.ts",
+   "line": 30,
+   "selector": "app-embed-design",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "disabledCacheBtn written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/events/embed-design/embed-design.component.ts",
+     "line": 110,
+     "snippet": "this.disabledCacheBtn = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataLoading written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/events/embed-design/embed-design.component.ts",
+     "line": 72,
+     "snippet": "this.dataLoading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataLoading written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/events/embed-design/embed-design.component.ts",
+     "line": 96,
+     "snippet": "this.dataLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "disableSendBtn written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/events/embed-design/embed-design.component.ts",
+     "line": 130,
+     "snippet": "this.disableSendBtn = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "disableSendBtn written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/events/embed-design/embed-design.component.ts",
+     "line": 154,
+     "snippet": "this.disableSendBtn = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "disableSendBtn written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/events/embed-design/embed-design.component.ts",
+     "line": 175,
+     "snippet": "this.disableSendBtn = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "dataService.showAlertBox, has_vip, embed_config, org_config"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DashboardLayoutComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "AlertBoxComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "EmojiPickerComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DiscordMarkdownComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "dataService": "DataHolderService"
+   },
+   "children": {
+    "resolved": [
+     "DashboardLayoutComponent",
+     "PageThumbComponent",
+     "AlertBoxComponent",
+     "EmojiPickerComponent",
+     "DiscordMarkdownComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 11
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "disabledCacheBtn",
+     "faRefresh",
+     "dataLoading",
+     "faPanorama",
+     "faXmark",
+     "faCamera",
+     "faIcons",
+     "faBrush",
+     "disableSendBtn",
+     "faSave",
+     "faShuffle",
+     "initGiveaway"
+    ],
+    "service": [
+     "dataService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EventEffectsComponent",
+   "file": "src/app/pages/dashboard/events/event-effects/event-effects.component.ts",
+   "line": 22,
+   "selector": "app-event-effects",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "dataLoading written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/events/event-effects/event-effects.component.ts",
+     "line": 80,
+     "snippet": "this.dataLoading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataLoading written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/events/event-effects/event-effects.component.ts",
+     "line": 104,
+     "snippet": "this.dataLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "disableSendBtn written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/events/event-effects/event-effects.component.ts",
+     "line": 202,
+     "snippet": "this.disableSendBtn = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "disableSendBtn written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/events/event-effects/event-effects.component.ts",
+     "line": 216,
+     "snippet": "this.disableSendBtn = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "event_cards written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/events/event-effects/event-effects.component.ts",
+     "line": 321,
+     "snippet": "card.obj_list = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "event_cards written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/events/event-effects/event-effects.component.ts",
+     "line": 333,
+     "snippet": "(card.obj_list as Role[]).push(role)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "event_cards written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/events/event-effects/event-effects.component.ts",
+     "line": 334,
+     "snippet": "(card.obj_list as Role[]).sort((a, b) => b.position - a.position)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "event_cards written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/events/event-effects/event-effects.component.ts",
+     "line": 345,
+     "snippet": "(this.event_cards[targetIndex].obj_list as Channel[]).push(channel)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "event_cards written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/events/event-effects/event-effects.component.ts",
+     "line": 346,
+     "snippet": "(this.event_cards[targetIndex].obj_list as Channel[]).sort((a, b) => b.position - a.position)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "org_event_cards written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/events/event-effects/event-effects.component.ts",
+     "line": 201,
+     "snippet": "this.org_event_cards = JSON.parse(JSON.stringify(this.event_cards))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "org_event_cards written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/events/event-effects/event-effects.component.ts",
+     "line": 351,
+     "snippet": "this.org_event_cards = JSON.parse(JSON.stringify(this.event_cards))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "disabledCacheBtn written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/events/event-effects/event-effects.component.ts",
+     "line": 118,
+     "snippet": "this.disabledCacheBtn = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "dataService.showAlertBox, guild_roles, guild_channels"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DashboardLayoutComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "AlertBoxComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "SelectComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "dataService": "DataHolderService"
+   },
+   "children": {
+    "resolved": [
+     "DashboardLayoutComponent",
+     "PageThumbComponent",
+     "AlertBoxComponent",
+     "SelectComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 5
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "dataLoading",
+     "disableSendBtn",
+     "event_cards",
+     "org_event_cards",
+     "faSave",
+     "disabledCacheBtn",
+     "faRefresh",
+     "activeTab",
+     "faVolumeHigh",
+     "faHashtag",
+     "faXmark"
+    ],
+    "service": [
+     "dataService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ContactComponent",
+   "file": "src/app/pages/dashboard/general/contact/contact.component.ts",
+   "line": 18,
+   "selector": "app-contact",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "current_steps written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/general/contact/contact.component.ts",
+     "line": 144,
+     "snippet": "this.current_steps.bug_report = 1",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "formContainerHeight written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/general/contact/contact.component.ts",
+     "line": 143,
+     "snippet": "this.formContainerHeight = `${this.formBugReport.nativeElement.scrollHeight}px`",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DashboardLayoutComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "translate.instant()"
+    }
+   ],
+   "injected_types": {
+    "translate": "TranslateService"
+   },
+   "children": {
+    "resolved": [
+     "DashboardLayoutComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 4
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "faChevronRight",
+     "faDiscord",
+     "wizard_idea_suggestion",
+     "current_steps",
+     "window",
+     "formContainerHeight",
+     "formGroupIdea",
+     "form_idea_steps",
+     "form_bug_steps",
+     "ideaSuggestionSent",
+     "wizard_bug_steps",
+     "formGroupBug",
+     "bugReportSent"
+    ],
+    "service": [
+     "translate"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TeamlistComponent",
+   "file": "src/app/pages/dashboard/general/teamlist/teamlist.component.ts",
+   "line": 21,
+   "selector": "app-teamlist",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "discordRoles written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/general/teamlist/teamlist.component.ts",
+     "line": 127,
+     "snippet": "this.discordRoles = JSON.parse(localStorage.getItem('guild_roles') as string)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "discordRoles written in subscribe (observable.subscribe)",
+     "file": "src/app/pages/dashboard/general/teamlist/teamlist.component.ts",
+     "line": 139,
+     "snippet": "this.discordRoles = roles.other_roles",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "discordRoles written in subscribe (observable.subscribe)",
+     "file": "src/app/pages/dashboard/general/teamlist/teamlist.component.ts",
+     "line": 212,
+     "snippet": "this.discordRoles.push(role)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "discordRoles written in subscribe (observable.subscribe)",
+     "file": "src/app/pages/dashboard/general/teamlist/teamlist.component.ts",
+     "line": 213,
+     "snippet": "this.discordRoles.sort((a, b) => b.position - a.position)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "discordRoles written in method via promise:call",
+     "file": "src/app/pages/dashboard/general/teamlist/teamlist.component.ts",
+     "line": 382,
+     "snippet": "this.discordRoles = this.discordRoles.filter(r => r.id !== role.id)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "disabledCacheBtn written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/general/teamlist/teamlist.component.ts",
+     "line": 104,
+     "snippet": "this.disabledCacheBtn = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataLoading written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/general/teamlist/teamlist.component.ts",
+     "line": 64,
+     "snippet": "this.dataLoading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataLoading written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/general/teamlist/teamlist.component.ts",
+     "line": 88,
+     "snippet": "this.dataLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredRoles written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/general/teamlist/teamlist.component.ts",
+     "line": 128,
+     "snippet": "this.filteredRoles = this.roles",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredRoles written in subscribe (observable.subscribe)",
+     "file": "src/app/pages/dashboard/general/teamlist/teamlist.component.ts",
+     "line": 138,
+     "snippet": "this.filteredRoles = roles.team_roles",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredRoles written in subscribe (observable.subscribe)",
+     "file": "src/app/pages/dashboard/general/teamlist/teamlist.component.ts",
+     "line": 210,
+     "snippet": "this.filteredRoles = this.filteredRoles.filter(r => r.id !== role.id)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredRoles written in subscribe (observable.subscribe)",
+     "file": "src/app/pages/dashboard/general/teamlist/teamlist.component.ts",
+     "line": 229,
+     "snippet": "this.filteredRoles = this.filteredRoles.filter(r => r.id !== role.id)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredRoles written in method via promise:call",
+     "file": "src/app/pages/dashboard/general/teamlist/teamlist.component.ts",
+     "line": 367,
+     "snippet": "this.filteredRoles = [...this.roles].filter(r => r.support_level !== undefined && this.selectedSupportLevels.includes(r.",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "roles written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/general/teamlist/teamlist.component.ts",
+     "line": 126,
+     "snippet": "this.roles = JSON.parse(localStorage.getItem('guild_team') as string)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "roles written in subscribe (observable.subscribe)",
+     "file": "src/app/pages/dashboard/general/teamlist/teamlist.component.ts",
+     "line": 137,
+     "snippet": "this.roles = roles.team_roles",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "roles written in subscribe (observable.subscribe)",
+     "file": "src/app/pages/dashboard/general/teamlist/teamlist.component.ts",
+     "line": 209,
+     "snippet": "this.roles = this.roles.filter(r => r.id !== role.id)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "roles written in subscribe (observable.subscribe)",
+     "file": "src/app/pages/dashboard/general/teamlist/teamlist.component.ts",
+     "line": 228,
+     "snippet": "this.roles = this.roles.filter(r => r.id !== role.id)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "roles written in method via promise:call",
+     "file": "src/app/pages/dashboard/general/teamlist/teamlist.component.ts",
+     "line": 363,
+     "snippet": "this.roles.push(role)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "dataService.showAlertBox, active_guild, error_color"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DashboardLayoutComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ModalComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "AlertBoxComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DataTableComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "filteredRoles (method); the same function just assigned filteredRoles",
+     "line": 373
+    },
+    {
+     "note": "service-call-external",
+     "detail": "translate.instant()"
+    }
+   ],
+   "injected_types": {
+    "dataService": "DataHolderService",
+    "discordService": "ComService",
+    "translate": "TranslateService"
+   },
+   "children": {
+    "resolved": [
+     "DashboardLayoutComponent",
+     "ModalComponent",
+     "PageThumbComponent",
+     "AlertBoxComponent",
+     "DataTableComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 4
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "discordRoles",
+     "faSearch",
+     "faPlus",
+     "disabledCacheBtn",
+     "faRefresh",
+     "faChevronDown",
+     "selectedSupportLevels",
+     "dataLoading",
+     "filteredRoles",
+     "faXmark",
+     "roles"
+    ],
+    "service": [
+     "dataService",
+     "discordService",
+     "translate"
+    ],
+    "unknown": [],
+    "safe": [
+     "addRole"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "WishlistComponent",
+   "file": "src/app/pages/dashboard/general/wishlist/wishlist.component.ts",
+   "line": 31,
+   "selector": "app-wishlist",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "feature_list written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/general/wishlist/wishlist.component.ts",
+     "line": 164,
+     "snippet": "feature.votes = voteData.votes",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "feature_list written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/general/wishlist/wishlist.component.ts",
+     "line": 165,
+     "snippet": "feature.dislikes = voteData.dislikes",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isOnCooldown written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/general/wishlist/wishlist.component.ts",
+     "line": 118,
+     "snippet": "cooldownFeature.isLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isOnCooldown written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/general/wishlist/wishlist.component.ts",
+     "line": 124,
+     "snippet": "cooldownFeature.onCooldown = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isOnCooldown written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/general/wishlist/wishlist.component.ts",
+     "line": 139,
+     "snippet": "cooldownFeature.isLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isOnCooldown written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/general/wishlist/wishlist.component.ts",
+     "line": 143,
+     "snippet": "cooldownFeature.onCooldown = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isOnCooldown written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/general/wishlist/wishlist.component.ts",
+     "line": 170,
+     "snippet": "this.isOnCooldown = votes.featureVotes.map(v => ({ featureId: v.id, onCooldown: false, isLoading: false }))",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "dataService.showAlertBox"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DashboardLayoutComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "AlertBoxComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "dataService": "DataHolderService"
+   },
+   "children": {
+    "resolved": [
+     "DashboardLayoutComponent",
+     "AlertBoxComponent",
+     "PageThumbComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 5
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "tags",
+     "faInbox",
+     "faHashtag",
+     "faSearch",
+     "faLightbulb",
+     "allItemsDisabled",
+     "feature_list",
+     "faThumbsUp",
+     "faClock",
+     "isOnCooldown"
+    ],
+    "service": [
+     "dataService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GlobalChatComponent",
+   "file": "src/app/pages/dashboard/misc/global-chat/global-chat.component.ts",
+   "line": 33,
+   "selector": "app-global-chat",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "global_chat written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/misc/global-chat/global-chat.component.ts",
+     "line": 83,
+     "snippet": "this.global_chat = { global_config: this.details, channel_count: 0, total_message_count: 0, global_desc: null, has_perms",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "global_chat written in listener (img.onload)",
+     "file": "src/app/pages/dashboard/misc/global-chat/global-chat.component.ts",
+     "line": 183,
+     "snippet": "this.global_chat.global_config!.bot_avatar_url = url",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "global_chat written in listener (img.onerror)",
+     "file": "src/app/pages/dashboard/misc/global-chat/global-chat.component.ts",
+     "line": 184,
+     "snippet": "this.global_chat.global_config!.bot_avatar_url = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "global_chat written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/misc/global-chat/global-chat.component.ts",
+     "line": 283,
+     "snippet": "this.global_chat.global_chat_pending_id = this.global_chat.global_config!.channel_id",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "global_chat written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/misc/global-chat/global-chat.component.ts",
+     "line": 284,
+     "snippet": "this.global_chat.global_chat_pending_delete = is_delete",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "global_chat written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/misc/global-chat/global-chat.component.ts",
+     "line": 331,
+     "snippet": "this.global_chat = JSON.parse(localStorage.getItem('misc_globalchat') as string)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "global_chat written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/misc/global-chat/global-chat.component.ts",
+     "line": 354,
+     "snippet": "this.global_chat = config",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "org_global_chat written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/misc/global-chat/global-chat.component.ts",
+     "line": 213,
+     "snippet": "this.org_global_chat = JSON.parse(JSON.stringify(this.global_chat))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "org_global_chat written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/misc/global-chat/global-chat.component.ts",
+     "line": 290,
+     "snippet": "this.org_global_chat = JSON.parse(JSON.stringify(this.global_chat))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "org_global_chat written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/misc/global-chat/global-chat.component.ts",
+     "line": 338,
+     "snippet": "this.org_global_chat = JSON.parse(JSON.stringify(this.global_chat))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "org_global_chat written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/misc/global-chat/global-chat.component.ts",
+     "line": 356,
+     "snippet": "this.org_global_chat = JSON.parse(JSON.stringify(this.global_chat))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "disableUpdateBtn written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/misc/global-chat/global-chat.component.ts",
+     "line": 292,
+     "snippet": "this.disableUpdateBtn = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "disableUpdateBtn written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/misc/global-chat/global-chat.component.ts",
+     "line": 313,
+     "snippet": "this.disableUpdateBtn = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "disabledLockBtn written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/misc/global-chat/global-chat.component.ts",
+     "line": 231,
+     "snippet": "this.disabledLockBtn = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "disabledLockBtn written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/misc/global-chat/global-chat.component.ts",
+     "line": 257,
+     "snippet": "this.disabledLockBtn = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "disabledSendBtn written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/misc/global-chat/global-chat.component.ts",
+     "line": 231,
+     "snippet": "this.disabledSendBtn = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "disabledSendBtn written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/misc/global-chat/global-chat.component.ts",
+     "line": 257,
+     "snippet": "this.disabledSendBtn = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isInvalidAvatar written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/misc/global-chat/global-chat.component.ts",
+     "line": 82,
+     "snippet": "this.isInvalidAvatar = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isInvalidAvatar written in listener (img.onload)",
+     "file": "src/app/pages/dashboard/misc/global-chat/global-chat.component.ts",
+     "line": 183,
+     "snippet": "this.isInvalidAvatar = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isInvalidAvatar written in listener (img.onerror)",
+     "file": "src/app/pages/dashboard/misc/global-chat/global-chat.component.ts",
+     "line": 184,
+     "snippet": "this.isInvalidAvatar = true",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "dataService.showAlertBox, guild_channels, has_vip"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "translate.currentLang"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DashboardLayoutComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "AlertBoxComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "SelectComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DiscordMarkdownComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "global_chat.global_config (method); the same function just assigned global_chat",
+     "line": 334
+    }
+   ],
+   "injected_types": {
+    "dataService": "DataHolderService",
+    "translate": "TranslateService"
+   },
+   "children": {
+    "resolved": [
+     "DashboardLayoutComponent",
+     "PageThumbComponent",
+     "AlertBoxComponent",
+     "SelectComponent",
+     "DiscordMarkdownComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 11
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "global_chat",
+     "org_global_chat",
+     "disableUpdateBtn",
+     "faHashtag",
+     "faTrash",
+     "Number",
+     "disabledLockBtn",
+     "faLock",
+     "faUnlock",
+     "faCircleQuestion",
+     "faRefresh",
+     "faUser",
+     "faImage",
+     "disabledSendBtn",
+     "isInvalidAvatar",
+     "faSave"
+    ],
+    "service": [
+     "dataService",
+     "translate"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ActiveShieldsComponent",
+   "file": "src/app/pages/dashboard/security/active-shields/active-shields.component.ts",
+   "line": 20,
+   "selector": "app-active-shields",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "enabledFeatures written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/security/active-shields/active-shields.component.ts",
+     "line": 98,
+     "snippet": "this.enabledFeatures = this.security_features.filter(f => f.enabled)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "enabledFeatures written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/security/active-shields/active-shields.component.ts",
+     "line": 111,
+     "snippet": "this.enabledFeatures = this.security_features.filter(f => f.enabled)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "disabledFeatures written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/security/active-shields/active-shields.component.ts",
+     "line": 99,
+     "snippet": "this.disabledFeatures = this.security_features.filter(f => !f.enabled)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "disabledFeatures written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/security/active-shields/active-shields.component.ts",
+     "line": 112,
+     "snippet": "this.disabledFeatures = this.security_features.filter(f => !f.enabled)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "disabledSendBtn written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/security/active-shields/active-shields.component.ts",
+     "line": 263,
+     "snippet": "this.disabledSendBtn = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "disabledSendBtn written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/security/active-shields/active-shields.component.ts",
+     "line": 276,
+     "snippet": "this.disabledSendBtn = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "security_features written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/security/active-shields/active-shields.component.ts",
+     "line": 95,
+     "snippet": "this.security_features = JSON.parse(localStorage.getItem('security_shields') as string)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "security_features written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/security/active-shields/active-shields.component.ts",
+     "line": 108,
+     "snippet": "this.security_features = response.shields",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "org_features written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/security/active-shields/active-shields.component.ts",
+     "line": 96,
+     "snippet": "this.org_features = JSON.parse(JSON.stringify(this.security_features))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "org_features written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/security/active-shields/active-shields.component.ts",
+     "line": 110,
+     "snippet": "this.org_features = JSON.parse(JSON.stringify(this.security_features))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "org_features written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/security/active-shields/active-shields.component.ts",
+     "line": 256,
+     "snippet": "this.org_features = JSON.parse(JSON.stringify(shields))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "backup_data written in method via timer:call",
+     "file": "src/app/pages/dashboard/security/active-shields/active-shields.component.ts",
+     "line": 153,
+     "snippet": "this.backup_data = JSON.parse(localStorage.getItem('security_backup') as string)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "backup_data written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/security/active-shields/active-shields.component.ts",
+     "line": 162,
+     "snippet": "this.backup_data = data",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "backup_data written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/security/active-shields/active-shields.component.ts",
+     "line": 173,
+     "snippet": "this.backup_data = { enabled: false, backup_date: null, channels: [], roles: [] }",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "dataService.showAlertBox, has_vip"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "translate.currentLang"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DashboardLayoutComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ModalComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "AlertBoxComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DragNDropComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "dataService": "DataHolderService",
+    "translate": "TranslateService"
+   },
+   "children": {
+    "resolved": [
+     "DashboardLayoutComponent",
+     "ModalComponent",
+     "PageThumbComponent",
+     "AlertBoxComponent",
+     "DragNDropComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 3
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "modalAction",
+     "modalElement",
+     "enabledFeatures",
+     "disabledFeatures",
+     "disabledSendBtn",
+     "security_features",
+     "org_features",
+     "backup_data",
+     "faRotateLeft",
+     "faVolumeHigh",
+     "faHashtag",
+     "faAt"
+    ],
+    "service": [
+     "dataService",
+     "translate"
+    ],
+    "unknown": [],
+    "safe": [
+     "doAction",
+     "getSecurityShields"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AutomodUnbanComponent",
+   "file": "src/app/pages/dashboard/security/automod-unban/automod-unban.component.ts",
+   "line": 29,
+   "selector": "app-automod-unban",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "disabledCacheBtn written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/security/automod-unban/automod-unban.component.ts",
+     "line": 282,
+     "snippet": "this.disabledCacheBtn = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "unban_method written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/security/automod-unban/automod-unban.component.ts",
+     "line": 123,
+     "snippet": "this.unban_method = JSON.parse(localStorage.getItem('unban_method') as string)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "unban_method written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/security/automod-unban/automod-unban.component.ts",
+     "line": 134,
+     "snippet": "this.unban_method = config.unban_method",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "unban_method written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/security/automod-unban/automod-unban.component.ts",
+     "line": 189,
+     "snippet": "this.unban_method = { method_extra: null, method_type: null }",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "org_features written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/security/automod-unban/automod-unban.component.ts",
+     "line": 125,
+     "snippet": "this.org_features = JSON.parse(JSON.stringify(this.unban_method))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "org_features written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/security/automod-unban/automod-unban.component.ts",
+     "line": 136,
+     "snippet": "this.org_features = JSON.parse(JSON.stringify(this.unban_method))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "org_features written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/security/automod-unban/automod-unban.component.ts",
+     "line": 196,
+     "snippet": "this.org_features = JSON.parse(JSON.stringify(this.unban_method))",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "dataService.showAlertBox, has_vip"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DashboardLayoutComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ModalComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "AlertBoxComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "SelectComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "unban_method.method_extra (subscribe); the same function just assigned unban_method",
+     "line": 192
+    }
+   ],
+   "injected_types": {
+    "dataService": "DataHolderService"
+   },
+   "children": {
+    "resolved": [
+     "DashboardLayoutComponent",
+     "ModalComponent",
+     "PageThumbComponent",
+     "AlertBoxComponent",
+     "SelectComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 4
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "modalElement",
+     "event_cards",
+     "faShieldHalved",
+     "disabledCacheBtn",
+     "faRefresh",
+     "methods_select",
+     "unban_method",
+     "org_features",
+     "faHandcuffs",
+     "faTrash"
+    ],
+    "service": [
+     "dataService"
+    ],
+    "unknown": [],
+    "safe": [
+     "startAutoModSetup"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LogsComponent",
+   "file": "src/app/pages/dashboard/security/logs/logs.component.ts",
+   "line": 20,
+   "selector": "app-logs",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedLog written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/security/logs/logs.component.ts",
+     "line": 59,
+     "snippet": "this.selectedLog = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedLog written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/security/logs/logs.component.ts",
+     "line": 87,
+     "snippet": "this.selectedLog = this.dataService.guild_channels.find((c: Channel) => c.id === this.dataService.security_logs.channel_",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedLog written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/security/logs/logs.component.ts",
+     "line": 107,
+     "snippet": "this.selectedLog = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedLog written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/security/logs/logs.component.ts",
+     "line": 177,
+     "snippet": "this.selectedLog = this.tempLog",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tempLog written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/security/logs/logs.component.ts",
+     "line": 60,
+     "snippet": "this.tempLog = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tempLog written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/security/logs/logs.component.ts",
+     "line": 88,
+     "snippet": "this.tempLog = this.selectedLog",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tempLog written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/security/logs/logs.component.ts",
+     "line": 106,
+     "snippet": "this.tempLog = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tempLog written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/security/logs/logs.component.ts",
+     "line": 195,
+     "snippet": "this.tempLog = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tempLog written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/security/logs/logs.component.ts",
+     "line": 201,
+     "snippet": "this.tempLog = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "org_logs written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/security/logs/logs.component.ts",
+     "line": 310,
+     "snippet": "this.org_logs = JSON.parse(JSON.stringify(this.log_list))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "log_list written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/security/logs/logs.component.ts",
+     "line": 298,
+     "snippet": "this.log_list = this.log_list.map(log => { const securityLogs = this.dataService.security_logs as Record<string, any>; c",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "enabledFeatures written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/security/logs/logs.component.ts",
+     "line": 308,
+     "snippet": "this.enabledFeatures = this.log_list.filter(f => f.enabled)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "disabledFeatures written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/security/logs/logs.component.ts",
+     "line": 309,
+     "snippet": "this.disabledFeatures = this.log_list.filter(f => !f.enabled)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "sendState written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/security/logs/logs.component.ts",
+     "line": 248,
+     "snippet": "this.sendState = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "dataService.showAlertBox, guild_channels, security_logs"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DashboardLayoutComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "AlertBoxComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "SelectComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DragNDropComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "dataService": "DataHolderService"
+   },
+   "children": {
+    "resolved": [
+     "DashboardLayoutComponent",
+     "PageThumbComponent",
+     "AlertBoxComponent",
+     "SelectComponent",
+     "DragNDropComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 3
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "selectedLog",
+     "tempLog",
+     "faHashtag",
+     "faTrash",
+     "org_logs",
+     "log_list",
+     "enabledFeatures",
+     "disabledFeatures",
+     "sendState",
+     "faRefresh"
+    ],
+    "service": [
+     "dataService"
+    ],
+    "unknown": [],
+    "safe": [
+     "getSecurityLogs"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ModerationRequestsComponent",
+   "file": "src/app/pages/dashboard/security/moderation-requests/moderation-requests.component.ts",
+   "line": 20,
+   "selector": "app-moderation-requests",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "disabledCacheBtn written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/security/moderation-requests/moderation-requests.component.ts",
+     "line": 121,
+     "snippet": "this.disabledCacheBtn = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "dataService.showAlertBox, isFetching, filteredRequests, active_guild, error_color, unban_requests"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DashboardLayoutComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "AlertBoxComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DataTableComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "translate.instant()"
+    }
+   ],
+   "injected_types": {
+    "dataService": "DataHolderService",
+    "apiService": "ApiService",
+    "translate": "TranslateService"
+   },
+   "children": {
+    "resolved": [
+     "DashboardLayoutComponent",
+     "PageThumbComponent",
+     "AlertBoxComponent",
+     "DataTableComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "faSearch",
+     "disabledCacheBtn",
+     "faRefresh",
+     "markdownPipe"
+    ],
+    "service": [
+     "dataService",
+     "apiService",
+     "translate"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BlockedUsersComponent",
+   "file": "src/app/pages/dashboard/support/blocked-users/blocked-users.component.ts",
+   "line": 21,
+   "selector": "app-blocked-users",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "modalType written in stored-callback ({ action: fn })",
+     "file": "src/app/pages/dashboard/support/blocked-users/blocked-users.component.ts",
+     "line": 366,
+     "snippet": "this.modalType = 'BLOCKED_USER_EDIT'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "newBlockedUser written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/blocked-users/blocked-users.component.ts",
+     "line": 237,
+     "snippet": "this.newBlockedUser = {} as BlockedUser",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "newBlockedUser written in stored-callback ({ action: fn })",
+     "file": "src/app/pages/dashboard/support/blocked-users/blocked-users.component.ts",
+     "line": 366,
+     "snippet": "this.newBlockedUser = user",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "disabledAddBtn written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/blocked-users/blocked-users.component.ts",
+     "line": 238,
+     "snippet": "this.disabledAddBtn = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "disabledAddBtn written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/blocked-users/blocked-users.component.ts",
+     "line": 259,
+     "snippet": "this.disabledAddBtn = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "disabledCacheBtn written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/support/blocked-users/blocked-users.component.ts",
+     "line": 306,
+     "snippet": "this.disabledCacheBtn = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataLoading written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/blocked-users/blocked-users.component.ts",
+     "line": 61,
+     "snippet": "this.dataLoading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataLoading written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/support/blocked-users/blocked-users.component.ts",
+     "line": 86,
+     "snippet": "this.dataLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredUsers written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/support/blocked-users/blocked-users.component.ts",
+     "line": 109,
+     "snippet": "this.filteredUsers = this.user_list",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredUsers written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/blocked-users/blocked-users.component.ts",
+     "line": 120,
+     "snippet": "this.filteredUsers = this.user_list",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredUsers written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/blocked-users/blocked-users.component.ts",
+     "line": 169,
+     "snippet": "this.filteredUsers = [...this.user_list]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredUsers written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/blocked-users/blocked-users.component.ts",
+     "line": 183,
+     "snippet": "this.filteredUsers = [...this.user_list]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredUsers written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/support/blocked-users/blocked-users.component.ts",
+     "line": 292,
+     "snippet": "this.filteredUsers = [...this.user_list]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "user_list written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/blocked-users/blocked-users.component.ts",
+     "line": 62,
+     "snippet": "this.user_list = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "user_list written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/support/blocked-users/blocked-users.component.ts",
+     "line": 108,
+     "snippet": "this.user_list = JSON.parse(localStorage.getItem('blocked_users') as string)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "user_list written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/blocked-users/blocked-users.component.ts",
+     "line": 119,
+     "snippet": "this.user_list = userData",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "user_list written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/blocked-users/blocked-users.component.ts",
+     "line": 168,
+     "snippet": "this.user_list.splice(index, 1)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "user_list written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/blocked-users/blocked-users.component.ts",
+     "line": 183,
+     "snippet": "this.user_list.splice(index, 1)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "user_list written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/support/blocked-users/blocked-users.component.ts",
+     "line": 277,
+     "snippet": "this.user_list[existingIndex] = blockedUser",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "user_list written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/support/blocked-users/blocked-users.component.ts",
+     "line": 279,
+     "snippet": "this.user_list.push(blockedUser)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "user_list written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/support/blocked-users/blocked-users.component.ts",
+     "line": 283,
+     "snippet": "this.user_list.sort((a, b) => { if (a.end_date === null && b.end_date === null) return a.user_name.localeCompare(b.user_",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "dataService.showAlertBox, active_guild, error_color"
+    },
+    {
+     "rule": "R4-query-state",
+     "detail": "modal.showModal (ModalComponent)"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DashboardLayoutComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ModalComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "AlertBoxComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DataTableComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "translate.instant()"
+    }
+   ],
+   "injected_types": {
+    "dataService": "DataHolderService",
+    "apiService": "ApiService",
+    "translate": "TranslateService"
+   },
+   "children": {
+    "resolved": [
+     "DashboardLayoutComponent",
+     "ModalComponent",
+     "PageThumbComponent",
+     "AlertBoxComponent",
+     "DataTableComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 3
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "modalType",
+     "newBlockedUser",
+     "faSearch",
+     "disabledAddBtn",
+     "faPlus",
+     "disabledCacheBtn",
+     "faRefresh",
+     "dataLoading",
+     "filteredUsers",
+     "user_list"
+    ],
+    "service": [
+     "dataService",
+     "apiService",
+     "translate"
+    ],
+    "unknown": [],
+    "safe": [
+     "addBlockedUser"
+    ],
+    "query_state": [
+     "modal"
+    ]
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ModuleSetupComponent",
+   "file": "src/app/pages/dashboard/support/module-setup/module-setup.component.ts",
+   "line": 16,
+   "selector": "app-module-setup",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "moduleStatus written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/support/module-setup/module-setup.component.ts",
+     "line": 251,
+     "snippet": "this.moduleStatus = 2",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "moduleStatus written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/support/module-setup/module-setup.component.ts",
+     "line": 258,
+     "snippet": "this.moduleStatus = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "moduleStatus written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/support/module-setup/module-setup.component.ts",
+     "line": 260,
+     "snippet": "this.moduleStatus = 1",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "supportForum written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/module-setup/module-setup.component.ts",
+     "line": 59,
+     "snippet": "this.supportForum = { channel: null, pending: false, has_perms: true }",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "supportForum written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/support/module-setup/module-setup.component.ts",
+     "line": 107,
+     "snippet": "this.supportForum = { channel: null, pending: false, has_perms: true }",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "supportForum written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/support/module-setup/module-setup.component.ts",
+     "line": 128,
+     "snippet": "this.supportForum = { channel: supportSetup['support_forum'], pending: supportSetup['support_forum_pending'], has_perms:",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "supportForum written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/module-setup/module-setup.component.ts",
+     "line": 159,
+     "snippet": "this.supportForum = { channel: supportSetup.support_forum, pending: supportSetup.support_forum_pending, has_perms: suppo",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "supportForum written in subscribe (observable.subscribe)",
+     "file": "src/app/pages/dashboard/support/module-setup/module-setup.component.ts",
+     "line": 199,
+     "snippet": "this.supportForum = { channel: channel, pending: true, has_perms: true }",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataLoading written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/module-setup/module-setup.component.ts",
+     "line": 58,
+     "snippet": "this.dataLoading = { statusBox: true, channelItems: true }",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataLoading written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/support/module-setup/module-setup.component.ts",
+     "line": 84,
+     "snippet": "this.dataLoading.statusBox = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataLoading written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/support/module-setup/module-setup.component.ts",
+     "line": 88,
+     "snippet": "this.dataLoading.channelItems = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "moduleStatusObj written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/support/module-setup/module-setup.component.ts",
+     "line": 133,
+     "snippet": "this.moduleStatusObj = moduleStatus['task_1']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "moduleStatusObj written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/module-setup/module-setup.component.ts",
+     "line": 149,
+     "snippet": "this.moduleStatusObj = moduleStatus['task_1']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "channelItems written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/support/module-setup/module-setup.component.ts",
+     "line": 134,
+     "snippet": "this.channelItems = supportSetup['discord_channels']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "channelItems written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/module-setup/module-setup.component.ts",
+     "line": 164,
+     "snippet": "this.channelItems = supportSetup['discord_channels']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedChannel written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/module-setup/module-setup.component.ts",
+     "line": 61,
+     "snippet": "this.selectedChannel = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedChannel written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/support/module-setup/module-setup.component.ts",
+     "line": 108,
+     "snippet": "this.selectedChannel = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedChannel written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/support/module-setup/module-setup.component.ts",
+     "line": 130,
+     "snippet": "this.selectedChannel = this.supportForum.channel",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedChannel written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/module-setup/module-setup.component.ts",
+     "line": 161,
+     "snippet": "this.selectedChannel = supportSetup.support_forum",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cacheRefreshDisabled written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/module-setup/module-setup.component.ts",
+     "line": 60,
+     "snippet": "this.cacheRefreshDisabled = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cacheRefreshDisabled written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/support/module-setup/module-setup.component.ts",
+     "line": 234,
+     "snippet": "this.cacheRefreshDisabled = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "dataService.showAlertBox"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DashboardLayoutComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "AlertBoxComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "dataService": "DataHolderService"
+   },
+   "children": {
+    "resolved": [
+     "DashboardLayoutComponent",
+     "AlertBoxComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "moduleStatus",
+     "supportForum",
+     "dataLoading",
+     "moduleStatusObj",
+     "currentStep",
+     "channelItems",
+     "selectedChannel",
+     "cacheRefreshDisabled"
+    ],
+    "service": [
+     "dataService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SupportThemesComponent",
+   "file": "src/app/pages/dashboard/support/support-themes/support-themes.component.ts",
+   "line": 26,
+   "selector": "app-support-themes",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "discordRoles written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/support/support-themes/support-themes.component.ts",
+     "line": 155,
+     "snippet": "this.discordRoles = JSON.parse(localStorage.getItem('guild_roles') as string)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "discordRoles written in subscribe (observable.subscribe)",
+     "file": "src/app/pages/dashboard/support/support-themes/support-themes.component.ts",
+     "line": 177,
+     "snippet": "this.discordRoles = response.guild_roles",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isForumMissing written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/support/support-themes/support-themes.component.ts",
+     "line": 152,
+     "snippet": "this.isForumMissing = !moduleStatus['task_1'].subtasks[0].finished",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isForumMissing written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/support-themes/support-themes.component.ts",
+     "line": 215,
+     "snippet": "this.isForumMissing = !moduleStatus['task_1'].subtasks[0].finished",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "disabledCacheBtn written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/support/support-themes/support-themes.component.ts",
+     "line": 116,
+     "snippet": "this.disabledCacheBtn = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataLoading written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/support-themes/support-themes.component.ts",
+     "line": 74,
+     "snippet": "this.dataLoading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataLoading written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/support/support-themes/support-themes.component.ts",
+     "line": 99,
+     "snippet": "this.dataLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataLoading written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/support/support-themes/support-themes.component.ts",
+     "line": 159,
+     "snippet": "this.dataLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataLoading written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/support-themes/support-themes.component.ts",
+     "line": 218,
+     "snippet": "this.dataLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredThemes written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/support/support-themes/support-themes.component.ts",
+     "line": 156,
+     "snippet": "this.filteredThemes = this.dataService.support_themes",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredThemes written in subscribe (observable.subscribe)",
+     "file": "src/app/pages/dashboard/support/support-themes/support-themes.component.ts",
+     "line": 174,
+     "snippet": "this.filteredThemes = this.dataService.support_themes",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredThemes written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/support-themes/support-themes.component.ts",
+     "line": 247,
+     "snippet": "this.filteredThemes = this.filteredThemes.filter((t: SupportTheme) => t.name !== theme.name)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "reloadEmojis written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/support-themes/support-themes.component.ts",
+     "line": 76,
+     "snippet": "this.reloadEmojis = true",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "dataService.showAlertBox, support_themes, error_color, active_guild, getGuildEmojis()"
+    },
+    {
+     "rule": "R4-query-state",
+     "detail": "modal.showModal (ModalComponent)"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DashboardLayoutComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ModalComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "AlertBoxComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DataTableComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "translate.instant()"
+    }
+   ],
+   "injected_types": {
+    "dataService": "DataHolderService",
+    "translate": "TranslateService",
+    "discordService": "ComService",
+    "apiService": "ApiService"
+   },
+   "children": {
+    "resolved": [
+     "DashboardLayoutComponent",
+     "ModalComponent",
+     "PageThumbComponent",
+     "AlertBoxComponent",
+     "DataTableComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 4
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "modalType",
+     "modalTheme",
+     "discordRoles",
+     "editTheme",
+     "modalExtra",
+     "faSearch",
+     "isForumMissing",
+     "faPlus",
+     "faBell",
+     "disabledCacheBtn",
+     "faRefresh",
+     "dataLoading",
+     "filteredThemes",
+     "faPencil",
+     "faXmark",
+     "reloadEmojis"
+    ],
+    "service": [
+     "dataService",
+     "translate",
+     "discordService",
+     "apiService"
+    ],
+    "unknown": [],
+    "safe": [
+     "changeDefaultMention"
+    ],
+    "query_state": [
+     "modal"
+    ]
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TicketSnippetsComponent",
+   "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+   "line": 31,
+   "selector": "app-ticket-snippets",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 145,
+     "snippet": "this.cdr.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "newSnippet written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 260,
+     "snippet": "this.newSnippet = { name: '', desc: '' }",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "newSnippet written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 315,
+     "snippet": "this.newSnippet = { name: '', desc: '' }",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "newSnippet written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 385,
+     "snippet": "this.newSnippet = { name: '', desc: '' }",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "currentAnnouncement written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 82,
+     "snippet": "this.currentAnnouncement = { level: null, description: null, end_date: null }",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "currentAnnouncement written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 171,
+     "snippet": "this.currentAnnouncement = JSON.parse(localStorage.getItem('ticket_announcement') as string)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "currentAnnouncement written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 214,
+     "snippet": "this.currentAnnouncement = announcementStatus",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "org_currentAnnouncement written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 83,
+     "snippet": "this.org_currentAnnouncement = { level: null, description: null, end_date: null }",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "org_currentAnnouncement written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 172,
+     "snippet": "this.org_currentAnnouncement = { ...this.currentAnnouncement }",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "org_currentAnnouncement written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 215,
+     "snippet": "this.org_currentAnnouncement = { ...this.currentAnnouncement }",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "disabledCacheBtn written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 127,
+     "snippet": "this.disabledCacheBtn = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "startLoading written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 162,
+     "snippet": "this.startLoading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "startLoading written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 174,
+     "snippet": "this.startLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "startLoading written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 197,
+     "snippet": "this.startLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "startLoading written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 218,
+     "snippet": "this.startLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "startLoading written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 226,
+     "snippet": "this.startLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredSnippets written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 170,
+     "snippet": "this.filteredSnippets = this.snippets",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredSnippets written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 184,
+     "snippet": "this.filteredSnippets = this.snippets",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredSnippets written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 257,
+     "snippet": "this.filteredSnippets.sort((a: TicketSnippet, b: TicketSnippet): number => { return a.name.localeCompare(b.name); })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredSnippets written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 312,
+     "snippet": "this.filteredSnippets.sort((a: TicketSnippet, b: TicketSnippet): number => { return a.name.localeCompare(b.name); })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredSnippets written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 375,
+     "snippet": "this.filteredSnippets = [...this.snippets]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredSnippets written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 400,
+     "snippet": "this.filteredSnippets = [...this.snippets]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "snippets written in method via subscribe:call",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 168,
+     "snippet": "this.snippets = JSON.parse(localStorage.getItem('ticket_snippets') as string)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "snippets written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 183,
+     "snippet": "this.snippets = snippetData",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "snippets written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 254,
+     "snippet": "this.snippets.push(snippet)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "snippets written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 256,
+     "snippet": "this.snippets.sort((a: TicketSnippet, b: TicketSnippet): number => { return a.name.localeCompare(b.name); })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "snippets written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 309,
+     "snippet": "this.snippets[index] = snippet",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "snippets written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 311,
+     "snippet": "this.snippets.sort((a: TicketSnippet, b: TicketSnippet): number => { return a.name.localeCompare(b.name); })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "snippets written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 334,
+     "snippet": "this.snippets.splice(index, 1)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "snippets written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 374,
+     "snippet": "this.snippets.splice(index, 1)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "snippets written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 399,
+     "snippet": "this.snippets.splice(index, 1)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataLoading written in subscribe (.subscribe)",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 80,
+     "snippet": "this.dataLoading = { snippets: true, announcement: true }",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataLoading written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 108,
+     "snippet": "this.dataLoading.snippets = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataLoading written in timer (setTimeout)",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 112,
+     "snippet": "this.dataLoading.announcement = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "dataService.showAlertBox, active_guild, error_color"
+    },
+    {
+     "rule": "R4-query-state",
+     "detail": "modal.hideModal (ModalComponent)"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DashboardLayoutComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ModalComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "AlertBoxComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DataTableComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DiscordMarkdownComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "cdr.detectChanges()"
+    },
+    {
+     "note": "service-call-external",
+     "detail": "translate.instant()"
+    }
+   ],
+   "injected_types": {
+    "dataService": "DataHolderService",
+    "cdr": "ChangeDetectorRef",
+    "apiService": "ApiService",
+    "translate": "TranslateService"
+   },
+   "children": {
+    "resolved": [
+     "DashboardLayoutComponent",
+     "ModalComponent",
+     "PageThumbComponent",
+     "AlertBoxComponent",
+     "DataTableComponent",
+     "DiscordMarkdownComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 4
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "modalType",
+     "newSnippet",
+     "currentAnnouncement",
+     "org_currentAnnouncement",
+     "faSearch",
+     "faPlus",
+     "faBullhorn",
+     "faInfoCircle",
+     "faExclamationCircle",
+     "faExclamationTriangle",
+     "disabledCacheBtn",
+     "faRefresh",
+     "startLoading",
+     "filteredSnippets",
+     "faPencil",
+     "faXmark",
+     "snippets",
+     "dataLoading"
+    ],
+    "service": [
+     "dataService",
+     "cdr",
+     "apiService",
+     "translate"
+    ],
+    "unknown": [],
+    "safe": [
+     "addTextSnippet",
+     "editTextSnippet"
+    ],
+    "query_state": [
+     "modal"
+    ]
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FooterComponent",
+   "file": "src/app/pages/landing-page/footer/footer.component.ts",
+   "line": 10,
+   "selector": "landing-footer",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "nav_items",
+     "faChevronUp"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HeaderComponent",
+   "file": "src/app/pages/landing-page/header/header.component.ts",
+   "line": 12,
+   "selector": "landing-header",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LangSwitchButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 5
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "nav_items",
+     "faDiscord",
+     "faCode",
+     "mobileMenuExpanded",
+     "faXmark"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LandingPageComponent",
+   "file": "src/app/pages/landing-page/landing-page.component.ts",
+   "line": 8,
+   "selector": "landing-page",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "IntroComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "TutorialComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "HeaderComponent",
+     "IntroComponent",
+     "LandingSectionFeaturesComponent",
+     "TutorialComponent",
+     "FooterComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LandingSectionFeaturesComponent",
+   "file": "src/app/pages/landing-page/sections/features/features.component.ts",
+   "line": 16,
+   "selector": "landing-section-features",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "feature_items"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IntroComponent",
+   "file": "src/app/pages/landing-page/sections/intro/intro.component.ts",
+   "line": 22,
+   "selector": "landing-section-intro",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "currentTranslate written in method via timer:call",
+     "file": "src/app/pages/landing-page/sections/intro/intro.component.ts",
+     "line": 170,
+     "snippet": "this.currentTranslate -= 1",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "currentTranslate written in method via timer:call",
+     "file": "src/app/pages/landing-page/sections/intro/intro.component.ts",
+     "line": 176,
+     "snippet": "this.currentTranslate = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isResetting written in method via timer:call",
+     "file": "src/app/pages/landing-page/sections/intro/intro.component.ts",
+     "line": 175,
+     "snippet": "this.isResetting = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isResetting written in timer (setTimeout)",
+     "file": "src/app/pages/landing-page/sections/intro/intro.component.ts",
+     "line": 179,
+     "snippet": "this.isResetting = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "duplicatedItems written in subscribe (.subscribe)",
+     "file": "src/app/pages/landing-page/sections/intro/intro.component.ts",
+     "line": 111,
+     "snippet": "this.duplicatedItems = [...this.slider_items, ...this.slider_items]",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "dataService.bot_stats"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "dataService": "DataHolderService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "currentTranslate",
+     "isResetting",
+     "transitionSpeed",
+     "duplicatedItems"
+    ],
+    "service": [
+     "dataService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TutorialComponent",
+   "file": "src/app/pages/landing-page/sections/tutorial/tutorial.component.ts",
+   "line": 8,
+   "selector": "landing-section-tutorial",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "dataService.bot_stats"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "dataService": "DataHolderService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "faRobot",
+     "faHeartPulse"
+    ],
+    "service": [
+     "dataService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DashboardLayoutComponent",
+   "file": "src/app/structure/dashboard-layout/dashboard-layout.component.ts",
+   "line": 7,
+   "selector": "dashboard-layout",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "dataService.showMobileSidebar"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "SidebarComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "HeaderComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "dataService": "DataHolderService"
+   },
+   "children": {
+    "resolved": [
+     "SidebarComponent",
+     "HeaderComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "dataService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FooterComponent",
+   "file": "src/app/structure/footer/footer.component.ts",
+   "line": 3,
+   "selector": "app-footer",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HeaderComponent",
+   "file": "src/app/structure/header/header.component.ts",
+   "line": 14,
+   "selector": "app-header",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "showSearchInput written in timer (setTimeout)",
+     "file": "src/app/structure/header/header.component.ts",
+     "line": 147,
+     "snippet": "this.showSearchInput = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredNavItems written in method via subscribe:call",
+     "file": "src/app/structure/header/header.component.ts",
+     "line": 132,
+     "snippet": "this.filteredNavItems = this.navigation",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "dataService.showMobileSidebar"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "ThemeSwitchButtonComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "dataService": "DataHolderService"
+   },
+   "children": {
+    "resolved": [
+     "LangSwitchButtonComponent",
+     "ThemeSwitchButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "window",
+     "localStorage",
+     "showSearchInput",
+     "searchInput",
+     "filteredNavItems"
+    ],
+    "service": [
+     "dataService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SidebarComponent",
+   "file": "src/app/structure/sidebar/sidebar.component.ts",
+   "line": 17,
+   "selector": "app-sidebar",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "dataService.showSidebarLogo, showMobileSidebar, servers, active_guild"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "dataService": "DataHolderService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 3
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "faRefresh",
+     "localStorage",
+     "window",
+     "navigation",
+     "faChevronRight",
+     "expandedGroups"
+    ],
+    "service": [
+     "dataService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AlertBoxComponent",
+   "file": "src/app/structure/util/alert-box/alert-box.component.ts",
+   "line": 9,
+   "selector": "app-alert-box",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "dataService.error_color, error_title, error_desc"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "dataService": "DataHolderService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "faBug",
+     "faXmark"
+    ],
+    "service": [
+     "dataService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DataTableComponent",
+   "file": "src/app/structure/util/data-table/data-table.component.ts",
+   "line": 29,
+   "selector": "data-table",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "rowHeight written in timer (setTimeout)",
+     "file": "src/app/structure/util/data-table/data-table.component.ts",
+     "line": 83,
+     "snippet": "this.rowHeight = this.mainRow.nativeElement.clientHeight",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataTableBtnPressed written in timer (setTimeout)",
+     "file": "src/app/structure/util/data-table/data-table.component.ts",
+     "line": 282,
+     "snippet": "this.dataTableBtnPressed = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "dataService.security_logs"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "translate.currentLang"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "translate.instant()"
+    }
+   ],
+   "injected_types": {
+    "dataService": "DataHolderService",
+    "translate": "TranslateService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 6
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "tconfig",
+     "faExclamationTriangle",
+     "faClock",
+     "faChartSimple",
+     "faRobot",
+     "faHourglassEnd",
+     "giveawayMappings",
+     "rowHeight",
+     "dataTableBtnPressed",
+     "now"
+    ],
+    "service": [
+     "dataService",
+     "translate"
+    ],
+    "unknown": [],
+    "safe": [
+     "rowClick"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DragNDropComponent",
+   "file": "src/app/structure/util/drag-n-drop/drag-n-drop.component.ts",
+   "line": 14,
+   "selector": "app-drag-n-drop",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "disabledCacheBtn written in timer (setTimeout)",
+     "file": "src/app/structure/util/drag-n-drop/drag-n-drop.component.ts",
+     "line": 93,
+     "snippet": "this.disabledCacheBtn = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "dataService.security_logs"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "dataService": "DataHolderService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 5
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "type",
+     "faCircleExclamation",
+     "enabledFeatures",
+     "isDragging",
+     "faHourglassHalf",
+     "disabledFeatures",
+     "feature_list",
+     "org_features",
+     "disabledSendBtn",
+     "faSave",
+     "disabledCacheBtn",
+     "faRefresh"
+    ],
+    "service": [
+     "dataService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LangSwitchButtonComponent",
+   "file": "src/app/structure/util/lang-switch-button/lang-switch-button.component.ts",
+   "line": 5,
+   "selector": "lang-switch-button",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "translateService": "LanguageSwitcherService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isLangSwitched"
+    ],
+    "service": [
+     "translateService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ModalComponent",
+   "file": "src/app/structure/util/modal/modal.component.ts",
+   "line": 30,
+   "selector": "app-modal",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/structure/util/modal/modal.component.ts",
+     "line": 110,
+     "snippet": "this.cdr.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "ActiveGiveawaysComponent calls modal.hideModal() through a view/content query of ModalComponent; hideModal writes isVisible",
+     "file": "src/app/pages/dashboard/events/active-giveaways/active-giveaways.component.ts",
+     "line": 212,
+     "snippet": "this.modal.hideModal()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "ActiveGiveawaysComponent calls modal.hideModal() through a view/content query of ModalComponent; hideModal writes isVisible",
+     "file": "src/app/pages/dashboard/events/active-giveaways/active-giveaways.component.ts",
+     "line": 274,
+     "snippet": "this.modal.hideModal()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "ActiveGiveawaysComponent calls modal.hideModal() through a view/content query of ModalComponent; hideModal writes isVisible",
+     "file": "src/app/pages/dashboard/events/active-giveaways/active-giveaways.component.ts",
+     "line": 310,
+     "snippet": "this.modal.hideModal()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "ActiveGiveawaysComponent calls modal.hideModal() through a view/content query of ModalComponent; hideModal writes isVisible",
+     "file": "src/app/pages/dashboard/events/active-giveaways/active-giveaways.component.ts",
+     "line": 349,
+     "snippet": "this.modal.hideModal()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "ActiveGiveawaysComponent calls modal.showModal() through a view/content query of ModalComponent; showModal writes isVisible",
+     "file": "src/app/pages/dashboard/events/active-giveaways/active-giveaways.component.ts",
+     "line": 397,
+     "snippet": "this.modal.showModal()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "ActiveGiveawaysComponent calls modal.hideModal() through a view/content query of ModalComponent; hideModal writes isVisible",
+     "file": "src/app/pages/dashboard/events/active-giveaways/active-giveaways.component.ts",
+     "line": 483,
+     "snippet": "this.modal.hideModal()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "TeamlistComponent calls modalComponent.hideModal() through a view/content query of ModalComponent; hideModal writes isVisible",
+     "file": "src/app/pages/dashboard/general/teamlist/teamlist.component.ts",
+     "line": 277,
+     "snippet": "this.modalComponent.hideModal()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "TeamlistComponent calls modalComponent.hideModal() through a view/content query of ModalComponent; hideModal writes isVisible",
+     "file": "src/app/pages/dashboard/general/teamlist/teamlist.component.ts",
+     "line": 299,
+     "snippet": "this.modalComponent.hideModal()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "TeamlistComponent calls modalComponent.hideModal() through a view/content query of ModalComponent; hideModal writes isVisible",
+     "file": "src/app/pages/dashboard/general/teamlist/teamlist.component.ts",
+     "line": 421,
+     "snippet": "this.modalComponent.hideModal()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "ActiveShieldsComponent calls modal.hideModal() through a view/content query of ModalComponent; hideModal writes isVisible",
+     "file": "src/app/pages/dashboard/security/active-shields/active-shields.component.ts",
+     "line": 236,
+     "snippet": "this.modal.hideModal()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "ActiveShieldsComponent calls modal.showModal() through a view/content query of ModalComponent; showModal writes isVisible",
+     "file": "src/app/pages/dashboard/security/active-shields/active-shields.component.ts",
+     "line": 298,
+     "snippet": "this.modal.showModal()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "ActiveShieldsComponent calls modal.hideModal() through a view/content query of ModalComponent; hideModal writes isVisible",
+     "file": "src/app/pages/dashboard/security/active-shields/active-shields.component.ts",
+     "line": 364,
+     "snippet": "this.modal.hideModal()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "AutomodUnbanComponent calls modal.hideModal() through a view/content query of ModalComponent; hideModal writes isVisible",
+     "file": "src/app/pages/dashboard/security/automod-unban/automod-unban.component.ts",
+     "line": 269,
+     "snippet": "this.modal.hideModal()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "BlockedUsersComponent calls modal.hideModal() through a view/content query of ModalComponent; hideModal writes isVisible",
+     "file": "src/app/pages/dashboard/support/blocked-users/blocked-users.component.ts",
+     "line": 263,
+     "snippet": "this.modal.hideModal()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "BlockedUsersComponent calls modal.hideModal() through a view/content query of ModalComponent; hideModal writes isVisible",
+     "file": "src/app/pages/dashboard/support/blocked-users/blocked-users.component.ts",
+     "line": 336,
+     "snippet": "this.modal.hideModal()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "BlockedUsersComponent calls modal.showModal() through a view/content query of ModalComponent; showModal writes isVisible",
+     "file": "src/app/pages/dashboard/support/blocked-users/blocked-users.component.ts",
+     "line": 366,
+     "snippet": "this.modal.showModal()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "SupportThemesComponent calls modal.hideModal() through a view/content query of ModalComponent; hideModal writes isVisible",
+     "file": "src/app/pages/dashboard/support/support-themes/support-themes.component.ts",
+     "line": 250,
+     "snippet": "this.modal.hideModal()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "SupportThemesComponent calls modal.hideModal() through a view/content query of ModalComponent; hideModal writes isVisible",
+     "file": "src/app/pages/dashboard/support/support-themes/support-themes.component.ts",
+     "line": 267,
+     "snippet": "this.modal.hideModal()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "SupportThemesComponent calls modal.showModal() through a view/content query of ModalComponent; showModal writes isVisible",
+     "file": "src/app/pages/dashboard/support/support-themes/support-themes.component.ts",
+     "line": 300,
+     "snippet": "this.modal.showModal()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "SupportThemesComponent calls modal.showModal() through a view/content query of ModalComponent; showModal writes isVisible",
+     "file": "src/app/pages/dashboard/support/support-themes/support-themes.component.ts",
+     "line": 312,
+     "snippet": "this.modal.showModal()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "SupportThemesComponent calls modal.showModal() through a view/content query of ModalComponent; showModal writes isVisible",
+     "file": "src/app/pages/dashboard/support/support-themes/support-themes.component.ts",
+     "line": 351,
+     "snippet": "this.modal.showModal()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "SupportThemesComponent calls modal.hideModal() through a view/content query of ModalComponent; hideModal writes isVisible",
+     "file": "src/app/pages/dashboard/support/support-themes/support-themes.component.ts",
+     "line": 395,
+     "snippet": "this.modal.hideModal()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "SupportThemesComponent calls modal.hideModal() through a view/content query of ModalComponent; hideModal writes isVisible",
+     "file": "src/app/pages/dashboard/support/support-themes/support-themes.component.ts",
+     "line": 409,
+     "snippet": "this.modal.hideModal()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "SupportThemesComponent calls modal.hideModal() through a view/content query of ModalComponent; hideModal writes isVisible",
+     "file": "src/app/pages/dashboard/support/support-themes/support-themes.component.ts",
+     "line": 435,
+     "snippet": "this.modal.hideModal()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "SupportThemesComponent calls modal.hideModal() through a view/content query of ModalComponent; hideModal writes isVisible",
+     "file": "src/app/pages/dashboard/support/support-themes/support-themes.component.ts",
+     "line": 442,
+     "snippet": "this.modal.hideModal()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "TicketSnippetsComponent calls modal.showModal() through a view/content query of ModalComponent; showModal writes isVisible",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 146,
+     "snippet": "this.modal.showModal()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "TicketSnippetsComponent calls modal.hideModal() through a view/content query of ModalComponent; hideModal writes isVisible",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 262,
+     "snippet": "this.modal.hideModal()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "TicketSnippetsComponent calls modal.hideModal() through a view/content query of ModalComponent; hideModal writes isVisible",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 278,
+     "snippet": "this.modal.hideModal()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "TicketSnippetsComponent calls modal.hideModal() through a view/content query of ModalComponent; hideModal writes isVisible",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 316,
+     "snippet": "this.modal.hideModal()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "TicketSnippetsComponent calls modal.hideModal() through a view/content query of ModalComponent; hideModal writes isVisible",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 343,
+     "snippet": "this.modal.hideModal()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "TicketSnippetsComponent calls modal.hideModal() through a view/content query of ModalComponent; hideModal writes isVisible",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 386,
+     "snippet": "this.modal.hideModal()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "TicketSnippetsComponent calls modal.hideModal() through a view/content query of ModalComponent; hideModal writes isVisible",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 408,
+     "snippet": "this.modal.hideModal()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "TicketSnippetsComponent calls modal.hideModal() through a view/content query of ModalComponent; hideModal writes isVisible",
+     "file": "src/app/pages/dashboard/support/ticket-snippets/ticket-snippets.component.ts",
+     "line": 463,
+     "snippet": "this.modal.hideModal()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FaqAnswerComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SupportThemeAddComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SnippetAddComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "TicketAnnouncementComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "CreateGiveawayComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "RolePickerComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "TeamlistComponent mutates discordRoles bound to [discordRoles]; this template does not look at that inside discordRoles"
+    },
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "BlockedUsersComponent mutates newBlockedUser.end_date bound to [obj]; this template does not look at that inside obj"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "FaqAnswerComponent",
+     "SupportThemeAddComponent",
+     "SnippetAddComponent",
+     "TicketAnnouncementComponent",
+     "BlockedUserComponent",
+     "CreateGiveawayComponent",
+     "ConfirmDialogComponent",
+     "RolePickerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isVisible",
+     "type",
+     "obj",
+     "faXmark",
+     "content",
+     "discordRoles",
+     "active_themeroles",
+     "theme",
+     "snippet_action",
+     "snippet_edit",
+     "announcement",
+     "org_announcement",
+     "block_action",
+     "event_action",
+     "event_edit",
+     "shield_action",
+     "action"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "isDefaultMentioned"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BlockedUserComponent",
+   "file": "src/app/structure/util/modal/templates/blocked-user/blocked-user.component.ts",
+   "line": 7,
+   "selector": "template-blocked-user",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "newBlockedUser",
+     "type",
+     "today"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfirmDialogComponent",
+   "file": "src/app/structure/util/modal/templates/confirm-dialog/confirm-dialog.component.ts",
+   "line": 6,
+   "selector": "template-confirm-dialog",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "obj"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CreateGiveawayComponent",
+   "file": "src/app/structure/util/modal/templates/create-giveaway/create-giveaway.component.ts",
+   "line": 18,
+   "selector": "template-create-giveaway",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "rolesLoading written in after-view-hook",
+     "file": "src/app/structure/util/modal/templates/create-giveaway/create-giveaway.component.ts",
+     "line": 65,
+     "snippet": "this.rolesLoading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "rolesLoading written in timer (setTimeout)",
+     "file": "src/app/structure/util/modal/templates/create-giveaway/create-giveaway.component.ts",
+     "line": 76,
+     "snippet": "this.rolesLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "dataService.isFetching, guild_channels, has_vip, guild_roles, embed_config"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "SelectComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "RequirementFieldComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DiscordMarkdownComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "dataService": "DataHolderService"
+   },
+   "children": {
+    "resolved": [
+     "SelectComponent",
+     "RequirementFieldComponent",
+     "DiscordMarkdownComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "showFirst",
+     "rolesLoading",
+     "type",
+     "giveaway",
+     "faTrophy",
+     "today",
+     "giveaway_reqs",
+     "now",
+     "faUser"
+    ],
+    "service": [
+     "dataService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RequirementFieldComponent",
+   "file": "src/app/structure/util/modal/templates/create-giveaway/req-field/req-field.component.ts",
+   "line": 7,
+   "selector": "req-field",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "dataService.getGWRequirementValue()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "dataService": "DataHolderService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "id",
+     "labelText",
+     "required",
+     "placeholderKey",
+     "type",
+     "value"
+    ],
+    "service": [
+     "dataService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DiscordMarkdownComponent",
+   "file": "src/app/structure/util/modal/templates/discord-markdown/discord-markdown.component.ts",
+   "line": 13,
+   "selector": "template-discord-markdown",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "giveway_duration written in timer (setTimeout)",
+     "file": "src/app/structure/util/modal/templates/discord-markdown/discord-markdown.component.ts",
+     "line": 118,
+     "snippet": "this.giveway_duration = this.giveaway ? (this.ownDatePipe.transform(this.giveaway.end_date, this.translate.currentLang, ",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "dataService.active_guild, embed_config, has_vip"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "translate.currentLang"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "GlobalChatComponent mutates global_chat.global_config.channel_id bound to [obj]=\"global_chat\"",
+     "file": "src/app/pages/dashboard/misc/global-chat/global-chat.component.ts",
+     "line": 107,
+     "snippet": "this.global_chat.global_config.channel_id = channel_id"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "GlobalChatComponent mutates global_chat.global_config bound to [obj]=\"global_chat\"",
+     "file": "src/app/pages/dashboard/misc/global-chat/global-chat.component.ts",
+     "line": 109,
+     "snippet": "this.global_chat.global_config = { channel_id: channel_id, message_count: 0, created_at: Date.now(), lock_reason: null, "
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "GlobalChatComponent mutates global_chat.global_config.bot_avatar_url bound to [obj]=\"global_chat\"",
+     "file": "src/app/pages/dashboard/misc/global-chat/global-chat.component.ts",
+     "line": 172,
+     "snippet": "this.global_chat.global_config!.bot_avatar_url = null"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "GlobalChatComponent mutates global_chat.global_config.bot_avatar_url bound to [obj]=\"global_chat\"",
+     "file": "src/app/pages/dashboard/misc/global-chat/global-chat.component.ts",
+     "line": 177,
+     "snippet": "this.global_chat.global_config!.bot_avatar_url = null"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "GlobalChatComponent mutates global_chat.global_config.bot_avatar_url bound to [obj]=\"global_chat\"",
+     "file": "src/app/pages/dashboard/misc/global-chat/global-chat.component.ts",
+     "line": 183,
+     "snippet": "this.global_chat.global_config!.bot_avatar_url = url"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "GlobalChatComponent mutates global_chat.global_config.bot_avatar_url bound to [obj]=\"global_chat\"",
+     "file": "src/app/pages/dashboard/misc/global-chat/global-chat.component.ts",
+     "line": 184,
+     "snippet": "this.global_chat.global_config!.bot_avatar_url = null"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "GlobalChatComponent mutates global_chat.global_config.lock_reason bound to [obj]=\"global_chat\"",
+     "file": "src/app/pages/dashboard/misc/global-chat/global-chat.component.ts",
+     "line": 202,
+     "snippet": "this.global_chat.global_config!.lock_reason = this.global_chat.global_config!.lock_reason ? null : '/'"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "CreateGiveawayComponent mutates giveaway.winner_count bound to [giveaway]=\"giveaway\"",
+     "file": "src/app/structure/util/modal/templates/create-giveaway/create-giveaway.component.ts",
+     "line": 125,
+     "snippet": "this.giveaway.winner_count = 1"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "CreateGiveawayComponent mutates giveaway.winner_count bound to [giveaway]=\"giveaway\"",
+     "file": "src/app/structure/util/modal/templates/create-giveaway/create-giveaway.component.ts",
+     "line": 128,
+     "snippet": "this.giveaway.winner_count = 99"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "CreateGiveawayComponent mutates giveaway.sponsor_id bound to [giveaway]=\"giveaway\"",
+     "file": "src/app/structure/util/modal/templates/create-giveaway/create-giveaway.component.ts",
+     "line": 145,
+     "snippet": "this.giveaway.sponsor_id = undefined"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "viewchild-write-not-rendered",
+     "detail": "SupportThemeAddComponent writes discordMarkdown.faqPreview.nativeElement.innerHTML; this template does not show faqPreview"
+    },
+    {
+     "note": "viewchild-write-not-rendered",
+     "detail": "SupportThemeAddComponent writes discordMarkdown.faqPreview.nativeElement.innerHTML; this template does not show faqPreview"
+    }
+   ],
+   "injected_types": {
+    "dataService": "DataHolderService",
+    "translate": "TranslateService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "type",
+     "Number",
+     "content",
+     "faCheck",
+     "now",
+     "giveaway",
+     "giveway_duration",
+     "invalidAvatar",
+     "obj",
+     "invalidServerImg",
+     "no_overlay",
+     "announce_level"
+    ],
+    "service": [
+     "dataService",
+     "translate"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EmojiPickerComponent",
+   "file": "src/app/structure/util/modal/templates/emoji-picker/emoji-picker.component.ts",
+   "line": 6,
+   "selector": "template-emoji-picker",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "dataService.isEmojisLoading, guild_emojis"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "dataService": "DataHolderService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "type"
+    ],
+    "service": [
+     "dataService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FaqAnswerComponent",
+   "file": "src/app/structure/util/modal/templates/faq-answer/faq-answer.component.ts",
+   "line": 5,
+   "selector": "template-faq-answer",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DiscordMarkdownComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "DiscordMarkdownComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "content",
+     "type"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RolePickerComponent",
+   "file": "src/app/structure/util/modal/templates/role-picker/role-picker.component.ts",
+   "line": 11,
+   "selector": "template-role-picker",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "activeTab written in timer (setTimeout)",
+     "file": "src/app/structure/util/modal/templates/role-picker/role-picker.component.ts",
+     "line": 41,
+     "snippet": "this.activeTab = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R4-query-state",
+     "detail": "selectComponent.isRolePickerValid (SelectComponent)"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "SelectComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "dataService": "DataHolderService"
+   },
+   "children": {
+    "resolved": [
+     "SelectComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "type",
+     "discordRoles",
+     "isDefaultMentioned",
+     "activeTab",
+     "faTrashCan"
+    ],
+    "service": [
+     "dataService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": [
+     "selectComponent"
+    ]
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SelectComponent",
+   "file": "src/app/structure/util/modal/templates/select/select.component.ts",
+   "line": 12,
+   "selector": "template-select",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "dataService.guild_channels"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "dataService": "DataHolderService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "options",
+     "faHashtag",
+     "id",
+     "type",
+     "isFocused",
+     "disabled",
+     "activeOption",
+     "isDefaultMentioned",
+     "activeOptions",
+     "faChevronDown"
+    ],
+    "service": [
+     "dataService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SnippetAddComponent",
+   "file": "src/app/structure/util/modal/templates/snippet-add/snippet-add.component.ts",
+   "line": 9,
+   "selector": "template-snippet-add",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DiscordMarkdownComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "DiscordMarkdownComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "showFirst",
+     "newSnippet",
+     "type"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SupportThemeAddComponent",
+   "file": "src/app/structure/util/modal/templates/support-theme-add/support-theme-add.component.ts",
+   "line": 16,
+   "selector": "template-support-theme-add",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "newTheme written in subscribe (.subscribe)",
+     "file": "src/app/structure/util/modal/templates/support-theme-add/support-theme-add.component.ts",
+     "line": 81,
+     "snippet": "this.newTheme = { ...this.dataService.initTheme }",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "newTheme written in subscribe (.subscribe)",
+     "file": "src/app/structure/util/modal/templates/support-theme-add/support-theme-add.component.ts",
+     "line": 97,
+     "snippet": "this.newTheme = { ...this.dataService.initTheme }",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "newTheme written in subscribe (.subscribe)",
+     "file": "src/app/structure/util/modal/templates/support-theme-add/support-theme-add.component.ts",
+     "line": 135,
+     "snippet": "this.newTheme.pending = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "newTheme written in subscribe (.subscribe)",
+     "file": "src/app/structure/util/modal/templates/support-theme-add/support-theme-add.component.ts",
+     "line": 136,
+     "snippet": "this.newTheme.action = 'UPDATE'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "newTheme written in subscribe (.subscribe)",
+     "file": "src/app/structure/util/modal/templates/support-theme-add/support-theme-add.component.ts",
+     "line": 150,
+     "snippet": "this.newTheme = { ...this.dataService.initTheme }",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "newTheme written in subscribe (.subscribe)",
+     "file": "src/app/structure/util/modal/templates/support-theme-add/support-theme-add.component.ts",
+     "line": 166,
+     "snippet": "this.newTheme = { ...this.dataService.initTheme }",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "newTheme written in method via subscribe:call",
+     "file": "src/app/structure/util/modal/templates/support-theme-add/support-theme-add.component.ts",
+     "line": 200,
+     "snippet": "this.newTheme.roles = this.discordRoles.filter(role => roleIds.includes(role.id))",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "dataService.active_guild, has_vip"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "EmojiPickerComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "SelectComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DiscordMarkdownComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "newTheme.name (subscribe); the same function just assigned newTheme",
+     "line": 167
+    }
+   ],
+   "injected_types": {
+    "dataService": "DataHolderService"
+   },
+   "children": {
+    "resolved": [
+     "EmojiPickerComponent",
+     "SelectComponent",
+     "DiscordMarkdownComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "showFirst",
+     "newTheme",
+     "discordRoles",
+     "type",
+     "isDefaultMentioned",
+     "activeOptions"
+    ],
+    "service": [
+     "dataService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TicketAnnouncementComponent",
+   "file": "src/app/structure/util/modal/templates/ticket-announcement/ticket-announcement.component.ts",
+   "line": 16,
+   "selector": "template-ticket-announcement",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "activeAnnounce written in subscribe (.subscribe)",
+     "file": "src/app/structure/util/modal/templates/ticket-announcement/ticket-announcement.component.ts",
+     "line": 110,
+     "snippet": "this.activeAnnounce.level = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "activeAnnounce written in subscribe (.subscribe)",
+     "file": "src/app/structure/util/modal/templates/ticket-announcement/ticket-announcement.component.ts",
+     "line": 111,
+     "snippet": "this.activeAnnounce.description = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "activeAnnounce written in subscribe (.subscribe)",
+     "file": "src/app/structure/util/modal/templates/ticket-announcement/ticket-announcement.component.ts",
+     "line": 112,
+     "snippet": "this.activeAnnounce.end_date = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "activeAnnounce written in subscribe (.subscribe)",
+     "file": "src/app/structure/util/modal/templates/ticket-announcement/ticket-announcement.component.ts",
+     "line": 129,
+     "snippet": "this.activeAnnounce.level = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "activeAnnounce written in subscribe (.subscribe)",
+     "file": "src/app/structure/util/modal/templates/ticket-announcement/ticket-announcement.component.ts",
+     "line": 130,
+     "snippet": "this.activeAnnounce.description = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "activeAnnounce written in subscribe (.subscribe)",
+     "file": "src/app/structure/util/modal/templates/ticket-announcement/ticket-announcement.component.ts",
+     "line": 131,
+     "snippet": "this.activeAnnounce.end_date = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "org_activeAnnounce written in subscribe (.subscribe)",
+     "file": "src/app/structure/util/modal/templates/ticket-announcement/ticket-announcement.component.ts",
+     "line": 69,
+     "snippet": "this.org_activeAnnounce = { ...this.activeAnnounce }",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "org_activeAnnounce written in subscribe (.subscribe)",
+     "file": "src/app/structure/util/modal/templates/ticket-announcement/ticket-announcement.component.ts",
+     "line": 114,
+     "snippet": "this.org_activeAnnounce = { ...this.activeAnnounce }",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DiscordMarkdownComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "DiscordMarkdownComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "showFirst",
+     "activeAnnounce",
+     "faChevronDown",
+     "today",
+     "type",
+     "JSON",
+     "org_activeAnnounce",
+     "faTrashCan"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PageLoaderComponent",
+   "file": "src/app/structure/util/page-loader/page-loader.component.ts",
+   "line": 5,
+   "selector": "app-page-loader",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "dataService.isLoading"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "dataService": "DataHolderService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "dataService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PageThumbComponent",
+   "file": "src/app/structure/util/page-thumb/page-thumb.component.ts",
+   "line": 4,
+   "selector": "page-thumb",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "color",
+     "size",
+     "subtitle",
+     "title",
+     "desc"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ThemeSwitchButtonComponent",
+   "file": "src/app/structure/util/theme-switch-button/theme-switch-button.component.ts",
+   "line": 5,
+   "selector": "theme-switch-button",
+   "strategy": "unspecified",
+   "angular_major": 20,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "dataService.isDarkTheme"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "dataService": "DataHolderService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "dataService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

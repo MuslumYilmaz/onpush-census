@@ -1,0 +1,3711 @@
+{
+ "full_name": "Zeeraa/Protogen",
+ "angular_major": 22,
+ "eager_only": true,
+ "main": true,
+ "results": [
+  {
+   "class": "AppComponent",
+   "file": "frontend/src/app/app.component.ts",
+   "line": 7,
+   "selector": "app-root",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "NavbarComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "systemConfig": "SystemConfigService"
+   },
+   "children": {
+    "resolved": [
+     "NavbarComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "systemConfig"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ActionCardComponent",
+   "file": "frontend/src/app/features/actions/components/action-card/action-card.component.ts",
+   "line": 11,
+   "selector": "app-action-card",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "editEnabled written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/actions/components/action-card/action-card.component.ts",
+     "line": 144,
+     "snippet": "this.editEnabled = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "lockInputs written in rxjs-operator (catchError)",
+     "file": "frontend/src/app/features/actions/components/action-card/action-card.component.ts",
+     "line": 132,
+     "snippet": "this.lockInputs = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "lockInputs written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/actions/components/action-card/action-card.component.ts",
+     "line": 143,
+     "snippet": "this.lockInputs = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nameTaken written in rxjs-operator (catchError)",
+     "file": "frontend/src/app/features/actions/components/action-card/action-card.component.ts",
+     "line": 136,
+     "snippet": "this.nameTaken = true",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ActionListEntryComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "actionSet",
+     "editEnabled",
+     "_componentId",
+     "lockInputs",
+     "nameEmpty",
+     "nameTaken",
+     "actionDataSet"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ActionListEntryComponent",
+   "file": "frontend/src/app/features/actions/components/action-list-entry/action-list-entry.component.ts",
+   "line": 7,
+   "selector": "tr[action-list-entry]",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "_componentId",
+     "action",
+     "disabled",
+     "actionDataSet"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ActionsPageComponent",
+   "file": "frontend/src/app/features/actions/pages/actions-page/actions-page.component.ts",
+   "line": 15,
+   "selector": "app-actions-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "actionSets written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/actions/pages/actions-page/actions-page.component.ts",
+     "line": 89,
+     "snippet": "this.actionSets.push(actionSet)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "actionSets written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/actions/pages/actions-page/actions-page.component.ts",
+     "line": 149,
+     "snippet": "this.actionSets[index] = original",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "actionSets written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/actions/pages/actions-page/actions-page.component.ts",
+     "line": 161,
+     "snippet": "this.actionSets = actionSets",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "actionDataSet written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/actions/pages/actions-page/actions-page.component.ts",
+     "line": 108,
+     "snippet": "this.actionDataSet = { rgbScenes: rgbScenes, savedVideos: videos, visorRenderers: visorRenderers, expressions: faceExpre",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nameTaken written in rxjs-operator (catchError)",
+     "file": "frontend/src/app/features/actions/pages/actions-page/actions-page.component.ts",
+     "line": 77,
+     "snippet": "this.nameTaken = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "lockInputs written in rxjs-operator (catchError)",
+     "file": "frontend/src/app/features/actions/pages/actions-page/actions-page.component.ts",
+     "line": 75,
+     "snippet": "this.lockInputs = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "lockInputs written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/actions/pages/actions-page/actions-page.component.ts",
+     "line": 86,
+     "snippet": "this.lockInputs = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ActionCardComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ActionCardComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "actionSets",
+     "actionDataSet",
+     "newActionForm",
+     "nameEmpty",
+     "nameTaken",
+     "lockInputs"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ApiKeyManagerPageComponent",
+   "file": "frontend/src/app/features/api-key-manager/pages/api-key-manager-page/api-key-manager-page.component.ts",
+   "line": 11,
+   "selector": "app-api-key-manager-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "apiKeys written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/api-key-manager/pages/api-key-manager-page/api-key-manager-page.component.ts",
+     "line": 64,
+     "snippet": "this.apiKeys = keys",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "apiKeys written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/api-key-manager/pages/api-key-manager-page/api-key-manager-page.component.ts",
+     "line": 127,
+     "snippet": "this.apiKeys.push(key)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "apiKeys written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/api-key-manager/pages/api-key-manager-page/api-key-manager-page.component.ts",
+     "line": 152,
+     "snippet": "this.apiKeys = this.apiKeys.filter(k => k.apiKey != this.deleteKeyKey)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nameTaken written in rxjs-operator (catchError)",
+     "file": "frontend/src/app/features/api-key-manager/pages/api-key-manager-page/api-key-manager-page.component.ts",
+     "line": 112,
+     "snippet": "this.nameTaken = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "lockInputs written in rxjs-operator (catchError)",
+     "file": "frontend/src/app/features/api-key-manager/pages/api-key-manager-page/api-key-manager-page.component.ts",
+     "line": 108,
+     "snippet": "this.lockInputs = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "lockInputs written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/api-key-manager/pages/api-key-manager-page/api-key-manager-page.component.ts",
+     "line": 120,
+     "snippet": "this.lockInputs = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "lockInputs written in rxjs-operator (catchError)",
+     "file": "frontend/src/app/features/api-key-manager/pages/api-key-manager-page/api-key-manager-page.component.ts",
+     "line": 143,
+     "snippet": "this.lockInputs = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "lockInputs written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/api-key-manager/pages/api-key-manager-page/api-key-manager-page.component.ts",
+     "line": 148,
+     "snippet": "this.lockInputs = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "newApiKeyForm",
+     "showKeys",
+     "apiKeys",
+     "nameEmpty",
+     "nameTaken",
+     "lockInputs",
+     "deleteKeyName"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AppCardComponent",
+   "file": "frontend/src/app/features/apps/components/app-card/app-card.component.ts",
+   "line": 8,
+   "selector": "app-app-card",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "qrCode written in unknown-callback (toDataURL)",
+     "file": "frontend/src/app/features/apps/components/app-card/app-card.component.ts",
+     "line": 60,
+     "snippet": "this.qrCode = url",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "appLink written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/apps/components/app-card/app-card.component.ts",
+     "line": 52,
+     "snippet": "this.appLink = fullUrl",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "app",
+     "isActive",
+     "qrCode",
+     "appLink"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": true,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AppsPageComponent",
+   "file": "frontend/src/app/features/apps/pages/apps-page/apps-page.component.ts",
+   "line": 7,
+   "selector": "app-apps-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "activeApp written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/apps/pages/apps-page/apps-page.component.ts",
+     "line": 40,
+     "snippet": "this.activeApp = appList.activeApp",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "activeApp written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/apps/pages/apps-page/apps-page.component.ts",
+     "line": 52,
+     "snippet": "this.activeApp = activeApp",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "activeApp written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/apps/pages/apps-page/apps-page.component.ts",
+     "line": 69,
+     "snippet": "this.activeApp = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "apps written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/apps/pages/apps-page/apps-page.component.ts",
+     "line": 41,
+     "snippet": "this.apps = appList.apps",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "AppCardComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "AppCardComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "activeApp",
+     "apps"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PaintAppPageComponent",
+   "file": "frontend/src/app/features/apps/ui/paint/paint-app-page/paint-app-page.component.ts",
+   "line": 11,
+   "selector": "app-paint-app-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-manual-cd",
+     "detail": "tick",
+     "file": "frontend/src/app/features/apps/ui/paint/paint-app-page/paint-app-page.component.ts",
+     "line": 112,
+     "snippet": "this.appRef.tick()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "socket written in after-view-hook",
+     "file": "frontend/src/app/features/apps/ui/paint/paint-app-page/paint-app-page.component.ts",
+     "line": 80,
+     "snippet": "this.socket = new AppSocketConnection(token)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "width written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/apps/ui/paint/paint-app-page/paint-app-page.component.ts",
+     "line": 107,
+     "snippet": "this.width = w",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "height written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/apps/ui/paint/paint-app-page/paint-app-page.component.ts",
+     "line": 108,
+     "snippet": "this.height = h",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "socket",
+     "selectedColor",
+     "width",
+     "pixelSize",
+     "height"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AudioVisualizerPageComponent",
+   "file": "frontend/src/app/features/audio-visualizer/pages/audio-visualizer-page/audio-visualizer-page.component.ts",
+   "line": 7,
+   "selector": "app-audio-visualizer-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loading",
+     "config",
+     "statusClass",
+     "isRunning",
+     "statusText",
+     "latestData",
+     "saving",
+     "devices"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AuthPageComponent",
+   "file": "frontend/src/app/features/auth/pages/auth-page/auth-page.component.ts",
+   "line": 8,
+   "selector": "app-auth-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "code written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/auth/pages/auth-page/auth-page.component.ts",
+     "line": 45,
+     "snippet": "this.code = \"\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "code written in after-view-hook",
+     "file": "frontend/src/app/features/auth/pages/auth-page/auth-page.component.ts",
+     "line": 54,
+     "snippet": "this.code = signinKey",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "code written in promise (.then)",
+     "file": "frontend/src/app/features/auth/pages/auth-page/auth-page.component.ts",
+     "line": 68,
+     "snippet": "this.code = \"\"",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "code"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LoginPageComponent",
+   "file": "frontend/src/app/features/auth/pages/login-page/login-page.component.ts",
+   "line": 9,
+   "selector": "app-login-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "loginForm written in after-await",
+     "file": "frontend/src/app/features/auth/pages/login-page/login-page.component.ts",
+     "line": 63,
+     "snippet": "this.loginForm.enable()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "wrongUsernameOrPassword written in after-await",
+     "file": "frontend/src/app/features/auth/pages/login-page/login-page.component.ts",
+     "line": 56,
+     "snippet": "this.wrongUsernameOrPassword = true",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PasswordlessSigninButtonComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "PasswordlessSigninButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "loginForm",
+     "wrongUsernameOrPassword"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PasswordlessSigninButtonComponent",
+   "file": "frontend/src/app/features/auth/passwordless-signin-button/passwordless-signin-button.component.ts",
+   "line": 14,
+   "selector": "app-passwordless-signin-button",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "disableButton written in rxjs-operator (catchError)",
+     "file": "frontend/src/app/features/auth/passwordless-signin-button/passwordless-signin-button.component.ts",
+     "line": 119,
+     "snippet": "this.disableButton = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "disableButton written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/auth/passwordless-signin-button/passwordless-signin-button.component.ts",
+     "line": 124,
+     "snippet": "this.disableButton = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "activeRequest written in rxjs-operator (catchError)",
+     "file": "frontend/src/app/features/auth/passwordless-signin-button/passwordless-signin-button.component.ts",
+     "line": 71,
+     "snippet": "this.activeRequest = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "activeRequest written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/auth/passwordless-signin-button/passwordless-signin-button.component.ts",
+     "line": 79,
+     "snippet": "this.activeRequest = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "activeRequest written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/auth/passwordless-signin-button/passwordless-signin-button.component.ts",
+     "line": 95,
+     "snippet": "this.activeRequest = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "activeRequest written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/auth/passwordless-signin-button/passwordless-signin-button.component.ts",
+     "line": 126,
+     "snippet": "this.activeRequest = request",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "qrCode written in unknown-callback (toDataURL)",
+     "file": "frontend/src/app/features/auth/passwordless-signin-button/passwordless-signin-button.component.ts",
+     "line": 133,
+     "snippet": "this.qrCode = url",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "disableButton",
+     "activeRequest",
+     "qrCode"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": true,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BluetoothPageComponent",
+   "file": "frontend/src/app/features/bluetooth/pages/bluetooth-page/bluetooth-page.component.ts",
+   "line": 8,
+   "selector": "app-bluetooth-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "rfkillStatus",
+     "rfkillUnblocking",
+     "loading",
+     "pairedDevices",
+     "busyDevices",
+     "scanning",
+     "newDevices"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BoopeSensorProfileCardComponent",
+   "file": "frontend/src/app/features/boop-sensor/components/boop-sensor-profile-card/boop-sensor-profile-card.component.ts",
+   "line": 6,
+   "selector": "app-boop-sensor-profile-card",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "profile",
+     "active"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ProfileActionEntryComponent",
+   "file": "frontend/src/app/features/boop-sensor/components/profile-action-entry/profile-action-entry.component.ts",
+   "line": 7,
+   "selector": "tr[appProfileActionEntry]",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "action",
+     "componentId",
+     "disabled",
+     "actionDataSet"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BoopSensorPageComponent",
+   "file": "frontend/src/app/features/boop-sensor/pages/boop-sensor-page/boop-sensor-page.component.ts",
+   "line": 12,
+   "selector": "app-boop-sensor-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "enabled written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/boop-sensor/pages/boop-sensor-page/boop-sensor-page.component.ts",
+     "line": 58,
+     "snippet": "this.enabled = result.enabled",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "enabled written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/boop-sensor/pages/boop-sensor-page/boop-sensor-page.component.ts",
+     "line": 157,
+     "snippet": "this.enabled = data.enabled",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showOnHud written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/boop-sensor/pages/boop-sensor-page/boop-sensor-page.component.ts",
+     "line": 123,
+     "snippet": "this.showOnHud = result.showOnHud",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showOnHud written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/boop-sensor/pages/boop-sensor-page/boop-sensor-page.component.ts",
+     "line": 159,
+     "snippet": "this.showOnHud = data.showOnHud",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "boopCount written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/boop-sensor/pages/boop-sensor-page/boop-sensor-page.component.ts",
+     "line": 69,
+     "snippet": "this.boopCount = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "boopCount written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/boop-sensor/pages/boop-sensor-page/boop-sensor-page.component.ts",
+     "line": 156,
+     "snippet": "this.boopCount = data.boopCounter",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "profiles written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/boop-sensor/pages/boop-sensor-page/boop-sensor-page.component.ts",
+     "line": 111,
+     "snippet": "this.profiles.push(profile)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "profiles written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/boop-sensor/pages/boop-sensor-page/boop-sensor-page.component.ts",
+     "line": 136,
+     "snippet": "this.profiles = profiles",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "activeProfileId written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/boop-sensor/pages/boop-sensor-page/boop-sensor-page.component.ts",
+     "line": 84,
+     "snippet": "this.activeProfileId = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "activeProfileId written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/boop-sensor/pages/boop-sensor-page/boop-sensor-page.component.ts",
+     "line": 158,
+     "snippet": "this.activeProfileId = data.activeProfileId ?? null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "newProfileSaving written in rxjs-operator (catchError)",
+     "file": "frontend/src/app/features/boop-sensor/pages/boop-sensor-page/boop-sensor-page.component.ts",
+     "line": 103,
+     "snippet": "this.newProfileSaving = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "newProfileSaving written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/boop-sensor/pages/boop-sensor-page/boop-sensor-page.component.ts",
+     "line": 109,
+     "snippet": "this.newProfileSaving = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "systemConfig": "SystemConfigService"
+   },
+   "children": {
+    "resolved": [
+     "BoopeSensorProfileCardComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "enabled",
+     "showOnHud",
+     "boopCount",
+     "profiles",
+     "activeProfileId",
+     "newProfileForm",
+     "nameEmpty",
+     "newProfileSaving"
+    ],
+    "service": [
+     "systemConfig"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BoopSensorProfileEditorPageComponent",
+   "file": "frontend/src/app/features/boop-sensor/pages/boop-sensor-profile-editor-page/boop-sensor-profile-editor-page.component.ts",
+   "line": 18,
+   "selector": "app-boop-sensor-profile-editor-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in rxjs-operator (catchError)",
+     "file": "frontend/src/app/features/boop-sensor/pages/boop-sensor-profile-editor-page/boop-sensor-profile-editor-page.component.ts",
+     "line": 198,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in rxjs-operator (catchError)",
+     "file": "frontend/src/app/features/boop-sensor/pages/boop-sensor-profile-editor-page/boop-sensor-profile-editor-page.component.ts",
+     "line": 202,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/boop-sensor/pages/boop-sensor-profile-editor-page/boop-sensor-profile-editor-page.component.ts",
+     "line": 210,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "profile written in method via subscribe:call",
+     "file": "frontend/src/app/features/boop-sensor/pages/boop-sensor-profile-editor-page/boop-sensor-profile-editor-page.component.ts",
+     "line": 91,
+     "snippet": "this.profile.actions.sort((a, b) => { if (a.triggerAtValue !== b.triggerAtValue) { return a.triggerAtValue - b.triggerAt",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "profile written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/boop-sensor/pages/boop-sensor-profile-editor-page/boop-sensor-profile-editor-page.component.ts",
+     "line": 125,
+     "snippet": "this.profile = profile",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "profile written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/boop-sensor/pages/boop-sensor-profile-editor-page/boop-sensor-profile-editor-page.component.ts",
+     "line": 211,
+     "snippet": "this.profile = profile",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadError written in rxjs-operator (catchError)",
+     "file": "frontend/src/app/features/boop-sensor/pages/boop-sensor-profile-editor-page/boop-sensor-profile-editor-page.component.ts",
+     "line": 207,
+     "snippet": "this.loadError = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "actionDataSet written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/boop-sensor/pages/boop-sensor-profile-editor-page/boop-sensor-profile-editor-page.component.ts",
+     "line": 72,
+     "snippet": "this.actionDataSet = { rgbScenes: rgbScenes, savedVideos: videos, visorRenderers: visorRenderers, expressions: faceExpre",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isMakingRequest written in rxjs-operator (catchError)",
+     "file": "frontend/src/app/features/boop-sensor/pages/boop-sensor-profile-editor-page/boop-sensor-profile-editor-page.component.ts",
+     "line": 122,
+     "snippet": "this.isMakingRequest = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isMakingRequest written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/boop-sensor/pages/boop-sensor-profile-editor-page/boop-sensor-profile-editor-page.component.ts",
+     "line": 127,
+     "snippet": "this.isMakingRequest = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isMakingRequest written in rxjs-operator (catchError)",
+     "file": "frontend/src/app/features/boop-sensor/pages/boop-sensor-profile-editor-page/boop-sensor-profile-editor-page.component.ts",
+     "line": 175,
+     "snippet": "this.isMakingRequest = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ProfileActionEntryComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "loading",
+     "profile",
+     "loadError",
+     "actionDataSet",
+     "isMakingRequest"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DashboardActionsCardComponent",
+   "file": "frontend/src/app/features/dashboard/components/dashboard-actions-card/dashboard-actions-card.component.ts",
+   "line": 4,
+   "selector": "app-dashboard-actions-card",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "actions"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DashboardBoopCardComponent",
+   "file": "frontend/src/app/features/dashboard/components/dashboard-boop-card/dashboard-boop-card.component.ts",
+   "line": 4,
+   "selector": "app-dashboard-boop-card",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "enabled",
+     "profiles",
+     "activeProfileId"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DashboardFaceCardComponent",
+   "file": "frontend/src/app/features/dashboard/components/dashboard-face-card/dashboard-face-card.component.ts",
+   "line": 5,
+   "selector": "app-dashboard-face-card",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "renderers",
+     "activeRendererId",
+     "expressions",
+     "activeExpressionId",
+     "faceRgbEffects",
+     "activeFaceRgbId"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DashboardRgbCardComponent",
+   "file": "frontend/src/app/features/dashboard/components/dashboard-rgb-card/dashboard-rgb-card.component.ts",
+   "line": 4,
+   "selector": "app-dashboard-rgb-card",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "scenes",
+     "activeSceneId"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DashboardStatusCardComponent",
+   "file": "frontend/src/app/features/dashboard/components/dashboard-status-card/dashboard-status-card.component.ts",
+   "line": 5,
+   "selector": "app-dashboard-status-card",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "systemConfig": "SystemConfigService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "systemConfig"
+    ],
+    "unknown": [],
+    "safe": [
+     "overview"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DashboardPageComponent",
+   "file": "frontend/src/app/features/dashboard/pages/dashboard-page/dashboard-page.component.ts",
+   "line": 19,
+   "selector": "app-dashboard-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "systemConfig": "SystemConfigService"
+   },
+   "children": {
+    "resolved": [
+     "DashboardStatusCardComponent",
+     "DashboardActionsCardComponent",
+     "DashboardFaceCardComponent",
+     "DashboardRgbCardComponent",
+     "DashboardBoopCardComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "systemConfig"
+    ],
+    "unknown": [],
+    "safe": [
+     "overview",
+     "dashboardActions",
+     "renderers",
+     "expressions",
+     "faceRgbEffects",
+     "activeRendererId",
+     "activeExpressionId",
+     "activeFaceRgbId",
+     "rgbScenes",
+     "activeRgbSceneId",
+     "boopSensorEnabled",
+     "boopProfiles",
+     "activeBoopProfileId"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DevLedPreviewComponent",
+   "file": "frontend/src/app/features/dev/components/dev-led-preview/dev-led-preview.component.ts",
+   "line": 3,
+   "selector": "app-dev-led-preview",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "index",
+     "color"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DeveloperPageComponent",
+   "file": "frontend/src/app/features/dev/pages/developer-page/developer-page.component.ts",
+   "line": 12,
+   "selector": "app-developer-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "hardwareEmulationStatus written in method via subscribe:call",
+     "file": "frontend/src/app/features/dev/pages/developer-page/developer-page.component.ts",
+     "line": 68,
+     "snippet": "this.hardwareEmulationStatus = HardwareEmulationStatus.Available",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "hardwareEmulationStatus written in rxjs-operator (catchError)",
+     "file": "frontend/src/app/features/dev/pages/developer-page/developer-page.component.ts",
+     "line": 107,
+     "snippet": "this.hardwareEmulationStatus = HardwareEmulationStatus.Unavailable",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "hardwareEmulationStatus written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/dev/pages/developer-page/developer-page.component.ts",
+     "line": 113,
+     "snippet": "this.hardwareEmulationStatus = HardwareEmulationStatus.Available",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "hardwareEmulationStatus written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/dev/pages/developer-page/developer-page.component.ts",
+     "line": 118,
+     "snippet": "this.hardwareEmulationStatus = HardwareEmulationStatus.Unavailable",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "_hardwareState written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/dev/pages/developer-page/developer-page.component.ts",
+     "line": 59,
+     "snippet": "this._hardwareState.boopSensorState = this._hardwareState.boopSensorState || false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "_hardwareState written in method via subscribe:call",
+     "file": "frontend/src/app/features/dev/pages/developer-page/developer-page.component.ts",
+     "line": 71,
+     "snippet": "this._hardwareState.boopSensorState = change.boopSensorState",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "_hardwareState written in method via subscribe:call",
+     "file": "frontend/src/app/features/dev/pages/developer-page/developer-page.component.ts",
+     "line": 74,
+     "snippet": "this._hardwareState.ledData = change.ledData",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "_hardwareState written in method via subscribe:call",
+     "file": "frontend/src/app/features/dev/pages/developer-page/developer-page.component.ts",
+     "line": 77,
+     "snippet": "this._hardwareState.hudLines = change.hudLines",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "_hardwareState written in method via subscribe:call",
+     "file": "frontend/src/app/features/dev/pages/developer-page/developer-page.component.ts",
+     "line": 80,
+     "snippet": "this._hardwareState.volume = change.volume",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "_hardwareState written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/dev/pages/developer-page/developer-page.component.ts",
+     "line": 112,
+     "snippet": "this._hardwareState = typeAssert<HardwareEmulationState>(result.state)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "socket.connected"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "VisorLivePreviewComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "sanitizer.sanitize(), bypassSecurityTrustHtml()"
+    }
+   ],
+   "injected_types": {
+    "socket": "SocketService",
+    "sanitizer": "DomSanitizer"
+   },
+   "children": {
+    "resolved": [
+     "VisorLivePreviewComponent",
+     "DevLedPreviewComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "hardwareEmulationStatus",
+     "_hardwareState"
+    ],
+    "service": [
+     "socket",
+     "sanitizer"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LogWindowComponent",
+   "file": "frontend/src/app/features/logs/componensts/log-window/log-window.component.ts",
+   "line": 14,
+   "selector": "app-log-window",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LogsPageComponent",
+   "file": "frontend/src/app/features/logs/pages/logs-page/logs-page.component.ts",
+   "line": 4,
+   "selector": "app-logs-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LogWindowComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NavbarComponent",
+   "file": "frontend/src/app/features/navbar/components/navbar/navbar.component.ts",
+   "line": 10,
+   "selector": "app-navbar",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "auth.loggedIn, loginNeeded, authDetails"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "auth": "AuthService",
+    "systemConfig": "SystemConfigService",
+    "theme": "ThemeService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "auth",
+     "systemConfig",
+     "theme"
+    ],
+    "unknown": [],
+    "safe": [
+     "iconAvailable",
+     "randomId"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NotFoundPageComponent",
+   "file": "frontend/src/app/features/not-found/pages/not-found-page/not-found-page.component.ts",
+   "line": 4,
+   "selector": "app-not-found-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GamepadPreviewComponent",
+   "file": "frontend/src/app/features/remote/components/gamepad-preview/gamepad-preview.component.ts",
+   "line": 8,
+   "selector": "app-gamepad-preview",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "state",
+     "renderType"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GamepadProfileCardComponent",
+   "file": "frontend/src/app/features/remote/components/gamepad-profile-card/gamepad-profile-card.component.ts",
+   "line": 5,
+   "selector": "app-gamepad-profile-card",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "active",
+     "profile"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GamepadTriggerRowComponent",
+   "file": "frontend/src/app/features/remote/components/gamepad-trigger-row/gamepad-trigger-row.component.ts",
+   "line": 13,
+   "selector": "tr[gamepad-trigger-row]",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "row",
+     "_componentId",
+     "disabled",
+     "ActionType",
+     "actionDataSet"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GamepadProfileEditorPageComponent",
+   "file": "frontend/src/app/features/remote/pages/gamepad-profile-editor-page/gamepad-profile-editor-page.component.ts",
+   "line": 25,
+   "selector": "app-gamepad-profile-editor-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "GamepadTriggerRowComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loading",
+     "notFound",
+     "profile",
+     "isEditing",
+     "editName",
+     "saving",
+     "nonNoneActions",
+     "actionDataSet",
+     "editRows",
+     "deleting"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GamepadRemotePageComponent",
+   "file": "frontend/src/app/features/remote/pages/gamepad-remote-page/gamepad-remote-page.component.ts",
+   "line": 10,
+   "selector": "app-gamepad-remote-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "GamepadPreviewComponent",
+     "GamepadProfileCardComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "settingsVisible",
+     "settingsForm",
+     "constollerTypes",
+     "restartingListener",
+     "settings",
+     "activeProfile",
+     "profiles",
+     "activeProfileId",
+     "newProfileName",
+     "newProfileNameEmpty",
+     "newProfileSaving"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RgbBooleanPropertyComponent",
+   "file": "frontend/src/app/features/rgb/components/properties/rgb-boolean-property/rgb-boolean-property.component.ts",
+   "line": 5,
+   "selector": "app-rgb-boolean-property",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "property",
+     "inputId"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "RgbPropertySharedClass"
+   ],
+   "base_files": [
+    "frontend/src/app/features/rgb/components/properties/RgbPropertySharedClass.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "RgbColorPropertyComponent",
+   "file": "frontend/src/app/features/rgb/components/properties/rgb-color-property/rgb-color-property.component.ts",
+   "line": 6,
+   "selector": "app-rgb-color-property",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "inputId",
+     "property",
+     "hexColor"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "RgbPropertySharedClass"
+   ],
+   "base_files": [
+    "frontend/src/app/features/rgb/components/properties/RgbPropertySharedClass.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "RgbIntPropertyComponent",
+   "file": "frontend/src/app/features/rgb/components/properties/rgb-int-property/rgb-int-property.component.ts",
+   "line": 6,
+   "selector": "app-rgb-int-property",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "inputId",
+     "property"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "RgbPropertySharedClass"
+   ],
+   "base_files": [
+    "frontend/src/app/features/rgb/components/properties/RgbPropertySharedClass.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "RgbEffectCardComponent",
+   "file": "frontend/src/app/features/rgb/components/rgb-effect-card/rgb-effect-card.component.ts",
+   "line": 6,
+   "selector": "app-rgb-effect-card",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "RgbPropertyComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "effect",
+     "effectList",
+     "scene"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RgbPreviewComponent",
+   "file": "frontend/src/app/features/rgb/components/rgb-preview/rgb-preview.component.ts",
+   "line": 10,
+   "selector": "app-rgb-preview",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "config written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/rgb/components/rgb-preview/rgb-preview.component.ts",
+     "line": 74,
+     "snippet": "this.config = config",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "config written in method via subscribe:call",
+     "file": "frontend/src/app/features/rgb/components/rgb-preview/rgb-preview.component.ts",
+     "line": 127,
+     "snippet": "this.config.elements.sort((a, b) => a.startIndex - b.startIndex)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "config written in method via subscribe:call",
+     "file": "frontend/src/app/features/rgb/components/rgb-preview/rgb-preview.component.ts",
+     "line": 134,
+     "snippet": "this.config.canvas.width = 720",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "config written in method via subscribe:call",
+     "file": "frontend/src/app/features/rgb/components/rgb-preview/rgb-preview.component.ts",
+     "line": 139,
+     "snippet": "this.config.canvas.width = 400",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "config written in method via subscribe:call",
+     "file": "frontend/src/app/features/rgb/components/rgb-preview/rgb-preview.component.ts",
+     "line": 144,
+     "snippet": "this.config.canvas.width = 1",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "config written in method via subscribe:call",
+     "file": "frontend/src/app/features/rgb/components/rgb-preview/rgb-preview.component.ts",
+     "line": 149,
+     "snippet": "this.config.canvas.width = 1",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cw written in method via subscribe:call",
+     "file": "frontend/src/app/features/rgb/components/rgb-preview/rgb-preview.component.ts",
+     "line": 129,
+     "snippet": "this.cw = this.config.canvas.width",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cw written in method via subscribe:call",
+     "file": "frontend/src/app/features/rgb/components/rgb-preview/rgb-preview.component.ts",
+     "line": 135,
+     "snippet": "this.cw = this.config.canvas.width",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cw written in method via subscribe:call",
+     "file": "frontend/src/app/features/rgb/components/rgb-preview/rgb-preview.component.ts",
+     "line": 145,
+     "snippet": "this.cw = this.config.canvas.width",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "ch written in method via subscribe:call",
+     "file": "frontend/src/app/features/rgb/components/rgb-preview/rgb-preview.component.ts",
+     "line": 130,
+     "snippet": "this.ch = this.config.canvas.height",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "ch written in method via subscribe:call",
+     "file": "frontend/src/app/features/rgb/components/rgb-preview/rgb-preview.component.ts",
+     "line": 140,
+     "snippet": "this.ch = this.config.canvas.height",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "ch written in method via subscribe:call",
+     "file": "frontend/src/app/features/rgb/components/rgb-preview/rgb-preview.component.ts",
+     "line": 150,
+     "snippet": "this.ch = this.config.canvas.height",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "settingsVisible written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/rgb/components/rgb-preview/rgb-preview.component.ts",
+     "line": 96,
+     "snippet": "this.settingsVisible = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "socket.connected"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "socket": "SocketService"
+   },
+   "children": {
+    "resolved": [
+     "RgbPreviewElementSettingsComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "config",
+     "cw",
+     "ch",
+     "settingsVisible"
+    ],
+    "service": [
+     "socket"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RgbPreviewElementSettingsComponent",
+   "file": "frontend/src/app/features/rgb/components/rgb-preview-element-settings/rgb-preview-element-settings.component.ts",
+   "line": 4,
+   "selector": "app-rgb-preview-element-settings",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "element"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RgbPropertyComponent",
+   "file": "frontend/src/app/features/rgb/components/rgb-property/rgb-property.component.ts",
+   "line": 4,
+   "selector": "app-rgb-property",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "RgbIntPropertyComponent",
+     "RgbColorPropertyComponent",
+     "RgbBooleanPropertyComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "property",
+     "effect",
+     "scene"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RgbSceneCardComponent",
+   "file": "frontend/src/app/features/rgb/components/rgb-scene-card/rgb-scene-card.component.ts",
+   "line": 6,
+   "selector": "app-rgb-scene-card",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "scene"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RgbDashboardPageComponent",
+   "file": "frontend/src/app/features/rgb/pages/rgb-dashboard-page/rgb-dashboard-page.component.ts",
+   "line": 8,
+   "selector": "app-rgb-dashboard-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "scenes written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/rgb/pages/rgb-dashboard-page/rgb-dashboard-page.component.ts",
+     "line": 32,
+     "snippet": "this.scenes.push(scene)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "scenes written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/rgb/pages/rgb-dashboard-page/rgb-dashboard-page.component.ts",
+     "line": 51,
+     "snippet": "this.scenes = scenes",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "RgbPreviewComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "systemConfig": "SystemConfigService"
+   },
+   "children": {
+    "resolved": [
+     "RgbPreviewComponent",
+     "RgbSceneCardComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "scenes"
+    ],
+    "service": [
+     "systemConfig"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RgbEditorPageComponent",
+   "file": "frontend/src/app/features/rgb/pages/rgb-editor-page/rgb-editor-page.component.ts",
+   "line": 10,
+   "selector": "app-rgb-editor-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "sceneName written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/rgb/pages/rgb-editor-page/rgb-editor-page.component.ts",
+     "line": 117,
+     "snippet": "this.sceneName = scene.name",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "sceneName written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/rgb/pages/rgb-editor-page/rgb-editor-page.component.ts",
+     "line": 147,
+     "snippet": "this.sceneName = scene.name",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedEffectToAdd written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/rgb/pages/rgb-editor-page/rgb-editor-page.component.ts",
+     "line": 137,
+     "snippet": "this.selectedEffectToAdd = this.availableEffects[0].name",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "availableEffects written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/rgb/pages/rgb-editor-page/rgb-editor-page.component.ts",
+     "line": 134,
+     "snippet": "this.availableEffects = effects",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "scene written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/rgb/pages/rgb-editor-page/rgb-editor-page.component.ts",
+     "line": 118,
+     "snippet": "this.scene = scene",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "scene written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/rgb/pages/rgb-editor-page/rgb-editor-page.component.ts",
+     "line": 148,
+     "snippet": "this.scene = scene",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "lockDelete written in method via subscribe:call",
+     "file": "frontend/src/app/features/rgb/pages/rgb-editor-page/rgb-editor-page.component.ts",
+     "line": 110,
+     "snippet": "this.lockDelete = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "lockDelete written in rxjs-operator (catchError)",
+     "file": "frontend/src/app/features/rgb/pages/rgb-editor-page/rgb-editor-page.component.ts",
+     "line": 114,
+     "snippet": "this.lockDelete = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "lockDelete written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/rgb/pages/rgb-editor-page/rgb-editor-page.component.ts",
+     "line": 119,
+     "snippet": "this.lockDelete = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "RgbPreviewComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "systemConfig": "SystemConfigService"
+   },
+   "children": {
+    "resolved": [
+     "RgbPreviewComponent",
+     "RgbEffectCardComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "sceneName",
+     "selectedEffectToAdd",
+     "availableEffects",
+     "scene",
+     "lockDelete"
+    ],
+    "service": [
+     "systemConfig"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SystemPageComponent",
+   "file": "frontend/src/app/features/system/pages/system-page/system-page.component.ts",
+   "line": 21,
+   "selector": "app-system-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "api.apiBaseUrl"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "systemConfig": "SystemConfigService",
+    "themeService": "ThemeService",
+    "api": "SystemApiService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 4
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "Theme",
+     "bootswatchThemes"
+    ],
+    "service": [
+     "systemConfig",
+     "themeService",
+     "api"
+    ],
+    "unknown": [],
+    "safe": [
+     "osName",
+     "overview",
+     "temperatureColor",
+     "tempBarValue",
+     "realTemperature",
+     "cpuColor",
+     "cpuUsage",
+     "ramColor",
+     "ramUsage",
+     "audioDevices",
+     "selectedAudioDeviceId",
+     "showSensitiveNetworkingData",
+     "hasConnectivity",
+     "isp",
+     "ip",
+     "networkInterfaces",
+     "flaschenTaschenSettings",
+     "isSuperUser",
+     "clockSettingsForm",
+     "iconPreviewVersion",
+     "workerConfig",
+     "workerUrlInput",
+     "workerKeyInput",
+     "angularVersion",
+     "backendVersion",
+     "importConfirmText",
+     "importCanStart",
+     "importStatus",
+     "importUploadProgress",
+     "restartServerStatus",
+     "iconCropFile",
+     "iconCroppedBlob"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UserManagerPageComponent",
+   "file": "frontend/src/app/features/user-manager/pages/user-manager-page/user-manager-page.component.ts",
+   "line": 11,
+   "selector": "app-user-manager-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "changePasswordForm",
+     "newUserForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "isAdmin",
+     "users",
+     "userId",
+     "deleteUserName",
+     "lockInputs",
+     "isChangingOwnPassword",
+     "passwordChangeUserName",
+     "oldPasswordMissing",
+     "oldPasswordWrong",
+     "passwordEmpty",
+     "passwordsNotMatching",
+     "usernameTaken",
+     "usernameEmpty"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SavedVideoCardComponent",
+   "file": "frontend/src/app/features/video-player/components/saved-video-card/saved-video-card.component.ts",
+   "line": 9,
+   "selector": "app-saved-video-card",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isDeleting written in rxjs-operator (catchError)",
+     "file": "frontend/src/app/features/video-player/components/saved-video-card/saved-video-card.component.ts",
+     "line": 62,
+     "snippet": "this.isDeleting = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isSaving written in rxjs-operator (catchError)",
+     "file": "frontend/src/app/features/video-player/components/saved-video-card/saved-video-card.component.ts",
+     "line": 130,
+     "snippet": "this.isSaving = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isSaving written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/video-player/components/saved-video-card/saved-video-card.component.ts",
+     "line": 134,
+     "snippet": "this.isSaving = false",
+     "inherited": null
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "VideoPlayerPageComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "frontend/src/app/features/video-player/pages/video-player-page/video-player-page.component.ts",
+     "line": 89,
+     "snippet": "this.groups.push(group)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "VideoPlayerPageComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "frontend/src/app/features/video-player/pages/video-player-page/video-player-page.component.ts",
+     "line": 89,
+     "snippet": "this.groups.push(group)"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "video",
+     "showEditOptions",
+     "isDeleting",
+     "editVideoForm",
+     "groups",
+     "isSaving"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "VideoPlayerPageComponent",
+   "file": "frontend/src/app/features/video-player/pages/video-player-page/video-player-page.component.ts",
+   "line": 12,
+   "selector": "app-video-player-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "lastStatus written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/video-player/pages/video-player-page/video-player-page.component.ts",
+     "line": 152,
+     "snippet": "this.lastStatus = status",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "volume written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/video-player/pages/video-player-page/video-player-page.component.ts",
+     "line": 161,
+     "snippet": "this.volume = data.volume",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "groupedVideos written in method via subscribe:call",
+     "file": "frontend/src/app/features/video-player/pages/video-player-page/video-player-page.component.ts",
+     "line": 179,
+     "snippet": "this.groupedVideos = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "groupedVideos written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/video-player/pages/video-player-page/video-player-page.component.ts",
+     "line": 187,
+     "snippet": "this.groupedVideos = videos.filter(v => v.group != null)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "groups written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/video-player/pages/video-player-page/video-player-page.component.ts",
+     "line": 71,
+     "snippet": "this.groups = this.groups.filter(g => g.id != groupId)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "groups written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/video-player/pages/video-player-page/video-player-page.component.ts",
+     "line": 89,
+     "snippet": "this.groups.push(group)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "groups written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/video-player/pages/video-player-page/video-player-page.component.ts",
+     "line": 172,
+     "snippet": "this.groups = groups",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nonGroupedVideos written in method via subscribe:call",
+     "file": "frontend/src/app/features/video-player/pages/video-player-page/video-player-page.component.ts",
+     "line": 178,
+     "snippet": "this.nonGroupedVideos = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nonGroupedVideos written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/video-player/pages/video-player-page/video-player-page.component.ts",
+     "line": 186,
+     "snippet": "this.nonGroupedVideos = videos.filter(v => v.group == null)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isSaving written in rxjs-operator (catchError)",
+     "file": "frontend/src/app/features/video-player/pages/video-player-page/video-player-page.component.ts",
+     "line": 294,
+     "snippet": "this.isSaving = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isSaving written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/video-player/pages/video-player-page/video-player-page.component.ts",
+     "line": 298,
+     "snippet": "this.isSaving = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isSavingGroup written in rxjs-operator (catchError)",
+     "file": "frontend/src/app/features/video-player/pages/video-player-page/video-player-page.component.ts",
+     "line": 86,
+     "snippet": "this.isSavingGroup = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SavedVideoCardComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "systemConfig": "SystemConfigService"
+   },
+   "children": {
+    "resolved": [
+     "SavedVideoCardComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "lastStatus",
+     "videoInputUrl",
+     "stream",
+     "mirrorVideo",
+     "flipVideo",
+     "volume",
+     "allowEditSavedVideos",
+     "groupedVideos",
+     "groups",
+     "nonGroupedVideos",
+     "addVideoForm",
+     "isSaving",
+     "createGroupFrom",
+     "isSavingGroup"
+    ],
+    "service": [
+     "systemConfig"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FaceColorEffectCardComponent",
+   "file": "frontend/src/app/features/visor/components/face-color-effect-card/face-color-effect-card.component.ts",
+   "line": 7,
+   "selector": "app-face-color-effect-card",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "FaceRgbPropertyComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "effect",
+     "showEdit",
+     "effectTypes",
+     "lockInputs"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FaceRgbPropertyComponent",
+   "file": "frontend/src/app/features/visor/components/face-rgb-property/face-rgb-property.component.ts",
+   "line": 4,
+   "selector": "app-face-rgb-property",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "FaceRgbIntPropertyComponent",
+     "FaceRgbColorPropertyComponent",
+     "FaceRgbBooleanPropertyComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "property",
+     "effect",
+     "readOnly"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FaceRgbBooleanPropertyComponent",
+   "file": "frontend/src/app/features/visor/components/face-rgb-property/properties/face-rgb-boolean-property/face-rgb-boolean-property.component.ts",
+   "line": 5,
+   "selector": "app-face-rgb-boolean-property",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "property",
+     "inputId",
+     "lockInputs"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "SharedFaceRbgProperty"
+   ],
+   "base_files": [
+    "frontend/src/app/features/visor/components/face-rgb-property/properties/SharedFaceRbgProperty.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "FaceRgbColorPropertyComponent",
+   "file": "frontend/src/app/features/visor/components/face-rgb-property/properties/face-rgb-color-property/face-rgb-color-property.component.ts",
+   "line": 6,
+   "selector": "app-face-rgb-color-property",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "inputId",
+     "property",
+     "hexColor",
+     "lockInputs"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "SharedFaceRbgProperty"
+   ],
+   "base_files": [
+    "frontend/src/app/features/visor/components/face-rgb-property/properties/SharedFaceRbgProperty.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "FaceRgbIntPropertyComponent",
+   "file": "frontend/src/app/features/visor/components/face-rgb-property/properties/face-rgb-int-property/face-rgb-int-property.component.ts",
+   "line": 6,
+   "selector": "app-face-rgb-int-property",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "inputId",
+     "property",
+     "lockInputs"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "SharedFaceRbgProperty"
+   ],
+   "base_files": [
+    "frontend/src/app/features/visor/components/face-rgb-property/properties/SharedFaceRbgProperty.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "ProtogenExpressionCardComponent",
+   "file": "frontend/src/app/features/visor/components/protogen-expression-card/protogen-expression-card.component.ts",
+   "line": 8,
+   "selector": "app-protogen-expression-card",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "expression written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/visor/components/protogen-expression-card/protogen-expression-card.component.ts",
+     "line": 90,
+     "snippet": "this.expression.preview = expression.preview",
+     "inherited": null
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ProtogenFaceEditorComponent mutates faceColorEffects bound to [faceColorEffects]=\"faceColorEffects\"",
+     "file": "frontend/src/app/features/visor/pages/protogen-face-editor/protogen-face-editor.component.ts",
+     "line": 282,
+     "snippet": "this.faceColorEffects.push(effect)"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "VisorAssetPickerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "VisorAssetPickerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "expression",
+     "isDefault",
+     "showEdit",
+     "_uuid",
+     "faceColorEffects"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RendererCardComponent",
+   "file": "frontend/src/app/features/visor/components/renderer-card/renderer-card.component.ts",
+   "line": 6,
+   "selector": "app-renderer-card",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "renderer"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "VisorAssetPickerComponent",
+   "file": "frontend/src/app/features/visor/components/visor-asset-picker/visor-asset-picker.component.ts",
+   "line": 10,
+   "selector": "app-visor-asset-picker",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "_assetGroups written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/visor/components/visor-asset-picker/visor-asset-picker.component.ts",
+     "line": 135,
+     "snippet": "this._assetGroups = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "_assetGroups written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/visor/components/visor-asset-picker/visor-asset-picker.component.ts",
+     "line": 139,
+     "snippet": "this._assetGroups.push({ name: asset.group, assets: [asset] })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "_assetGroups written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/visor/components/visor-asset-picker/visor-asset-picker.component.ts",
+     "line": 144,
+     "snippet": "group.assets.push(asset)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "assetApi.getAssetUrlByName(), apiBaseUrl, getAssetUrl()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "assetApi": "AssetsApiService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "_image",
+     "showInvalid",
+     "_instanceId",
+     "_assetGroups"
+    ],
+    "service": [
+     "assetApi"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "VisorLivePreviewComponent",
+   "file": "frontend/src/app/features/visor/components/visor-live-preview/visor-live-preview.component.ts",
+   "line": 8,
+   "selector": "app-visor-live-preview",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "previewImage written in after-await",
+     "file": "frontend/src/app/features/visor/components/visor-live-preview/visor-live-preview.component.ts",
+     "line": 27,
+     "snippet": "this.previewImage = await this.api.getPreviewBase64()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "previewImage written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/visor/components/visor-live-preview/visor-live-preview.component.ts",
+     "line": 49,
+     "snippet": "this.previewImage = \"data:image/png;base64,\" + base64",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "previewImage"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ProtogenFaceEditorComponent",
+   "file": "frontend/src/app/features/visor/pages/protogen-face-editor/protogen-face-editor.component.ts",
+   "line": 14,
+   "selector": "app-protogen-face-editor",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "visorStatus written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/visor/pages/protogen-face-editor/protogen-face-editor.component.ts",
+     "line": 134,
+     "snippet": "this.visorStatus = status",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "defaultExpression written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/visor/pages/protogen-face-editor/protogen-face-editor.component.ts",
+     "line": 117,
+     "snippet": "this.defaultExpression = data.defaultExpression || \"\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "faceExpressions written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/visor/pages/protogen-face-editor/protogen-face-editor.component.ts",
+     "line": 118,
+     "snippet": "this.faceExpressions = data.expressions",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "faceExpressions written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/visor/pages/protogen-face-editor/protogen-face-editor.component.ts",
+     "line": 228,
+     "snippet": "this.faceExpressions.push(expression)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "faceColorEffects written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/visor/pages/protogen-face-editor/protogen-face-editor.component.ts",
+     "line": 125,
+     "snippet": "this.faceColorEffects = effects",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "faceColorEffects written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/visor/pages/protogen-face-editor/protogen-face-editor.component.ts",
+     "line": 282,
+     "snippet": "this.faceColorEffects.push(effect)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "lockInputs written in rxjs-operator (catchError)",
+     "file": "frontend/src/app/features/visor/pages/protogen-face-editor/protogen-face-editor.component.ts",
+     "line": 215,
+     "snippet": "this.lockInputs = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "lockInputs written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/visor/pages/protogen-face-editor/protogen-face-editor.component.ts",
+     "line": 225,
+     "snippet": "this.lockInputs = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "lockInputs written in rxjs-operator (catchError)",
+     "file": "frontend/src/app/features/visor/pages/protogen-face-editor/protogen-face-editor.component.ts",
+     "line": 277,
+     "snippet": "this.lockInputs = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "lockInputs written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/visor/pages/protogen-face-editor/protogen-face-editor.component.ts",
+     "line": 280,
+     "snippet": "this.lockInputs = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "faceColorEffectTypes written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/visor/pages/protogen-face-editor/protogen-face-editor.component.ts",
+     "line": 158,
+     "snippet": "this.faceColorEffectTypes = effects",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nameInUse written in rxjs-operator (catchError)",
+     "file": "frontend/src/app/features/visor/pages/protogen-face-editor/protogen-face-editor.component.ts",
+     "line": 219,
+     "snippet": "this.nameInUse = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nameInUse written in rxjs-operator (catchError)",
+     "file": "frontend/src/app/features/visor/pages/protogen-face-editor/protogen-face-editor.component.ts",
+     "line": 272,
+     "snippet": "this.nameInUse = true",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "VisorLivePreviewComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ProtogenExpressionCardComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "VisorAssetPickerComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "newExpressionForm (rxjs-operator); the template only binds newExpressionForm",
+     "line": 216
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "newExpressionForm (subscribe); the template only binds newExpressionForm",
+     "line": 226
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "VisorLivePreviewComponent",
+     "ProtogenExpressionCardComponent",
+     "FaceColorEffectCardComponent",
+     "VisorAssetPickerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "visorStatus",
+     "showEdit",
+     "defaultExpression",
+     "faceExpressions",
+     "faceColorEffects",
+     "lockInputs",
+     "faceColorEffectTypes",
+     "newExpressionForm",
+     "nameInUse",
+     "nameInvalid",
+     "imageMissing",
+     "newFaceRgbEffectForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "VisorImageFaceEditorComponent",
+   "file": "frontend/src/app/features/visor/pages/visor-image-face-editor/visor-image-face-editor.component.ts",
+   "line": 11,
+   "selector": "app-visor-image-face-editor",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "renderer written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/visor/pages/visor-image-face-editor/visor-image-face-editor.component.ts",
+     "line": 137,
+     "snippet": "this.renderer = renderer",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "id written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/visor/pages/visor-image-face-editor/visor-image-face-editor.component.ts",
+     "line": 118,
+     "snippet": "this.id = String(params['id'])",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "VisorLivePreviewComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "form.get.() (subscribe); the template only binds form",
+     "line": 148
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "form.get.() (subscribe); the template only binds form",
+     "line": 149
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "form.get.() (subscribe); the template only binds form",
+     "line": 150
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "form.get.() (subscribe); the template only binds form",
+     "line": 151
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "VisorLivePreviewComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "renderer",
+     "id",
+     "form"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "VisorPageComponent",
+   "file": "frontend/src/app/features/visor/pages/visor-page/visor-page.component.ts",
+   "line": 8,
+   "selector": "app-visor-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "status written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/visor/pages/visor-page/visor-page.component.ts",
+     "line": 42,
+     "snippet": "this.status = status",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "renderers written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/visor/pages/visor-page/visor-page.component.ts",
+     "line": 51,
+     "snippet": "this.renderers = renderers",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "VisorLivePreviewComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "VisorLivePreviewComponent",
+     "RendererCardComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "status",
+     "renderers"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "WifiPageComponent",
+   "file": "frontend/src/app/features/wifi/pages/wifi-page/wifi-page.component.ts",
+   "line": 18,
+   "selector": "app-wifi-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "loading",
+     "savedNetworks",
+     "wifiForm",
+     "modalTitle",
+     "isEditing",
+     "editingProfile",
+     "fifiFormModel",
+     "deletingProfile",
+     "disconnectingProfile",
+     "switchingCurrentProfile",
+     "switchingTargetProfile"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

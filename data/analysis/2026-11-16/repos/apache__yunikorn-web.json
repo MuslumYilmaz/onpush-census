@@ -1,0 +1,1368 @@
+{
+ "full_name": "apache/yunikorn-web",
+ "angular_major": 21,
+ "eager_only": false,
+ "main": false,
+ "results": [
+  {
+   "class": "AppComponent",
+   "file": "src/app/app.component.ts",
+   "line": 28,
+   "selector": "app-root",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "breadcrumbs written in method via subscribe:call",
+     "file": "src/app/app.component.ts",
+     "line": 56,
+     "snippet": "this.breadcrumbs = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "breadcrumbs written in method via subscribe:call",
+     "file": "src/app/app.component.ts",
+     "line": 69,
+     "snippet": "this.breadcrumbs.push({ label: route.snapshot.data['breadcrumb'].includes(':') ? this.getResourceName( route.snapshot.da",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "breadcrumbs written in method via subscribe:call",
+     "file": "src/app/app.component.ts",
+     "line": 80,
+     "snippet": "this.breadcrumbs.unshift({ label: 'Dashboard', url: '/', })",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isNavOpen",
+     "breadcrumbs"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AppHistoryComponent",
+   "file": "src/app/components/app-history/app-history.component.ts",
+   "line": 23,
+   "selector": "app-application-history",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "CardComponent",
+     "AreaChartComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "chartData"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AppNodeUtilizationsComponent",
+   "file": "src/app/components/app-node-utilizations/app-node-utilizations.component.ts",
+   "line": 28,
+   "selector": "app-node-utilizations",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "partitionList written in subscribe (.subscribe)",
+     "file": "src/app/components/app-node-utilizations/app-node-utilizations.component.ts",
+     "line": 61,
+     "snippet": "this.partitionList.push(new PartitionInfo(part.name, part.name))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "partitionList written in subscribe (.subscribe)",
+     "file": "src/app/components/app-node-utilizations/app-node-utilizations.component.ts",
+     "line": 66,
+     "snippet": "this.partitionList = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "bucketList written in method via subscribe:call",
+     "file": "src/app/components/app-node-utilizations/app-node-utilizations.component.ts",
+     "line": 110,
+     "snippet": "this.bucketList = utilization.map((item) => item.bucketName)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "barChartDataSets written in method via subscribe:call",
+     "file": "src/app/components/app-node-utilizations/app-node-utilizations.component.ts",
+     "line": 94,
+     "snippet": "this.barChartDataSets = barChartDataSets",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "barChartDataSets written in method via subscribe:call",
+     "file": "src/app/components/app-node-utilizations/app-node-utilizations.component.ts",
+     "line": 131,
+     "snippet": "this.barChartDataSets = barChartDataSets",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "CardComponent",
+     "VerticalBarChartComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "_partitionSelected",
+     "partitionList",
+     "bucketList",
+     "barChartDataSets"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AppStatusComponent",
+   "file": "src/app/components/app-status/app-status.component.ts",
+   "line": 22,
+   "selector": "app-application-status",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "DashboardComponent mutates appStatusData bound to [chartData]=\"appStatusData\"",
+     "file": "src/app/components/dashboard/dashboard.component.ts",
+     "line": 128,
+     "snippet": "this.appStatusData.push( new ChartDataItem(appStatus, applications[appStatus], APP_STATUS_COLOR_MAP[appStatus]) )"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "CardComponent",
+     "DonutChartComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "chartData"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AppsViewComponent",
+   "file": "src/app/components/apps-view/apps-view.component.ts",
+   "line": 38,
+   "selector": "app-applications-view",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "partitionSelected written in subscribe (.subscribe)",
+     "file": "src/app/components/apps-view/apps-view.component.ts",
+     "line": 145,
+     "snippet": "this.partitionSelected = CommonUtil.getStoredPartition(list[0].name)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "partitionSelected written in subscribe (.subscribe)",
+     "file": "src/app/components/apps-view/apps-view.component.ts",
+     "line": 149,
+     "snippet": "this.partitionSelected = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "partitionSelected written in method via subscribe:call",
+     "file": "src/app/components/apps-view/apps-view.component.ts",
+     "line": 245,
+     "snippet": "this.partitionSelected = partitionName",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "partitionList written in subscribe (.subscribe)",
+     "file": "src/app/components/apps-view/apps-view.component.ts",
+     "line": 143,
+     "snippet": "this.partitionList.push(new PartitionInfo(part.name, part.name))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "partitionList written in subscribe (.subscribe)",
+     "file": "src/app/components/apps-view/apps-view.component.ts",
+     "line": 148,
+     "snippet": "this.partitionList = [new PartitionInfo('-- Select --', '')]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "leafQueueSelected written in subscribe (.subscribe)",
+     "file": "src/app/components/apps-view/apps-view.component.ts",
+     "line": 151,
+     "snippet": "this.leafQueueSelected = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "leafQueueSelected written in method via subscribe:call",
+     "file": "src/app/components/apps-view/apps-view.component.ts",
+     "line": 192,
+     "snippet": "this.leafQueueSelected = storedQueueDropdownItem.value",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "leafQueueSelected written in method via subscribe:call",
+     "file": "src/app/components/apps-view/apps-view.component.ts",
+     "line": 196,
+     "snippet": "this.leafQueueSelected = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "leafQueueSelected written in method via subscribe:call",
+     "file": "src/app/components/apps-view/apps-view.component.ts",
+     "line": 246,
+     "snippet": "this.leafQueueSelected = queueName",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "leafQueueSelected written in method via subscribe:call",
+     "file": "src/app/components/apps-view/apps-view.component.ts",
+     "line": 385,
+     "snippet": "this.leafQueueSelected = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "leafQueueList written in subscribe (.subscribe)",
+     "file": "src/app/components/apps-view/apps-view.component.ts",
+     "line": 150,
+     "snippet": "this.leafQueueList = [new DropdownItem('-- Select --', '')]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "leafQueueList written in subscribe (.subscribe)",
+     "file": "src/app/components/apps-view/apps-view.component.ts",
+     "line": 171,
+     "snippet": "this.leafQueueList = [new DropdownItem('-- Select --', ''), ...leafQueueList]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "leafQueueList written in subscribe (.subscribe)",
+     "file": "src/app/components/apps-view/apps-view.component.ts",
+     "line": 174,
+     "snippet": "this.leafQueueList = [new DropdownItem('-- Select --', '')]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "searchText written in method via subscribe:call",
+     "file": "src/app/components/apps-view/apps-view.component.ts",
+     "line": 306,
+     "snippet": "this.searchText = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "appDataSource written in subscribe (.subscribe)",
+     "file": "src/app/components/apps-view/apps-view.component.ts",
+     "line": 152,
+     "snippet": "this.appDataSource.data = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "appDataSource written in method via subscribe:call",
+     "file": "src/app/components/apps-view/apps-view.component.ts",
+     "line": 197,
+     "snippet": "this.appDataSource.data = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "appDataSource written in subscribe (.subscribe)",
+     "file": "src/app/components/apps-view/apps-view.component.ts",
+     "line": 230,
+     "snippet": "this.appDataSource.data = data",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "appDataSource written in method via subscribe:call",
+     "file": "src/app/components/apps-view/apps-view.component.ts",
+     "line": 267,
+     "snippet": "app.isSelected = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "appDataSource written in method via subscribe:call",
+     "file": "src/app/components/apps-view/apps-view.component.ts",
+     "line": 308,
+     "snippet": "this.appDataSource.data = this.initialAppData",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "appDataSource written in method via subscribe:call",
+     "file": "src/app/components/apps-view/apps-view.component.ts",
+     "line": 316,
+     "snippet": "this.appDataSource.data = this.initialAppData.filter((data) => data.applicationId.toLowerCase().includes(searchTerm) )",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedRow written in method via subscribe:call",
+     "file": "src/app/components/apps-view/apps-view.component.ts",
+     "line": 277,
+     "snippet": "this.selectedRow = row",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedRow written in method via subscribe:call",
+     "file": "src/app/components/apps-view/apps-view.component.ts",
+     "line": 287,
+     "snippet": "this.selectedRow.isSelected = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedRow written in method via subscribe:call",
+     "file": "src/app/components/apps-view/apps-view.component.ts",
+     "line": 288,
+     "snippet": "this.selectedRow = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "allocDataSource written in method via subscribe:call",
+     "file": "src/app/components/apps-view/apps-view.component.ts",
+     "line": 280,
+     "snippet": "this.allocDataSource.data = row.allocations",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "allocDataSource written in method via subscribe:call",
+     "file": "src/app/components/apps-view/apps-view.component.ts",
+     "line": 289,
+     "snippet": "this.allocDataSource.data = []",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 32,
+    "library_unknown": 17
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "partitionSelected",
+     "partitionList",
+     "leafQueueSelected",
+     "leafQueueList",
+     "searchText",
+     "detailToggle",
+     "appDataSource",
+     "appColumnDef",
+     "appColumnIds",
+     "selectedRow",
+     "allocDataSource",
+     "allocColumnDef",
+     "allocationsToggle",
+     "allocColumnIds"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AreaChartComponent",
+   "file": "src/app/components/area-chart/area-chart.component.ts",
+   "line": 62,
+   "selector": "app-area-chart",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "chartContainerId"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CardComponent",
+   "file": "src/app/components/card/card.component.ts",
+   "line": 21,
+   "selector": "app-card",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ContainerHistoryComponent",
+   "file": "src/app/components/container-history/container-history.component.ts",
+   "line": 23,
+   "selector": "app-container-history",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "CardComponent",
+     "AreaChartComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "chartData"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ContainerStatusComponent",
+   "file": "src/app/components/container-status/container-status.component.ts",
+   "line": 22,
+   "selector": "app-container-status",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "CardComponent",
+     "DonutChartComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "chartData"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DashboardComponent",
+   "file": "src/app/components/dashboard/dashboard.component.ts",
+   "line": 31,
+   "selector": "app-dashboard",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "clusterInfo written in subscribe (.subscribe)",
+     "file": "src/app/components/dashboard/dashboard.component.ts",
+     "line": 74,
+     "snippet": "this.clusterInfo = list[0]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "totalNodes written in subscribe (.subscribe)",
+     "file": "src/app/components/dashboard/dashboard.component.ts",
+     "line": 92,
+     "snippet": "this.totalNodes = String(list[0].totalNodes)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "totalNodes written in subscribe (.subscribe)",
+     "file": "src/app/components/dashboard/dashboard.component.ts",
+     "line": 100,
+     "snippet": "this.totalNodes = NOT_AVAILABLE",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nodeSortPolicy written in subscribe (.subscribe)",
+     "file": "src/app/components/dashboard/dashboard.component.ts",
+     "line": 86,
+     "snippet": "this.nodeSortPolicy = list[0].nodeSortingPolicy ? list[0].nodeSortingPolicy.type : NOT_AVAILABLE",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nodeSortPolicy written in subscribe (.subscribe)",
+     "file": "src/app/components/dashboard/dashboard.component.ts",
+     "line": 98,
+     "snippet": "this.nodeSortPolicy = NOT_AVAILABLE",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "totalApplications written in subscribe (.subscribe)",
+     "file": "src/app/components/dashboard/dashboard.component.ts",
+     "line": 93,
+     "snippet": "this.totalApplications = String(list[0].applications.total)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "totalApplications written in subscribe (.subscribe)",
+     "file": "src/app/components/dashboard/dashboard.component.ts",
+     "line": 101,
+     "snippet": "this.totalApplications = NOT_AVAILABLE",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "totalContainers written in subscribe (.subscribe)",
+     "file": "src/app/components/dashboard/dashboard.component.ts",
+     "line": 94,
+     "snippet": "this.totalContainers = String(list[0].totalContainers)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "totalContainers written in subscribe (.subscribe)",
+     "file": "src/app/components/dashboard/dashboard.component.ts",
+     "line": 102,
+     "snippet": "this.totalContainers = NOT_AVAILABLE",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "partitionName written in subscribe (.subscribe)",
+     "file": "src/app/components/dashboard/dashboard.component.ts",
+     "line": 91,
+     "snippet": "this.partitionName = list[0].name || NOT_AVAILABLE",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "partitionName written in subscribe (.subscribe)",
+     "file": "src/app/components/dashboard/dashboard.component.ts",
+     "line": 99,
+     "snippet": "this.partitionName = NOT_AVAILABLE",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "buildInfo written in subscribe (.subscribe)",
+     "file": "src/app/components/dashboard/dashboard.component.ts",
+     "line": 77,
+     "snippet": "this.buildInfo = list[0].rmBuildInformation[0]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "appStatusData written in method via subscribe:call",
+     "file": "src/app/components/dashboard/dashboard.component.ts",
+     "line": 125,
+     "snippet": "this.appStatusData = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "appHistoryData written in subscribe (.subscribe)",
+     "file": "src/app/components/dashboard/dashboard.component.ts",
+     "line": 108,
+     "snippet": "this.appHistoryData = this.getAreaChartData(data)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "appHistoryData written in subscribe (.subscribe)",
+     "file": "src/app/components/dashboard/dashboard.component.ts",
+     "line": 119,
+     "snippet": "this.appHistoryData = this.getAreaChartData(this.initialAppHistory)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "containerStatusData written in method via subscribe:call",
+     "file": "src/app/components/dashboard/dashboard.component.ts",
+     "line": 135,
+     "snippet": "this.containerStatusData = [ new ChartDataItem('Running', +info.totalContainers, APP_STATUS_COLOR_MAP['Running']), ]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "containerHistoryData written in subscribe (.subscribe)",
+     "file": "src/app/components/dashboard/dashboard.component.ts",
+     "line": 113,
+     "snippet": "this.containerHistoryData = this.getAreaChartData(data)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "containerHistoryData written in subscribe (.subscribe)",
+     "file": "src/app/components/dashboard/dashboard.component.ts",
+     "line": 120,
+     "snippet": "this.containerHistoryData = this.getAreaChartData(this.initialContainerHistory)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "AppStatusComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "AppNodeUtilizationsComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "clusterInfo.clusterStatus (subscribe); the same function just assigned clusterInfo",
+     "line": 75
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "appStatusData (method); the template only binds appStatusData",
+     "line": 128
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "AppStatusComponent",
+     "AppHistoryComponent",
+     "ContainerStatusComponent",
+     "ContainerHistoryComponent",
+     "AppNodeUtilizationsComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "clusterInfo",
+     "totalNodes",
+     "nodeSortPolicy",
+     "totalApplications",
+     "totalContainers",
+     "partitionName",
+     "buildInfo",
+     "appStatusData",
+     "appHistoryData",
+     "containerStatusData",
+     "containerHistoryData"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DonutChartComponent",
+   "file": "src/app/components/donut-chart/donut-chart.component.ts",
+   "line": 37,
+   "selector": "app-donut-chart",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "chartContainerId",
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ErrorViewComponent",
+   "file": "src/app/components/error-view/error-view.component.ts",
+   "line": 23,
+   "selector": "app-error-view",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 7,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "apiError"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HealthchecksComponent",
+   "file": "src/app/components/healthchecks/healthchecks.component.ts",
+   "line": 22,
+   "selector": "app-healthchecks",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 13,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "schedulerHealth"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LicensesModalComponent",
+   "file": "src/app/components/licenses-modal/licenses-modal.component.ts",
+   "line": 24,
+   "selector": "app-licenses-modal",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "licenses written in subscribe (.subscribe)",
+     "file": "src/app/components/licenses-modal/licenses-modal.component.ts",
+     "line": 42,
+     "snippet": "this.licenses = data.replace(/\\n/g, '<br/>')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "licenses written in subscribe (.subscribe)",
+     "file": "src/app/components/licenses-modal/licenses-modal.component.ts",
+     "line": 43,
+     "snippet": "this.licenses = 'No licenses found'",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "licenses"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NodesViewComponent",
+   "file": "src/app/components/nodes-view/nodes-view.component.ts",
+   "line": 34,
+   "selector": "app-nodes-view",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "partitionSelected written in subscribe (.subscribe)",
+     "file": "src/app/components/nodes-view/nodes-view.component.ts",
+     "line": 124,
+     "snippet": "this.partitionSelected = CommonUtil.getStoredPartition(list[0].name)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "partitionSelected written in subscribe (.subscribe)",
+     "file": "src/app/components/nodes-view/nodes-view.component.ts",
+     "line": 128,
+     "snippet": "this.partitionSelected = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "partitionList written in subscribe (.subscribe)",
+     "file": "src/app/components/nodes-view/nodes-view.component.ts",
+     "line": 121,
+     "snippet": "this.partitionList.push(new PartitionInfo(part.name, part.name))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "partitionList written in subscribe (.subscribe)",
+     "file": "src/app/components/nodes-view/nodes-view.component.ts",
+     "line": 127,
+     "snippet": "this.partitionList = [new PartitionInfo('-- Select --', '')]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nodeDataSource written in subscribe (.subscribe)",
+     "file": "src/app/components/nodes-view/nodes-view.component.ts",
+     "line": 129,
+     "snippet": "this.nodeDataSource.data = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nodeDataSource written in method via subscribe:call",
+     "file": "src/app/components/nodes-view/nodes-view.component.ts",
+     "line": 137,
+     "snippet": "this.nodeDataSource.data = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nodeDataSource written in subscribe (.subscribe)",
+     "file": "src/app/components/nodes-view/nodes-view.component.ts",
+     "line": 147,
+     "snippet": "this.nodeDataSource.data = data",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nodeColumnIds written in method via subscribe:call",
+     "file": "src/app/components/nodes-view/nodes-view.component.ts",
+     "line": 220,
+     "snippet": "this.nodeColumnIds = this.nodeColumnIds.filter((el) => el !== colId)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nodeColumnIds written in method via subscribe:call",
+     "file": "src/app/components/nodes-view/nodes-view.component.ts",
+     "line": 221,
+     "snippet": "this.nodeColumnIds = this.nodeColumnIds.filter((colId) => colId !== 'attributes')",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 26,
+    "library_unknown": 5
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "partitionSelected",
+     "partitionList",
+     "detailToggle",
+     "nodeDataSource",
+     "nodeColumnDef",
+     "filterValue",
+     "nodeColumnIds",
+     "selectedRow",
+     "allocDataSource",
+     "allocColumnDef",
+     "allocColumnIds"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "QueueRackComponent",
+   "file": "src/app/components/queue-rack/queue-rack.component.ts",
+   "line": 25,
+   "selector": "app-queue-rack",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "queueList"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "QueueV2Component",
+   "file": "src/app/components/queue-v2/queues-v2.component.ts",
+   "line": 39,
+   "selector": "queues-v2-view",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "seletedInfo",
+     "resourceValueFormatter",
+     "memoryValueFormatter",
+     "cpuValueFormatter"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "QueuesViewComponent",
+   "file": "src/app/components/queues-view/queues-view.component.ts",
+   "line": 42,
+   "selector": "app-queues-view",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "partitionSelected written in subscribe (.subscribe)",
+     "file": "src/app/components/queues-view/queues-view.component.ts",
+     "line": 96,
+     "snippet": "this.partitionSelected = CommonUtil.getStoredPartition(list[0].name)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "partitionSelected written in subscribe (.subscribe)",
+     "file": "src/app/components/queues-view/queues-view.component.ts",
+     "line": 101,
+     "snippet": "this.partitionSelected = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "partitionList written in subscribe (.subscribe)",
+     "file": "src/app/components/queues-view/queues-view.component.ts",
+     "line": 93,
+     "snippet": "this.partitionList.push(new PartitionInfo(part.name, part.name))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "partitionList written in subscribe (.subscribe)",
+     "file": "src/app/components/queues-view/queues-view.component.ts",
+     "line": 100,
+     "snippet": "this.partitionList = [new PartitionInfo('-- Select --', '')]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queueList written in subscribe (.subscribe)",
+     "file": "src/app/components/queues-view/queues-view.component.ts",
+     "line": 102,
+     "snippet": "this.queueList = {}",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queueList written in subscribe (.subscribe)",
+     "file": "src/app/components/queues-view/queues-view.component.ts",
+     "line": 119,
+     "snippet": "this.queueList = {}",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isDrawerContainerOpen written in timer (setTimeout)",
+     "file": "src/app/components/queues-view/queues-view.component.ts",
+     "line": 193,
+     "snippet": "this.isDrawerContainerOpen = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "queueList.[] (subscribe); the same function just assigned queueList",
+     "line": 123
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "QueueRackComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 8,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "partitionSelected",
+     "partitionList",
+     "queueLevels",
+     "queueList",
+     "isDrawerContainerOpen",
+     "selectedQueue",
+     "resourceValueFormatter"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "StatusViewComponent",
+   "file": "src/app/components/status-view/status-view.component.ts",
+   "line": 26,
+   "selector": "app-status-view",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "CurrentSchedulerHealth written in subscribe (.subscribe)",
+     "file": "src/app/components/status-view/status-view.component.ts",
+     "line": 52,
+     "snippet": "this.CurrentSchedulerHealth = healthInfos",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "CurrentSchedulerHealth written in subscribe (.subscribe)",
+     "file": "src/app/components/status-view/status-view.component.ts",
+     "line": 54,
+     "snippet": "this.CurrentSchedulerHealth = new SchedulerHealthInfo()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "HealthchecksComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "CurrentSchedulerHealth"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "VerticalBarChartComponent",
+   "file": "src/app/components/vertical-bar-chart/vertical-bar-chart.component.ts",
+   "line": 36,
+   "selector": "app-vertical-bar-chart",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "chartContainerId"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>OnPush migration report</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #f6f7f9;
+  --text: #1c2128;
+  --muted: #5f6b7a;
+  --border: #dde1e6;
+  --accent: #2457c5;
+  --row-hover: #f0f4fb;
+  --eager-bg: #fdf0d5;
+  --eager-text: #8a4b00;
+  --onpush-bg: #dcf3e3;
+  --onpush-text: #1a6b3a;
+  --ready-bg: #dde8fd;
+  --ready-text: #1f4fa8;
+  --ambiguous-bg: #f1e4fb;
+  --ambiguous-text: #6c2c96;
+  --bar: #4f7fd9;
+  --shadow: 0 6px 24px rgb(15 23 42 / 0.16);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171c;
+    --surface: #1c2027;
+    --text: #e3e7ec;
+    --muted: #97a1ad;
+    --border: #2f3540;
+    --accent: #8ab4ff;
+    --row-hover: #1f2631;
+    --eager-bg: #47320d;
+    --eager-text: #f7c96b;
+    --onpush-bg: #173a25;
+    --onpush-text: #7fdc9f;
+    --ready-bg: #1d3157;
+    --ready-text: #a9c6ff;
+    --ambiguous-bg: #3b2450;
+    --ambiguous-text: #d7b0f5;
+    --bar: #5d8ee8;
+    --shadow: 0 6px 24px rgb(0 0 0 / 0.5);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+code {
+  font: 12.5px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+h1 .muted {
+  font-weight: 400;
+}
+
+h2 {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+
+h3 {
+  font-size: 14px;
+  margin: 24px 0 8px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.page-header,
+main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.page-header {
+  padding-top: 20px;
+  padding-bottom: 12px;
+}
+
+main {
+  padding-bottom: 48px;
+}
+
+.page-header p {
+  margin: 4px 0 0;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+  align-content: start;
+}
+
+.stat,
+.waves {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+button.stat {
+  display: flex;
+  flex-direction: column;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+button.stat:hover {
+  border-color: var(--accent);
+}
+
+button.stat:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button.stat[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  background: var(--row-hover);
+}
+
+.stat-value,
+.stat-label {
+  display: block;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  color: var(--muted);
+}
+
+.meter,
+.wave-bar {
+  display: block;
+  height: 6px;
+  margin-top: 6px;
+  border-radius: 3px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.meter span,
+.wave-bar span {
+  display: block;
+  height: 100%;
+  background: var(--bar);
+}
+
+.meter span {
+  background: var(--onpush-text);
+}
+
+.wave-row {
+  display: grid;
+  grid-template-columns: 56px 1fr 40px;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wave-row .wave-bar {
+  height: 10px;
+  margin: 0;
+}
+
+.filters td {
+  background: var(--surface);
+  vertical-align: middle;
+}
+
+.filters input,
+.filters select {
+  font: inherit;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.name-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.name-filters input {
+  flex: 1 1 160px;
+}
+
+.name-filters select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+#match-count {
+  white-space: nowrap;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 6px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.components {
+  min-width: 860px;
+}
+
+.components thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.components thead th {
+  background: var(--surface);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+th.group {
+  text-align: center;
+  color: var(--muted);
+  font-weight: 500;
+  border-bottom: none;
+}
+
+th button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+th[aria-sort] button {
+  color: var(--accent);
+}
+
+th[aria-sort="ascending"] button::after {
+  content: " \25B2";
+  font-size: 10px;
+}
+
+th[aria-sort="descending"] button::after {
+  content: " \25BC";
+  font-size: 10px;
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.components tbody tr:hover {
+  background: var(--row-hover);
+}
+
+.name .sub,
+.edges .sub {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.badge,
+.tag {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.badge.eager {
+  background: var(--eager-bg);
+  color: var(--eager-text);
+}
+
+.badge.onpush {
+  background: var(--onpush-bg);
+  color: var(--onpush-text);
+}
+
+.badge.ready {
+  background: var(--ready-bg);
+  color: var(--ready-text);
+}
+
+.tag {
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.tag.ambiguous {
+  border-color: transparent;
+  background: var(--ambiguous-bg);
+  color: var(--ambiguous-text);
+}
+
+button.count {
+  font: inherit;
+  color: var(--accent);
+  background: none;
+  border: none;
+  border-bottom: 1px dotted var(--accent);
+  padding: 0;
+  cursor: pointer;
+}
+
+.popover {
+  position: fixed;
+  z-index: 10;
+  width: 400px;
+  max-width: calc(100vw - 16px);
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 8px 0;
+  text-align: left;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.popover-title {
+  padding: 0 12px 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.popover ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.popover li {
+  padding: 2px 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.popover .more {
+  display: block;
+  padding: 4px 12px 0;
+}
+
+.empty {
+  padding: 24px 0;
+  text-align: center;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.detail-title {
+  font-size: 20px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+  margin: 12px 0 0;
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 0 32px;
+}
+
+.edges {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.edges li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.warnings th {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+@media (max-width: 760px) {
+  .summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+<body>
+<header class="page-header">
+  <h1><span id="workspace"></span> <span class="muted">OnPush migration</span></h1>
+  <p id="meta" class="muted"></p>
+</header>
+<main>
+  <section id="list-view">
+    <div id="summary" class="summary"></div>
+    <table class="components">
+      <thead>
+        <tr>
+          <th rowspan="2"><button type="button" data-sort="name">Component</button></th>
+          <th rowspan="2"><button type="button" data-sort="state">State</button></th>
+          <th rowspan="2"><button type="button" data-sort="ready">Ready</button></th>
+          <th rowspan="2" class="num"><button type="button" data-sort="wave">Wave</button></th>
+          <th colspan="2" class="group">Dependents</th>
+          <th colspan="2" class="group">Dependencies</th>
+          <th rowspan="2" class="num"><button type="button" data-sort="warnings">Warnings</button></th>
+        </tr>
+        <tr>
+          <th class="num"><button type="button" data-sort="dependents">direct</button></th>
+          <th class="num"><button type="button" data-sort="transitiveDependents">transitive</button></th>
+          <th class="num"><button type="button" data-sort="dependencies">direct</button></th>
+          <th class="num"><button type="button" data-sort="transitiveDependencies">transitive</button></th>
+        </tr>
+        <tr id="filters" class="filters">
+          <td>
+            <div class="name-filters">
+              <input id="query" type="search" placeholder="Search name, selector or file" aria-label="Search name, selector or file">
+              <select id="project" aria-label="Project">
+                <option value="">All projects</option>
+              </select>
+            </div>
+          </td>
+          <td>
+            <select id="state" aria-label="Change detection">
+              <option value="">All states</option>
+              <option value="eager">Eager</option>
+              <option value="onpush">OnPush</option>
+            </select>
+          </td>
+          <td>
+            <select id="ready" aria-label="Ready to migrate">
+              <option value="">All</option>
+              <option value="ready">Ready</option>
+              <option value="not-ready">Not ready</option>
+            </select>
+          </td>
+          <td colspan="6" class="num"><output id="match-count" class="muted"></output></td>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="empty" class="empty muted" hidden>No components match the filters.</p>
+  </section>
+  <section id="detail-view" hidden></section>
+</main>
+<script id="report-data" type="application/json">{"meta":{"generatedAt":"2026-11-18T15:21:53.069Z","workspace":"UnchartedBull__OctoDash","angularVersion":"22.0.2","gitCommit":"2096721d7d08a7af88c4bd6aa389348b5b4ba002","counts":{"total":41,"eager":40,"onpush":1,"ready":21,"perWave":{"0":21,"1":8,"2":4,"3":6,"4":1},"cycles":0}},"components":[{"id":"src/components/action-center/action-center.component.ts#ActionCenterComponent","name":"ActionCenterComponent","file":"src/components/action-center/action-center.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-action-center","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/action-center/action-center.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/components/app.component.ts#AppComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["fa-icon"],"warnings":[{"kind":"async-assignment","message":"this.printerConnected assigned inside subscribe() callback without markForCheck","line":66,"file":"src/components/action-center/action-center.component.ts"},{"kind":"async-assignment","message":"this.visible assigned inside subscribe() callback without markForCheck","line":78,"file":"src/components/action-center/action-center.component.ts"},{"kind":"async-assignment","message":"this.editing assigned inside subscribe() callback without markForCheck","line":79,"file":"src/components/action-center/action-center.component.ts"}]},{"id":"src/components/app.component.ts#AppComponent","name":"AppComponent","file":"src/components/app.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-root","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/app.component.html","line":1},"dependencies":[{"to":"src/components/action-center/action-center.component.ts#ActionCenterComponent","kind":"template","ambiguous":false},{"to":"src/components/notification/notification.component.ts#NotificationComponent","kind":"template","ambiguous":false},{"to":"src/components/settings/settings-icon/settings-icon.component.ts#SettingsIconComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":7,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":3,"unmatchedElements":["ng-lottie","router-outlet"],"warnings":[{"kind":"async-assignment","message":"this.showConnectionHint assigned inside setTimeout() callback without markForCheck","line":82,"file":"src/components/app.component.ts"},{"kind":"async-assignment","message":"this.initialized assigned inside then() callback without markForCheck","line":88,"file":"src/components/app.component.ts"}]},{"id":"src/components/control/control.component.ts#ControlComponent","name":"ControlComponent","file":"src/components/control/control.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-control","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/control/control.component.html","line":1},"dependencies":[{"to":"src/components/shared/hotend-icon/hotend-icon.component.ts#HotendIconComponent","kind":"template","ambiguous":false},{"to":"src/components/shared/quick-control-modal-component/quick-control-modal.component.ts#QuickControlModalComponent","kind":"template","ambiguous":false},{"to":"src/components/shared/top-bar/top-bar.component.ts#TopBarComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":8,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":3,"unmatchedElements":["fa-icon"],"warnings":[{"kind":"async-assignment","message":"this.printerProfile assigned inside subscribe() callback without markForCheck","line":44,"file":"src/components/control/control.component.ts"},{"kind":"async-assignment","message":"this.printerStatus assigned inside subscribe() callback without markForCheck","line":58,"file":"src/components/control/control.component.ts"}]},{"id":"src/components/filament/change-filament/change-filament.component.ts#ChangeFilamentComponent","name":"ChangeFilamentComponent","file":"src/components/filament/change-filament/change-filament.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-filament-change-filament","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/filament/change-filament/change-filament.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/components/filament/filament.component.ts#FilamentComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/components/filament/choose-filament/choose-filament.component.ts#ChooseFilamentComponent","name":"ChooseFilamentComponent","file":"src/components/filament/choose-filament/choose-filament.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-filament-choose-spool","standalone":false,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/filament/choose-filament/choose-filament.component.html","line":1},"dependencies":[{"to":"src/components/shared/hotend-icon/hotend-icon.component.ts#HotendIconComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/components/filament/filament.component.ts#FilamentComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[{"kind":"service-state-in-template","message":"template reads filament.filamentSpools from an injected service; OnPush will not see its changes","line":7,"file":"src/components/filament/choose-filament/choose-filament.component.html"}]},{"id":"src/components/filament/choose-tool/choose-tool.component.ts#ChooseToolComponent","name":"ChooseToolComponent","file":"src/components/filament/choose-tool/choose-tool.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-filament-choose-tool","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/filament/choose-tool/choose-tool.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/components/filament/filament.component.ts#FilamentComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[{"kind":"async-assignment","message":"this.toolCount assigned inside subscribe() callback without markForCheck","line":28,"file":"src/components/filament/choose-tool/choose-tool.component.ts"}]},{"id":"src/components/filament/filament.component.ts#FilamentComponent","name":"FilamentComponent","file":"src/components/filament/filament.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-filament","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/filament/filament.component.html","line":1},"dependencies":[{"to":"src/components/filament/change-filament/change-filament.component.ts#ChangeFilamentComponent","kind":"template","ambiguous":false},{"to":"src/components/filament/choose-filament/choose-filament.component.ts#ChooseFilamentComponent","kind":"template","ambiguous":false},{"to":"src/components/filament/choose-tool/choose-tool.component.ts#ChooseToolComponent","kind":"template","ambiguous":false},{"to":"src/components/filament/heat-nozzle/heat-nozzle.component.ts#HeatNozzleComponent","kind":"template","ambiguous":false},{"to":"src/components/filament/move-filament/move-filament.component.ts#MoveFilamentComponent","kind":"template","ambiguous":false},{"to":"src/components/filament/purge-filament/purge-filament.component.ts#PurgeFilamentComponent","kind":"template","ambiguous":false},{"to":"src/components/shared/top-bar/top-bar.component.ts#TopBarComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":11,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":3,"unmatchedElements":["ng-lottie"],"warnings":[{"kind":"async-assignment","message":"this.showCheckmark assigned inside then() callback without markForCheck","line":136,"file":"src/components/filament/filament.component.ts"}]},{"id":"src/components/filament/heat-nozzle/heat-nozzle.component.ts#HeatNozzleComponent","name":"HeatNozzleComponent","file":"src/components/filament/heat-nozzle/heat-nozzle.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-filament-heat-nozzle","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/filament/heat-nozzle/heat-nozzle.component.html","line":1},"dependencies":[{"to":"src/components/shared/smart-quick-control-component/hotend-quick-control/hotend-quick-control.component.ts#HotendQuickControlComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/components/filament/filament.component.ts#FilamentComponent","kind":"template","ambiguous":false}],"transitiveDependencies":3,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":[],"warnings":[{"kind":"async-assignment","message":"this.hotendTemperature assigned inside subscribe() callback without markForCheck","line":49,"file":"src/components/filament/heat-nozzle/heat-nozzle.component.ts"}]},{"id":"src/components/filament/move-filament/move-filament.component.ts#MoveFilamentComponent","name":"MoveFilamentComponent","file":"src/components/filament/move-filament/move-filament.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-filament-move-filament","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/filament/move-filament/move-filament.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/components/filament/filament.component.ts#FilamentComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[{"kind":"async-assignment","message":"this.feedSpeed assigned inside setTimeout() callback without markForCheck","line":99,"file":"src/components/filament/move-filament/move-filament.component.ts"}]},{"id":"src/components/filament/purge-filament/purge-filament.component.ts#PurgeFilamentComponent","name":"PurgeFilamentComponent","file":"src/components/filament/purge-filament/purge-filament.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-filament-purge-filament","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/filament/purge-filament/purge-filament.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/components/filament/filament.component.ts#FilamentComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/components/files/files.component.ts#FilesComponent","name":"FilesComponent","file":"src/components/files/files.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-files","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/files/files.component.html","line":1},"dependencies":[{"to":"src/components/shared/top-bar/top-bar.component.ts#TopBarComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["fa-icon","ng-lottie"],"warnings":[{"kind":"async-assignment","message":"this.directory assigned inside setTimeout() callback without markForCheck","line":54,"file":"src/components/files/files.component.ts"},{"kind":"async-assignment","message":"this.directory assigned inside subscribe() callback without markForCheck","line":58,"file":"src/components/files/files.component.ts"},{"kind":"async-assignment","message":"this.currentFolder assigned inside subscribe() callback without markForCheck (also lines 68, 74)","line":65,"file":"src/components/files/files.component.ts"},{"kind":"async-assignment","message":"this.homeFolder assigned inside subscribe() callback without markForCheck","line":66,"file":"src/components/files/files.component.ts"},{"kind":"async-assignment","message":"this.fileDetail assigned inside subscribe() callback without markForCheck (also lines 102)","line":100,"file":"src/components/files/files.component.ts"},{"kind":"async-assignment","message":"this.fileDetail assigned inside setTimeout() callback without markForCheck","line":118,"file":"src/components/files/files.component.ts"},{"kind":"async-assignment","message":"this.showSorting assigned inside setTimeout() callback without markForCheck","line":140,"file":"src/components/files/files.component.ts"}]},{"id":"src/components/main-screen/bottom-bar/bottom-bar.component.ts#BottomBarComponent","name":"BottomBarComponent","file":"src/components/main-screen/bottom-bar/bottom-bar.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-bottom-bar","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/main-screen/bottom-bar/bottom-bar.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/components/main-screen/main-screen.component.ts#MainScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["fa-icon"],"warnings":[{"kind":"async-assignment","message":"this.enclosureTemperature assigned inside subscribe() callback without markForCheck (also lines 54)","line":35,"file":"src/components/main-screen/bottom-bar/bottom-bar.component.ts"}]},{"id":"src/components/main-screen/job-status/height-progress/height-progress.component.ts#HeightProgressComponent","name":"HeightProgressComponent","file":"src/components/main-screen/job-status/height-progress/height-progress.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-height-progress","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/main-screen/job-status/height-progress/height-progress.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/components/main-screen/main-screen.component.ts#MainScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[{"kind":"async-assignment","message":"this.height assigned inside subscribe() callback without markForCheck","line":23,"file":"src/components/main-screen/job-status/height-progress/height-progress.component.ts"}]},{"id":"src/components/main-screen/job-status/job-status.component.ts#JobStatusComponent","name":"JobStatusComponent","file":"src/components/main-screen/job-status/job-status.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-job-status","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/main-screen/job-status/job-status.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/components/main-screen/main-screen.component.ts#MainScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["fa-icon","round-progress"],"warnings":[{"kind":"async-assignment","message":"this.thumbnail assigned inside subscribe() callback without markForCheck","line":40,"file":"src/components/main-screen/job-status/job-status.component.ts"},{"kind":"async-assignment","message":"this.jobStatus assigned inside subscribe() callback without markForCheck","line":43,"file":"src/components/main-screen/job-status/job-status.component.ts"}]},{"id":"src/components/main-screen/main-menu/main-menu.component.ts#MainMenuComponent","name":"MainMenuComponent","file":"src/components/main-screen/main-menu/main-menu.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-main-menu","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/main-screen/main-menu/main-menu.component.html","line":1},"dependencies":[{"to":"src/components/settings/settings-icon/settings-icon.component.ts#SettingsIconComponent","kind":"template","ambiguous":false},{"to":"src/components/shared/top-bar/top-bar.component.ts#TopBarComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/components/main-screen/main-screen.component.ts#MainScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":6,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":3,"unmatchedElements":["left-text"],"warnings":[{"kind":"async-assignment","message":"this.now assigned inside setInterval() callback without markForCheck","line":15,"file":"src/components/main-screen/main-menu/main-menu.component.ts"}]},{"id":"src/components/main-screen/main-screen.component.ts#MainScreenComponent","name":"MainScreenComponent","file":"src/components/main-screen/main-screen.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-main-screen","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/main-screen/main-screen.component.html","line":1},"dependencies":[{"to":"src/components/main-screen/bottom-bar/bottom-bar.component.ts#BottomBarComponent","kind":"template","ambiguous":false},{"to":"src/components/main-screen/job-status/height-progress/height-progress.component.ts#HeightProgressComponent","kind":"template","ambiguous":false},{"to":"src/components/main-screen/job-status/job-status.component.ts#JobStatusComponent","kind":"template","ambiguous":false},{"to":"src/components/main-screen/main-menu/main-menu.component.ts#MainMenuComponent","kind":"template","ambiguous":false},{"to":"src/components/main-screen/print-control/print-control.component.ts#PrintControlComponent","kind":"template","ambiguous":false},{"to":"src/components/main-screen/printer-status/printer-status.component.ts#PrinterStatusComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":19,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":4,"unmatchedElements":[],"warnings":[]},{"id":"src/components/main-screen/print-control/print-control.component.ts#PrintControlComponent","name":"PrintControlComponent","file":"src/components/main-screen/print-control/print-control.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-print-control","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/main-screen/print-control/print-control.component.html","line":1},"dependencies":[{"to":"src/components/shared/top-bar/top-bar.component.ts#TopBarComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/components/main-screen/main-screen.component.ts#MainScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[{"kind":"async-assignment","message":"this.view assigned inside subscribe() callback without markForCheck","line":52,"file":"src/components/main-screen/print-control/print-control.component.ts"},{"kind":"async-assignment","message":"this.showControls assigned inside subscribe() callback without markForCheck (also lines 58)","line":53,"file":"src/components/main-screen/print-control/print-control.component.ts"},{"kind":"async-assignment","message":"this.temperatureHotends assigned inside subscribe() callback without markForCheck","line":176,"file":"src/components/main-screen/print-control/print-control.component.ts"},{"kind":"async-assignment","message":"this.temperatureHeatbed assigned inside subscribe() callback without markForCheck","line":177,"file":"src/components/main-screen/print-control/print-control.component.ts"},{"kind":"async-assignment","message":"this.fanSpeed assigned inside subscribe() callback without markForCheck","line":178,"file":"src/components/main-screen/print-control/print-control.component.ts"}]},{"id":"src/components/main-screen/printer-status/printer-status.component.ts#PrinterStatusComponent","name":"PrinterStatusComponent","file":"src/components/main-screen/printer-status/printer-status.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-printer-status","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/main-screen/printer-status/printer-status.component.html","line":1},"dependencies":[{"to":"src/components/shared/hotend-icon/hotend-icon.component.ts#HotendIconComponent","kind":"template","ambiguous":false},{"to":"src/components/shared/quick-control-modal-component/quick-control-modal.component.ts#QuickControlModalComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/components/main-screen/main-screen.component.ts#MainScreenComponent","kind":"template","ambiguous":false}],"transitiveDependencies":8,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":3,"unmatchedElements":[],"warnings":[{"kind":"async-assignment","message":"this.extruderInfo assigned inside subscribe() callback without markForCheck","line":41,"file":"src/components/main-screen/printer-status/printer-status.component.ts"},{"kind":"async-assignment","message":"this.printerStatus assigned inside subscribe() callback without markForCheck","line":46,"file":"src/components/main-screen/printer-status/printer-status.component.ts"}]},{"id":"src/components/notification/notification.component.ts#NotificationComponent","name":"NotificationComponent","file":"src/components/notification/notification.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-notification","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/notification/notification.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/components/app.component.ts#AppComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/components/reset/reset.component.ts#ResetComponent","name":"ResetComponent","file":"src/components/reset/reset.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-reset","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/reset/reset.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/components/settings/settings.component.ts#SettingsComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":6,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/components/settings/settings-icon/settings-icon.component.ts#SettingsIconComponent","name":"SettingsIconComponent","file":"src/components/settings/settings-icon/settings-icon.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-settings-icon","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/settings/settings-icon/settings-icon.component.html","line":1},"dependencies":[{"to":"src/components/settings/settings.component.ts#SettingsComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/components/app.component.ts#AppComponent","kind":"template","ambiguous":false},{"from":"src/components/main-screen/main-menu/main-menu.component.ts#MainMenuComponent","kind":"template","ambiguous":false},{"from":"src/components/standby/standby.component.ts#StandbyComponent","kind":"template","ambiguous":false}],"transitiveDependencies":4,"transitiveDependents":4,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["fa-icon"],"warnings":[{"kind":"service-state-in-template","message":"template reads service.updateAvailable from an injected service; OnPush will not see its changes","line":4,"file":"src/components/settings/settings-icon/settings-icon.component.html"},{"kind":"async-assignment","message":"this.settingsVisible assigned inside setTimeout() callback without markForCheck","line":27,"file":"src/components/settings/settings-icon/settings-icon.component.ts"}]},{"id":"src/components/settings/settings.component.ts#SettingsComponent","name":"SettingsComponent","file":"src/components/settings/settings.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-settings","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/settings/settings.component.html","line":1},"dependencies":[{"to":"src/components/reset/reset.component.ts#ResetComponent","kind":"template","ambiguous":false},{"to":"src/components/shared/toggle-switch/toggle-switch.component.ts#ToggleSwitchComponent","kind":"template","ambiguous":false},{"to":"src/components/update/update.component.ts#UpdateComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/components/settings/settings-icon/settings-icon.component.ts#SettingsIconComponent","kind":"template","ambiguous":false}],"transitiveDependencies":3,"transitiveDependents":5,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["fa-icon"],"warnings":[{"kind":"service-state-in-template","message":"template reads service.updateAvailable from an injected service; OnPush will not see its changes (also lines 585, 593)","line":27,"file":"src/components/settings/settings.component.html"},{"kind":"async-assignment","message":"this.fadeOutAnimation assigned inside setTimeout() callback without markForCheck","line":90,"file":"src/components/settings/settings.component.ts"},{"kind":"service-state-in-template","message":"template reads service.dev from an injected service; OnPush will not see its changes (also lines 585)","line":580,"file":"src/components/settings/settings.component.html"},{"kind":"service-state-in-template","message":"template reads service.latestVersion from an injected service; OnPush will not see its changes","line":598,"file":"src/components/settings/settings.component.html"}]},{"id":"src/components/setup/discover-octoprint/discover-octoprint.component.ts#DiscoverOctoprintComponent","name":"DiscoverOctoprintComponent","file":"src/components/setup/discover-octoprint/discover-octoprint.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-config-setup-discover-octoprint","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/setup/discover-octoprint/discover-octoprint.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/components/setup/setup.component.ts#ConfigSetupComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/components/setup/extruder-information/extruder-information.component.ts#ExtruderInformationComponent","name":"ExtruderInformationComponent","file":"src/components/setup/extruder-information/extruder-information.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-config-setup-extruder-information","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/setup/extruder-information/extruder-information.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/components/setup/setup.component.ts#ConfigSetupComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/components/setup/invalid-config/invalid-config.component.ts#ConfigInvalidComponent","name":"ConfigInvalidComponent","file":"src/components/setup/invalid-config/invalid-config.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-config-invalid","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/setup/invalid-config/invalid-config.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/components/setup/octoprint-authentication/octoprint-authentication.component.ts#OctoprintAuthenticationComponent","name":"OctoprintAuthenticationComponent","file":"src/components/setup/octoprint-authentication/octoprint-authentication.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-config-setup-octoprint-authentication","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/setup/octoprint-authentication/octoprint-authentication.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/components/setup/setup.component.ts#ConfigSetupComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[{"kind":"async-assignment","message":"this.accessToken assigned inside subscribe() callback without markForCheck","line":75,"file":"src/components/setup/octoprint-authentication/octoprint-authentication.component.ts"}]},{"id":"src/components/setup/personalization/personalization.component.ts#PersonalizationComponent","name":"PersonalizationComponent","file":"src/components/setup/personalization/personalization.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-config-setup-personalization","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/setup/personalization/personalization.component.html","line":1},"dependencies":[{"to":"src/components/shared/toggle-switch/toggle-switch.component.ts#ToggleSwitchComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/components/setup/setup.component.ts#ConfigSetupComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[{"kind":"async-assignment","message":"this.printerName assigned inside subscribe() callback without markForCheck","line":28,"file":"src/components/setup/personalization/personalization.component.ts"}]},{"id":"src/components/setup/plugins/plugins.component.ts#PluginsComponent","name":"PluginsComponent","file":"src/components/setup/plugins/plugins.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-config-setup-plugins","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/setup/plugins/plugins.component.html","line":1},"dependencies":[{"to":"src/components/shared/toggle-switch/toggle-switch.component.ts#ToggleSwitchComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/components/setup/setup.component.ts#ConfigSetupComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/components/setup/setup.component.ts#ConfigSetupComponent","name":"ConfigSetupComponent","file":"src/components/setup/setup.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-config-setup","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/setup/setup.component.html","line":1},"dependencies":[{"to":"src/components/setup/discover-octoprint/discover-octoprint.component.ts#DiscoverOctoprintComponent","kind":"template","ambiguous":false},{"to":"src/components/setup/extruder-information/extruder-information.component.ts#ExtruderInformationComponent","kind":"template","ambiguous":false},{"to":"src/components/setup/octoprint-authentication/octoprint-authentication.component.ts#OctoprintAuthenticationComponent","kind":"template","ambiguous":false},{"to":"src/components/setup/personalization/personalization.component.ts#PersonalizationComponent","kind":"template","ambiguous":false},{"to":"src/components/setup/plugins/plugins.component.ts#PluginsComponent","kind":"template","ambiguous":false},{"to":"src/components/setup/welcome/welcome.component.ts#WelcomeComponent","kind":"template","ambiguous":false},{"to":"src/components/shared/top-bar/top-bar.component.ts#TopBarComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":8,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["fa-icon"],"warnings":[{"kind":"async-assignment","message":"this.octoprintConnection assigned inside subscribe() callback without markForCheck (also lines 80)","line":76,"file":"src/components/setup/setup.component.ts"}]},{"id":"src/components/setup/welcome/welcome.component.ts#WelcomeComponent","name":"WelcomeComponent","file":"src/components/setup/welcome/welcome.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-config-setup-welcome","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/setup/welcome/welcome.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/components/setup/setup.component.ts#ConfigSetupComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["fa-icon"],"warnings":[]},{"id":"src/components/shared/hotend-icon/hotend-icon.component.ts#HotendIconComponent","name":"HotendIconComponent","file":"src/components/shared/hotend-icon/hotend-icon.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-hotend-icon","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/shared/hotend-icon/hotend-icon.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/components/control/control.component.ts#ControlComponent","kind":"template","ambiguous":false},{"from":"src/components/filament/choose-filament/choose-filament.component.ts#ChooseFilamentComponent","kind":"template","ambiguous":false},{"from":"src/components/main-screen/printer-status/printer-status.component.ts#PrinterStatusComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":5,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/components/shared/quick-control-modal-component/quick-control-modal.component.ts#QuickControlModalComponent","name":"QuickControlModalComponent","file":"src/components/shared/quick-control-modal-component/quick-control-modal.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-quick-control-modal","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/shared/quick-control-modal-component/quick-control-modal.component.html","line":1},"dependencies":[{"to":"src/components/shared/smart-quick-control-component/bed-quick-control-component/bed-quick-control.component.ts#BedQuickControlComponent","kind":"template","ambiguous":false},{"to":"src/components/shared/smart-quick-control-component/fan-quick-control-component/fan-quick-control.component.ts#FanQuickControlComponent","kind":"template","ambiguous":false},{"to":"src/components/shared/smart-quick-control-component/hotend-quick-control/hotend-quick-control.component.ts#HotendQuickControlComponent","kind":"template","ambiguous":false},{"to":"src/components/shared/top-bar/top-bar.component.ts#TopBarComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/components/control/control.component.ts#ControlComponent","kind":"template","ambiguous":false},{"from":"src/components/main-screen/printer-status/printer-status.component.ts#PrinterStatusComponent","kind":"template","ambiguous":false}],"transitiveDependencies":6,"transitiveDependents":3,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":[],"warnings":[{"kind":"service-state-in-template","message":"template reads quickControlService.view from an injected service; OnPush will not see its changes (also lines 13, 16)","line":7,"file":"src/components/shared/quick-control-modal-component/quick-control-modal.component.html"},{"kind":"service-state-in-template","message":"template reads quickControlService.selectedHotend from an injected service; OnPush will not see its changes","line":11,"file":"src/components/shared/quick-control-modal-component/quick-control-modal.component.html"}]},{"id":"src/components/shared/quick-control/quick-control.component.ts#QuickControlComponent","name":"QuickControlComponent","file":"src/components/shared/quick-control/quick-control.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-quick-control","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/shared/quick-control/quick-control.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/components/shared/smart-quick-control-component/bed-quick-control-component/bed-quick-control.component.ts#BedQuickControlComponent","kind":"template","ambiguous":false},{"from":"src/components/shared/smart-quick-control-component/fan-quick-control-component/fan-quick-control.component.ts#FanQuickControlComponent","kind":"template","ambiguous":false},{"from":"src/components/shared/smart-quick-control-component/hotend-quick-control/hotend-quick-control.component.ts#HotendQuickControlComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":9,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/components/shared/smart-quick-control-component/base-quick-control.component.ts#BaseQuickControlComponent","name":"BaseQuickControlComponent","file":"src/components/shared/smart-quick-control-component/base-quick-control.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-base-quick-control","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/shared/smart-quick-control-component/base-quick-control.component.ts","line":8},"dependencies":[],"dependents":[{"from":"src/components/shared/smart-quick-control-component/bed-quick-control-component/bed-quick-control.component.ts#BedQuickControlComponent","kind":"extends","ambiguous":false},{"from":"src/components/shared/smart-quick-control-component/fan-quick-control-component/fan-quick-control.component.ts#FanQuickControlComponent","kind":"extends","ambiguous":false},{"from":"src/components/shared/smart-quick-control-component/hotend-quick-control/hotend-quick-control.component.ts#HotendQuickControlComponent","kind":"extends","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":9,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/components/shared/smart-quick-control-component/bed-quick-control-component/bed-quick-control.component.ts#BedQuickControlComponent","name":"BedQuickControlComponent","file":"src/components/shared/smart-quick-control-component/bed-quick-control-component/bed-quick-control.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-bed-quick-control","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"src/components/shared/smart-quick-control-component/base-quick-control.component.ts#BaseQuickControlComponent","implements":[]},"template":{"file":"src/components/shared/smart-quick-control-component/base-quick-control.component.html","line":1},"dependencies":[{"to":"src/components/shared/quick-control/quick-control.component.ts#QuickControlComponent","kind":"template","ambiguous":false},{"to":"src/components/shared/smart-quick-control-component/base-quick-control.component.ts#BaseQuickControlComponent","kind":"extends","ambiguous":false}],"dependents":[{"from":"src/components/shared/quick-control-modal-component/quick-control-modal.component.ts#QuickControlModalComponent","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":4,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/components/shared/smart-quick-control-component/fan-quick-control-component/fan-quick-control.component.ts#FanQuickControlComponent","name":"FanQuickControlComponent","file":"src/components/shared/smart-quick-control-component/fan-quick-control-component/fan-quick-control.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-fan-quick-control","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"src/components/shared/smart-quick-control-component/base-quick-control.component.ts#BaseQuickControlComponent","implements":[]},"template":{"file":"src/components/shared/smart-quick-control-component/base-quick-control.component.html","line":1},"dependencies":[{"to":"src/components/shared/quick-control/quick-control.component.ts#QuickControlComponent","kind":"template","ambiguous":false},{"to":"src/components/shared/smart-quick-control-component/base-quick-control.component.ts#BaseQuickControlComponent","kind":"extends","ambiguous":false}],"dependents":[{"from":"src/components/shared/quick-control-modal-component/quick-control-modal.component.ts#QuickControlModalComponent","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":4,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/components/shared/smart-quick-control-component/hotend-quick-control/hotend-quick-control.component.ts#HotendQuickControlComponent","name":"HotendQuickControlComponent","file":"src/components/shared/smart-quick-control-component/hotend-quick-control/hotend-quick-control.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-hotend-quick-control","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"src/components/shared/smart-quick-control-component/base-quick-control.component.ts#BaseQuickControlComponent","implements":[]},"template":{"file":"src/components/shared/smart-quick-control-component/base-quick-control.component.html","line":1},"dependencies":[{"to":"src/components/shared/quick-control/quick-control.component.ts#QuickControlComponent","kind":"template","ambiguous":false},{"to":"src/components/shared/smart-quick-control-component/base-quick-control.component.ts#BaseQuickControlComponent","kind":"extends","ambiguous":false}],"dependents":[{"from":"src/components/filament/heat-nozzle/heat-nozzle.component.ts#HeatNozzleComponent","kind":"template","ambiguous":false},{"from":"src/components/shared/quick-control-modal-component/quick-control-modal.component.ts#QuickControlModalComponent","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":6,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/components/shared/toggle-switch/toggle-switch.component.ts#ToggleSwitchComponent","name":"ToggleSwitchComponent","file":"src/components/shared/toggle-switch/toggle-switch.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-toggle-switch","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/shared/toggle-switch/toggle-switch.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/components/settings/settings.component.ts#SettingsComponent","kind":"template","ambiguous":false},{"from":"src/components/setup/personalization/personalization.component.ts#PersonalizationComponent","kind":"template","ambiguous":false},{"from":"src/components/setup/plugins/plugins.component.ts#PluginsComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":9,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["ng-lottie"],"warnings":[]},{"id":"src/components/shared/top-bar/top-bar.component.ts#TopBarComponent","name":"TopBarComponent","file":"src/components/shared/top-bar/top-bar.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-top-bar","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/shared/top-bar/top-bar.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/components/control/control.component.ts#ControlComponent","kind":"template","ambiguous":false},{"from":"src/components/filament/filament.component.ts#FilamentComponent","kind":"template","ambiguous":false},{"from":"src/components/files/files.component.ts#FilesComponent","kind":"template","ambiguous":false},{"from":"src/components/main-screen/main-menu/main-menu.component.ts#MainMenuComponent","kind":"template","ambiguous":false},{"from":"src/components/main-screen/print-control/print-control.component.ts#PrintControlComponent","kind":"template","ambiguous":false},{"from":"src/components/setup/setup.component.ts#ConfigSetupComponent","kind":"template","ambiguous":false},{"from":"src/components/shared/quick-control-modal-component/quick-control-modal.component.ts#QuickControlModalComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":9,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["fa-icon"],"warnings":[]},{"id":"src/components/standby/standby.component.ts#StandbyComponent","name":"StandbyComponent","file":"src/components/standby/standby.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-standby","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/standby/standby.component.html","line":1},"dependencies":[{"to":"src/components/settings/settings-icon/settings-icon.component.ts#SettingsIconComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":3,"unmatchedElements":[],"warnings":[{"kind":"async-assignment","message":"this.showConnectionError assigned inside setTimeout() callback without markForCheck (also lines 60)","line":58,"file":"src/components/standby/standby.component.ts"},{"kind":"async-assignment","message":"this.connecting assigned inside setTimeout() callback without markForCheck","line":61,"file":"src/components/standby/standby.component.ts"}]},{"id":"src/components/update/update.component.ts#UpdateComponent","name":"UpdateComponent","file":"src/components/update/update.component.ts","project":"OctoDash","projectAssigned":true,"selector":"app-update","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/components/update/update.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/components/settings/settings.component.ts#SettingsComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":6,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[{"kind":"service-state-in-template","message":"template reads service.latestVersion from an injected service; OnPush will not see its changes","line":33,"file":"src/components/update/update.component.html"}]}],"cycles":[]}</script>
+<script type="module">
+const report = JSON.parse(document.getElementById("report-data").textContent);
+const { components } = report;
+const byId = new Map(components.map((component) => [component.id, component]));
+
+const POPOVER_LIMIT = 50;
+const STATE_LABELS = { eager: "Eager", onpush: "OnPush" };
+const STATE_ORDER = { eager: 0, onpush: 1 };
+
+const $ = (selector) => document.querySelector(selector);
+const listView = $("#list-view");
+const detailView = $("#detail-view");
+const tbody = $("#rows");
+const filters = {
+  query: $("#query"),
+  project: $("#project"),
+  state: $("#state"),
+  ready: $("#ready"),
+};
+
+/** Filter values set by the summary boxes; "all" resets every filter. */
+const PRESETS = {
+  all: { query: "", project: "", state: "", ready: "" },
+  onpush: { state: "onpush", ready: "" },
+  eager: { state: "eager", ready: "" },
+  ready: { state: "", ready: "ready" },
+};
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
+}
+
+function detailHref(id) {
+  return `#/c/${encodeURIComponent(id)}`;
+}
+
+function stateBadge(component) {
+  return `<span class="badge ${component.changeDetection}">${STATE_LABELS[component.changeDetection]}</span>`;
+}
+
+function componentLink(component) {
+  return `<a href="${detailHref(component.id)}" title="${escapeHtml(component.file)}">${escapeHtml(component.name)}</a>`;
+}
+
+function byStateThenName(a, b) {
+  return STATE_ORDER[a.changeDetection] - STATE_ORDER[b.changeDetection] || compareValues(a.name, b.name) || compareValues(a.id, b.id);
+}
+
+function compareValues(a, b) {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
+function distinctComponents(ids) {
+  return [...new Set(ids)].map((id) => byId.get(id)).sort(byStateThenName);
+}
+
+/** Neighbour components, eager first; edges to one component with several kinds count once. */
+const neighbours = new Map(
+  components.map((component) => [
+    component.id,
+    {
+      dependents: distinctComponents(component.dependents.map(({ from }) => from)),
+      dependencies: distinctComponents(component.dependencies.map(({ to }) => to)),
+    },
+  ]),
+);
+
+const searchText = new Map(
+  components.map((component) => [
+    component.id,
+    `${component.name}\n${component.selector ?? ""}\n${component.file}`.toLowerCase(),
+  ]),
+);
+
+function renderHeader() {
+  const { meta } = report;
+  document.title = `${meta.workspace} - OnPush migration`;
+  $("#workspace").textContent = meta.workspace;
+  const commit = meta.gitCommit === null
+    ? "not a git repository"
+    : `commit <code title="${escapeHtml(meta.gitCommit)}">${escapeHtml(meta.gitCommit.slice(0, 10))}</code>`;
+  $("#meta").innerHTML = [
+    `Angular ${escapeHtml(meta.angularVersion)}`,
+    commit,
+    `generated ${escapeHtml(new Date(meta.generatedAt).toLocaleString())}`,
+  ].join(" &middot; ");
+}
+
+function renderSummary() {
+  const { total, eager, onpush, ready, perWave, cycles } = report.meta.counts;
+  const percent = total === 0 ? 0 : Math.round((onpush / total) * 100);
+  const statContent = (label, value, note) =>
+    `<span class="stat-value">${value}</span><span class="stat-label">${label}</span>${note}`;
+  const stat = (label, value) => `<div class="stat">${statContent(label, value, "")}</div>`;
+  const presetStat = (preset, label, value, note = "") =>
+    `<button type="button" class="stat" data-preset="${preset}">${statContent(label, value, note)}</button>`;
+  const waves = Object.entries(perWave).sort(([a], [b]) => Number(a) - Number(b));
+  const largestWave = Math.max(1, ...waves.map(([, count]) => count));
+  const waveRows = waves
+    .map(
+      ([wave, count]) =>
+        `<div class="wave-row"><span>Wave ${wave}</span><span class="wave-bar"><span style="width:${(count / largestWave) * 100}%"></span></span><span class="num">${count}</span></div>`,
+    )
+    .join("");
+  $("#summary").innerHTML = `
+    <div class="stats">
+      ${presetStat("all", "components", total)}
+      ${presetStat("onpush", "OnPush", `${percent}%`, `<span class="meter" title="${onpush} of ${total} OnPush"><span style="width:${percent}%"></span></span>`)}
+      ${presetStat("eager", "eager", eager)}
+      ${presetStat("ready", "ready now", ready)}
+      ${stat("cycle groups", cycles)}
+    </div>
+    <div class="waves">
+      <h2>Eager components per migration wave</h2>
+      ${waveRows || '<p class="muted">No eager components left.</p>'}
+    </div>`;
+}
+
+function countCell(component, list) {
+  const count = neighbours.get(component.id)[list].length;
+  const content = count === 0
+    ? '<span class="muted">0</span>'
+    : `<button type="button" class="count" data-list="${list}" aria-haspopup="true">${count}</button>`;
+  return `<td class="num">${content}</td>`;
+}
+
+function rowHtml(component) {
+  return `<tr data-id="${escapeHtml(component.id)}">
+    <td class="name">${componentLink(component)}<span class="sub">${escapeHtml(component.project)}</span></td>
+    <td>${stateBadge(component)}</td>
+    <td>${component.ready ? '<span class="badge ready">ready</span>' : ""}</td>
+    <td class="num">${component.wave ?? ""}</td>
+    ${countCell(component, "dependents")}
+    <td class="num">${component.transitiveDependents}</td>
+    ${countCell(component, "dependencies")}
+    <td class="num">${component.transitiveDependencies}</td>
+    <td class="num">${component.warnings.length || ""}</td>
+  </tr>`;
+}
+
+const rows = (() => {
+  const template = document.createElement("template");
+  template.innerHTML = components.map(rowHtml).join("");
+  return new Map([...template.content.children].map((row) => [row.dataset.id, row]));
+})();
+
+/** `value` may return null for "not applicable", which sorts last in both directions. */
+const SORTS = {
+  name: { value: (c) => c.name, firstDirection: 1 },
+  state: { value: (c) => STATE_ORDER[c.changeDetection], firstDirection: 1 },
+  ready: { value: (c) => (c.ready ? 1 : 0), firstDirection: -1 },
+  wave: { value: (c) => c.wave, firstDirection: 1 },
+  dependents: { value: (c) => neighbours.get(c.id).dependents.length, firstDirection: -1 },
+  transitiveDependents: { value: (c) => c.transitiveDependents, firstDirection: -1 },
+  dependencies: { value: (c) => neighbours.get(c.id).dependencies.length, firstDirection: -1 },
+  transitiveDependencies: { value: (c) => c.transitiveDependencies, firstDirection: -1 },
+  warnings: { value: (c) => c.warnings.length, firstDirection: -1 },
+};
+
+const sort = { key: "ready", direction: -1 };
+
+function comparator({ key, direction }) {
+  const { value } = SORTS[key];
+  return (a, b) => {
+    const va = value(a);
+    const vb = value(b);
+    if (va !== vb) {
+      if (va === null) return 1;
+      if (vb === null) return -1;
+      return compareValues(va, vb) * direction;
+    }
+    // Among equals, the components that unblock the most others come first.
+    return b.transitiveDependents - a.transitiveDependents || compareValues(a.name, b.name) || compareValues(a.id, b.id);
+  };
+}
+
+// Already-migrated components are neither ready nor blocked, so "not ready" means eager and blocked.
+function matchesReadiness(component) {
+  switch (filters.ready.value) {
+    case "ready":
+      return component.ready;
+    case "not-ready":
+      return component.changeDetection === "eager" && !component.ready;
+    default:
+      return true;
+  }
+}
+
+function matchesFilters(component) {
+  const query = filters.query.value.trim().toLowerCase();
+  return (
+    (filters.state.value === "" || component.changeDetection === filters.state.value) &&
+    (filters.project.value === "" || component.project === filters.project.value) &&
+    matchesReadiness(component) &&
+    (query === "" || searchText.get(component.id).includes(query))
+  );
+}
+
+function renderRows() {
+  hidePopover();
+  const shown = components.filter(matchesFilters).sort(comparator(sort));
+  tbody.replaceChildren(...shown.map((component) => rows.get(component.id)));
+  $("#match-count").textContent = `${shown.length} of ${components.length} components`;
+  $("#empty").hidden = shown.length > 0;
+  for (const button of document.querySelectorAll("thead [data-sort]")) {
+    const th = button.parentElement;
+    if (button.dataset.sort === sort.key) {
+      th.setAttribute("aria-sort", sort.direction === 1 ? "ascending" : "descending");
+    } else {
+      th.removeAttribute("aria-sort");
+    }
+  }
+  for (const box of document.querySelectorAll("[data-preset]")) {
+    const preset = Object.entries(PRESETS[box.dataset.preset]);
+    box.setAttribute("aria-pressed", String(preset.every(([filter, value]) => filters[filter].value === value)));
+  }
+}
+
+function renderProjectOptions() {
+  const counts = new Map();
+  for (const { project } of components) {
+    counts.set(project, (counts.get(project) ?? 0) + 1);
+  }
+  const options = [...counts].sort(([a], [b]) => compareValues(a, b)).map(([project, count]) => {
+    const option = document.createElement("option");
+    option.value = project;
+    option.textContent = `${project} (${count})`;
+    return option;
+  });
+  filters.project.append(...options);
+}
+
+const popover = document.createElement("div");
+popover.className = "popover";
+popover.hidden = true;
+let popoverAnchor = null;
+let hideTimer;
+
+function showPopover(button) {
+  clearTimeout(hideTimer);
+  if (popoverAnchor === button && !popover.hidden) return;
+  const component = byId.get(button.closest("tr").dataset.id);
+  const list = button.dataset.list;
+  const related = neighbours.get(component.id)[list];
+  const items = related
+    .slice(0, POPOVER_LIMIT)
+    .map((other) => `<li>${stateBadge(other)} ${componentLink(other)} <span class="muted">${escapeHtml(other.project)}</span></li>`)
+    .join("");
+  const more = related.length > POPOVER_LIMIT
+    ? `<a class="more" href="${detailHref(component.id)}">+${related.length - POPOVER_LIMIT} more in the details</a>`
+    : "";
+  const title = `${list === "dependents" ? "Used by" : "Uses"} ${related.length} ${related.length === 1 ? "component" : "components"}`;
+  popover.innerHTML = `<div class="popover-title">${title}</div><ul>${items}</ul>${more}`;
+  popoverAnchor = button;
+  // Inside the cell so that Tab moves from the count into the list.
+  button.after(popover);
+  popover.hidden = false;
+  placePopover(button);
+}
+
+function placePopover(button) {
+  const anchor = button.getBoundingClientRect();
+  const margin = 8;
+  const { offsetWidth: width, offsetHeight: height } = popover;
+  const left = Math.max(margin, Math.min(anchor.right - width, window.innerWidth - width - margin));
+  const fitsBelow = anchor.bottom + height + margin <= window.innerHeight;
+  popover.style.left = `${left}px`;
+  popover.style.top = `${fitsBelow ? anchor.bottom + 4 : Math.max(margin, anchor.top - height - 4)}px`;
+}
+
+function hidePopover() {
+  clearTimeout(hideTimer);
+  popover.hidden = true;
+  popoverAnchor = null;
+}
+
+function scheduleHidePopover() {
+  clearTimeout(hideTimer);
+  hideTimer = setTimeout(hidePopover, 200);
+}
+
+function onPopoverTarget(event, handler) {
+  const button = event.target.closest(".count");
+  if (button !== null) {
+    handler(button);
+  } else if (event.target.closest(".popover") !== null) {
+    clearTimeout(hideTimer);
+  }
+}
+
+function attachListListeners() {
+  $("#filters").addEventListener("input", renderRows);
+  $("#summary").addEventListener("click", (event) => {
+    const preset = event.target.closest("[data-preset]")?.dataset.preset;
+    if (preset === undefined) return;
+    for (const [filter, value] of Object.entries(PRESETS[preset])) {
+      filters[filter].value = value;
+    }
+    renderRows();
+  });
+  $("thead").addEventListener("click", (event) => {
+    const key = event.target.closest("[data-sort]")?.dataset.sort;
+    if (key === undefined) return;
+    sort.direction = sort.key === key ? -sort.direction : SORTS[key].firstDirection;
+    sort.key = key;
+    renderRows();
+  });
+  tbody.addEventListener("mouseover", (event) => onPopoverTarget(event, showPopover));
+  tbody.addEventListener("focusin", (event) => onPopoverTarget(event, showPopover));
+  tbody.addEventListener("click", (event) => onPopoverTarget(event, showPopover));
+  tbody.addEventListener("mouseout", (event) => {
+    if (event.target.closest(".count, .popover") !== null) scheduleHidePopover();
+  });
+  tbody.addEventListener("focusout", scheduleHidePopover);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && popoverAnchor !== null) {
+      // Focus first: focusing the anchor while the popover is hidden would show it again.
+      popoverAnchor.focus();
+      hidePopover();
+    }
+  });
+  const followAnchor = () => {
+    if (popoverAnchor !== null) placePopover(popoverAnchor);
+  };
+  window.addEventListener("scroll", followAnchor, { passive: true });
+  window.addEventListener("resize", followAnchor);
+}
+
+function edgeList(edges, otherId, emptyText) {
+  if (edges.length === 0) return `<p class="muted">${emptyText}</p>`;
+  const items = edges
+    .map((edge) => ({ edge, other: byId.get(otherId(edge)) }))
+    .sort((a, b) => byStateThenName(a.other, b.other) || compareValues(a.edge.kind, b.edge.kind))
+    .map(({ edge, other }) => {
+      const ambiguous = edge.ambiguous
+        ? ' <span class="tag ambiguous" title="The template element also matches other components\' selectors">ambiguous</span>'
+        : "";
+      return `<li>${stateBadge(other)} ${componentLink(other)} <span class="tag">${edge.kind}</span>${ambiguous}<span class="sub">${escapeHtml(other.project)}</span></li>`;
+    })
+    .join("");
+  return `<ul class="edges">${items}</ul>`;
+}
+
+function readiness(component) {
+  if (component.changeDetection === "onpush") return "already OnPush";
+  if (component.ready) {
+    return component.cycleId === null
+      ? "yes, all dependencies are OnPush"
+      : "yes, together with its cycle group: all dependencies outside the group are OnPush";
+  }
+  const blockers = component.dependencies
+    .map(({ to }) => byId.get(to))
+    .filter((other) => other.changeDetection === "eager" && (component.cycleId === null || other.cycleId !== component.cycleId));
+  const count = new Set(blockers).size;
+  return count === 0 ? "no" : `no, waiting for ${count} eager ${count === 1 ? "dependency" : "dependencies"}`;
+}
+
+function detailHtml(component) {
+  const fact = (label, value) => `<dt>${label}</dt><dd>${value}</dd>`;
+  const code = (text) => `<code>${escapeHtml(text)}</code>`;
+  const { dependents, dependencies } = neighbours.get(component.id);
+  const cycle = component.cycleId === null
+    ? ""
+    : `<h3>Cycle group ${component.cycleId}</h3><p class="muted">Members migrate together.</p><ul class="edges">${report.cycles[component.cycleId]
+        .map((id) => byId.get(id))
+        .map((member) => `<li>${stateBadge(member)} ${componentLink(member)}</li>`)
+        .join("")}</ul>`;
+  const warnings = component.warnings.length === 0
+    ? '<p class="muted">None.</p>'
+    : `<table class="warnings"><thead><tr><th>Kind</th><th>Message</th><th>Location</th></tr></thead><tbody>${component.warnings
+        .map((w) => `<tr><td><span class="tag">${escapeHtml(w.kind)}</span></td><td>${escapeHtml(w.message)}</td><td>${code(`${w.file}:${w.line}`)}</td></tr>`)
+        .join("")}</tbody></table>`;
+  const unmatched = component.unmatchedElements.length === 0
+    ? ""
+    : `<h3>Unmatched elements</h3><p class="muted">Custom elements in the template that match no component selector.</p><p>${component.unmatchedElements.map(code).join(" ")}</p>`;
+  const explicit = component.changeDetectionExplicit ? "explicit" : "implicit default";
+  return `
+    <a class="back" href="#/">&larr; All components</a>
+    <h2 class="detail-title">${escapeHtml(component.name)} ${stateBadge(component)}${component.ready ? ' <span class="badge ready">ready</span>' : ""}</h2>
+    <dl class="facts">
+      ${fact("Change detection", `${STATE_LABELS[component.changeDetection]} (${explicit})`)}
+      ${fact("Ready to migrate", readiness(component))}
+      ${fact("Wave", component.wave ?? "-")}
+      ${fact("Project", `${escapeHtml(component.project)}${component.projectAssigned ? "" : ' <span class="muted">(not in angular.json)</span>'}`)}
+      ${fact("File", code(component.file))}
+      ${fact("Selector", component.selector === null ? '<span class="muted">none</span>' : code(component.selector))}
+      ${fact("Template", code(`${component.template.file}:${component.template.line}`))}
+      ${fact("Standalone", component.standalone ? "yes" : "no")}
+      ${fact("Dependents", `${dependents.length} direct, ${component.transitiveDependents} transitive`)}
+      ${fact("Dependencies", `${dependencies.length} direct, ${component.transitiveDependencies} transitive`)}
+    </dl>
+    ${cycle}
+    <h3>Warnings (${component.warnings.length})</h3>
+    ${warnings}
+    ${unmatched}
+    <div class="columns">
+      <div><h3>Dependencies (${dependencies.length})</h3>${edgeList(component.dependencies, (edge) => edge.to, "Uses no other components.")}</div>
+      <div><h3>Dependents (${dependents.length})</h3>${edgeList(component.dependents, (edge) => edge.from, "Not used by other components.")}</div>
+    </div>`;
+}
+
+let listScrollY = 0;
+
+function route() {
+  hidePopover();
+  const match = /^#\/c\/(.+)$/.exec(location.hash);
+  if (match === null) {
+    detailView.hidden = true;
+    listView.hidden = false;
+    window.scrollTo(0, listScrollY);
+    return;
+  }
+  if (!listView.hidden) listScrollY = window.scrollY;
+  const id = decodeURIComponent(match[1]);
+  const component = byId.get(id);
+  detailView.innerHTML = component === undefined
+    ? `<a class="back" href="#/">&larr; All components</a><p>No component with id ${escapeHtml(id)} in this report.</p>`
+    : detailHtml(component);
+  listView.hidden = true;
+  detailView.hidden = false;
+  window.scrollTo(0, 0);
+}
+
+history.scrollRestoration = "manual";
+renderHeader();
+renderSummary();
+renderProjectOptions();
+renderRows();
+attachListListeners();
+window.addEventListener("hashchange", route);
+route();
+
+</script>
+</body>
+</html>

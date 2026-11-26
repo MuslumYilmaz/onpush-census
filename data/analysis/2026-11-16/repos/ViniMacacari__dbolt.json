@@ -1,0 +1,5684 @@
+{
+ "full_name": "ViniMacacari/dbolt",
+ "angular_major": 18,
+ "eager_only": false,
+ "main": true,
+ "results": [
+  {
+   "class": "AppComponent",
+   "file": "src/app/app.component.ts",
+   "line": 16,
+   "selector": "app-root",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isUpdateModalOpen written in after-await",
+     "file": "src/app/app.component.ts",
+     "line": 121,
+     "snippet": "this.isUpdateModalOpen = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "availableUpdate written in after-await",
+     "file": "src/app/app.component.ts",
+     "line": 120,
+     "snippet": "this.availableUpdate = update",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isInstallingUpdate written in after-await",
+     "file": "src/app/app.component.ts",
+     "line": 109,
+     "snippet": "this.isInstallingUpdate = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "updateDownloadProgress written in unknown-callback (.downloadAndOpenInstaller)",
+     "file": "src/app/app.component.ts",
+     "line": 100,
+     "snippet": "this.updateDownloadProgress = progress",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "updateDownloadProgress written in after-await",
+     "file": "src/app/app.component.ts",
+     "line": 106,
+     "snippet": "this.updateDownloadProgress = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "updateErrorMessage written in after-await",
+     "file": "src/app/app.component.ts",
+     "line": 107,
+     "snippet": "this.updateErrorMessage = this.language.translate('appUpdate.installFailed')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isCloseConfirmationOpen written in method via unknown-callback:call",
+     "file": "src/app/app.component.ts",
+     "line": 131,
+     "snippet": "this.isCloseConfirmationOpen = true",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "language.translate()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ApplicationMenuComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "LoadingComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "AppUpdateComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "YesNoModalComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "language": "AppLanguageService"
+   },
+   "children": {
+    "resolved": [
+     "ApplicationMenuComponent",
+     "LoadingComponent",
+     "AppUpdateComponent",
+     "YesNoModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isUpdateModalOpen",
+     "availableUpdate",
+     "isInstallingUpdate",
+     "updateDownloadProgress",
+     "updateErrorMessage",
+     "isCloseConfirmationOpen"
+    ],
+    "service": [
+     "language"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": true,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AiAssistantPanelComponent",
+   "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+   "line": 44,
+   "selector": "app-ai-assistant-panel",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "modelStatusMessage written in after-await",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 249,
+     "snippet": "this.modelStatusMessage = this.t('aiAssistant.modelChanged')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "modelStatusMessage written in after-await",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 252,
+     "snippet": "this.modelStatusMessage = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "modelOptions written in after-await",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 281,
+     "snippet": "this.modelOptions = options",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "settings written in after-await",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 221,
+     "snippet": "this.settings = await this.settingsService.loadSettings()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "settings written in after-await",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 243,
+     "snippet": "this.settings = await this.settingsService.saveSettings({ provider: currentSettings.provider, model, baseUrl: currentSet",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "settings written in after-await",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 251,
+     "snippet": "this.settings = currentSettings",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "modelOptionsLoading written in after-await",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 288,
+     "snippet": "this.modelOptionsLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingSettings written in after-await",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 226,
+     "snippet": "this.loadingSettings = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "modelSaving written in after-await",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 255,
+     "snippet": "this.modelSaving = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "sending written in after-await",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 325,
+     "snippet": "this.sending = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "sending written in after-await",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 367,
+     "snippet": "this.sending = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingConversations written in after-await",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 301,
+     "snippet": "this.loadingConversations = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingConversations written in after-await",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 402,
+     "snippet": "this.loadingConversations = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingConversations written in after-await",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 422,
+     "snippet": "this.loadingConversations = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingConversations written in after-await",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 493,
+     "snippet": "this.loadingConversations = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingConversations written in after-await",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 519,
+     "snippet": "this.loadingConversations = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorMessage written in after-await",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 224,
+     "snippet": "this.errorMessage = this.getErrorMessage(error, this.t('aiAssistant.loadSettingsError'))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorMessage written in after-await",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 253,
+     "snippet": "this.errorMessage = this.getErrorMessage(error, this.t('aiAssistant.modelChangeFailed'))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorMessage written in after-await",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 284,
+     "snippet": "this.errorMessage = this.getErrorMessage(error, this.t('settings.ai.oauth.modelsFailed'))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorMessage written in after-await",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 299,
+     "snippet": "this.errorMessage = this.getErrorMessage(error, this.t('aiAssistant.loadConversationsError'))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorMessage written in after-await",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 319,
+     "snippet": "this.errorMessage = this.getErrorMessage(error, this.t('aiAssistant.saveConversationError'))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorMessage written in after-await",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 329,
+     "snippet": "this.errorMessage = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorMessage written in after-await",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 400,
+     "snippet": "this.errorMessage = this.getErrorMessage(error, this.t('aiAssistant.saveConversationError'))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorMessage written in after-await",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 420,
+     "snippet": "this.errorMessage = this.getErrorMessage(error, this.t('aiAssistant.loadConversationsError'))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorMessage written in after-await",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 491,
+     "snippet": "this.errorMessage = this.getErrorMessage(error, this.t('aiAssistant.deleteConversationError'))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorMessage written in after-await",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 517,
+     "snippet": "this.errorMessage = this.getErrorMessage(error, this.t('aiAssistant.deleteAllConversationsError'))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorMessage written in after-await",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 610,
+     "snippet": "this.errorMessage = this.getErrorMessage(error, this.t('aiAssistant.saveConversationError'))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "messages written in after-await",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 324,
+     "snippet": "this.messages = [...this.messages, userMessage]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "messages written in after-await",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 347,
+     "snippet": "this.messages = [...this.messages, assistantMessage]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "messages written in after-await",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 361,
+     "snippet": "this.messages = [ ...this.messages, this.createMessage('assistant', this.getErrorMessage(error, this.t('aiAssistant.resp",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "sqlContextTargets written in after-await",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 345,
+     "snippet": "this.sqlContextTargets.set(assistantMessage.id, currentSqlTarget)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "thinkingExpanded written in after-await",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 327,
+     "snippet": "this.thinkingExpanded = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "thinkingSteps written in after-await",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 326,
+     "snippet": "this.thinkingSteps = ['analyzing-request']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "thinkingSteps written in after-await",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 369,
+     "snippet": "this.thinkingSteps = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "thinkingSteps written in method via unknown-callback:call",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 625,
+     "snippet": "this.thinkingSteps = [ ...this.thinkingSteps.filter((existingStage) => existingStage !== stage), stage ].slice(-5)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "thinkingElapsedSeconds written in timer (window.setInterval)",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 636,
+     "snippet": "this.thinkingElapsedSeconds = Math.floor((Date.now() - this.thinkingStartedAt) / 1000)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showConversationsModal written in timer (window.setTimeout)",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 443,
+     "snippet": "this.showConversationsModal = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "conversationsModalClosing written in timer (window.setTimeout)",
+     "file": "src/app/components/ai-assistant/ai-assistant-panel/ai-assistant-panel.component.ts",
+     "line": 444,
+     "snippet": "this.conversationsModalClosing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "language.translate()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls aiAssistantPanel.loadSettings() through a view/content query of AiAssistantPanelComponent; loadSettings writes loadingSettings",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 476,
+     "snippet": "this.aiAssistantPanel?.loadSettings()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "InputListComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "AiChatMessageComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "AiChatInputComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "YesNoModalComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "language": "AppLanguageService",
+    "databaseContext": "AiDatabaseContextService"
+   },
+   "children": {
+    "resolved": [
+     "InputListComponent",
+     "ButtonComponent",
+     "AiChatMessageComponent",
+     "AiChatInputComponent",
+     "YesNoModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "sidebarExpanded",
+     "modelStatusMessage",
+     "modelOptions",
+     "settings",
+     "modelOptionsLoading",
+     "loadingSettings",
+     "modelSaving",
+     "sending",
+     "selectedSchemaDB",
+     "dbSchemasData",
+     "loadingConversations",
+     "errorMessage",
+     "messages",
+     "sqlContextTargets",
+     "thinkingExpanded",
+     "thinkingSteps",
+     "thinkingElapsedSeconds",
+     "tabInfo",
+     "showDeleteConversationConfirm",
+     "pendingDeleteConversation",
+     "showDeleteAllConversationsConfirm",
+     "showConversationsModal",
+     "conversationsModalClosing",
+     "conversations",
+     "activeConversationId"
+    ],
+    "service": [
+     "language",
+     "databaseContext"
+    ],
+    "unknown": [],
+    "safe": [
+     "trackMessage",
+     "trackConversation"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": true,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AiChatInputComponent",
+   "file": "src/app/components/ai-assistant/ai-chat-input/ai-chat-input.component.ts",
+   "line": 10,
+   "selector": "app-ai-chat-input",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "language.translate()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "language": "AppLanguageService"
+   },
+   "children": {
+    "resolved": [
+     "CheckboxComponent",
+     "ButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "allowDatabaseContext",
+     "disabled",
+     "databaseContextAvailable",
+     "message",
+     "includeCurrentSql",
+     "currentSqlAvailable",
+     "autoApplyCurrentSql"
+    ],
+    "service": [
+     "language"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AiChatMessageComponent",
+   "file": "src/app/components/ai-assistant/ai-chat-message/ai-chat-message.component.ts",
+   "line": 10,
+   "selector": "app-ai-chat-message",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "copyState written in after-await",
+     "file": "src/app/components/ai-assistant/ai-chat-message/ai-chat-message.component.ts",
+     "line": 65,
+     "snippet": "this.copyState = 'copied'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "copyState written in after-await",
+     "file": "src/app/components/ai-assistant/ai-chat-message/ai-chat-message.component.ts",
+     "line": 67,
+     "snippet": "this.copyState = 'error'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "copyState written in timer (setTimeout)",
+     "file": "src/app/components/ai-assistant/ai-chat-message/ai-chat-message.component.ts",
+     "line": 71,
+     "snippet": "this.copyState = 'idle'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "formattedContent written in method via timer:call",
+     "file": "src/app/components/ai-assistant/ai-chat-message/ai-chat-message.component.ts",
+     "line": 104,
+     "snippet": "this.formattedContent = this.sanitizer.bypassSecurityTrustHtml( this.formatMarkdown(this.displayContent) )",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "language.translate()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "language": "AppLanguageService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "message",
+     "copyState",
+     "formattedContent"
+    ],
+    "service": [
+     "language"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AiSettingsFormComponent",
+   "file": "src/app/components/ai-assistant/ai-settings-form/ai-settings-form.component.ts",
+   "line": 14,
+   "selector": "app-ai-settings-form",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "language.translate()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "InputListComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "language": "AppLanguageService"
+   },
+   "children": {
+    "resolved": [
+     "InputListComponent",
+     "CheckboxComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "provider",
+     "apiKey",
+     "settings",
+     "saving",
+     "providerOptions",
+     "model",
+     "anthropicModelOptions",
+     "geminiModelOptions",
+     "openAiModelOptions",
+     "customEndpointEnabled",
+     "baseUrl",
+     "clearApiKey"
+    ],
+    "service": [
+     "language"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ApplicationMenuComponent",
+   "file": "src/app/components/application-menu/application-menu.component.ts",
+   "line": 53,
+   "selector": "app-application-menu",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "appVersion written in after-await",
+     "file": "src/app/components/application-menu/application-menu.component.ts",
+     "line": 151,
+     "snippet": "this.appVersion = await this.appInfo.getAppInfo()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "windowState written in promise (.then)",
+     "file": "src/app/components/application-menu/application-menu.component.ts",
+     "line": 158,
+     "snippet": "this.windowState = state",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "windowState written in unknown-callback (.onStateChanged)",
+     "file": "src/app/components/application-menu/application-menu.component.ts",
+     "line": 162,
+     "snippet": "this.windowState = state",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "windowState written in after-await",
+     "file": "src/app/components/application-menu/application-menu.component.ts",
+     "line": 261,
+     "snippet": "this.windowState = await window.dboltWindow.invoke(action)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "language.translate()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "router.url"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "language": "AppLanguageService",
+    "router": "Router"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "appVersion",
+     "menus",
+     "openMenuId",
+     "isElectron",
+     "windowState"
+    ],
+    "service": [
+     "language",
+     "router"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": true,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ButtonComponent",
+   "file": "src/app/components/elements/button/button.component.ts",
+   "line": 5,
+   "selector": "app-button",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "variant",
+     "fullWidth",
+     "compact",
+     "type",
+     "disabled",
+     "title",
+     "ariaLabel"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CheckboxComponent",
+   "file": "src/app/components/elements/checkbox/checkbox.component.ts",
+   "line": 6,
+   "selector": "app-checkbox",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "variant",
+     "disabled",
+     "inputId",
+     "title",
+     "label",
+     "checked",
+     "ariaLabel"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CodeEditorComponent",
+   "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+   "line": 46,
+   "selector": "app-code-editor",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "queryResultExpanded written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1465,
+     "snippet": "this.queryResultExpanded = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queryResultOpen written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1314,
+     "snippet": "this.queryResultOpen = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queryResultOpen written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1459,
+     "snippet": "this.queryResultOpen = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queryResultPanelOpening written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1593,
+     "snippet": "this.queryResultPanelOpening = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queryResultPanelOpening written in timer (setTimeout)",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1595,
+     "snippet": "this.queryResultPanelOpening = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queryResultPanelOpening written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1626,
+     "snippet": "this.queryResultPanelOpening = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queryResultHeight written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1579,
+     "snippet": "this.queryResultHeight = this.getExpandedResultHeight()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queryResultHeight written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1583,
+     "snippet": "this.queryResultHeight = this.normalizeResultHeight(this.queryResultHeight || this.defaultResultHeight)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queryResultContentEntering written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1315,
+     "snippet": "this.queryResultContentEntering = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queryResultContentEntering written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1601,
+     "snippet": "this.queryResultContentEntering = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queryResultContentEntering written in timer (window.requestAnimationFrame)",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1610,
+     "snippet": "this.queryResultContentEntering = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queryResultContentEntering written in timer (setTimeout)",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1612,
+     "snippet": "this.queryResultContentEntering = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queryResultContentEntering written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1627,
+     "snippet": "this.queryResultContentEntering = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queryReponse written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1318,
+     "snippet": "this.queryReponse = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queryReponse written in after-await",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1335,
+     "snippet": "this.queryReponse = result",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queryReponse written in after-await",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1344,
+     "snippet": "this.queryReponse = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queryReponse written in after-await",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1370,
+     "snippet": "this.queryReponse = result",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queryReponse written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1457,
+     "snippet": "this.queryReponse = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queryColumns written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1319,
+     "snippet": "this.queryColumns = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queryColumns written in after-await",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1336,
+     "snippet": "this.queryColumns = this.runQuery.getQueryColumns()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queryColumns written in after-await",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1345,
+     "snippet": "this.queryColumns = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queryColumns written in after-await",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1371,
+     "snippet": "this.queryColumns = this.runQuery.getQueryColumns()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queryColumns written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1458,
+     "snippet": "this.queryColumns = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queryFetchSize written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1327,
+     "snippet": "this.queryFetchSize = this.normalizeQueryLimit(this.queryFetchSize)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "maxResultLines written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1320,
+     "snippet": "this.maxResultLines = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "maxResultLines written in after-await",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1337,
+     "snippet": "this.maxResultLines = this.runQuery.getQueryLines()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "maxResultLines written in after-await",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1346,
+     "snippet": "this.maxResultLines = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "maxResultLines written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1463,
+     "snippet": "this.maxResultLines = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queryResultIsSelect written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1330,
+     "snippet": "this.queryResultIsSelect = this.isReadOnlySelectSql(sql)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queryResultIsSelect written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1466,
+     "snippet": "this.queryResultIsSelect = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cacheSql written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1329,
+     "snippet": "this.cacheSql = sql",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabInfo written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1469,
+     "snippet": "this.tabInfo.queryState.queryResponse = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabInfo written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1470,
+     "snippet": "this.tabInfo.queryState.queryColumns = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabInfo written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1471,
+     "snippet": "this.tabInfo.queryState.queryResultOpen = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabInfo written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1472,
+     "snippet": "this.tabInfo.queryState.queryError = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabInfo written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1473,
+     "snippet": "this.tabInfo.queryState.maxResultLines = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabInfo written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1474,
+     "snippet": "this.tabInfo.queryState.queryExecutionTimeMs = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabInfo written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1526,
+     "snippet": "this.tabInfo.queryState = { cacheSql: this.cacheSql, queryResponse: this.queryReponse, queryColumns: this.queryColumns, ",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabInfo written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1666,
+     "snippet": "this.tabInfo.id = savedQuery.id",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabInfo written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1667,
+     "snippet": "this.tabInfo.name = savedQuery.name",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabInfo written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1668,
+     "snippet": "this.tabInfo.info = { ...this.tabInfo.info, sql: savedQuery.sql }",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabInfo written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1672,
+     "snippet": "this.tabInfo.originalContent = savedQuery.sql",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabInfo written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1673,
+     "snippet": "this.tabInfo.dbInfo = savedQuery.dbSchema || this.tabInfo.dbInfo",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabInfo written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1674,
+     "snippet": "this.tabInfo.folderPath = savedQuery.folderPath || ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabInfo written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1675,
+     "snippet": "this.tabInfo.versioningEnabled = Boolean(savedQuery.versioningEnabled)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabInfo written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1676,
+     "snippet": "this.tabInfo.updatedAt = savedQuery.updatedAt",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabInfo written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1677,
+     "snippet": "this.tabInfo.createdAt = savedQuery.createdAt",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabInfo written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1678,
+     "snippet": "this.tabInfo.versions = savedQuery.versions || []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabInfo written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1679,
+     "snippet": "this.tabInfo.persisted = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabInfo written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1680,
+     "snippet": "this.tabInfo.icon = 'CODE'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabInfo written in after-await",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1692,
+     "snippet": "this.tabInfo.id = recoveredQuery.id",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabInfo written in after-await",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1693,
+     "snippet": "this.tabInfo.name = recoveredQuery.name",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabInfo written in after-await",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1694,
+     "snippet": "this.tabInfo.dbInfo = recoveredQuery.dbSchema || this.tabInfo.dbInfo",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabInfo written in after-await",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1695,
+     "snippet": "this.tabInfo.folderPath = recoveredQuery.folderPath || ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabInfo written in after-await",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1696,
+     "snippet": "this.tabInfo.versioningEnabled = Boolean(recoveredQuery.versioningEnabled)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabInfo written in after-await",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1697,
+     "snippet": "this.tabInfo.updatedAt = recoveredQuery.updatedAt",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabInfo written in after-await",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1698,
+     "snippet": "this.tabInfo.createdAt = recoveredQuery.createdAt",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabInfo written in after-await",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1699,
+     "snippet": "this.tabInfo.versions = recoveredQuery.versions || []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabInfo written in after-await",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1700,
+     "snippet": "this.tabInfo.persisted = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoadingQuery written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1313,
+     "snippet": "this.isLoadingQuery = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoadingQuery written in after-await",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1351,
+     "snippet": "this.isLoadingQuery = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoadingQuery written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1460,
+     "snippet": "this.isLoadingQuery = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoadingMore written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1312,
+     "snippet": "this.isLoadingMore = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoadingMore written in after-await",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1378,
+     "snippet": "this.isLoadingMore = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoadingMore written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1461,
+     "snippet": "this.isLoadingMore = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queryError written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1317,
+     "snippet": "this.queryError = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queryError written in after-await",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1343,
+     "snippet": "this.queryError = this.getQueryErrorMessage(error)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queryError written in after-await",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1375,
+     "snippet": "this.queryError = this.getQueryErrorMessage(error)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queryError written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1462,
+     "snippet": "this.queryError = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queryExecutionTimeMs written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1321,
+     "snippet": "this.queryExecutionTimeMs = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queryExecutionTimeMs written in after-await",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1334,
+     "snippet": "this.queryExecutionTimeMs = performance.now() - queryStart",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queryExecutionTimeMs written in after-await",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1347,
+     "snippet": "this.queryExecutionTimeMs = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queryExecutionTimeMs written in after-await",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1369,
+     "snippet": "this.queryExecutionTimeMs = performance.now() - queryStart",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "queryExecutionTimeMs written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1464,
+     "snippet": "this.queryExecutionTimeMs = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isSaveAsOpen written in method via unknown-callback:call",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1383,
+     "snippet": "this.isSaveAsOpen = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataSave written in after-await",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1387,
+     "snippet": "this.dataSave = { sql: this.editor?.getValue() || '', dataDbSchema: this.connectionContext.withoutRuntimeFields(dbSchema",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "language.translate()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "TableQueryComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ToastComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SaveQueryComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "language": "AppLanguageService"
+   },
+   "children": {
+    "resolved": [
+     "TableQueryComponent",
+     "ToastComponent",
+     "SaveQueryComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "queryResultExpanded",
+     "queryResultOpen",
+     "queryResultPanelOpening",
+     "queryResultHeight",
+     "queryResultContentEntering",
+     "queryReponse",
+     "queryColumns",
+     "widthTable",
+     "queryFetchSize",
+     "maxResultLines",
+     "queryResultIsSelect",
+     "cacheSql",
+     "tabInfo",
+     "isLoadingQuery",
+     "isLoadingMore",
+     "queryError",
+     "queryExecutionTimeMs",
+     "isSaveAsOpen",
+     "dataSave"
+    ],
+    "service": [
+     "language"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": true,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DatabaseDiagramComponent",
+   "file": "src/app/components/elements/database-diagram/database-diagram.component.ts",
+   "line": 45,
+   "selector": "app-database-diagram",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "diagram written in after-await",
+     "file": "src/app/components/elements/database-diagram/database-diagram.component.ts",
+     "line": 171,
+     "snippet": "this.diagram = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabInfo written in after-await",
+     "file": "src/app/components/elements/database-diagram/database-diagram.component.ts",
+     "line": 165,
+     "snippet": "this.tabInfo.dbInfo = result.context",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabInfo written in after-await",
+     "file": "src/app/components/elements/database-diagram/database-diagram.component.ts",
+     "line": 166,
+     "snippet": "this.tabInfo.info = { ...this.tabInfo.info, context: result.context }",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabInfo written in after-await",
+     "file": "src/app/components/elements/database-diagram/database-diagram.component.ts",
+     "line": 167,
+     "snippet": "this.tabInfo.diagramData = result.diagram",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabInfo written in method via timer:call",
+     "file": "src/app/components/elements/database-diagram/database-diagram.component.ts",
+     "line": 494,
+     "snippet": "this.tabInfo.diagramState = { ...(this.tabInfo.diagramState || {}), zoom: this.zoom, maximized: this.maximized, selected",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "relations written in after-await",
+     "file": "src/app/components/elements/database-diagram/database-diagram.component.ts",
+     "line": 173,
+     "snippet": "this.relations = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in after-await",
+     "file": "src/app/components/elements/database-diagram/database-diagram.component.ts",
+     "line": 176,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "entities written in after-await",
+     "file": "src/app/components/elements/database-diagram/database-diagram.component.ts",
+     "line": 172,
+     "snippet": "this.entities = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "zoom written in method via timer:call",
+     "file": "src/app/components/elements/database-diagram/database-diagram.component.ts",
+     "line": 467,
+     "snippet": "this.zoom = Math.min(1.8, Math.max(0.35, Math.round(value * 10) / 10))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorMessage written in after-await",
+     "file": "src/app/components/elements/database-diagram/database-diagram.component.ts",
+     "line": 174,
+     "snippet": "this.errorMessage = error?.error || error?.message || this.t('diagram.loadError')",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "language.translate()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "language": "AppLanguageService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "maximized",
+     "diagram",
+     "tabInfo",
+     "relations",
+     "loading",
+     "entities",
+     "zoom",
+     "errorMessage",
+     "panning",
+     "canvasWidth",
+     "canvasHeight",
+     "selectedRelation",
+     "activeEntityId"
+    ],
+    "service": [
+     "language"
+    ],
+    "unknown": [],
+    "safe": [
+     "trackRelation",
+     "headerHeight",
+     "rowHeight",
+     "trackEntity",
+     "trackColumn"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DbExportComponent",
+   "file": "src/app/components/elements/db-export/db-export.component.ts",
+   "line": 46,
+   "selector": "app-db-export",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "currentStep written in after-await",
+     "file": "src/app/components/elements/db-export/db-export.component.ts",
+     "line": 283,
+     "snippet": "this.currentStep = 2",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "context written in after-await",
+     "file": "src/app/components/elements/db-export/db-export.component.ts",
+     "line": 280,
+     "snippet": "this.context = result.context",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "estimate written in after-await",
+     "file": "src/app/components/elements/db-export/db-export.component.ts",
+     "line": 393,
+     "snippet": "this.estimate = await this.databaseExport.estimate( this.context, this.selectedObjects, this.includeData )",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "estimate written in after-await",
+     "file": "src/app/components/elements/db-export/db-export.component.ts",
+     "line": 400,
+     "snippet": "this.estimate = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "result written in after-await",
+     "file": "src/app/components/elements/db-export/db-export.component.ts",
+     "line": 456,
+     "snippet": "this.result = result",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "exporting written in after-await",
+     "file": "src/app/components/elements/db-export/db-export.component.ts",
+     "line": 464,
+     "snippet": "this.exporting = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "connections written in after-await",
+     "file": "src/app/components/elements/db-export/db-export.component.ts",
+     "line": 217,
+     "snippet": "this.connections = await this.connectionsService.loadConnections()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingConnections written in after-await",
+     "file": "src/app/components/elements/db-export/db-export.component.ts",
+     "line": 221,
+     "snippet": "this.loadingConnections = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingTargets written in after-await",
+     "file": "src/app/components/elements/db-export/db-export.component.ts",
+     "line": 252,
+     "snippet": "this.loadingTargets = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "connectionState written in after-await",
+     "file": "src/app/components/elements/db-export/db-export.component.ts",
+     "line": 244,
+     "snippet": "this.connectionState = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "connectionState written in after-await",
+     "file": "src/app/components/elements/db-export/db-export.component.ts",
+     "line": 245,
+     "snippet": "this.connectionState = await this.databaseExport.connectAndLoadTargets(connection)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "targets written in after-await",
+     "file": "src/app/components/elements/db-export/db-export.component.ts",
+     "line": 246,
+     "snippet": "this.targets = this.connectionState.targets",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedDatabase written in after-await",
+     "file": "src/app/components/elements/db-export/db-export.component.ts",
+     "line": 247,
+     "snippet": "this.selectedDatabase = this.resolveInitialDatabase(connection)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingObjects written in after-await",
+     "file": "src/app/components/elements/db-export/db-export.component.ts",
+     "line": 287,
+     "snippet": "this.loadingObjects = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "objects written in after-await",
+     "file": "src/app/components/elements/db-export/db-export.component.ts",
+     "line": 281,
+     "snippet": "this.objects = result.objects",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "estimating written in after-await",
+     "file": "src/app/components/elements/db-export/db-export.component.ts",
+     "line": 402,
+     "snippet": "this.estimating = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "outputPath written in after-await",
+     "file": "src/app/components/elements/db-export/db-export.component.ts",
+     "line": 411,
+     "snippet": "this.outputPath = path",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cancelled written in after-await",
+     "file": "src/app/components/elements/db-export/db-export.component.ts",
+     "line": 459,
+     "snippet": "this.cancelled = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorMessage written in after-await",
+     "file": "src/app/components/elements/db-export/db-export.component.ts",
+     "line": 219,
+     "snippet": "this.errorMessage = this.getErrorMessage(error, this.t('dbExport.errors.loadConnections'))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorMessage written in after-await",
+     "file": "src/app/components/elements/db-export/db-export.component.ts",
+     "line": 250,
+     "snippet": "this.errorMessage = this.getErrorMessage(error, this.t('dbExport.errors.loadTargets'))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorMessage written in after-await",
+     "file": "src/app/components/elements/db-export/db-export.component.ts",
+     "line": 285,
+     "snippet": "this.errorMessage = this.getErrorMessage(error, this.t('dbExport.errors.loadObjects'))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorMessage written in after-await",
+     "file": "src/app/components/elements/db-export/db-export.component.ts",
+     "line": 399,
+     "snippet": "this.errorMessage = this.getErrorMessage(error, this.t('dbExport.errors.estimate'))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorMessage written in after-await",
+     "file": "src/app/components/elements/db-export/db-export.component.ts",
+     "line": 413,
+     "snippet": "this.errorMessage = this.getErrorMessage(error, this.t('dbExport.errors.destination'))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorMessage written in after-await",
+     "file": "src/app/components/elements/db-export/db-export.component.ts",
+     "line": 461,
+     "snippet": "this.errorMessage = this.getErrorMessage(error, this.t('dbExport.errors.export'))",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "language.translate(), getCurrentLanguage()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "InputListComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InputComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "language": "AppLanguageService"
+   },
+   "children": {
+    "resolved": [
+     "InputListComponent",
+     "ButtonComponent",
+     "InputComponent",
+     "CheckboxComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "steps",
+     "currentStep",
+     "context",
+     "selectedObjectKeys",
+     "estimate",
+     "acknowledgedLargeExport",
+     "result",
+     "exporting",
+     "connections",
+     "selectedConnectionId",
+     "loadingConnections",
+     "loadingTargets",
+     "connectionState",
+     "targets",
+     "selectedDatabase",
+     "selectedSchema",
+     "loadingObjects",
+     "objects",
+     "objectGroupSummaries",
+     "objectSearch",
+     "objectGroupViews",
+     "includeStructure",
+     "includeData",
+     "addDropStatements",
+     "estimating",
+     "outputPath",
+     "progress",
+     "cancelled",
+     "errorMessage"
+    ],
+    "service": [
+     "language"
+    ],
+    "unknown": [],
+    "safe": [
+     "trackObject"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DbInfoComponent",
+   "file": "src/app/components/elements/db-info/db-info.component.ts",
+   "line": 13,
+   "selector": "app-db-info",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "gridHeight written in method via timer:call",
+     "file": "src/app/components/elements/db-info/db-info.component.ts",
+     "line": 336,
+     "snippet": "this.gridHeight = `${availableHeight}px`",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "language.translate()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ToastComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "language": "AppLanguageService"
+   },
+   "children": {
+    "resolved": [
+     "ToastComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "activeGroup",
+     "data",
+     "gridHeight",
+     "activeRows",
+     "columnDefs",
+     "defaultColDef",
+     "groupConfig"
+    ],
+    "service": [
+     "language"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FixTableDataComponent",
+   "file": "src/app/components/elements/fix-table-data/fix-table-data.component.ts",
+   "line": 26,
+   "selector": "app-fix-table-data",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/components/elements/fix-table-data/fix-table-data.component.ts",
+     "line": 104,
+     "snippet": "this.cdr.detectChanges()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "_query",
+     "columnDefs",
+     "defaultColDef"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InputComponent",
+   "file": "src/app/components/elements/input/input.component.ts",
+   "line": 4,
+   "selector": "app-input",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "value written in cva-callback",
+     "file": "src/app/components/elements/input/input.component.ts",
+     "line": 45,
+     "snippet": "this.value = value ?? ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "formDisabled written in cva-callback",
+     "file": "src/app/components/elements/input/input.component.ts",
+     "line": 57,
+     "snippet": "this.formDisabled = disabled",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "compact",
+     "id",
+     "name",
+     "type",
+     "value",
+     "placeholder",
+     "min",
+     "max",
+     "step",
+     "maxlength",
+     "autocomplete",
+     "readonly",
+     "disabled",
+     "formDisabled",
+     "ariaLabel",
+     "ariaDescribedBy"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InputListComponent",
+   "file": "src/app/components/elements/input-list/input-list.component.ts",
+   "line": 5,
+   "selector": "app-input-list",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "language.translate()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "language": "AppLanguageService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "disabled",
+     "placeholder",
+     "searchValue",
+     "width",
+     "isDropdownOpen",
+     "filteredList",
+     "displayKey"
+    ],
+    "service": [
+     "language"
+    ],
+    "unknown": [],
+    "safe": [
+     "trackByItem"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ProcedureInfoComponent",
+   "file": "src/app/components/elements/procedure-info/procedure-info.component.ts",
+   "line": 7,
+   "selector": "app-procedure-info",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoadingMetadata written in after-await",
+     "file": "src/app/components/elements/procedure-info/procedure-info.component.ts",
+     "line": 81,
+     "snippet": "this.isLoadingMetadata = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "metadataError written in after-await",
+     "file": "src/app/components/elements/procedure-info/procedure-info.component.ts",
+     "line": 78,
+     "snippet": "this.metadataError = error?.error || error?.message || this.t('procedureInfo.loadDdlFailed')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "ddl written in after-await",
+     "file": "src/app/components/elements/procedure-info/procedure-info.component.ts",
+     "line": 73,
+     "snippet": "this.ddl = ddl",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "language.translate()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ToastComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "language": "AppLanguageService"
+   },
+   "children": {
+    "resolved": [
+     "ToastComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isLoadingMetadata",
+     "metadataError",
+     "ddl"
+    ],
+    "service": [
+     "language"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "QueryAssistantComponent",
+   "file": "src/app/components/elements/query-assistant/query-assistant.component.ts",
+   "line": 5,
+   "selector": "app-query-assistant",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "language.translate()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "language": "AppLanguageService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "tabInfo"
+    ],
+    "service": [
+     "language"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "QueryVersionCompareComponent",
+   "file": "src/app/components/elements/query-version-compare/query-version-compare.component.ts",
+   "line": 8,
+   "selector": "app-query-version-compare",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "language.translate()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "language": "AppLanguageService",
+    "querySave": "QuerySaveService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "left",
+     "right",
+     "diff"
+    ],
+    "service": [
+     "language",
+     "querySave"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SelectBuilderComponent",
+   "file": "src/app/components/elements/select-builder/select-builder.component.ts",
+   "line": 54,
+   "selector": "app-select-builder",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "tabInfo written in after-await",
+     "file": "src/app/components/elements/select-builder/select-builder.component.ts",
+     "line": 297,
+     "snippet": "this.tabInfo.dbInfo = ensuredContext",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabInfo written in after-await",
+     "file": "src/app/components/elements/select-builder/select-builder.component.ts",
+     "line": 455,
+     "snippet": "this.tabInfo.dbInfo = ensuredContext",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoadingObjects written in after-await",
+     "file": "src/app/components/elements/select-builder/select-builder.component.ts",
+     "line": 310,
+     "snippet": "this.isLoadingObjects = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoadingColumns written in after-await",
+     "file": "src/app/components/elements/select-builder/select-builder.component.ts",
+     "line": 470,
+     "snippet": "this.isLoadingColumns = this.pendingColumnRequests.size > 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "metadataMessage written in after-await",
+     "file": "src/app/components/elements/select-builder/select-builder.component.ts",
+     "line": 308,
+     "snippet": "this.metadataMessage = error?.error || error?.message || this.t('selectBuilder.loadObjectsFailed')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "metadataMessage written in after-await",
+     "file": "src/app/components/elements/select-builder/select-builder.component.ts",
+     "line": 467,
+     "snippet": "this.metadataMessage = error?.error || error?.message || this.t('selectBuilder.loadColumnsFailed')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "copiedMessage written in after-await",
+     "file": "src/app/components/elements/select-builder/select-builder.component.ts",
+     "line": 253,
+     "snippet": "this.copiedMessage = this.t('selectBuilder.copied')",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "language.translate()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "language": "AppLanguageService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "tabInfo",
+     "distinct",
+     "quoteIdentifiers",
+     "baseTable",
+     "isLoadingObjects",
+     "isLoadingColumns",
+     "metadataInfo",
+     "metadataMessage",
+     "objectListId",
+     "visibleObjectOptions",
+     "columnListId",
+     "visibleColumnOptions",
+     "baseAlias",
+     "columnSearch",
+     "columnsText",
+     "joins",
+     "joinTypes",
+     "joinOperators",
+     "filters",
+     "filterConnectors",
+     "filterOperators",
+     "generatedSql",
+     "copiedMessage"
+    ],
+    "service": [
+     "language"
+    ],
+    "unknown": [],
+    "safe": [
+     "trackJoin",
+     "trackFilter"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SettingsComponent",
+   "file": "src/app/components/elements/settings/settings.component.ts",
+   "line": 48,
+   "selector": "app-settings",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "defaultQueryRows written in method via unknown-callback:call",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 539,
+     "snippet": "this.defaultQueryRows = settings.defaultQueryRows",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "savedMessage written in method via unknown-callback:call",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 540,
+     "snippet": "this.savedMessage = this.t('generic.saved')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "connectionExpirationMinutes written in method via unknown-callback:call",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 555,
+     "snippet": "this.connectionExpirationMinutes = settings.connectionExpirationMinutes",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "expirationSavedMessage written in method via unknown-callback:call",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 556,
+     "snippet": "this.expirationSavedMessage = this.t('generic.saved')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "sqlFormatterIndentSize written in method via unknown-callback:call",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 615,
+     "snippet": "this.sqlFormatterIndentSize = settings.sqlFormatterIndentSize",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "sqlFormatterCommaStyle written in method via unknown-callback:call",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 617,
+     "snippet": "this.sqlFormatterCommaStyle = settings.sqlFormatterCommaStyle",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "sqlFormatterUppercaseKeywords written in method via unknown-callback:call",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 616,
+     "snippet": "this.sqlFormatterUppercaseKeywords = settings.sqlFormatterUppercaseKeywords",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "sqlFormatterBlankLineBetweenStatements written in method via unknown-callback:call",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 618,
+     "snippet": "this.sqlFormatterBlankLineBetweenStatements = settings.sqlFormatterBlankLineBetweenStatements",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "sqlFormatterIndentCreateBody written in method via unknown-callback:call",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 619,
+     "snippet": "this.sqlFormatterIndentCreateBody = settings.sqlFormatterIndentCreateBody",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "formatterSavedMessage written in method via unknown-callback:call",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 620,
+     "snippet": "this.formatterSavedMessage = this.t('generic.saved')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aiSettingsSaving written in method via unknown-callback:call",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 397,
+     "snippet": "this.aiSettingsSaving = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aiSettingsSaving written in after-await",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 432,
+     "snippet": "this.aiSettingsSaving = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aiSettingsError written in method via unknown-callback:call",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 399,
+     "snippet": "this.aiSettingsError = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aiSettingsError written in after-await",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 428,
+     "snippet": "this.aiSettingsError = this.getErrorMessage(error, this.t('settings.ai.saveFailed'))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aiSettingsError written in after-await",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 453,
+     "snippet": "this.aiSettingsError = this.getErrorMessage(error, this.t('settings.ai.saveFailed'))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aiSettingsError written in after-await",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 477,
+     "snippet": "this.aiSettingsError = this.getErrorMessage(error, this.t('settings.ai.oauth.loginFailed'))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aiSettingsError written in after-await",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 498,
+     "snippet": "this.aiSettingsError = this.getErrorMessage(error, this.t('settings.ai.oauth.logoutFailed'))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aiSettingsError written in after-await",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 888,
+     "snippet": "this.aiSettingsError = this.getErrorMessage(error, this.t('settings.ai.loadFailed'))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aiSettingsError written in after-await",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 1043,
+     "snippet": "this.aiSettingsError = this.getErrorMessage(error, this.t('settings.ai.oauth.modelsFailed'))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aiSettingsMessage written in method via unknown-callback:call",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 398,
+     "snippet": "this.aiSettingsMessage = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aiSettingsMessage written in after-await",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 421,
+     "snippet": "this.aiSettingsMessage = this.t('generic.saved')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aiSettingsMessage written in after-await",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 451,
+     "snippet": "this.aiSettingsMessage = this.t('settings.ai.apiKeys.removed')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aiSettingsMessage written in after-await",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 475,
+     "snippet": "this.aiSettingsMessage = this.t('settings.ai.oauth.connected')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aiSettingsMessage written in after-await",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 496,
+     "snippet": "this.aiSettingsMessage = this.t('settings.ai.oauth.disconnected')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aiProvider written in method via unknown-callback:call",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 896,
+     "snippet": "this.aiProvider = settings.provider",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aiModel written in method via unknown-callback:call",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 897,
+     "snippet": "this.aiModel = settings.model || this.defaultModelForAiProvider(settings.provider)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aiModel written in after-await",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 1040,
+     "snippet": "this.aiModel = this.aiOpenAiOAuthModels[0]?.value || 'gpt-5.6-sol'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aiOpenAiOAuthModels written in after-await",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 493,
+     "snippet": "this.aiOpenAiOAuthModels = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aiOpenAiOAuthModels written in after-await",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 1033,
+     "snippet": "this.aiOpenAiOAuthModels = models.map((model) => ({ label: this.formatOpenAiOAuthModelLabel(model), value: model }))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aiOpenAiOAuthLoadingModels written in method via unknown-callback:call",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 1029,
+     "snippet": "this.aiOpenAiOAuthLoadingModels = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aiOpenAiOAuthLoadingModels written in after-await",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 1045,
+     "snippet": "this.aiOpenAiOAuthLoadingModels = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aiOpenAiOAuthConnected written in unknown-callback (.signIn)",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 468,
+     "snippet": "this.aiOpenAiOAuthConnected = nextStatus.connected",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aiOpenAiOAuthConnected written in after-await",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 471,
+     "snippet": "this.aiOpenAiOAuthConnected = status.connected",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aiOpenAiOAuthConnected written in after-await",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 492,
+     "snippet": "this.aiOpenAiOAuthConnected = status.connected",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aiOpenAiOAuthConnected written in method via unknown-callback:call",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 900,
+     "snippet": "this.aiOpenAiOAuthConnected = settings.openAiOAuthConnected",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aiCustomEndpointEnabled written in method via unknown-callback:call",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 899,
+     "snippet": "this.aiCustomEndpointEnabled = settings.provider === 'openai' && this.aiBaseUrl !== DEFAULT_AI_BASE_URL",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aiBaseUrl written in method via unknown-callback:call",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 898,
+     "snippet": "this.aiBaseUrl = settings.baseUrl || this.defaultBaseUrlForAiProvider(settings.provider)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aiOpenAiOAuthSigningIn written in unknown-callback (.signIn)",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 469,
+     "snippet": "this.aiOpenAiOAuthSigningIn = nextStatus.signingIn || !nextStatus.connected",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aiOpenAiOAuthSigningIn written in after-await",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 479,
+     "snippet": "this.aiOpenAiOAuthSigningIn = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aiOpenAiOAuthSigningIn written in after-await",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 500,
+     "snippet": "this.aiOpenAiOAuthSigningIn = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aiApiKeys written in method via unknown-callback:call",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 901,
+     "snippet": "this.aiApiKeys = { openai: '', gemini: '', anthropic: '', openrouter: '' }",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aiSettings written in after-await",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 423,
+     "snippet": "this.aiSettings = settings",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aiSettings written in method via unknown-callback:call",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 895,
+     "snippet": "this.aiSettings = settings",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aiSettingsLoading written in after-await",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 890,
+     "snippet": "this.aiSettingsLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aiRemovingApiKey written in after-await",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 455,
+     "snippet": "this.aiRemovingApiKey = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "aiLimits written in method via unknown-callback:call",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 907,
+     "snippet": "this.aiLimits = this.sanitizeAiLimits(settings.limits || DEFAULT_AI_LIMITS)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "sqlHighlightMode written in method via unknown-callback:call",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 652,
+     "snippet": "this.sqlHighlightMode = settings.sqlHighlightMode",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "highlightSavedMessage written in method via unknown-callback:call",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 654,
+     "snippet": "this.highlightSavedMessage = this.t('generic.saved')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "sqlHighlightColors written in method via unknown-callback:call",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 653,
+     "snippet": "this.sqlHighlightColors = settings.sqlHighlightColors",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "connectionOptions written in after-await",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 916,
+     "snippet": "this.connectionOptions = this.connections.map((connection) => ({ id: connection.id, label: `${connection.name} (${connec",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedConnection written in after-await",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 825,
+     "snippet": "this.selectedConnection = updatedConnection",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "connectionMessage written in after-await",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 828,
+     "snippet": "this.connectionMessage = this.t('generic.saved')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "connectionMessage written in after-await",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 832,
+     "snippet": "this.connectionMessage = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "connectionError written in after-await",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 771,
+     "snippet": "this.connectionError = error?.error || error?.message || this.t('settings.connections.loadTargetsFailed')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "connectionError written in after-await",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 829,
+     "snippet": "this.connectionError = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "connectionError written in after-await",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 833,
+     "snippet": "this.connectionError = error?.error || error?.message || this.t('settings.connections.saveDefaultsFailed')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "targetOptionsLoaded written in after-await",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 768,
+     "snippet": "this.targetOptionsLoaded = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "defaultDatabaseList written in after-await",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 761,
+     "snippet": "this.defaultDatabaseList = this.schemaOptions.map((item: any) => ({ name: item.database }))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedDefaultDatabase written in after-await",
+     "file": "src/app/components/elements/settings/settings.component.ts",
+     "line": 764,
+     "snippet": "this.selectedDefaultDatabase = this.schemaOptions[0].database",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "language.translate()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "InputListComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "language": "AppLanguageService"
+   },
+   "children": {
+    "resolved": [
+     "InputListComponent",
+     "ButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "activeTab",
+     "defaultQueryRows",
+     "savedMessage",
+     "connectionExpirationMinutes",
+     "expirationSavedMessage",
+     "sqlSyntaxValidationEnabled",
+     "syntaxValidationSavedMessage",
+     "sqlFormatterIndentSize",
+     "sqlFormatterCommaStyle",
+     "sqlFormatterUppercaseKeywords",
+     "sqlFormatterBlankLineBetweenStatements",
+     "sqlFormatterIndentCreateBody",
+     "formatterSavedMessage",
+     "aiSettingsSaving",
+     "aiSettingsError",
+     "aiSettingsMessage",
+     "aiProviderOptions",
+     "aiProvider",
+     "aiModel",
+     "aiOpenAiOAuthModels",
+     "anthropicModelOptions",
+     "geminiModelOptions",
+     "openAiModelOptions",
+     "aiOpenAiOAuthLoadingModels",
+     "aiOpenAiOAuthConnected",
+     "aiCustomEndpointEnabled",
+     "aiBaseUrl",
+     "aiOpenAiOAuthSigningIn",
+     "aiApiKeyFields",
+     "aiApiKeys",
+     "aiSettings",
+     "aiSettingsLoading",
+     "aiRemovingApiKey",
+     "aiLimits",
+     "sqlHighlightMode",
+     "highlightSavedMessage",
+     "sqlHighlightColors",
+     "appLanguageOptions",
+     "appLanguage",
+     "languageSavedMessage",
+     "appThemeOptions",
+     "appTheme",
+     "themeSavedMessage",
+     "tableAutocompleteEnabled",
+     "tableAutocompleteSavedMessage",
+     "tableAutocompleteMatchMode",
+     "tableMatchModeSavedMessage",
+     "columnAutocompleteEnabled",
+     "columnAutocompleteSavedMessage",
+     "autoQuoteCapitalizedColumns",
+     "autoQuoteCapitalizedColumnsSavedMessage",
+     "connectionOptions",
+     "selectedConnection",
+     "connectionMessage",
+     "connectionError",
+     "targetOptionsLoaded",
+     "defaultDatabaseList",
+     "selectedDefaultDatabase",
+     "defaultSchemaList",
+     "selectedDefaultSchema"
+    ],
+    "service": [
+     "language"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": true,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SqlObjectSummaryComponent",
+   "file": "src/app/components/elements/sql-object-summary/sql-object-summary.component.ts",
+   "line": 22,
+   "selector": "app-sql-object-summary",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "objectType written in after-await",
+     "file": "src/app/components/elements/sql-object-summary/sql-object-summary.component.ts",
+     "line": 155,
+     "snippet": "this.objectType = summary.objectType",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingColumns written in after-await",
+     "file": "src/app/components/elements/sql-object-summary/sql-object-summary.component.ts",
+     "line": 167,
+     "snippet": "this.loadingColumns = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "columnsError written in after-await",
+     "file": "src/app/components/elements/sql-object-summary/sql-object-summary.component.ts",
+     "line": 164,
+     "snippet": "this.columnsError = error?.error || error?.message || this.t('sqlObjectSummary.loadColumnsFailed')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "rows written in after-await",
+     "file": "src/app/components/elements/sql-object-summary/sql-object-summary.component.ts",
+     "line": 154,
+     "snippet": "this.rows = this.normalizeRows(summary.columns)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "rows written in after-await",
+     "file": "src/app/components/elements/sql-object-summary/sql-object-summary.component.ts",
+     "line": 162,
+     "snippet": "this.rows = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "columnDefs written in after-await",
+     "file": "src/app/components/elements/sql-object-summary/sql-object-summary.component.ts",
+     "line": 156,
+     "snippet": "this.columnDefs = this.buildColumnDefs(this.rows)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "columnDefs written in after-await",
+     "file": "src/app/components/elements/sql-object-summary/sql-object-summary.component.ts",
+     "line": 163,
+     "snippet": "this.columnDefs = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingDdl written in after-await",
+     "file": "src/app/components/elements/sql-object-summary/sql-object-summary.component.ts",
+     "line": 128,
+     "snippet": "this.loadingDdl = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "ddlError written in after-await",
+     "file": "src/app/components/elements/sql-object-summary/sql-object-summary.component.ts",
+     "line": 125,
+     "snippet": "this.ddlError = error?.error || error?.message || this.t('sqlObjectSummary.loadDdlFailed')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "ddl written in after-await",
+     "file": "src/app/components/elements/sql-object-summary/sql-object-summary.component.ts",
+     "line": 119,
+     "snippet": "this.ddl = ddl",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "ddl written in after-await",
+     "file": "src/app/components/elements/sql-object-summary/sql-object-summary.component.ts",
+     "line": 124,
+     "snippet": "this.ddl = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "language.translate()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "language": "AppLanguageService"
+   },
+   "children": {
+    "resolved": [
+     "ButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "objectType",
+     "request",
+     "activeView",
+     "filterText",
+     "loadingColumns",
+     "columnsError",
+     "gridApi",
+     "rows",
+     "columnDefs",
+     "defaultColDef",
+     "loadingDdl",
+     "ddlError",
+     "ddl"
+    ],
+    "service": [
+     "language"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SQLiteFileExplorerComponent",
+   "file": "src/app/components/elements/sqlite-file-explorer/sqlite-file-explorer.component.ts",
+   "line": 22,
+   "selector": "app-sqlite-file-explorer",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "parentPath written in after-await",
+     "file": "src/app/components/elements/sqlite-file-explorer/sqlite-file-explorer.component.ts",
+     "line": 104,
+     "snippet": "this.parentPath = result.parentPath",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in after-await",
+     "file": "src/app/components/elements/sqlite-file-explorer/sqlite-file-explorer.component.ts",
+     "line": 111,
+     "snippet": "this.isLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "roots written in after-await",
+     "file": "src/app/components/elements/sqlite-file-explorer/sqlite-file-explorer.component.ts",
+     "line": 105,
+     "snippet": "this.roots = result.roots",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "currentPath written in after-await",
+     "file": "src/app/components/elements/sqlite-file-explorer/sqlite-file-explorer.component.ts",
+     "line": 103,
+     "snippet": "this.currentPath = result.currentPath",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorMessage written in after-await",
+     "file": "src/app/components/elements/sqlite-file-explorer/sqlite-file-explorer.component.ts",
+     "line": 108,
+     "snippet": "this.errorMessage = error?.message || error?.error || this.t('sqliteExplorer.loadFailed')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "items written in after-await",
+     "file": "src/app/components/elements/sqlite-file-explorer/sqlite-file-explorer.component.ts",
+     "line": 106,
+     "snippet": "this.items = result.items",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "items written in after-await",
+     "file": "src/app/components/elements/sqlite-file-explorer/sqlite-file-explorer.component.ts",
+     "line": 109,
+     "snippet": "this.items = []",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "language.translate()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "language": "AppLanguageService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "selectedPath",
+     "isOpen",
+     "parentPath",
+     "isLoading",
+     "searchValue",
+     "roots",
+     "currentPath",
+     "errorMessage",
+     "items"
+    ],
+    "service": [
+     "language"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TableInfoComponent",
+   "file": "src/app/components/elements/table-info/table-info.component.ts",
+   "line": 17,
+   "selector": "app-table-info",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "dataRows written in after-await",
+     "file": "src/app/components/elements/table-info/table-info.component.ts",
+     "line": 283,
+     "snippet": "this.dataRows = rows || []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataRows written in after-await",
+     "file": "src/app/components/elements/table-info/table-info.component.ts",
+     "line": 293,
+     "snippet": "this.dataRows = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataColumns written in after-await",
+     "file": "src/app/components/elements/table-info/table-info.component.ts",
+     "line": 284,
+     "snippet": "this.dataColumns = this.resolveDataColumns(this.runQuery.getQueryColumns(), this.dataRows)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataColumns written in after-await",
+     "file": "src/app/components/elements/table-info/table-info.component.ts",
+     "line": 294,
+     "snippet": "this.dataColumns = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataTotalRows written in after-await",
+     "file": "src/app/components/elements/table-info/table-info.component.ts",
+     "line": 285,
+     "snippet": "this.dataTotalRows = this.runQuery.getQueryLines()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataTotalRows written in after-await",
+     "file": "src/app/components/elements/table-info/table-info.component.ts",
+     "line": 295,
+     "snippet": "this.dataTotalRows = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataErrorMessage written in after-await",
+     "file": "src/app/components/elements/table-info/table-info.component.ts",
+     "line": 287,
+     "snippet": "this.dataErrorMessage = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataErrorMessage written in after-await",
+     "file": "src/app/components/elements/table-info/table-info.component.ts",
+     "line": 297,
+     "snippet": "this.dataErrorMessage = error?.error || error?.message || this.t('tableInfo.loadDataFailed')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoadingData written in after-await",
+     "file": "src/app/components/elements/table-info/table-info.component.ts",
+     "line": 301,
+     "snippet": "this.isLoadingData = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoadingMoreData written in after-await",
+     "file": "src/app/components/elements/table-info/table-info.component.ts",
+     "line": 302,
+     "snippet": "this.isLoadingMoreData = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataExecutionTimeMs written in after-await",
+     "file": "src/app/components/elements/table-info/table-info.component.ts",
+     "line": 286,
+     "snippet": "this.dataExecutionTimeMs = performance.now() - start",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataExecutionTimeMs written in after-await",
+     "file": "src/app/components/elements/table-info/table-info.component.ts",
+     "line": 296,
+     "snippet": "this.dataExecutionTimeMs = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoadingMetadata written in after-await",
+     "file": "src/app/components/elements/table-info/table-info.component.ts",
+     "line": 234,
+     "snippet": "this.isLoadingMetadata = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "metadataError written in after-await",
+     "file": "src/app/components/elements/table-info/table-info.component.ts",
+     "line": 231,
+     "snippet": "this.metadataError = error?.error || error?.message || this.t('tableInfo.loadMetadataFailed')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "metadataGridHeight written in method via timer:call",
+     "file": "src/app/components/elements/table-info/table-info.component.ts",
+     "line": 450,
+     "snippet": "this.metadataGridHeight = `${availableHeight}px`",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "ddl written in after-await",
+     "file": "src/app/components/elements/table-info/table-info.component.ts",
+     "line": 223,
+     "snippet": "this.ddl = metadata.ddl",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "language.translate()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "TableQueryComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ToastComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "language": "AppLanguageService",
+    "tableDataQuery": "TableDataQueryService"
+   },
+   "children": {
+    "resolved": [
+     "TableQueryComponent",
+     "ToastComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "activeView",
+     "showData",
+     "dataRows",
+     "dataColumns",
+     "dataFetchSize",
+     "dataTotalRows",
+     "dataErrorMessage",
+     "tabInfo",
+     "data",
+     "elementName",
+     "dataFilterModel",
+     "dataResultHeight",
+     "isLoadingData",
+     "isLoadingMoreData",
+     "dataExecutionTimeMs",
+     "showDDL",
+     "isLoadingMetadata",
+     "metadataError",
+     "metadataGridHeight",
+     "activeRows",
+     "columnDefs",
+     "defaultColDef",
+     "ddl"
+    ],
+    "service": [
+     "language",
+     "tableDataQuery"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TableQueryComponent",
+   "file": "src/app/components/elements/table-query/table-query.component.ts",
+   "line": 60,
+   "selector": "app-table-query",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/components/elements/table-query/table-query.component.ts",
+     "line": 266,
+     "snippet": "this.cdr.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "editingEnabled written in after-await",
+     "file": "src/app/components/elements/table-query/table-query.component.ts",
+     "line": 814,
+     "snippet": "this.editingEnabled = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "resultColumnsByField written in after-await",
+     "file": "src/app/components/elements/table-query/table-query.component.ts",
+     "line": 1588,
+     "snippet": "this.resultColumnsByField.clear()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedRows written in method via listener:call",
+     "file": "src/app/components/elements/table-query/table-query.component.ts",
+     "line": 1867,
+     "snippet": "this.selectedRows.add(rowId)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedRows written in method via listener:call",
+     "file": "src/app/components/elements/table-query/table-query.component.ts",
+     "line": 1869,
+     "snippet": "this.selectedRows.delete(rowId)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isApplyingEdits written in after-await",
+     "file": "src/app/components/elements/table-query/table-query.component.ts",
+     "line": 821,
+     "snippet": "this.isApplyingEdits = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "editCapabilityMessage written in after-await",
+     "file": "src/app/components/elements/table-query/table-query.component.ts",
+     "line": 1570,
+     "snippet": "this.editCapabilityMessage = this.t('results.includePrimaryKeys')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "editCapabilityMessage written in after-await",
+     "file": "src/app/components/elements/table-query/table-query.component.ts",
+     "line": 1579,
+     "snippet": "this.editCapabilityMessage = editableColumns.length === 0 ? this.t('results.readOnlyRows') : ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "editCapabilityMessage written in after-await",
+     "file": "src/app/components/elements/table-query/table-query.component.ts",
+     "line": 1589,
+     "snippet": "this.editCapabilityMessage = error?.error || error?.message || this.t('results.prepareEditingFailed')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "editErrorMessage written in after-await",
+     "file": "src/app/components/elements/table-query/table-query.component.ts",
+     "line": 819,
+     "snippet": "this.editErrorMessage = error?.error || error?.message || this.t('results.applyChangesFailed')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "copyErrorMessage written in after-await",
+     "file": "src/app/components/elements/table-query/table-query.component.ts",
+     "line": 651,
+     "snippet": "this.copyErrorMessage = error?.message || this.t('results.copyQueryErrorFailed')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "copyErrorMessage written in method via unknown-callback:call",
+     "file": "src/app/components/elements/table-query/table-query.component.ts",
+     "line": 1013,
+     "snippet": "this.copyErrorMessage = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "copyErrorMessage written in after-await",
+     "file": "src/app/components/elements/table-query/table-query.component.ts",
+     "line": 1018,
+     "snippet": "this.copyErrorMessage = error?.message || this.t('results.copySelectedCellsFailed')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cellSelectionMenu written in unknown-callback (.register)",
+     "file": "src/app/components/elements/table-query/table-query.component.ts",
+     "line": 986,
+     "snippet": "this.cellSelectionMenu = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cellSelectionMenu written in after-await",
+     "file": "src/app/components/elements/table-query/table-query.component.ts",
+     "line": 1015,
+     "snippet": "this.cellSelectionMenu = null",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "language.translate(), getCurrentLanguage()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "CodeEditorComponent calls tableQuery.releaseData() through a view/content query of TableQueryComponent; releaseData writes _query",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1456,
+     "snippet": "this.tableQuery?.releaseData()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ExportQueryComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "language": "AppLanguageService"
+   },
+   "children": {
+    "resolved": [
+     "ExportQueryComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 5
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "showResultResize",
+     "resultTitle",
+     "isSelectResult",
+     "_query",
+     "totalRows",
+     "executionTimeMs",
+     "editingEnabled",
+     "rowLimit",
+     "isLoading",
+     "isLoadingMore",
+     "canSelectAllLoadedRows",
+     "executedSql",
+     "columns",
+     "directRowActions",
+     "resultColumnsByField",
+     "selectedRows",
+     "selectedFullRowIds",
+     "isApplyingEdits",
+     "pendingDeletes",
+     "pendingUpdates",
+     "pendingInserts",
+     "editCapabilityMessage",
+     "editErrorMessage",
+     "copyErrorMessage",
+     "showResultExpand",
+     "isExpanded",
+     "showResultClose",
+     "errorMessage",
+     "useInfiniteRowModel",
+     "columnDefs",
+     "defaultColDef",
+     "gridDataSource",
+     "rowClassRules",
+     "displayRows",
+     "cellSelectionMenu",
+     "showExportModal",
+     "dbContext"
+    ],
+    "service": [
+     "language"
+    ],
+    "unknown": [],
+    "safe": [
+     "infiniteCacheBlockSize",
+     "infiniteMaxBlocksInCache",
+     "infiniteBlockLoadDebounceMillis",
+     "resultRowHeight",
+     "resultHeaderHeight"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": true,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AppUpdateComponent",
+   "file": "src/app/components/modal/app-update/app-update.component.ts",
+   "line": 11,
+   "selector": "app-update-modal",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "language.translate()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "language": "AppLanguageService"
+   },
+   "children": {
+    "resolved": [
+     "ButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "update",
+     "isInstalling",
+     "progress",
+     "errorMessage"
+    ],
+    "service": [
+     "language"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConnectionComponent",
+   "file": "src/app/components/modal/connection/connection.component.ts",
+   "line": 16,
+   "selector": "app-connection",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "connectionName written in method via after-view-hook:call",
+     "file": "src/app/components/modal/connection/connection.component.ts",
+     "line": 239,
+     "snippet": "this.connectionName = connection.name",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataList written in after-await",
+     "file": "src/app/components/modal/connection/connection.component.ts",
+     "line": 55,
+     "snippet": "this.dataList = result.map((item: { id: number, database: string, versions: any[] }) => ({ id: item.id, name: item.datab",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "versionList written in method via after-view-hook:call",
+     "file": "src/app/components/modal/connection/connection.component.ts",
+     "line": 249,
+     "snippet": "this.versionList = selectedDatabase?.versions.map((version: any) => ({ name: version.name })) || []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "sgbdVersion written in method via after-view-hook:call",
+     "file": "src/app/components/modal/connection/connection.component.ts",
+     "line": 241,
+     "snippet": "this.sgbdVersion = connection.version",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "connectionConfig written in method via after-view-hook:call",
+     "file": "src/app/components/modal/connection/connection.component.ts",
+     "line": 242,
+     "snippet": "this.connectionConfig = { host: connection.host, port: connection.port || 0, user: connection.user || '', password: conn",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "language.translate()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "InputListComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SQLiteFileExplorerComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ToastComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "language": "AppLanguageService",
+    "databaseLogo": "DatabaseLogoService"
+   },
+   "children": {
+    "resolved": [
+     "InputListComponent",
+     "SQLiteFileExplorerComponent",
+     "ButtonComponent",
+     "ToastComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "connectionName",
+     "dataList",
+     "_sgbd",
+     "versionList",
+     "sgbdVersion",
+     "connectionConfig"
+    ],
+    "service": [
+     "language",
+     "databaseLogo"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EditConnectionComponent",
+   "file": "src/app/components/modal/edit-connection/edit-connection.component.ts",
+   "line": 12,
+   "selector": "app-edit-connection",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "dataList written in after-await",
+     "file": "src/app/components/modal/edit-connection/edit-connection.component.ts",
+     "line": 49,
+     "snippet": "this.dataList = result.map((item: { id: number, database: string, versions: any[] }) => ({ id: item.id, name: item.datab",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "language.translate()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "InputListComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ToastComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "language": "AppLanguageService",
+    "databaseLogo": "DatabaseLogoService"
+   },
+   "children": {
+    "resolved": [
+     "InputListComponent",
+     "ToastComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "connectionName",
+     "dataList",
+     "_sgbd",
+     "versionList",
+     "sgbdVersion",
+     "connectionConfig"
+    ],
+    "service": [
+     "language",
+     "databaseLogo"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ExportQueryComponent",
+   "file": "src/app/components/modal/export-query/export-query.component.ts",
+   "line": 20,
+   "selector": "app-export-query",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "exporting written in after-await",
+     "file": "src/app/components/modal/export-query/export-query.component.ts",
+     "line": 139,
+     "snippet": "this.exporting = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorMessage written in after-await",
+     "file": "src/app/components/modal/export-query/export-query.component.ts",
+     "line": 137,
+     "snippet": "this.errorMessage = error?.error || error?.message || this.t('exportQuery.exportFailed')",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "language.translate()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InputComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "language": "AppLanguageService"
+   },
+   "children": {
+    "resolved": [
+     "InputComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "exporting",
+     "totalRows",
+     "rowLimit",
+     "format",
+     "columns",
+     "errorMessage",
+     "sql"
+    ],
+    "service": [
+     "language"
+    ],
+    "unknown": [],
+    "safe": [
+     "trackByColumn"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LoadQueryComponent",
+   "file": "src/app/components/modal/load-query/load-query.component.ts",
+   "line": 21,
+   "selector": "app-load-query",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "dataList written in after-await",
+     "file": "src/app/components/modal/load-query/load-query.component.ts",
+     "line": 73,
+     "snippet": "this.dataList = result.map((item: { id: number, database: string, versions: any[] }) => ({ id: item.id, name: item.datab",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "compareTargets written in after-await",
+     "file": "src/app/components/modal/load-query/load-query.component.ts",
+     "line": 134,
+     "snippet": "this.compareTargets = this.compareTargets.filter(target => target.query.id !== query.id)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "versionsByQueryId written in after-await",
+     "file": "src/app/components/modal/load-query/load-query.component.ts",
+     "line": 191,
+     "snippet": "this.versionsByQueryId[query.id] = await this.querySave.loadVersions(query.id)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "versionsByQueryId written in after-await",
+     "file": "src/app/components/modal/load-query/load-query.component.ts",
+     "line": 203,
+     "snippet": "this.versionsByQueryId[query.id] = await this.querySave.loadVersions(query.id)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "language.translate()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "InputListComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "YesNoModalComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ToastComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "language": "AppLanguageService",
+    "databaseLogo": "DatabaseLogoService",
+    "querySave": "QuerySaveService"
+   },
+   "children": {
+    "resolved": [
+     "InputListComponent",
+     "YesNoModalComponent",
+     "ToastComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "view",
+     "currentFolderPath",
+     "queryName",
+     "dataList",
+     "compareTargets",
+     "queries",
+     "expandedHistoryQueryId",
+     "versionsByQueryId",
+     "showDeleteConfirm",
+     "pendingDeleteQuery"
+    ],
+    "service": [
+     "language",
+     "databaseLogo",
+     "querySave"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LoadingComponent",
+   "file": "src/app/components/modal/loading/loading.component.ts",
+   "line": 5,
+   "selector": "app-loading",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/components/modal/loading/loading.component.ts",
+     "line": 70,
+     "snippet": "instance.cdr.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/components/modal/loading/loading.component.ts",
+     "line": 77,
+     "snippet": "instance.cdr.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/components/modal/loading/loading.component.ts",
+     "line": 102,
+     "snippet": "instance.cdr.detectChanges()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isLoading",
+     "message",
+     "minutes",
+     "seconds"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SaveQueryComponent",
+   "file": "src/app/components/modal/save-query/save-query.component.ts",
+   "line": 13,
+   "selector": "app-save-query",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "language.translate()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ToastComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "language": "AppLanguageService",
+    "querySave": "QuerySaveService"
+   },
+   "children": {
+    "resolved": [
+     "ToastComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "queryName",
+     "view",
+     "currentFolderPath",
+     "creatingFolder",
+     "newFolderName",
+     "versioningEnabled"
+    ],
+    "service": [
+     "language",
+     "querySave"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "YesNoModalComponent",
+   "file": "src/app/components/modal/yes-no-modal/yes-no-modal.component.ts",
+   "line": 4,
+   "selector": "app-yes-no-modal",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "language.translate()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "language": "AppLanguageService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "title",
+     "message",
+     "cancelLabel",
+     "continueLabel"
+    ],
+    "service": [
+     "language"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SidebarComponent",
+   "file": "src/app/components/sidebar/sidebar.component.ts",
+   "line": 18,
+   "selector": "app-sidebar",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedSchemaDB written in after-await",
+     "file": "src/app/components/sidebar/sidebar.component.ts",
+     "line": 779,
+     "snippet": "this.selectedSchemaDB = { database: schemaDb?.currentSchema?.database || connection.database, schema: schemaDb?.currentS",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingConnections written in after-await",
+     "file": "src/app/components/sidebar/sidebar.component.ts",
+     "line": 520,
+     "snippet": "this.loadingConnections.delete(connectionId)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "expandedConnectionContents written in after-await",
+     "file": "src/app/components/sidebar/sidebar.component.ts",
+     "line": 522,
+     "snippet": "this.expandedConnectionContents.add(connectionId)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dbSchemas written in method via timer:call",
+     "file": "src/app/components/sidebar/sidebar.component.ts",
+     "line": 633,
+     "snippet": "this.dbSchemas = { info: [], data: [] }",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dbSchemas written in method via timer:call",
+     "file": "src/app/components/sidebar/sidebar.component.ts",
+     "line": 670,
+     "snippet": "this.dbSchemas.data = this.dbSchemas.data.map((db: any) => { if (db.sgbd === connection.database) { return { ...db, conn",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dbSchemas written in method via timer:call",
+     "file": "src/app/components/sidebar/sidebar.component.ts",
+     "line": 692,
+     "snippet": "this.dbSchemas.data.push({ sgbd: connection.database, host: connection.host, port: connection.port, version: connection.",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "quickSelectorType written in timer (window.setTimeout)",
+     "file": "src/app/components/sidebar/sidebar.component.ts",
+     "line": 255,
+     "snippet": "this.quickSelectorType = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "quickSelectorClosing written in timer (window.setTimeout)",
+     "file": "src/app/components/sidebar/sidebar.component.ts",
+     "line": 256,
+     "snippet": "this.quickSelectorClosing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "quickSelectorFilter written in timer (window.setTimeout)",
+     "file": "src/app/components/sidebar/sidebar.component.ts",
+     "line": 257,
+     "snippet": "this.quickSelectorFilter = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "language.translate()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "DatabaseManagerComponent mutates databasesSchemasActiveConnections.data bound to [dbSchemas]=\"databasesSchemasActiveConnections\"",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 209,
+     "snippet": "this.databasesSchemasActiveConnections.data.push({ host: activeConn.host, port: activeConn.port, version: activeConn.ver"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ConnectionComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ToastComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "language": "AppLanguageService",
+    "databaseLogo": "DatabaseLogoService"
+   },
+   "children": {
+    "resolved": [
+     "ConnectionComponent",
+     "ToastComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "sidebarVisible",
+     "sidebarWidth",
+     "selectedSchemaDB",
+     "connections",
+     "expandedConnections",
+     "loadingConnections",
+     "expandedConnectionContents",
+     "dbSchemas",
+     "expandedDatabases",
+     "isModalOpen",
+     "editingConnection",
+     "contextMenu",
+     "quickSelectorType",
+     "quickSelectorClosing",
+     "quickSelectorFilter"
+    ],
+    "service": [
+     "language",
+     "databaseLogo"
+    ],
+    "unknown": [],
+    "safe": [
+     "sidebarMinWidth",
+     "sidebarMaxWidth",
+     "trackQuickSelectorOption"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TabsComponent",
+   "file": "src/app/components/tabs/tabs.component.ts",
+   "line": 15,
+   "selector": "app-tabs",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "dropdownVisible written in timer (setTimeout)",
+     "file": "src/app/components/tabs/tabs.component.ts",
+     "line": 147,
+     "snippet": "this.dropdownVisible = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dropdownVisible written in timer (setTimeout)",
+     "file": "src/app/components/tabs/tabs.component.ts",
+     "line": 180,
+     "snippet": "this.dropdownVisible = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dropdownVisible written in timer (setTimeout)",
+     "file": "src/app/components/tabs/tabs.component.ts",
+     "line": 187,
+     "snippet": "this.dropdownVisible = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dropdownVisible written in timer (setTimeout)",
+     "file": "src/app/components/tabs/tabs.component.ts",
+     "line": 233,
+     "snippet": "this.dropdownVisible = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "activeTab written in method via unknown-callback:call",
+     "file": "src/app/components/tabs/tabs.component.ts",
+     "line": 402,
+     "snippet": "this.activeTab = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "activeTab written in method via unknown-callback:call",
+     "file": "src/app/components/tabs/tabs.component.ts",
+     "line": 414,
+     "snippet": "this.activeTab--",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "activeTab written in method via timer:call",
+     "file": "src/app/components/tabs/tabs.component.ts",
+     "line": 477,
+     "snippet": "this.activeTab = index",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "activeTab written in method via unknown-callback:call",
+     "file": "src/app/components/tabs/tabs.component.ts",
+     "line": 1022,
+     "snippet": "this.activeTab = activeIndex",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "activeTab written in method via unknown-callback:call",
+     "file": "src/app/components/tabs/tabs.component.ts",
+     "line": 1024,
+     "snippet": "this.activeTab = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabs written in method via unknown-callback:call",
+     "file": "src/app/components/tabs/tabs.component.ts",
+     "line": 392,
+     "snippet": "this.tabs.splice(index, 1)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabs written in method via timer:call",
+     "file": "src/app/components/tabs/tabs.component.ts",
+     "line": 470,
+     "snippet": "nextTab.switchOffset = index < this.activeTab! ? '-18px' : '18px'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabs written in method via timer:call",
+     "file": "src/app/components/tabs/tabs.component.ts",
+     "line": 471,
+     "snippet": "nextTab.switching = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabs written in unknown-callback (.scheduleTabAnimation)",
+     "file": "src/app/components/tabs/tabs.component.ts",
+     "line": 473,
+     "snippet": "nextTab.switching = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabs written in method via unknown-callback:call",
+     "file": "src/app/components/tabs/tabs.component.ts",
+     "line": 1017,
+     "snippet": "this.tabs.splice(0, this.tabs.length, ...orderedTabs)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isDraggingTab written in unknown-callback (Sortable.create)",
+     "file": "src/app/components/tabs/tabs.component.ts",
+     "line": 108,
+     "snippet": "this.isDraggingTab = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isDraggingTab written in unknown-callback (Sortable.create)",
+     "file": "src/app/components/tabs/tabs.component.ts",
+     "line": 113,
+     "snippet": "this.isDraggingTab = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "layout written in method via unknown-callback:call",
+     "file": "src/app/components/tabs/tabs.component.ts",
+     "line": 497,
+     "snippet": "this.layout = this.tabGroups.buildLayout(this.tabs, this.groups, this.activeTab)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedTabs written in method via unknown-callback:call",
+     "file": "src/app/components/tabs/tabs.component.ts",
+     "line": 391,
+     "snippet": "this.selectedTabs = this.tabSelection.prune(this.tabs.filter((item) => item !== tab), this.selectedTabs)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedTabs written in method via unknown-callback:call",
+     "file": "src/app/components/tabs/tabs.component.ts",
+     "line": 667,
+     "snippet": "this.selectedTabs = new Set<any>()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tabContextMenu written in method via unknown-callback:call",
+     "file": "src/app/components/tabs/tabs.component.ts",
+     "line": 548,
+     "snippet": "this.tabContextMenu = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "groups written in method via unknown-callback:call",
+     "file": "src/app/components/tabs/tabs.component.ts",
+     "line": 399,
+     "snippet": "this.groups = this.tabGroups.removeEmptyGroups(this.tabs, this.groups)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "groups written in method via unknown-callback:call",
+     "file": "src/app/components/tabs/tabs.component.ts",
+     "line": 1018,
+     "snippet": "this.groups = this.tabGroups.removeEmptyGroups(this.tabs, this.groups)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "groupContextMenu written in method via unknown-callback:call",
+     "file": "src/app/components/tabs/tabs.component.ts",
+     "line": 549,
+     "snippet": "this.groupContextMenu = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "groupEditor written in method via unknown-callback:call",
+     "file": "src/app/components/tabs/tabs.component.ts",
+     "line": 550,
+     "snippet": "this.groupEditor = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "groupEditor written in method via unknown-callback:call",
+     "file": "src/app/components/tabs/tabs.component.ts",
+     "line": 840,
+     "snippet": "this.groupEditor.group.name = name",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "groupEditor written in method via unknown-callback:call",
+     "file": "src/app/components/tabs/tabs.component.ts",
+     "line": 842,
+     "snippet": "this.groupEditor = null",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "language.translate()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls tabsComponent.openDatabaseExportTab() through a view/content query of TabsComponent; openDatabaseExportTab writes tabs",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 114,
+     "snippet": "this.tabsComponent?.openDatabaseExportTab()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls tabsComponent.newTab() through a view/content query of TabsComponent; newTab writes tabs",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 390,
+     "snippet": "this.tabsComponent.newTab('sql', { sql: '', context: this.selectedSchemaDB }, this.t('tabs.newQuery'))"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls tabsComponent.openSavedQueryTab() through a view/content query of TabsComponent; openSavedQueryTab writes dropdownVisible",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 407,
+     "snippet": "this.tabsComponent.openSavedQueryTab(query)"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls tabsComponent.loadTab() through a view/content query of TabsComponent; loadTab writes showLoadQuery",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 411,
+     "snippet": "this.tabsComponent.loadTab()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls tabsComponent.openSettingsTab() through a view/content query of TabsComponent; openSettingsTab writes tabs",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 447,
+     "snippet": "this.tabsComponent.openSettingsTab()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls tabsComponent.openSettingsTab() through a view/content query of TabsComponent; openSettingsTab writes tabs",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 451,
+     "snippet": "this.tabsComponent.openSettingsTab('ai')"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls tabsComponent.newTab() through a view/content query of TabsComponent; newTab writes tabs",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 468,
+     "snippet": "this.tabsComponent.newTab('sql', { sql: normalizedSql, context: this.tabInfo?.dbInfo || this.selectedSchemaDB }, this.t("
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls tabsComponent.newTab() through a view/content query of TabsComponent; newTab writes tabs",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 516,
+     "snippet": "this.tabsComponent.newTab('sql', { sql: '', context }, this.getSqlScriptName(context))"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls tabsComponent.openSelectBuilderTab() through a view/content query of TabsComponent; openSelectBuilderTab writes tabs",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 543,
+     "snippet": "this.tabsComponent.openSelectBuilderTab(event?.context || this.tabInfo?.dbInfo || this.selectedSchemaDB)"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls tabsComponent.newTab() through a view/content query of TabsComponent; newTab writes tabs",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 547,
+     "snippet": "this.tabsComponent.newTab('sql', { sql: event.sql, context: event?.context || this.tabInfo?.dbInfo || this.selectedSchem"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls tabsComponent.openSavedQueryTab() through a view/content query of TabsComponent; openSavedQueryTab writes dropdownVisible",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 686,
+     "snippet": "this.tabsComponent.openSavedQueryTab(target.query)"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls tabsComponent.newTab() through a view/content query of TabsComponent; newTab writes tabs",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 690,
+     "snippet": "this.tabsComponent.newTab('sql', { sql: target.sql || '', context: target.dbSchema || target.query?.dbSchema || this.sel"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls tabsComponent.openSavedQueryTab() through a view/content query of TabsComponent; openSavedQueryTab writes dropdownVisible",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 705,
+     "snippet": "this.tabsComponent.openSavedQueryTab(restoredQuery)"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls tabsComponent.newTab() through a view/content query of TabsComponent; newTab writes tabs",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 741,
+     "snippet": "this.tabsComponent.newTab('schema', { dbInfo: this.createDatabaseObjectsState(initialContext, requestedContext, { loadin"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls tabsComponent.applyRestoredGroups() through a view/content query of TabsComponent; applyRestoredGroups writes groups",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 848,
+     "snippet": "this.tabsComponent?.applyRestoredGroups(groups, assignments)"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls tabsComponent.selectTab() through a view/content query of TabsComponent; selectTab writes tabs",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 849,
+     "snippet": "this.tabsComponent?.selectTab(index)"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls tabsComponent.applyRestoredGroups() through a view/content query of TabsComponent; applyRestoredGroups writes groups",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 876,
+     "snippet": "this.tabsComponent?.applyRestoredGroups(groups, assignments)"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls tabsComponent.selectTab() through a view/content query of TabsComponent; selectTab writes tabs",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 877,
+     "snippet": "this.tabsComponent?.selectTab(index)"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls tabsComponent.openQueryVersionCompareTab() through a view/content query of TabsComponent; openQueryVersionCompareTab writes showLoadQuery",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 913,
+     "snippet": "this.tabsComponent.openQueryVersionCompareTab({ left: persistedTab.compareLeft, right: persistedTab.compareRight })"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls tabsComponent.openQueryAssistantTab() through a view/content query of TabsComponent; openQueryAssistantTab writes tabs",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 918,
+     "snippet": "this.tabsComponent.openQueryAssistantTab()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls tabsComponent.openSelectBuilderTab() through a view/content query of TabsComponent; openSelectBuilderTab writes tabs",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 919,
+     "snippet": "this.tabsComponent.openSelectBuilderTab(persistedTab.context)"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls tabsComponent.openDatabaseExportTab() through a view/content query of TabsComponent; openDatabaseExportTab writes tabs",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 920,
+     "snippet": "this.tabsComponent.openDatabaseExportTab()"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls tabsComponent.openSettingsTab() through a view/content query of TabsComponent; openSettingsTab writes tabs",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 921,
+     "snippet": "this.tabsComponent.openSettingsTab(persistedTab.settingsTab || null)"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls tabsComponent.newTab() through a view/content query of TabsComponent; newTab writes tabs",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 926,
+     "snippet": "this.tabsComponent.newTab('sql', { sql: persistedTab.sql || '', context: persistedTab.context }, persistedTab.name)"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls tabsComponent.newTab() through a view/content query of TabsComponent; newTab writes tabs",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 970,
+     "snippet": "this.tabsComponent.newTab('procedure', { name: (event.name || event.NAME), info: sourceContext, context: sourceContext }"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls tabsComponent.newTab() through a view/content query of TabsComponent; newTab writes tabs",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 978,
+     "snippet": "this.tabsComponent.newTab('table', { name: (event.name || event.NAME), info: sourceContext, context: sourceContext, obje"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls tabsComponent.newTab() through a view/content query of TabsComponent; newTab writes tabs",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 996,
+     "snippet": "this.tabsComponent.newTab('table', { name: objectName, info: objectContext, context: objectContext, objectType: event?.t"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls tabsComponent.selectTab() through a view/content query of TabsComponent; selectTab writes tabs",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 1105,
+     "snippet": "this.tabsComponent.selectTab(existingIndex)"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls tabsComponent.newTab() through a view/content query of TabsComponent; newTab writes tabs",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 1112,
+     "snippet": "this.tabsComponent.newTab('diagram', { scope, objectName, objectType: event?.objectType, context }, `${this.t('diagram.t"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls tabsComponent.newTab() through a view/content query of TabsComponent; newTab writes tabs",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 1122,
+     "snippet": "this.tabsComponent.newTab('sql', { sql: event?.ddl || '', context: event?.context || this.procedureInfoTabInfo?.dbInfo |"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "LoadQueryComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "YesNoModalComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "viewchild-write-not-rendered",
+     "detail": "DatabaseManagerComponent writes tabsComponent.newTab.().tableInfoState; this template does not show newTab"
+    }
+   ],
+   "injected_types": {
+    "language": "AppLanguageService",
+    "tabGroups": "TabGroupsService"
+   },
+   "children": {
+    "resolved": [
+     "LoadQueryComponent",
+     "YesNoModalComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 4
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "dropdownVisible",
+     "activeTab",
+     "tabs",
+     "isDraggingTab",
+     "layout",
+     "selectedTabs",
+     "tabContextMenu",
+     "groups",
+     "groupContextMenu",
+     "groupEditor",
+     "showLoadQuery",
+     "showYNModal",
+     "confirmToClose"
+    ],
+    "service": [
+     "language",
+     "tabGroups"
+    ],
+    "unknown": [],
+    "safe": [
+     "trackLayoutItem"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": true,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ToastComponent",
+   "file": "src/app/components/toast/toast.component.ts",
+   "line": 4,
+   "selector": "app-toast",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "toasts written in method via timer:call",
+     "file": "src/app/components/toast/toast.component.ts",
+     "line": 24,
+     "snippet": "this.toasts = this.toasts.filter(t => t !== toast)",
+     "inherited": null
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "CodeEditorComponent calls toast.showToast() through a view/content query of ToastComponent; showToast writes toasts",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1420,
+     "snippet": "this.toast.showToast(this.t('editor.savedSuccessfully'), 'green')"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "CodeEditorComponent calls toast.showToast() through a view/content query of ToastComponent; showToast writes toasts",
+     "file": "src/app/components/elements/code-editor/code-editor.component.ts",
+     "line": 1429,
+     "snippet": "this.toast.showToast(error?.error || error?.message || this.t('editor.saveError'), 'red')"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "LoadQueryComponent calls toast.showToast() through a view/content query of ToastComponent; showToast writes toasts",
+     "file": "src/app/components/modal/load-query/load-query.component.ts",
+     "line": 79,
+     "snippet": "this.toast.showToast(error.error, 'red')"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "LoadQueryComponent calls toast.showToast() through a view/content query of ToastComponent; showToast writes toasts",
+     "file": "src/app/components/modal/load-query/load-query.component.ts",
+     "line": 136,
+     "snippet": "this.toast.showToast(this.t('loadQuery.deletedSuccess'), 'green')"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "LoadQueryComponent calls toast.showToast() through a view/content query of ToastComponent; showToast writes toasts",
+     "file": "src/app/components/modal/load-query/load-query.component.ts",
+     "line": 138,
+     "snippet": "this.toast.showToast(error?.error || error?.message || this.t('loadQuery.deleteFailed'), 'red')"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "LoadQueryComponent calls toast.showToast() through a view/content query of ToastComponent; showToast writes toasts",
+     "file": "src/app/components/modal/load-query/load-query.component.ts",
+     "line": 162,
+     "snippet": "this.toast.showToast(this.t('loadQuery.selectTwoToCompare'), 'red')"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "LoadQueryComponent calls toast.showToast() through a view/content query of ToastComponent; showToast writes toasts",
+     "file": "src/app/components/modal/load-query/load-query.component.ts",
+     "line": 193,
+     "snippet": "this.toast.showToast(error?.error || error?.message || this.t('loadQuery.historyLoadFailed'), 'red')"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "LoadQueryComponent calls toast.showToast() through a view/content query of ToastComponent; showToast writes toasts",
+     "file": "src/app/components/modal/load-query/load-query.component.ts",
+     "line": 204,
+     "snippet": "this.toast.showToast(this.t('loadQuery.restoreSuccess'), 'green')"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "LoadQueryComponent calls toast.showToast() through a view/content query of ToastComponent; showToast writes toasts",
+     "file": "src/app/components/modal/load-query/load-query.component.ts",
+     "line": 206,
+     "snippet": "this.toast.showToast(error?.error || error?.message || this.t('loadQuery.restoreFailed'), 'red')"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "LoadQueryComponent calls toast.showToast() through a view/content query of ToastComponent; showToast writes toasts",
+     "file": "src/app/components/modal/load-query/load-query.component.ts",
+     "line": 298,
+     "snippet": "this.toast.showToast(this.t('loadQuery.selectionUpdated'), 'green')"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "SaveQueryComponent calls toast.showToast() through a view/content query of ToastComponent; showToast writes toasts",
+     "file": "src/app/components/modal/save-query/save-query.component.ts",
+     "line": 80,
+     "snippet": "this.toast.showToast(this.t('saveQuery.nameRequired'), 'red')"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "SaveQueryComponent calls toast.showToast() through a view/content query of ToastComponent; showToast writes toasts",
+     "file": "src/app/components/modal/save-query/save-query.component.ts",
+     "line": 97,
+     "snippet": "this.toast.showToast(error?.error || error?.message || this.t('saveQuery.saveFailed'), 'red')"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls toast.showToast() through a view/content query of ToastComponent; showToast writes toasts",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 152,
+     "snippet": "this.toast.showToast(error.message, 'danger')"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls toast.showToast() through a view/content query of ToastComponent; showToast writes toasts",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 227,
+     "snippet": "this.toast.showToast(error.error, 'red')"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls toast.showToast() through a view/content query of ToastComponent; showToast writes toasts",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 522,
+     "snippet": "this.toast.showToast(error?.error || error?.message || this.t('workspace.openSqlScriptError'), 'red')"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls toast.showToast() through a view/content query of ToastComponent; showToast writes toasts",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 533,
+     "snippet": "this.toast.showToast(event?.forceReconnect ? this.t('workspace.reconnectedSuccessfully') : this.t('workspace.connectedSu"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls toast.showToast() through a view/content query of ToastComponent; showToast writes toasts",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 536,
+     "snippet": "this.toast.showToast(error?.error || error?.message || this.t('workspace.connectError'), 'red')"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls toast.showToast() through a view/content query of ToastComponent; showToast writes toasts",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 613,
+     "snippet": "this.toast.showToast(error?.error || error?.message || this.t('workspace.changeSelectedConnectionError'), 'red')"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls toast.showToast() through a view/content query of ToastComponent; showToast writes toasts",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 706,
+     "snippet": "this.toast.showToast(this.t('workspace.restoreVersionSuccess'), 'green')"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls toast.showToast() through a view/content query of ToastComponent; showToast writes toasts",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 708,
+     "snippet": "this.toast.showToast(error?.error || error?.message || this.t('workspace.restoreVersionError'), 'red')"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls toast.showToast() through a view/content query of ToastComponent; showToast writes toasts",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 801,
+     "snippet": "this.toast.showToast(error?.error || error?.message || this.t('workspace.loadDatabaseObjectsError'), 'red')"
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "DatabaseManagerComponent calls toast.showToast() through a view/content query of ToastComponent; showToast writes toasts",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 1160,
+     "snippet": "this.toast.showToast(error?.error || error?.message || this.t('workspace.reloadDatabaseObjectsError'), 'red')"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "toasts"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DatabaseManagerComponent",
+   "file": "src/app/pages/database-manager/database-manager.component.ts",
+   "line": 35,
+   "selector": "app-database-manager",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "aiAssistantOpen written in timer (requestAnimationFrame)",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 488,
+     "snippet": "this.aiAssistantOpen = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "connections written in after-await",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 170,
+     "snippet": "this.connections = await this.connectionsService.loadConnections()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "activeConnection written in after-await",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 150,
+     "snippet": "this.activeConnection = [await this.connectionsService.getConnectionById(this.getPageId())]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "databasesSchemasActiveConnections written in method via after-view-hook:call",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 159,
+     "snippet": "this.databasesSchemasActiveConnections = { info: [], data: [] }",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedSchemaDB written in after-await",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 258,
+     "snippet": "this.selectedSchemaDB = { database: result.database, schema: result.schema, sgbd: this.databasesSchemasActiveConnections",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedSchemaDB written in after-await",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 513,
+     "snippet": "this.selectedSchemaDB = context",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedSchemaDB written in after-await",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 637,
+     "snippet": "this.selectedSchemaDB = tabContext",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedSchemaDB written in after-await",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 763,
+     "snippet": "this.selectedSchemaDB = context",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dbSchemasData written in after-await",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 778,
+     "snippet": "this.dbSchemasData = result",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dbSchemasData written in after-await",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 797,
+     "snippet": "this.dbSchemasData = errorData",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dbSchemasData written in after-await",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 1155,
+     "snippet": "this.dbSchemasData = result",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingRecentQueries written in method via after-view-hook:call",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 425,
+     "snippet": "this.loadingRecentQueries = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingRecentQueries written in after-await",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 436,
+     "snippet": "this.loadingRecentQueries = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "recentQueries written in after-await",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 429,
+     "snippet": "this.recentQueries = [...(queries || [])] .sort((left, right) => this.getQueryTimestamp(right) - this.getQueryTimestamp(",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "recentQueries written in after-await",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 434,
+     "snippet": "this.recentQueries = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "sqlObjectSummaryMounted written in timer (setTimeout)",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 1030,
+     "snippet": "this.sqlObjectSummaryMounted = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "sqlObjectSummaryRequest written in timer (setTimeout)",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 1031,
+     "snippet": "this.sqlObjectSummaryRequest = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "sqlObjectSummaryOpen written in timer (requestAnimationFrame)",
+     "file": "src/app/pages/database-manager/database-manager.component.ts",
+     "line": 1048,
+     "snippet": "this.sqlObjectSummaryOpen = true",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "language.translate()"
+    },
+    {
+     "rule": "R4-query-state",
+     "detail": "tabsComponent.getActiveTab (TabsComponent)"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SidebarComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "AiAssistantPanelComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "TabsComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DbInfoComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "TableInfoComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DatabaseDiagramComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ProcedureInfoComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SettingsComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "QueryAssistantComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SelectBuilderComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "QueryVersionCompareComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DbExportComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "CodeEditorComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SqlObjectSummaryComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ToastComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "databasesSchemasActiveConnections.info (method); the same function just assigned databasesSchemasActiveConnections",
+     "line": 163
+    },
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "databasesSchemasActiveConnections.data (method); the same function just assigned databasesSchemasActiveConnections",
+     "line": 166
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "databasesSchemasActiveConnections.info (after-await); the template only binds databasesSchemasActiveConnections",
+     "line": 184
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "databasesSchemasActiveConnections.data (method); the template only binds databasesSchemasActiveConnections",
+     "line": 209
+    }
+   ],
+   "injected_types": {
+    "language": "AppLanguageService",
+    "querySave": "QuerySaveService"
+   },
+   "children": {
+    "resolved": [
+     "SidebarComponent",
+     "AiAssistantPanelComponent",
+     "TabsComponent",
+     "DbInfoComponent",
+     "TableInfoComponent",
+     "DatabaseDiagramComponent",
+     "ProcedureInfoComponent",
+     "SettingsComponent",
+     "QueryAssistantComponent",
+     "SelectBuilderComponent",
+     "QueryVersionCompareComponent",
+     "DbExportComponent",
+     "CodeEditorComponent",
+     "SqlObjectSummaryComponent",
+     "ToastComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "aiAssistantOpen",
+     "connections",
+     "activeConnection",
+     "databasesSchemasActiveConnections",
+     "selectedSchemaDB",
+     "aiAssistantMounted",
+     "dbSchemasData",
+     "tabInfo",
+     "firstMessage",
+     "loadingRecentQueries",
+     "recentQueries",
+     "settingsInitialized",
+     "settingsOpen",
+     "queryAssistantOpen",
+     "selectBuilderOpen",
+     "queryCompareOpen",
+     "databaseExportInitialized",
+     "databaseExportOpen",
+     "widthTable",
+     "sqlObjectSummaryMounted",
+     "sqlObjectSummaryRequest",
+     "sqlObjectSummaryOpen"
+    ],
+    "service": [
+     "language",
+     "querySave"
+    ],
+    "unknown": [],
+    "safe": [
+     "trackRecentQuery",
+     "trackTabByIdentity"
+    ],
+    "query_state": [
+     "tabsComponent"
+    ]
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HelpComponent",
+   "file": "src/app/pages/help/help.component.ts",
+   "line": 12,
+   "selector": "app-help",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "language.translate()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "language": "AppLanguageService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "language"
+    ],
+    "unknown": [],
+    "safe": [
+     "repositoryUrl"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "OpenPageComponent",
+   "file": "src/app/pages/open-page/open-page.component.ts",
+   "line": 13,
+   "selector": "app-open-page",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "appVersion written in after-await",
+     "file": "src/app/pages/open-page/open-page.component.ts",
+     "line": 105,
+     "snippet": "this.appVersion = appInfo.version",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "appVersion written in after-await",
+     "file": "src/app/pages/open-page/open-page.component.ts",
+     "line": 108,
+     "snippet": "this.appVersion = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "connections written in after-await",
+     "file": "src/app/pages/open-page/open-page.component.ts",
+     "line": 96,
+     "snippet": "this.connections = await this.connectionsService.loadConnections()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "connections written in after-await",
+     "file": "src/app/pages/open-page/open-page.component.ts",
+     "line": 195,
+     "snippet": "this.connections = this.connectionsService.getCachedConnections()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedConnectionId written in after-await",
+     "file": "src/app/pages/open-page/open-page.component.ts",
+     "line": 98,
+     "snippet": "this.selectedConnectionId = this.connections[0]?.id ?? null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedConnectionId written in after-await",
+     "file": "src/app/pages/open-page/open-page.component.ts",
+     "line": 197,
+     "snippet": "this.selectedConnectionId = this.connections[0]?.id ?? null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isModalOpen written in after-await",
+     "file": "src/app/pages/open-page/open-page.component.ts",
+     "line": 91,
+     "snippet": "this.isModalOpen = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "editingConnection written in after-await",
+     "file": "src/app/pages/open-page/open-page.component.ts",
+     "line": 92,
+     "snippet": "this.editingConnection = null",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "language.translate()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ConnectionComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ToastComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "language": "AppLanguageService",
+    "databaseLogo": "DatabaseLogoService"
+   },
+   "children": {
+    "resolved": [
+     "ConnectionComponent",
+     "ToastComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "appVersion",
+     "connections",
+     "connectionSearch",
+     "selectedConnectionId",
+     "isLanguageModalOpen",
+     "appLanguageOptions",
+     "appLanguage",
+     "isModalOpen",
+     "editingConnection"
+    ],
+    "service": [
+     "language",
+     "databaseLogo"
+    ],
+    "unknown": [],
+    "safe": [
+     "trackConnectionById"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

@@ -1,0 +1,404 @@
+[
+ {
+  "class": "AsyncComponent",
+  "file": "src/app/async.ts",
+  "line": 3,
+  "selector": "app-async",
+  "strategy": "unspecified",
+  "angular_major": 22,
+  "verdict": "blocked",
+  "own_verdict": "blocked",
+  "reasons": [
+   {
+    "rule": "R1-async-write",
+    "detail": "items written in subscribe (.subscribe)",
+    "file": "src/app/async.ts",
+    "line": 7,
+    "snippet": "this.items = v",
+    "inherited": null
+   }
+  ],
+  "child_reasons": [],
+  "notes": [],
+  "children": {
+   "resolved": [],
+   "ambiguous": [],
+   "library_onpush": 0,
+   "library_unknown": 0
+  },
+  "is_leaf": true,
+  "reads": {
+   "candidates": [
+    "items"
+   ],
+   "service": [],
+   "unknown": [],
+   "safe": []
+  },
+  "decided_by_unknown_callback": false,
+  "bases": [],
+  "base_unresolved": null
+ },
+ {
+  "class": "ChildComponent",
+  "file": "src/app/child.ts",
+  "line": 2,
+  "selector": "app-child",
+  "strategy": "unspecified",
+  "angular_major": 22,
+  "verdict": "blocked",
+  "own_verdict": "blocked",
+  "reasons": [
+   {
+    "rule": "R2-input-mutated-by-parent",
+    "detail": "ParentComponent mutates rows bound to [rows]",
+    "file": "src/app/parent.ts",
+    "line": 6,
+    "snippet": "this.rows.push('x')"
+   }
+  ],
+  "child_reasons": [],
+  "notes": [],
+  "children": {
+   "resolved": [],
+   "ambiguous": [],
+   "library_onpush": 0,
+   "library_unknown": 0
+  },
+  "is_leaf": true,
+  "reads": {
+   "candidates": [
+    "rows"
+   ],
+   "service": [],
+   "unknown": [],
+   "safe": []
+  },
+  "decided_by_unknown_callback": false,
+  "bases": [],
+  "base_unresolved": null
+ },
+ {
+  "class": "HostComponent",
+  "file": "src/app/host.ts",
+  "line": 4,
+  "selector": "app-host",
+  "strategy": "unspecified",
+  "angular_major": 22,
+  "verdict": "blocked",
+  "own_verdict": "ready",
+  "reasons": [],
+  "child_reasons": [
+   {
+    "rule": "R3-child-blocked",
+    "detail": "AsyncComponent"
+   }
+  ],
+  "notes": [],
+  "children": {
+   "resolved": [
+    "AsyncComponent",
+    "ReadyComponent"
+   ],
+   "ambiguous": [],
+   "library_onpush": 0,
+   "library_unknown": 0
+  },
+  "is_leaf": false,
+  "reads": {
+   "candidates": [],
+   "service": [],
+   "unknown": [],
+   "safe": []
+  },
+  "decided_by_unknown_callback": false,
+  "bases": [],
+  "base_unresolved": null
+ },
+ {
+  "class": "InheritsComponent",
+  "file": "src/app/inherits.ts",
+  "line": 3,
+  "selector": "app-inherits",
+  "strategy": "unspecified",
+  "angular_major": 22,
+  "verdict": "blocked",
+  "own_verdict": "blocked",
+  "reasons": [
+   {
+    "rule": "R1-async-write",
+    "detail": "entries written in subscribe (src.subscribe)",
+    "file": "src/app/base-list.ts",
+    "line": 3,
+    "snippet": "this.entries = v",
+    "inherited": "BaseList"
+   }
+  ],
+  "child_reasons": [],
+  "notes": [],
+  "children": {
+   "resolved": [],
+   "ambiguous": [],
+   "library_onpush": 0,
+   "library_unknown": 0
+  },
+  "is_leaf": true,
+  "reads": {
+   "candidates": [
+    "entries"
+   ],
+   "service": [],
+   "unknown": [],
+   "safe": []
+  },
+  "decided_by_unknown_callback": false,
+  "bases": [
+   "BaseList"
+  ],
+  "base_unresolved": null
+ },
+ {
+  "class": "ManualComponent",
+  "file": "src/app/manual.ts",
+  "line": 2,
+  "selector": "app-manual",
+  "strategy": "unspecified",
+  "angular_major": 22,
+  "verdict": "blocked",
+  "own_verdict": "blocked",
+  "reasons": [
+   {
+    "rule": "R6-manual-cd",
+    "detail": "detach",
+    "file": "src/app/manual.ts",
+    "line": 3,
+    "snippet": "this.cdr.detach()",
+    "inherited": null
+   }
+  ],
+  "child_reasons": [],
+  "notes": [],
+  "children": {
+   "resolved": [],
+   "ambiguous": [],
+   "library_onpush": 0,
+   "library_unknown": 0
+  },
+  "is_leaf": true,
+  "reads": {
+   "candidates": [
+    "x"
+   ],
+   "service": [],
+   "unknown": [],
+   "safe": []
+  },
+  "decided_by_unknown_callback": false,
+  "bases": [],
+  "base_unresolved": null
+ },
+ {
+  "class": "NeutralizedComponent",
+  "file": "src/app/neutralized.ts",
+  "line": 2,
+  "selector": "app-neutralized",
+  "strategy": "unspecified",
+  "angular_major": 22,
+  "verdict": "ready",
+  "own_verdict": "ready",
+  "reasons": [],
+  "child_reasons": [],
+  "notes": [],
+  "children": {
+   "resolved": [],
+   "ambiguous": [],
+   "library_onpush": 0,
+   "library_unknown": 0
+  },
+  "is_leaf": true,
+  "reads": {
+   "candidates": [
+    "value"
+   ],
+   "service": [],
+   "unknown": [],
+   "safe": []
+  },
+  "decided_by_unknown_callback": false,
+  "bases": [],
+  "base_unresolved": null
+ },
+ {
+  "class": "OnPushComponent",
+  "file": "src/app/onpush.ts",
+  "line": 2,
+  "selector": "app-onpush",
+  "strategy": "OnPush",
+  "angular_major": 22,
+  "verdict": "onpush",
+  "own_verdict": "onpush",
+  "reasons": [],
+  "child_reasons": [],
+  "notes": [],
+  "children": {
+   "resolved": [],
+   "ambiguous": [],
+   "library_onpush": 0,
+   "library_unknown": 0
+  },
+  "is_leaf": true,
+  "reads": null,
+  "decided_by_unknown_callback": false,
+  "bases": [],
+  "base_unresolved": null
+ },
+ {
+  "class": "ParentComponent",
+  "file": "src/app/parent.ts",
+  "line": 3,
+  "selector": "app-parent",
+  "strategy": "unspecified",
+  "angular_major": 22,
+  "verdict": "blocked",
+  "own_verdict": "ready",
+  "reasons": [],
+  "child_reasons": [
+   {
+    "rule": "R3-child-blocked",
+    "detail": "ChildComponent"
+   }
+  ],
+  "notes": [],
+  "children": {
+   "resolved": [
+    "ChildComponent"
+   ],
+   "ambiguous": [],
+   "library_onpush": 0,
+   "library_unknown": 0
+  },
+  "is_leaf": false,
+  "reads": {
+   "candidates": [
+    "rows"
+   ],
+   "service": [],
+   "unknown": [],
+   "safe": []
+  },
+  "decided_by_unknown_callback": false,
+  "bases": [],
+  "base_unresolved": null
+ },
+ {
+  "class": "ReadyComponent",
+  "file": "src/app/ready.ts",
+  "line": 3,
+  "selector": "app-ready",
+  "strategy": "unspecified",
+  "angular_major": 22,
+  "verdict": "ready",
+  "own_verdict": "ready",
+  "reasons": [],
+  "child_reasons": [],
+  "notes": [],
+  "children": {
+   "resolved": [],
+   "ambiguous": [],
+   "library_onpush": 0,
+   "library_unknown": 0
+  },
+  "is_leaf": true,
+  "reads": {
+   "candidates": [
+    "label"
+   ],
+   "service": [],
+   "unknown": [],
+   "safe": [
+    "title",
+    "total"
+   ]
+  },
+  "decided_by_unknown_callback": false,
+  "bases": [],
+  "base_unresolved": null
+ },
+ {
+  "class": "ServiceReaderComponent",
+  "file": "src/app/service-reader.ts",
+  "line": 3,
+  "selector": "app-service-reader",
+  "strategy": "unspecified",
+  "angular_major": 22,
+  "verdict": "probable",
+  "own_verdict": "probable",
+  "reasons": [
+   {
+    "rule": "R4-service-state",
+    "detail": "data.current"
+   }
+  ],
+  "child_reasons": [],
+  "notes": [],
+  "children": {
+   "resolved": [],
+   "ambiguous": [],
+   "library_onpush": 0,
+   "library_unknown": 0
+  },
+  "is_leaf": true,
+  "reads": {
+   "candidates": [],
+   "service": [
+    "data"
+   ],
+   "unknown": [],
+   "safe": []
+  },
+  "decided_by_unknown_callback": false,
+  "bases": [],
+  "base_unresolved": null
+ },
+ {
+  "class": "TplPasserComponent",
+  "file": "src/app/tpl-passer.ts",
+  "line": 2,
+  "selector": "app-tpl-passer",
+  "strategy": "unspecified",
+  "angular_major": 22,
+  "verdict": "blocked",
+  "own_verdict": "blocked",
+  "reasons": [
+   {
+    "rule": "R6-template-moved",
+    "detail": "#row -> <app-child [tpl]>"
+   }
+  ],
+  "child_reasons": [
+   {
+    "rule": "R3-child-blocked",
+    "detail": "ChildComponent"
+   }
+  ],
+  "notes": [],
+  "children": {
+   "resolved": [
+    "ChildComponent"
+   ],
+   "ambiguous": [],
+   "library_onpush": 0,
+   "library_unknown": 0
+  },
+  "is_leaf": false,
+  "reads": {
+   "candidates": [],
+   "service": [],
+   "unknown": [],
+   "safe": []
+  },
+  "decided_by_unknown_callback": false,
+  "bases": [],
+  "base_unresolved": null
+ }
+]

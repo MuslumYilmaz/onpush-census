@@ -1,0 +1,4200 @@
+{
+ "full_name": "OpenRailAssociation/netzgrafik-editor-frontend",
+ "angular_major": 22,
+ "eager_only": false,
+ "main": true,
+ "results": [
+  {
+   "class": "AppComponent",
+   "file": "src/app/app.component.ts",
+   "line": 23,
+   "selector": "sbb-root",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "NavigationBarComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "NetzgrafikApplicationComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "authService": "AuthService"
+   },
+   "children": {
+    "resolved": [
+     "LanguageSelectorComponent",
+     "NavigationBarComponent",
+     "NetzgrafikApplicationComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 12
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "version",
+     "environmentLabel",
+     "authenticated",
+     "disableBackend",
+     "currentLanguage"
+    ],
+    "service": [
+     "authService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LogNotificationToastComponent",
+   "file": "src/app/logger/log-notification-toast.component.ts",
+   "line": 7,
+   "selector": "sbb-log-notification-toast",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "LogPublisher"
+   ],
+   "base_files": [
+    "src/app/logger/log.publishers.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "NetzgrafikApplicationComponent",
+   "file": "src/app/netzgrafik-application/netzgrafik-application.component.ts",
+   "line": 16,
+   "selector": "sbb-netzgrafik-editor",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "uiInteractionService.getEditorMode()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "versionControlService.getVariantIsWritable()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "filterService.isAnyFilterActive()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "nodeService.getSelectedNodes()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FilterMainSideViewComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "sanitizer.bypassSecurityTrustStyle()"
+    }
+   ],
+   "injected_types": {
+    "uiInteractionService": "UiInteractionService",
+    "versionControlService": "VersionControlService",
+    "filterService": "FilterService",
+    "sanitizer": "DomSanitizer",
+    "nodeService": "NodeService"
+   },
+   "children": {
+    "resolved": [
+     "FilterMainSideViewComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 9
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "disableBackend",
+     "expanded"
+    ],
+    "service": [
+     "uiInteractionService",
+     "versionControlService",
+     "filterService",
+     "sanitizer",
+     "nodeService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PerlenketteNodeComponent",
+   "file": "src/app/perlenkette/perlenkette-node/perlenkette-node.component.ts",
+   "line": 28,
+   "selector": "sbb-perlenkette-node",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "versionControlService.getVariantIsWritable()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "nodeService.getNodeFromId()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "filterService.isDisplayingNodesFullName(), getTimeDisplayPrecision(), isFilterArrivalDepartureTimeEnabled()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "trainrunService.getTrainrunFromId()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "versionControlService": "VersionControlService",
+    "nodeService": "NodeService",
+    "filterService": "FilterService",
+    "trainrunService": "TrainrunService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 8
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "perlenketteNode",
+     "perlenketteTrainrun",
+     "heightConnectionSurplus",
+     "isExpanded"
+    ],
+    "service": [
+     "versionControlService",
+     "nodeService",
+     "filterService",
+     "trainrunService"
+    ],
+    "unknown": [],
+    "safe": [
+     "MIN_NODE_WITH_CONNECTIONS_WIDTH",
+     "MAX_NODE_WITH_CONNECTIONS_WIDTH",
+     "surplus"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PerlenketteSectionComponent",
+   "file": "src/app/perlenkette/perlenkette-section/perlenkette-section.component.ts",
+   "line": 63,
+   "selector": "sbb-perlenkette-section",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "perlenketteSection written in subscribe (.subscribe)",
+     "file": "src/app/perlenkette/perlenkette-section/perlenkette-section.component.ts",
+     "line": 137,
+     "snippet": "this.perlenketteSection.isBeingEdited = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "perlenketteSection written in subscribe (.subscribe)",
+     "file": "src/app/perlenkette/perlenkette-section/perlenkette-section.component.ts",
+     "line": 142,
+     "snippet": "this.perlenketteSection.isBeingEdited = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "versionControlService.getVariantIsWritable()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "trainrunService.isTrainrunTargetRightOrBottom()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "filterService.isTemporaryDisableFilteringOfItemsInViewEnabled(), isFilterDirectionArrowsEnabled(), isFilterAsymmetryArrowsEnabled(), isFilterArrivalDepartureTimeEnabled(), isFilterTravelTimeEnabled(), getTimeDisplayPrecision(), isFilterBackwardTravelTimeEnabled()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "trainrunSectionTimesService.getLockStructure(), getTimeStructure(), getSymmetryStructure(), numberOfStops"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "versionControlService": "VersionControlService",
+    "trainrunService": "TrainrunService",
+    "filterService": "FilterService",
+    "trainrunSectionTimesService": "TrainrunSectionTimesService"
+   },
+   "children": {
+    "resolved": [
+     "ToggleSwitchButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 14
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "perlenketteSection",
+     "perlenketteTrainrun",
+     "trainrunSection",
+     "stationNumberArray",
+     "showAllLockStates",
+     "trafficSide",
+     "isFirstSection",
+     "isLastSection"
+    ],
+    "service": [
+     "versionControlService",
+     "trainrunService",
+     "filterService",
+     "trainrunSectionTimesService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PerlenketteComponent",
+   "file": "src/app/perlenkette/perlenkette.component.ts",
+   "line": 34,
+   "selector": "sbb-perlenkette",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/perlenkette/perlenkette.component.ts",
+     "line": 206,
+     "snippet": "this.changeDetectorRef.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "perlenketteTrainrun written in method via subscribe:call",
+     "file": "src/app/perlenkette/perlenkette.component.ts",
+     "line": 180,
+     "snippet": "this.perlenketteTrainrun = perlenketteTrainrun",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "perlenketteRenderingElementsHeight written in subscribe (.subscribe)",
+     "file": "src/app/perlenkette/perlenkette.component.ts",
+     "line": 81,
+     "snippet": "this.perlenketteRenderingElementsHeight = []",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "filterService.isTemporaryDisableFilteringOfItemsInViewEnabled(), isFilterTrainrunNameEnabled()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "trainrunService.getSbbArrowForTrainrunDirection()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "TrainrunTabComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "TrainrunRoundtripTabComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "PerlenketteNodeComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PerlenketteSectionComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "filterService": "FilterService",
+    "trainrunService": "TrainrunService"
+   },
+   "children": {
+    "resolved": [
+     "TrainrunTabComponent",
+     "TrainrunRoundtripTabComponent",
+     "PerlenketteNodeComponent",
+     "PerlenketteSectionComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 25
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "contentWidth",
+     "contentHeight",
+     "showAllLockStates",
+     "perlenketteTrainrun",
+     "trainrunEditorVisible",
+     "ShowTrainrunEditTab",
+     "sbbToggleValue",
+     "perlenketteRenderingElementsHeight",
+     "svgPoint",
+     "signalAllChildrenIsBeingEditedSubject"
+    ],
+    "service": [
+     "filterService",
+     "trainrunService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "OriginDestinationComponent",
+   "file": "src/app/services/analytics/origin-destination/components/origin-destination.component.ts",
+   "line": 35,
+   "selector": "sbb-origin-destination",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 4
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "colorSetName",
+     "colorBy",
+     "displayBy"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PathGridComponent",
+   "file": "src/app/streckengrafik/components/grid/path-grid/path-grid.component.ts",
+   "line": 21,
+   "selector": "[sbb-path-grid]",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedTrainrun written in subscribe (.subscribe)",
+     "file": "src/app/streckengrafik/components/grid/path-grid/path-grid.component.ts",
+     "line": 65,
+     "snippet": "this.selectedTrainrun = sgSelectedTrainrun",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "viewBoxChangeInfo written in subscribe (.subscribe)",
+     "file": "src/app/streckengrafik/components/grid/path-grid/path-grid.component.ts",
+     "line": 81,
+     "snippet": "this.viewBoxChangeInfo = viewBoxChangeInfo",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "nodeService.getNodeFromId()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "nodeService": "NodeService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 9
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "horizontal",
+     "selectedTrainrun",
+     "renderTrackLabels",
+     "renderOnlyGrid",
+     "viewBoxChangeInfo",
+     "trackWidth"
+    ],
+    "service": [
+     "nodeService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TimeGridComponent",
+   "file": "src/app/streckengrafik/components/grid/time-grid/time-grid.component.ts",
+   "line": 21,
+   "selector": "[sbb-time-grid]",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PathSliderComponent",
+   "file": "src/app/streckengrafik/components/slider/path-slider/path-slider.component.ts",
+   "line": 14,
+   "selector": "sbb-path-slider",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "viewBox written in method via subscribe:call",
+     "file": "src/app/streckengrafik/components/slider/path-slider/path-slider.component.ts",
+     "line": 187,
+     "snippet": "this.viewBox = \" \" + pathSliderMove + \" \" + \"0 \" + this.viewBoxChangeInfo.width + \" \" + 40",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "viewBox written in method via subscribe:call",
+     "file": "src/app/streckengrafik/components/slider/path-slider/path-slider.component.ts",
+     "line": 189,
+     "snippet": "this.viewBox = \"0 \" + pathSliderMove + \" \" + 40 + \" \" + this.viewBoxChangeInfo.height",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedTrainrun written in subscribe (.subscribe)",
+     "file": "src/app/streckengrafik/components/slider/path-slider/path-slider.component.ts",
+     "line": 53,
+     "snippet": "this.selectedTrainrun = selectedTrainrun",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "viewBoxChangeInfo written in subscribe (.subscribe)",
+     "file": "src/app/streckengrafik/components/slider/path-slider/path-slider.component.ts",
+     "line": 69,
+     "snippet": "this.viewBoxChangeInfo = viewBoxChangeInfo",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "filterService.isDisplayingNodesFullName()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PathGridComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "filterService": "FilterService"
+   },
+   "children": {
+    "resolved": [
+     "PathSliderTrackSegmentsComponent",
+     "PathGridComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 8
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "viewBox",
+     "selectedTrainrun",
+     "showRailTrackSlider",
+     "horizontal",
+     "viewBoxChangeInfo"
+    ],
+    "service": [
+     "filterService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PathSliderTrackSegmentsComponent",
+   "file": "src/app/streckengrafik/components/slider/path-slider-track-segments/path-slider-track-segments.component.ts",
+   "line": 5,
+   "selector": "[sbb-path-slider-track-segments]",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "horizontal",
+     "path",
+     "zeroPoint"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TimeSliderComponent",
+   "file": "src/app/streckengrafik/components/slider/time-slider/time-slider.component.ts",
+   "line": 23,
+   "selector": "sbb-time-slider",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TimelineComponent",
+   "file": "src/app/streckengrafik/components/slider/timeline/timeline.component.ts",
+   "line": 25,
+   "selector": "[sbb-timeline]",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "drawLine written in method via subscribe:call",
+     "file": "src/app/streckengrafik/components/slider/timeline/timeline.component.ts",
+     "line": 151,
+     "snippet": "this.drawLine = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "drawLine written in method via subscribe:call",
+     "file": "src/app/streckengrafik/components/slider/timeline/timeline.component.ts",
+     "line": 207,
+     "snippet": "this.drawLine = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "delayedRendering written in method via subscribe:call",
+     "file": "src/app/streckengrafik/components/slider/timeline/timeline.component.ts",
+     "line": 213,
+     "snippet": "this.delayedRendering = this.fullDetailRenderingUpdateCounter < 2",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "delayedRendering written in method via subscribe:call",
+     "file": "src/app/streckengrafik/components/slider/timeline/timeline.component.ts",
+     "line": 232,
+     "snippet": "this.delayedRendering = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "sliderChangeInfo written in subscribe (.subscribe)",
+     "file": "src/app/streckengrafik/components/slider/timeline/timeline.component.ts",
+     "line": 90,
+     "snippet": "this.sliderChangeInfo = sliderChangeInfo",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "timelineChangeInfo written in method via subscribe:call",
+     "file": "src/app/streckengrafik/components/slider/timeline/timeline.component.ts",
+     "line": 122,
+     "snippet": "timeLinePos = (this.timelineChangeInfo + this.sliderChangeInfo.move) / this.sliderChangeInfo.zoom",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "timelineChangeInfo written in method via subscribe:call",
+     "file": "src/app/streckengrafik/components/slider/timeline/timeline.component.ts",
+     "line": 124,
+     "snippet": "timeLinePos = Math.round(timeLinePos / this.roundTimeLine) * this.roundTimeLine",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "timelineChangeInfo written in method via subscribe:call",
+     "file": "src/app/streckengrafik/components/slider/timeline/timeline.component.ts",
+     "line": 125,
+     "snippet": "timeLinePos = timeLinePos * this.sliderChangeInfo.zoom - this.sliderChangeInfo.move",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "timelineChangeInfo written in method via subscribe:call",
+     "file": "src/app/streckengrafik/components/slider/timeline/timeline.component.ts",
+     "line": 128,
+     "snippet": "timeLinePos = 0.0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "timelineChangeInfo written in method via subscribe:call",
+     "file": "src/app/streckengrafik/components/slider/timeline/timeline.component.ts",
+     "line": 168,
+     "snippet": "this.timelineChangeInfo = v",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "timelineChangeInfo written in method via subscribe:call",
+     "file": "src/app/streckengrafik/components/slider/timeline/timeline.component.ts",
+     "line": 185,
+     "snippet": "this.timelineChangeInfo = v",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "textPosition written in method via subscribe:call",
+     "file": "src/app/streckengrafik/components/slider/timeline/timeline.component.ts",
+     "line": 200,
+     "snippet": "this.textPosition = pos.copy()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "linePath written in method via subscribe:call",
+     "file": "src/app/streckengrafik/components/slider/timeline/timeline.component.ts",
+     "line": 137,
+     "snippet": "this.linePath = \"M \" + timeLinePos + \" 0 L \" + timeLinePos + \" \" + 1000000",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "linePath written in method via subscribe:call",
+     "file": "src/app/streckengrafik/components/slider/timeline/timeline.component.ts",
+     "line": 139,
+     "snippet": "this.linePath = \"M 0 \" + timeLinePos + \" L \" + 1000000 + \" \" + timeLinePos",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "linePath written in method via subscribe:call",
+     "file": "src/app/streckengrafik/components/slider/timeline/timeline.component.ts",
+     "line": 142,
+     "snippet": "this.linePath = \"M 0 0 L 0 0\"",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 3
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "drawLine",
+     "delayedRendering",
+     "horizontal",
+     "sliderChangeInfo",
+     "timelineChangeInfo",
+     "roundTimeLine",
+     "textPosition",
+     "linePath"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "StreckengrafikComponent",
+   "file": "src/app/streckengrafik/components/streckengrafik.component.ts",
+   "line": 26,
+   "selector": "sbb-streckengrafik",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/streckengrafik/components/streckengrafik.component.ts",
+     "line": 236,
+     "snippet": "this.cd.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "viewBox written in method via subscribe:call",
+     "file": "src/app/streckengrafik/components/streckengrafik.component.ts",
+     "line": 285,
+     "snippet": "this.viewBox = viewBox",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "yZoom written in subscribe (.subscribe)",
+     "file": "src/app/streckengrafik/components/streckengrafik.component.ts",
+     "line": 78,
+     "snippet": "this.yZoom = this.sliderChangeInfo.zoom",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "streckengrafikDisplayElementService.isRailTrackSliderVisible(), isTimeSliderVisible(), isFilterStreckengrafikTimeNotFocusNorEnabled(), isFilterStreckengrafikNameNotFocusNorEnabled(), isHeadwayBandVisible()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "sg4ToggleTrackOccupierService.allPathNodeClosed()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PathSliderComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PathGridComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "TrainRunComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "TimelineComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "streckengrafikDisplayElementService": "StreckengrafikDisplayElementService",
+    "sg4ToggleTrackOccupierService": "Sg4ToggleTrackOccupierService"
+   },
+   "children": {
+    "resolved": [
+     "PathSliderComponent",
+     "TimeSliderComponent",
+     "DrawingBackgroundMouseListenerComponent",
+     "PathGridComponent",
+     "TimeGridComponent",
+     "TrainRunComponent",
+     "TimelineComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 11
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "viewBox",
+     "doShowTrainruns",
+     "yZoom",
+     "disabledDisplayTools"
+    ],
+    "service": [
+     "streckengrafikDisplayElementService",
+     "sg4ToggleTrackOccupierService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TrainRunComponent",
+   "file": "src/app/streckengrafik/components/train-run/train-run.component.ts",
+   "line": 7,
+   "selector": "[sbb-train-run]",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "TrainRunItemComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TrainRunItemComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "doShowTrainruns"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "trainrun$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TrainRunItemComponent",
+   "file": "src/app/streckengrafik/components/train-run-item/train-run-item.component.ts",
+   "line": 25,
+   "selector": "[sbb-train-run-item]",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/streckengrafik/components/train-run-item/train-run-item.component.ts",
+     "line": 73,
+     "snippet": "this.cd.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "offsets written in subscribe (.subscribe)",
+     "file": "src/app/streckengrafik/components/train-run-item/train-run-item.component.ts",
+     "line": 87,
+     "snippet": "this.offsets = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "offsets written in method via subscribe:call",
+     "file": "src/app/streckengrafik/components/train-run-item/train-run-item.component.ts",
+     "line": 253,
+     "snippet": "this.offsets.push(offset * this.trainrun.frequency)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "offsets written in method via subscribe:call",
+     "file": "src/app/streckengrafik/components/train-run-item/train-run-item.component.ts",
+     "line": 256,
+     "snippet": "this.offsets = this.offsets.filter((v, i, a) => a.indexOf(v) === i)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "viewBoxChangeInfo written in subscribe (.subscribe)",
+     "file": "src/app/streckengrafik/components/train-run-item/train-run-item.component.ts",
+     "line": 102,
+     "snippet": "this.viewBoxChangeInfo = viewBoxChangeInfo",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "yZoom written in subscribe (.subscribe)",
+     "file": "src/app/streckengrafik/components/train-run-item/train-run-item.component.ts",
+     "line": 93,
+     "snippet": "this.yZoom = sliderChangeInfo.zoom",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TrainRunSectionComponent",
+     "TrainRunNodeComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 5
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "offsets",
+     "trainrun",
+     "viewBoxChangeInfo",
+     "yZoom"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TrainRunNodeComponent",
+   "file": "src/app/streckengrafik/components/train-run-node/trainrun-node.component.ts",
+   "line": 23,
+   "selector": "[sbb-trainrun-node]",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TrainRunSectionComponent",
+   "file": "src/app/streckengrafik/components/train-run-section/train-run-section.component.ts",
+   "line": 41,
+   "selector": "[sbb-train-run-section]",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TrainRunSectionStopsComponentComponent",
+   "file": "src/app/streckengrafik/components/train-run-section-stops-component/train-run-section-stops-component.component.ts",
+   "line": 9,
+   "selector": "[sbb-train-run-section-stops-component]",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "trainDataService.createColoringClassTags()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "trainDataService": "TrainDataService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "scaledPath",
+     "trainrunItem",
+     "trainrun"
+    ],
+    "service": [
+     "trainDataService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DrawingBackgroundMouseListenerComponent",
+   "file": "src/app/streckengrafik/components/util/drawing-background-mouse-listener/drawing-background-mouse-listener.component.ts",
+   "line": 7,
+   "selector": "sbb-drawing-background-mouse-listener",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ActionMenuComponent",
+   "file": "src/app/view/action-menu/action-menu/action-menu.component.ts",
+   "line": 4,
+   "selector": "sbb-action-menu",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 3
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "actions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CardComponent",
+   "file": "src/app/view/card-grid/card/card.component.ts",
+   "line": 5,
+   "selector": "sbb-card",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ActionMenuComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "title",
+     "actions",
+     "subtitle",
+     "route",
+     "icon"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CardGridComponent",
+   "file": "src/app/view/card-grid/card-grid.component.ts",
+   "line": 3,
+   "selector": "sbb-card-grid",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ColumnLayoutComponent",
+   "file": "src/app/view/column-layout/column-layout.component.ts",
+   "line": 44,
+   "selector": "sbb-column-layout",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BaseDataDialogComponent",
+   "file": "src/app/view/dialogs/basedata-dialog/basedata-dialog.component.ts",
+   "line": 10,
+   "selector": "sbb-base-data-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "dataSource written in method via subscribe:call",
+     "file": "src/app/view/dialogs/basedata-dialog/basedata-dialog.component.ts",
+     "line": 103,
+     "snippet": "this.dataSource = new SbbTableDataSource(baseDataConverted)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 19
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "dataSource",
+     "displayedColumns"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfirmationDialogComponent",
+   "file": "src/app/view/dialogs/confirmation-dialog/confirmation-dialog.component.ts",
+   "line": 32,
+   "selector": "sbb-confirmation-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "dialogTitle written in subscribe (.subscribe)",
+     "file": "src/app/view/dialogs/confirmation-dialog/confirmation-dialog.component.ts",
+     "line": 57,
+     "snippet": "this.dialogTitle = parameter.dialogTitle",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dialogContent written in subscribe (.subscribe)",
+     "file": "src/app/view/dialogs/confirmation-dialog/confirmation-dialog.component.ts",
+     "line": 58,
+     "snippet": "this.dialogContent = parameter.dialogContent",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dialogConfirmationButtonLabel written in subscribe (.subscribe)",
+     "file": "src/app/view/dialogs/confirmation-dialog/confirmation-dialog.component.ts",
+     "line": 59,
+     "snippet": "this.dialogConfirmationButtonLabel = parameter.dialogConfirmationButtonLabel",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dialogAbortButtonLabel written in subscribe (.subscribe)",
+     "file": "src/app/view/dialogs/confirmation-dialog/confirmation-dialog.component.ts",
+     "line": 60,
+     "snippet": "this.dialogAbortButtonLabel = parameter.dialogAbortButtonLabel",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "dialogTitle",
+     "dialogContent",
+     "dialogConfirmationButtonLabel",
+     "dialogAbortButtonLabel"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FilterableLabelDialogComponent",
+   "file": "src/app/view/dialogs/filterable-labels-dialog/filterable-label-dialog.component.ts",
+   "line": 10,
+   "selector": "sbb-filterable-label-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "FilterableLabelFormComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 3
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "dialogTitle",
+     "formModel"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FilterableLabelFormComponent",
+   "file": "src/app/view/dialogs/filterable-labels-dialog/filterable-labels-form/filterable-label-form.component.ts",
+   "line": 5,
+   "selector": "sbb-filterable-label-form",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "model"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HtmlEditorComponent",
+   "file": "src/app/view/dialogs/note-dialog/htmlEditor/html-editor.component.ts",
+   "line": 10,
+   "selector": "sbb-html-editor",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "textBasedActiveColor written in method via subscribe:call",
+     "file": "src/app/view/dialogs/note-dialog/htmlEditor/html-editor.component.ts",
+     "line": 203,
+     "snippet": "this.textBasedActiveColor = this.getColorActive(state)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 5
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "editor",
+     "toolbar",
+     "textBasedActiveColor",
+     "colorPresets",
+     "model"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NoteDialogComponent",
+   "file": "src/app/view/dialogs/note-dialog/note-dialog.component.ts",
+   "line": 37,
+   "selector": "sbb-note-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "data written in subscribe (.subscribe)",
+     "file": "src/app/view/dialogs/note-dialog/note-dialog.component.ts",
+     "line": 62,
+     "snippet": "this.data = parameter",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "NoteEditElementComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "NoteFilterTabComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "NoteEditElementComponent",
+     "NoteFilterTabComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 4
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NoteEditElementComponent",
+   "file": "src/app/view/dialogs/note-dialog/note-edit-element.component.ts",
+   "line": 16,
+   "selector": "sbb-note-edit-element",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "HtmlEditorComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "NoteFormComponent",
+     "HtmlEditorComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "formModel"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NoteFilterTabComponent",
+   "file": "src/app/view/dialogs/note-dialog/note-filter-tab/note-filter-tab.component.ts",
+   "line": 23,
+   "selector": "sbb-note-filter-tab",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/view/dialogs/note-dialog/note-filter-tab/note-filter-tab.component.ts",
+     "line": 103,
+     "snippet": "this.cd.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "noteLabels written in method via subscribe:call",
+     "file": "src/app/view/dialogs/note-dialog/note-filter-tab/note-filter-tab.component.ts",
+     "line": 97,
+     "snippet": "this.noteLabels = this.labelService.getTextLabelsFromIds(this.note.getLabelIds())",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 6
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "noteLabels",
+     "separatorKeysCodes",
+     "noteLabelsAutoCompleteOptions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NoteFormComponent",
+   "file": "src/app/view/dialogs/note-dialog/note-form/note-form.component.ts",
+   "line": 4,
+   "selector": "sbb-note-form",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "model"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TrainrunAndSectionDialogComponent",
+   "file": "src/app/view/dialogs/trainrun-and-section-dialog/trainrun-and-section-dialog.component.ts",
+   "line": 55,
+   "selector": "sbb-trainrun-and-section-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "data written in subscribe (.subscribe)",
+     "file": "src/app/view/dialogs/trainrun-and-section-dialog/trainrun-and-section-dialog.component.ts",
+     "line": 103,
+     "snippet": "this.data = parameter",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedTrainrun written in subscribe (.subscribe)",
+     "file": "src/app/view/dialogs/trainrun-and-section-dialog/trainrun-and-section-dialog.component.ts",
+     "line": 105,
+     "snippet": "this.selectedTrainrun = this.trainrunService.getSelectedTrainrun()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "trainrunDialogParameter written in method via subscribe:call",
+     "file": "src/app/view/dialogs/trainrun-and-section-dialog/trainrun-and-section-dialog.component.ts",
+     "line": 162,
+     "snippet": "this.trainrunDialogParameter = parameter",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nextStopLeftNodeName written in subscribe (.subscribe)",
+     "file": "src/app/view/dialogs/trainrun-and-section-dialog/trainrun-and-section-dialog.component.ts",
+     "line": 117,
+     "snippet": "this.nextStopLeftNodeName = nextStopLeftNode.getFullName()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nextStopRightNodeName written in subscribe (.subscribe)",
+     "file": "src/app/view/dialogs/trainrun-and-section-dialog/trainrun-and-section-dialog.component.ts",
+     "line": 118,
+     "snippet": "this.nextStopRightNodeName = nextStopRightNode.getFullName()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "trainrunService.getSbbArrowForTrainrunSectionDirection(), getSbbArrowForTrainrunDirection()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "TrainrunTabComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "TrainrunSectionTabComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "TrainrunFilterTabComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "TrainrunRoundtripTabComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "trainrunService": "TrainrunService"
+   },
+   "children": {
+    "resolved": [
+     "TrainrunTabComponent",
+     "TrainrunSectionTabComponent",
+     "TrainrunFilterTabComponent",
+     "TrainrunRoundtripTabComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 9
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "data",
+     "selectedTrainrun",
+     "trainrunDialogParameter",
+     "nextStopLeftNodeName",
+     "nextStopRightNodeName"
+    ],
+    "service": [
+     "trainrunService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TrainrunFilterTabComponent",
+   "file": "src/app/view/dialogs/trainrun-and-section-dialog/trainrun-filter-tab/trainrun-filter-tab.component.ts",
+   "line": 25,
+   "selector": "sbb-trainrun-filter-tab",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/view/dialogs/trainrun-and-section-dialog/trainrun-filter-tab/trainrun-filter-tab.component.ts",
+     "line": 144,
+     "snippet": "this.cd.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "trainrunLabels written in method via subscribe:call",
+     "file": "src/app/view/dialogs/trainrun-and-section-dialog/trainrun-filter-tab/trainrun-filter-tab.component.ts",
+     "line": 136,
+     "snippet": "this.trainrunLabels = this.labelService.getTextLabelsFromIds( this.selectedTrainrun.getLabelIds(), )",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "versionControlService.getVariantIsWritable()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "versionControlService": "VersionControlService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 7
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "trainrunLabels",
+     "separatorKeysCodes",
+     "trainrunLabelsAutoCompleteOptions"
+    ],
+    "service": [
+     "versionControlService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TrainrunRoundtripTabComponent",
+   "file": "src/app/view/dialogs/trainrun-and-section-dialog/trainrun-roundtrip-tab/trainrun-roundtrip-tab.component.ts",
+   "line": 22,
+   "selector": "sbb-trainrun-roundtrip-tab",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/view/dialogs/trainrun-and-section-dialog/trainrun-roundtrip-tab/trainrun-roundtrip-tab.component.ts",
+     "line": 122,
+     "snippet": "this.cd.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "versionControlService.getVariantIsWritable()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "TrainrunSectionCardComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "versionControlService": "VersionControlService"
+   },
+   "children": {
+    "resolved": [
+     "ToggleSwitchButtonComponent",
+     "TrainrunSectionCardComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 3
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isIntegratedComponent",
+     "minHeightPx",
+     "isOneWay",
+     "innerContentScaleFactor",
+     "toolbarVisible"
+    ],
+    "service": [
+     "versionControlService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TrainrunTabComponent",
+   "file": "src/app/view/dialogs/trainrun-and-section-dialog/trainrun-tab/trainrun-tab.component.ts",
+   "line": 26,
+   "selector": "sbb-trainrun-tab",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "trainrunTitle written in method via subscribe:call",
+     "file": "src/app/view/dialogs/trainrun-and-section-dialog/trainrun-tab/trainrun-tab.component.ts",
+     "line": 194,
+     "snippet": "this.trainrunTitle = this.selectedTrainrun.getTitle()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedCategory written in method via subscribe:call",
+     "file": "src/app/view/dialogs/trainrun-and-section-dialog/trainrun-tab/trainrun-tab.component.ts",
+     "line": 192,
+     "snippet": "this.selectedCategory = this.selectedTrainrun.getTrainrunCategory()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedFrequency written in method via subscribe:call",
+     "file": "src/app/view/dialogs/trainrun-and-section-dialog/trainrun-tab/trainrun-tab.component.ts",
+     "line": 191,
+     "snippet": "this.selectedFrequency = this.selectedTrainrun.getTrainrunFrequency()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedTimeCategory written in method via subscribe:call",
+     "file": "src/app/view/dialogs/trainrun-and-section-dialog/trainrun-tab/trainrun-tab.component.ts",
+     "line": 193,
+     "snippet": "this.selectedTimeCategory = this.selectedTrainrun.getTrainrunTimeCategory()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "versionControlService.getVariantIsWritable()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "dataService.getTrainrunCategories(), getTrainrunFrequencies(), getTrainrunTimeCategories()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "versionControlService": "VersionControlService",
+    "dataService": "DataService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 7
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isIntegratedComponent",
+     "trainrunTitle",
+     "selectedCategory",
+     "selectedFrequency",
+     "selectedTimeCategory",
+     "toolbarVisible"
+    ],
+    "service": [
+     "versionControlService",
+     "dataService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TrainrunSectionCardComponent",
+   "file": "src/app/view/dialogs/trainrun-and-section-dialog/trainrunsection-card/trainrun-section-card.component.ts",
+   "line": 24,
+   "selector": "sbb-trainrunsection-card",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/view/dialogs/trainrun-and-section-dialog/trainrunsection-card/trainrun-section-card.component.ts",
+     "line": 105,
+     "snippet": "this.changeDetection.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "chosenCard written in method via subscribe:call",
+     "file": "src/app/view/dialogs/trainrun-and-section-dialog/trainrunsection-card/trainrun-section-card.component.ts",
+     "line": 86,
+     "snippet": "this.chosenCard = this.trainrunService.isTrainrunTargetRightOrBottom() ? \"top\" : \"bottom\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "chosenCard written in method via subscribe:call",
+     "file": "src/app/view/dialogs/trainrun-and-section-dialog/trainrunsection-card/trainrun-section-card.component.ts",
+     "line": 217,
+     "snippet": "this.chosenCard = position",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "leftNode written in method via subscribe:call",
+     "file": "src/app/view/dialogs/trainrun-and-section-dialog/trainrunsection-card/trainrun-section-card.component.ts",
+     "line": 74,
+     "snippet": "this.leftNode = this.trainrunService.getLeftOrTopNodeWithTrainrunId( trainrunSection.getTrainrunId(), )",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "categoryColorRef written in method via subscribe:call",
+     "file": "src/app/view/dialogs/trainrun-and-section-dialog/trainrunsection-card/trainrun-section-card.component.ts",
+     "line": 91,
+     "snippet": "this.categoryColorRef = selectedTrainrun.getCategoryColorRef()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "frequencyLinePattern written in method via subscribe:call",
+     "file": "src/app/view/dialogs/trainrun-and-section-dialog/trainrunsection-card/trainrun-section-card.component.ts",
+     "line": 90,
+     "snippet": "this.frequencyLinePattern = trainrunSection.getFrequencyLinePatternRef()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "timeCategoryLinePattern written in method via subscribe:call",
+     "file": "src/app/view/dialogs/trainrun-and-section-dialog/trainrunsection-card/trainrun-section-card.component.ts",
+     "line": 92,
+     "snippet": "this.timeCategoryLinePattern = selectedTrainrun.getTimeCategoryLinePatternRef()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "rightNode written in method via subscribe:call",
+     "file": "src/app/view/dialogs/trainrun-and-section-dialog/trainrunsection-card/trainrun-section-card.component.ts",
+     "line": 77,
+     "snippet": "this.rightNode = this.trainrunService.getRightOrBottomNodeWithTrainrunId( trainrunSection.getTrainrunId(), )",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "trainrunService.getSelectedTrainrun(), getLeftOrTopNodeWithTrainrunId(), getRightOrBottomNodeWithTrainrunId()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "trainrunService": "TrainrunService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "innerContentScaleFactor",
+     "chosenCard",
+     "leftNode",
+     "categoryColorRef",
+     "frequencyLinePattern",
+     "timeCategoryLinePattern",
+     "rightNode"
+    ],
+    "service": [
+     "trainrunService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TimeStepperComponent",
+   "file": "src/app/view/dialogs/trainrun-and-section-dialog/trainrunsection-tab/time-stepper/time-stepper.component.ts",
+   "line": 11,
+   "selector": "sbb-time-stepper",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isDisplayed",
+     "containerClass",
+     "tabIndex",
+     "inputId",
+     "inputClass",
+     "min",
+     "value"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TrainrunSectionTabComponent",
+   "file": "src/app/view/dialogs/trainrun-and-section-dialog/trainrunsection-tab/trainrun-section-tab.component.ts",
+   "line": 29,
+   "selector": "sbb-trainrunsection-tab",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/view/dialogs/trainrun-and-section-dialog/trainrunsection-tab/trainrun-section-tab.component.ts",
+     "line": 195,
+     "snippet": "this.changeDetection.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "leftBetriebspunkt written in method via subscribe:call",
+     "file": "src/app/view/dialogs/trainrun-and-section-dialog/trainrunsection-tab/trainrun-section-tab.component.ts",
+     "line": 168,
+     "snippet": "this.leftBetriebspunkt = this.trainrunSectionHelper.getLeftBetriebspunkt( this.selectedTrainrunSection, this.trainrunSec",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "rightBetriebspunkt written in method via subscribe:call",
+     "file": "src/app/view/dialogs/trainrun-and-section-dialog/trainrunsection-tab/trainrun-section-tab.component.ts",
+     "line": 172,
+     "snippet": "this.rightBetriebspunkt = this.trainrunSectionHelper.getRightBetriebspunkt( this.selectedTrainrunSection, this.trainrunS",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "frequencyLinePattern written in method via subscribe:call",
+     "file": "src/app/view/dialogs/trainrun-and-section-dialog/trainrunsection-tab/trainrun-section-tab.component.ts",
+     "line": 155,
+     "snippet": "this.frequencyLinePattern = this.selectedTrainrunSection.getFrequencyLinePatternRef()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "categoryColorRef written in method via subscribe:call",
+     "file": "src/app/view/dialogs/trainrun-and-section-dialog/trainrunsection-tab/trainrun-section-tab.component.ts",
+     "line": 157,
+     "snippet": "this.categoryColorRef = this.selectedTrainrunSection.getTrainrun().getCategoryColorRef()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "timeCategoryLinePattern written in method via subscribe:call",
+     "file": "src/app/view/dialogs/trainrun-and-section-dialog/trainrunsection-tab/trainrun-section-tab.component.ts",
+     "line": 161,
+     "snippet": "this.timeCategoryLinePattern = this.selectedTrainrunSection .getTrainrun() .getTimeCategoryLinePatternRef()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedTrainrunSection written in method via subscribe:call",
+     "file": "src/app/view/dialogs/trainrun-and-section-dialog/trainrunsection-tab/trainrun-section-tab.component.ts",
+     "line": 149,
+     "snippet": "this.selectedTrainrunSection = this.trainrunSectionService.getSelectedTrainrunSection()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedTrainrunSection written in method via subscribe:call",
+     "file": "src/app/view/dialogs/trainrun-and-section-dialog/trainrunsection-tab/trainrun-section-tab.component.ts",
+     "line": 314,
+     "snippet": "this.selectedTrainrunSection = this.trainrunSectionService.getSelectedTrainrunSection()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "versionControlService.getVariantIsWritable()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "trainrunSectionTimesService.numberOfStops, getTimeStructure(), getHighlightBottomTravelTimeElement(), getHighlightTravelTimeElement(), getSymmetryStructure(), getLockStructure(), getShowWarningTwoLocks()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "dataService.getTrafficSide()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "versionControlService": "VersionControlService",
+    "trainrunSectionTimesService": "TrainrunSectionTimesService",
+    "dataService": "DataService",
+    "trainrunService": "TrainrunService"
+   },
+   "children": {
+    "resolved": [
+     "TimeStepperComponent",
+     "ToggleSwitchButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 8
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "leftBetriebspunkt",
+     "tagNbrStopInput",
+     "rightBetriebspunkt",
+     "frequencyLinePattern",
+     "categoryColorRef",
+     "timeCategoryLinePattern",
+     "selectedTrainrunSection"
+    ],
+    "service": [
+     "versionControlService",
+     "trainrunSectionTimesService",
+     "dataService",
+     "trainrunService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EditorEditToolsViewComponent",
+   "file": "src/app/view/editor-edit-tools-view-component/editor-edit-tools-view.component.ts",
+   "line": 22,
+   "selector": "sbb-editor-edit-tools-view-component",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "activeOrderingAlgorithm written in subscribe (.subscribe)",
+     "file": "src/app/view/editor-edit-tools-view-component/editor-edit-tools-view.component.ts",
+     "line": 91,
+     "snippet": "this.activeOrderingAlgorithm = this.uiInteractionService.getActiveOrderingAlgorithm()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "versionControlService.getVariantIsWritable()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "uiInteractionService.getEditorMode()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "filterService.isAnyFilterActive(), isTemporaryDisableFilteringOfItemsInViewEnabled()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "LabelDropListComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "versionControlService": "VersionControlService",
+    "uiInteractionService": "UiInteractionService",
+    "filterService": "FilterService"
+   },
+   "children": {
+    "resolved": [
+     "LabelDropListComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 37
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "activeOrderingAlgorithm",
+     "orderingAlgorithmOptions"
+    ],
+    "service": [
+     "versionControlService",
+     "uiInteractionService",
+     "filterService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LabelDropListComponent",
+   "file": "src/app/view/editor-edit-tools-view-component/label-drop-list/label-drop-list.component.ts",
+   "line": 25,
+   "selector": "sbb-label-drop-list-component",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "labelGroups written in subscribe (.subscribe)",
+     "file": "src/app/view/editor-edit-tools-view-component/label-drop-list/label-drop-list.component.ts",
+     "line": 61,
+     "snippet": "this.labelGroups = this.labelGroupService.getLabelGroupsFromLabelRef( this.translateComponentLabelRef(), )",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "labelGroups written in subscribe (.subscribe)",
+     "file": "src/app/view/editor-edit-tools-view-component/label-drop-list/label-drop-list.component.ts",
+     "line": 67,
+     "snippet": "this.labelGroups = this.labelGroupService.getLabelGroupsFromLabelRef( this.translateComponentLabelRef(), )",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "labelService.getLabelsFromLabelRef(), getLabelsFromLabelGroupId()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "labelGroupService.getLabelGroup(), getDefaultLabelGroup()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "labelService": "LabelService",
+    "labelGroupService": "LabelGroupService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 5
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "componentLabelRef",
+     "labelGroups"
+    ],
+    "service": [
+     "labelService",
+     "labelGroupService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EditorFilterViewComponent",
+   "file": "src/app/view/editor-filter-view/editor-filter-view.component.ts",
+   "line": 18,
+   "selector": "sbb-editor-filter-view",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "timeDisplayPrecision written in method via subscribe:call",
+     "file": "src/app/view/editor-filter-view/editor-filter-view.component.ts",
+     "line": 86,
+     "snippet": "this.timeDisplayPrecision = this.filterService.getTimeDisplayPrecision()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filterDirectionArrows written in method via subscribe:call",
+     "file": "src/app/view/editor-filter-view/editor-filter-view.component.ts",
+     "line": 74,
+     "snippet": "this.filterDirectionArrows = this.filterService.isFilterDirectionArrowsEnabled()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filterAsymmetryArrows written in method via subscribe:call",
+     "file": "src/app/view/editor-filter-view/editor-filter-view.component.ts",
+     "line": 75,
+     "snippet": "this.filterAsymmetryArrows = this.filterService.isFilterAsymmetryArrowsEnabled()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filterBackwardTravelTime written in method via subscribe:call",
+     "file": "src/app/view/editor-filter-view/editor-filter-view.component.ts",
+     "line": 79,
+     "snippet": "this.filterBackwardTravelTime = this.filterService.isFilterBackwardTravelTimeEnabled()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filterArrivalDepartureTime written in method via subscribe:call",
+     "file": "src/app/view/editor-filter-view/editor-filter-view.component.ts",
+     "line": 76,
+     "snippet": "this.filterArrivalDepartureTime = this.filterService.isFilterArrivalDepartureTimeEnabled()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filterShowNonStopTime written in method via subscribe:call",
+     "file": "src/app/view/editor-filter-view/editor-filter-view.component.ts",
+     "line": 77,
+     "snippet": "this.filterShowNonStopTime = this.filterService.isFilterShowNonStopTimeEnabled()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filterTravelTime written in method via subscribe:call",
+     "file": "src/app/view/editor-filter-view/editor-filter-view.component.ts",
+     "line": 78,
+     "snippet": "this.filterTravelTime = this.filterService.isFilterTravelTimeEnabled()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filterTrainrunName written in method via subscribe:call",
+     "file": "src/app/view/editor-filter-view/editor-filter-view.component.ts",
+     "line": 80,
+     "snippet": "this.filterTrainrunName = this.filterService.isFilterTrainrunNameEnabled()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filterConnections written in method via subscribe:call",
+     "file": "src/app/view/editor-filter-view/editor-filter-view.component.ts",
+     "line": 81,
+     "snippet": "this.filterConnections = this.filterService.isFilterConnectionsEnabled()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filterAllEmptyNodes written in method via subscribe:call",
+     "file": "src/app/view/editor-filter-view/editor-filter-view.component.ts",
+     "line": 85,
+     "snippet": "this.filterAllEmptyNodes = !this.filterService.isFilteringAllEmptyNodes()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filterAllNonStopNodes written in method via subscribe:call",
+     "file": "src/app/view/editor-filter-view/editor-filter-view.component.ts",
+     "line": 83,
+     "snippet": "this.filterAllNonStopNodes = !this.filterService.isFilteringAllNonStopNodes()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "displayNodesFullName written in method via subscribe:call",
+     "file": "src/app/view/editor-filter-view/editor-filter-view.component.ts",
+     "line": 84,
+     "snippet": "this.displayNodesFullName = this.filterService.isDisplayingNodesFullName()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filterNotes written in method via subscribe:call",
+     "file": "src/app/view/editor-filter-view/editor-filter-view.component.ts",
+     "line": 82,
+     "snippet": "this.filterNotes = !this.filterService.isFilterNotesEnabled()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "filterService.isTrainrunFilteringActive(), isFilterTrainrunCategoryEnabled(), isFilterTrainrunFrequencyEnabled(), isFilterTrainrunTimeCategoryEnabled(), isFilterDirectionEnabled(), isFilterSymmetryEnabled(), isFilteringTrainrunLabels(), isFilteringNodeLabels(), isFilteringNoteLabels(), isDisplayFilteringActive(), isNodeFilteringActive(), getFilterSettings(), isAnyFilterActive(), isFilterSettingEnabled(), isActiveFilterSettingEqual()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "dataService.getTrainrunCategories(), getTrainrunFrequencies(), getTrainrunTimeCategories()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "versionControlService.getVariantIsWritable()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FilterableLabelFilterComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "filterService": "FilterService",
+    "dataService": "DataService",
+    "versionControlService": "VersionControlService"
+   },
+   "children": {
+    "resolved": [
+     "FilterableLabelFilterComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 58
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "hasFilteringTrainrunLabels",
+     "hasFilteringNodeLabels",
+     "hasFilteringNoteLabels",
+     "timeDisplayPrecision",
+     "filterDirectionArrows",
+     "filterAsymmetryArrows",
+     "filterBackwardTravelTime",
+     "filterArrivalDepartureTime",
+     "filterShowNonStopTime",
+     "filterTravelTime",
+     "filterTrainrunName",
+     "filterConnections",
+     "filterAllEmptyNodes",
+     "filterAllNonStopNodes",
+     "displayNodesFullName",
+     "filterNotes",
+     "activeEditFilterSettingId",
+     "activeFilterName"
+    ],
+    "service": [
+     "filterService",
+     "dataService",
+     "versionControlService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FilterableLabelFilterComponent",
+   "file": "src/app/view/editor-filter-view/filterable-label-filter/filterable-label-filter.component.ts",
+   "line": 14,
+   "selector": "sbb-filterable-label-filter-view",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "filterableLabelGroups written in subscribe (.subscribe)",
+     "file": "src/app/view/editor-filter-view/filterable-label-filter/filterable-label-filter.component.ts",
+     "line": 36,
+     "snippet": "this.filterableLabelGroups = this.labelGroupService.getLabelGroupsFromLabelRef( this.translateComponentLabelRef(), )",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filterableLabelGroups written in subscribe (.subscribe)",
+     "file": "src/app/view/editor-filter-view/filterable-label-filter/filterable-label-filter.component.ts",
+     "line": 42,
+     "snippet": "this.filterableLabelGroups = this.labelGroupService.getLabelGroupsFromLabelRef( this.translateComponentLabelRef(), )",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "labelService.getLabelsFromLabelRef(), getLabelsFromLabelGroupId()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "filterService.getFilterNodeLabels(), getFilterNoteLabels(), getFilterTrainrunLabels(), isFilteringNodeLabels(), isFilteringNoteLabels(), isFilteringTrainrunLabels()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "labelService": "LabelService",
+    "filterService": "FilterService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 5
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "componentLabelRef",
+     "filterableLabelGroups"
+    ],
+    "service": [
+     "labelService",
+     "filterService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EditorMainViewComponent",
+   "file": "src/app/view/editor-main-view/editor-main-view.component.ts",
+   "line": 49,
+   "selector": "sbb-editor-main-view",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EditorMenuComponent",
+   "file": "src/app/view/editor-menu/editor-menu.component.ts",
+   "line": 25,
+   "selector": "sbb-editor-menu",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "streckengrafikZoomFactor written in subscribe (.subscribe)",
+     "file": "src/app/view/editor-menu/editor-menu.component.ts",
+     "line": 84,
+     "snippet": "this.streckengrafikZoomFactor = sliderChangeInfo.zoom",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "zoomFactor written in subscribe (.subscribe)",
+     "file": "src/app/view/editor-menu/editor-menu.component.ts",
+     "line": 64,
+     "snippet": "this.zoomFactor = changedZoomFactor",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "versionControlService.getVariantIsWritable()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "filterService.isAnyFilterActive(), isTemporaryDisableFilteringOfItemsInViewEnabled()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "uiInteractionService.getEditorMode()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "nodeService.getNodes()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "trainrunService.getSelectedTrainrun()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "versionControlService": "VersionControlService",
+    "filterService": "FilterService",
+    "uiInteractionService": "UiInteractionService",
+    "nodeService": "NodeService",
+    "trainrunService": "TrainrunService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 35
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "disableBackend",
+     "label$",
+     "isWritable$",
+     "modified$",
+     "streckengrafikZoomFactor",
+     "zoomFactor"
+    ],
+    "service": [
+     "versionControlService",
+     "filterService",
+     "uiInteractionService",
+     "nodeService",
+     "trainrunService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EditorPropertiesViewComponent",
+   "file": "src/app/view/editor-properties-view-component/editor-properties-view.component.ts",
+   "line": 10,
+   "selector": "sbb-editor-properties-view-component",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "uiInteractionService.getActiveTheme()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "uiInteractionService": "UiInteractionService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 28
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "activeColorTheme",
+     "colorThemeOptions",
+     "activeBackgroundColor",
+     "activeDarkBackgroundColor",
+     "activeTravelTimeCreationEstimatorType",
+     "travelTimeCreationEstimatorTypeOptions",
+     "activeTrafficSideType",
+     "trafficSideTypeOptions",
+     "activeStreckengrafikRenderingType",
+     "streckengrafikRenderingTypeOptions"
+    ],
+    "service": [
+     "uiInteractionService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EditorNodeDetailViewComponent",
+   "file": "src/app/view/editor-side-view/editor-node-detail-view/editor-node-detail-view.component.ts",
+   "line": 40,
+   "selector": "sbb-editor-node-detail-view",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/view/editor-side-view/editor-node-detail-view/editor-node-detail-view.component.ts",
+     "line": 224,
+     "snippet": "this.cd.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "versionControlService.getVariantIsWritable()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "versionControlService": "VersionControlService"
+   },
+   "children": {
+    "resolved": [
+     "KnotenAuslastungViewComponent",
+     "ToggleSwitchButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 22
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "nodeProperties",
+     "separatorKeysCodes",
+     "nodeLabelsAutoCompleteOptions",
+     "disableBackend"
+    ],
+    "service": [
+     "versionControlService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EditorSideViewComponent",
+   "file": "src/app/view/editor-side-view/editor-side-view.component.ts",
+   "line": 3,
+   "selector": "sbb-editor-side-view",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "EditorNodeDetailViewComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "EditorNodeDetailViewComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EditorToolsViewComponent",
+   "file": "src/app/view/editor-tools-view-component/editor-tools-view.component.ts",
+   "line": 47,
+   "selector": "sbb-editor-tools-view-component",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "uiInteractionService.getEditorMode()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "versionControlService.getVariantIsWritable()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "uiInteractionService": "UiInteractionService",
+    "versionControlService": "VersionControlService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 19
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "uiInteractionService",
+     "versionControlService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ErrorViewComponent",
+   "file": "src/app/view/error-view/error-view.component.ts",
+   "line": 6,
+   "selector": "sbb-error-view",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "activatedRoute": "ActivatedRoute"
+   },
+   "children": {
+    "resolved": [
+     "PageLayoutComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "activatedRoute"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FilterMainSideViewComponent",
+   "file": "src/app/view/filter-main-side-view/filter-main-side-view.component.ts",
+   "line": 26,
+   "selector": "sbb-filter-main-side-view",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "mode written in method via subscribe:call",
+     "file": "src/app/view/filter-main-side-view/filter-main-side-view.component.ts",
+     "line": 174,
+     "snippet": "this.mode = mode as LayoutMode",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "type written in subscribe (.subscribe)",
+     "file": "src/app/view/filter-main-side-view/filter-main-side-view.component.ts",
+     "line": 107,
+     "snippet": "this.type = type",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "mainViewMode written in subscribe (.subscribe)",
+     "file": "src/app/view/filter-main-side-view/filter-main-side-view.component.ts",
+     "line": 155,
+     "snippet": "this.mainViewMode = mainViewMode",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "mainViewMode written in subscribe (.subscribe)",
+     "file": "src/app/view/filter-main-side-view/filter-main-side-view.component.ts",
+     "line": 160,
+     "snippet": "this.mainViewMode = mainViewMode",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "filterMainSideViewElement.nativeElement"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "VariantViewComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "EditorFilterViewComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "EditorEditToolsViewComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "EditorToolsViewComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "EditorPropertiesViewComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "StreckengrafikComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "EditorMenuComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "TrainrunAndSectionDialogComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "BaseDataDialogComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ConfirmationDialogComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "NoteDialogComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "EditorSideViewComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PerlenketteComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "filterMainSideViewElement": "ElementRef"
+   },
+   "children": {
+    "resolved": [
+     "ColumnLayoutComponent",
+     "VariantViewComponent",
+     "EditorFilterViewComponent",
+     "EditorEditToolsViewComponent",
+     "EditorToolsViewComponent",
+     "EditorPropertiesViewComponent",
+     "EditorMainViewComponent",
+     "StreckengrafikComponent",
+     "OriginDestinationComponent",
+     "EditorMenuComponent",
+     "TrainrunAndSectionDialogComponent",
+     "BaseDataDialogComponent",
+     "ConfirmationDialogComponent",
+     "NoteDialogComponent",
+     "LogNotificationToastComponent",
+     "EditorSideViewComponent",
+     "PerlenketteComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 3
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "mode",
+     "showToggleAside",
+     "showToggleFilter",
+     "type",
+     "mainViewMode"
+    ],
+    "service": [
+     "filterMainSideViewElement"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "KnotenAuslastungViewComponent",
+   "file": "src/app/view/knoten-auslastung-view/knoten-auslastung-view.component.ts",
+   "line": 15,
+   "selector": "sbb-knoten-auslastung-view",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LanguageSelectorComponent",
+   "file": "src/app/view/language-selector/language-selector.component.ts",
+   "line": 3,
+   "selector": "sbb-language-selector",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 4
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "currentLanguage",
+     "variantClass"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NavigationBarComponent",
+   "file": "src/app/view/navigation-bar/navigation-bar.component.ts",
+   "line": 11,
+   "selector": "sbb-navigation-bar",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "currentDefinitions written in subscribe (.subscribe)",
+     "file": "src/app/view/navigation-bar/navigation-bar.component.ts",
+     "line": 98,
+     "snippet": "this.currentDefinitions = definitionHandler && params ? definitionHandler.definition.then(params) : []",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 3
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "currentDefinitions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PageLayoutComponent",
+   "file": "src/app/view/page-layout/page-layout.component.ts",
+   "line": 3,
+   "selector": "sbb-page-layout",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ProjectDialogComponent",
+   "file": "src/app/view/project/project-dialog/project-dialog.component.ts",
+   "line": 8,
+   "selector": "sbb-project-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ProjectFormComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isNewProject",
+     "formModel"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ProjectFormComponent",
+   "file": "src/app/view/project/project-dialog/project-form/project-form.component.ts",
+   "line": 6,
+   "selector": "sbb-project-form",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 18
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "model",
+     "separatorKeysCodes"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ProjectsViewComponent",
+   "file": "src/app/view/project/projects-view/projects-view.component.ts",
+   "line": 18,
+   "selector": "sbb-projects-view",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "projectService.loadProjects()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "uiInteractionService.showConfirmationDiagramDialog()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "projectControllerBackendService.unarchiveProject(), getProject(), updateProject(), archiveProject()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ConfirmationDialogComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "projectService": "ProjectsViewService",
+    "uiInteractionService": "UiInteractionService",
+    "projectControllerBackendService": "ProjectControllerBackendService",
+    "dialog": "SbbDialog"
+   },
+   "children": {
+    "resolved": [
+     "PageLayoutComponent",
+     "ToggleSwitchButtonComponent",
+     "CardGridComponent",
+     "CardComponent",
+     "ConfirmationDialogComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "searchControl",
+     "showArchiveControl",
+     "destroyed",
+     "projectSubject"
+    ],
+    "service": [
+     "projectService",
+     "uiInteractionService",
+     "projectControllerBackendService",
+     "dialog"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SlotComponent",
+   "file": "src/app/view/slots-view/slot/slot.component.ts",
+   "line": 5,
+   "selector": "sbb-slot",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ActionMenuComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "title",
+     "actions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SlotsViewComponent",
+   "file": "src/app/view/slots-view/slots-view.component.ts",
+   "line": 3,
+   "selector": "sbb-slots-view",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ToggleSwitchButtonComponent",
+   "file": "src/app/view/toggle-switch-button/toggle-switch-button.component.ts",
+   "line": 3,
+   "selector": "sbb-toggle-switch-button",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "disabled",
+     "labelFalse",
+     "checked",
+     "labelTrue"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "VariantDialogComponent",
+   "file": "src/app/view/variant/variant-dialog/variant-dialog.component.ts",
+   "line": 8,
+   "selector": "sbb-variant-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "VariantFormComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isNewVariant",
+     "formModel"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "VariantFormComponent",
+   "file": "src/app/view/variant/variant-dialog/variant-form/variant-form.component.ts",
+   "line": 5,
+   "selector": "sbb-variant-form",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "model"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HistoryEntryComponent",
+   "file": "src/app/view/variant/variant-view/variant-history/history-entry/history-entry.component.ts",
+   "line": 3,
+   "selector": "sbb-history-entry",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "PreviewButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 7
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "version",
+     "actions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "preview"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PreviewButtonComponent",
+   "file": "src/app/view/variant/variant-view/variant-history/preview-button/preview-button.component.ts",
+   "line": 12,
+   "selector": "sbb-preview-button",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isActive"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PublishEntryComponent",
+   "file": "src/app/view/variant/variant-view/variant-history/publish-entry/publish-entry.component.ts",
+   "line": 5,
+   "selector": "sbb-publish-entry",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "HistoryEntryComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "model",
+     "comment",
+     "publishDisabled"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "dropChangedClicked"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ReleasedEntryComponent",
+   "file": "src/app/view/variant/variant-view/variant-history/released-entry/released-entry.component.ts",
+   "line": 6,
+   "selector": "sbb-released-entry",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "HistoryEntryComponent",
+     "VersionEntryLayoutComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "model"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "download",
+     "dropChanges",
+     "ignoreConflict",
+     "restore",
+     "saveAsNewVariant"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SnapshotEntryComponent",
+   "file": "src/app/view/variant/variant-view/variant-history/snapshot-entry/snapshot-entry.component.ts",
+   "line": 5,
+   "selector": "sbb-snapshot-entry",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "HistoryEntryComponent",
+     "VersionEntryLayoutComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "model"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "download",
+     "restore",
+     "saveAsNewVariant"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "VariantHistoryComponent",
+   "file": "src/app/view/variant/variant-view/variant-history/variant-history.component.ts",
+   "line": 22,
+   "selector": "sbb-variant-history",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "lastAddedVersion written in subscribe (.subscribe)",
+     "file": "src/app/view/variant/variant-view/variant-history/variant-history.component.ts",
+     "line": 50,
+     "snippet": "this.lastAddedVersion = versionId",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "VersionEntriesComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "versionEntries",
+     "variant",
+     "lastAddedVersion",
+     "publishDisabled"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "VersionEntriesComponent",
+   "file": "src/app/view/variant/variant-view/variant-history/version-entries/version-entries.component.ts",
+   "line": 15,
+   "selector": "sbb-version-entries",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ReleasedEntryComponent",
+     "PublishEntryComponent",
+     "SnapshotEntryComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 3
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "releasedEntry",
+     "isWritable",
+     "publishEntry",
+     "publishDisabled",
+     "snapshotEntries",
+     "nrDisplayedSnapshots",
+     "model"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "VersionEntryLayoutComponent",
+   "file": "src/app/view/variant/variant-view/variant-history/version-entry-layout/version-entry-layout.component.ts",
+   "line": 4,
+   "selector": "sbb-version-entry-layout",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "state",
+     "message",
+     "titleField",
+     "dateField",
+     "commentField"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "VariantViewComponent",
+   "file": "src/app/view/variant/variant-view/variant-view.component.ts",
+   "line": 11,
+   "selector": "sbb-variant-view",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "versionControlService.variant"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "VariantHistoryComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "versionControlService": "VersionControlService"
+   },
+   "children": {
+    "resolved": [
+     "VariantHistoryComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 7
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "versionControlService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "VariantsViewComponent",
+   "file": "src/app/view/variant/variants-view/variants-view.component.ts",
+   "line": 25,
+   "selector": "sbb-variants-view",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "uiInteractionService.showConfirmationDiagramDialog()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "versionControlService.unarchiveVariantWithId(), archiveVariantWithId()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "projectService.getProject()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "versionsBackendService.getVersionModel(), createSnapshotVersion()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ConfirmationDialogComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "write-inside-async-piped-stream",
+     "detail": "project before projectSubject.next()",
+     "line": 350
+    }
+   ],
+   "injected_types": {
+    "navigationService": "NavigationService",
+    "uiInteractionService": "UiInteractionService",
+    "versionControlService": "VersionControlService",
+    "projectService": "ProjectControllerBackendService",
+    "versionsBackendService": "VersionControllerBackendService",
+    "dialog": "SbbDialog"
+   },
+   "children": {
+    "resolved": [
+     "PageLayoutComponent",
+     "SlotsViewComponent",
+     "SlotComponent",
+     "ToggleSwitchButtonComponent",
+     "CardGridComponent",
+     "CardComponent",
+     "ConfirmationDialogComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "searchControl",
+     "showArchiveControl",
+     "variants",
+     "project",
+     "destroyed",
+     "projectSubject",
+     "projectDataActions"
+    ],
+    "service": [
+     "navigationService",
+     "uiInteractionService",
+     "versionControlService",
+     "projectService",
+     "versionsBackendService",
+     "dialog"
+    ],
+    "unknown": [],
+    "safe": [
+     "projectSubject"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

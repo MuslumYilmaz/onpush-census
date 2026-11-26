@@ -1,0 +1,6237 @@
+{
+ "full_name": "voc0der/ytdl-material",
+ "angular_major": 22,
+ "eager_only": true,
+ "main": true,
+ "results": [
+  {
+   "class": "AppComponent",
+   "file": "src/app/app.component.ts",
+   "line": 31,
+   "selector": "app-root",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "active_download_count written in method via subscribe:call",
+     "file": "src/app/app.component.ts",
+     "line": 533,
+     "snippet": "this.active_download_count = active_downloads.length",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "show_completion_badge written in method via subscribe:call",
+     "file": "src/app/app.component.ts",
+     "line": 538,
+     "snippet": "this.show_completion_badge = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "show_completion_badge written in method via subscribe:call",
+     "file": "src/app/app.component.ts",
+     "line": 614,
+     "snippet": "this.show_completion_badge = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "show_completion_badge written in timer (window.setTimeout)",
+     "file": "src/app/app.component.ts",
+     "line": 617,
+     "snippet": "this.show_completion_badge = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "active_downloads written in method via subscribe:call",
+     "file": "src/app/app.component.ts",
+     "line": 532,
+     "snippet": "this.active_downloads = active_downloads",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "enableDownloadsManager written in method via subscribe:call",
+     "file": "src/app/app.component.ts",
+     "line": 188,
+     "snippet": "this.enableDownloadsManager = this.postsService.config['Extra']['enable_downloads_manager']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "allowThemeChange written in method via subscribe:call",
+     "file": "src/app/app.component.ts",
+     "line": 186,
+     "snippet": "this.allowThemeChange = themingExists ? this.postsService.config['Themes']['allow_theme_change'] : true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "allowSubscriptions written in method via subscribe:call",
+     "file": "src/app/app.component.ts",
+     "line": 187,
+     "snippet": "this.allowSubscriptions = this.postsService.config['Subscriptions']['allow_subscriptions']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "canViewDuplicates written in method via subscribe:call",
+     "file": "src/app/app.component.ts",
+     "line": 189,
+     "snippet": "this.canViewDuplicates = !!this.postsService.config['Extra']['file_manager_enabled'] && this.postsService.hasPermission(",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "hasDuplicateGroups written in method via subscribe:call",
+     "file": "src/app/app.component.ts",
+     "line": 564,
+     "snippet": "this.hasDuplicateGroups = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "hasDuplicateGroups written in method via subscribe:call",
+     "file": "src/app/app.component.ts",
+     "line": 570,
+     "snippet": "this.hasDuplicateGroups = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "hasDuplicateGroups written in subscribe (.subscribe)",
+     "file": "src/app/app.component.ts",
+     "line": 575,
+     "snippet": "this.hasDuplicateGroups = !!(res && res.has_duplicates)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "hasDuplicateGroups written in subscribe (.subscribe)",
+     "file": "src/app/app.component.ts",
+     "line": 577,
+     "snippet": "this.hasDuplicateGroups = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "postsService.theme, viewed_library, config, hasSession(), isShadowReadOnly, isLoggedIn, hasPermission(), subscriptions, user, stoppingShadow"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "router.url"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "NotificationsComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "postsService": "PostsService",
+    "router": "Router",
+    "subscriptionActions": "SubscriptionActionsService"
+   },
+   "children": {
+    "resolved": [
+     "NotificationsComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 35,
+    "library_unknown": 5
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "active_download_count",
+     "show_completion_badge",
+     "active_downloads",
+     "ACTIVE_DOWNLOAD_STEP_LABELS",
+     "enableDownloadsManager",
+     "notification_count",
+     "allowThemeChange",
+     "navigationMatchOptions",
+     "allowSubscriptions",
+     "canViewDuplicates",
+     "hasDuplicateGroups"
+    ],
+    "service": [
+     "postsService",
+     "router",
+     "subscriptionActions"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ArchiveViewerComponent",
+   "file": "src/app/components/archive-viewer/archive-viewer.component.ts",
+   "line": 27,
+   "selector": "app-archive-viewer",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "archives_retrieved written in subscribe (.subscribe)",
+     "file": "src/app/components/archive-viewer/archive-viewer.component.ts",
+     "line": 197,
+     "snippet": "this.archives_retrieved = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "archives_retrieved written in subscribe (.subscribe)",
+     "file": "src/app/components/archive-viewer/archive-viewer.component.ts",
+     "line": 206,
+     "snippet": "this.archives_retrieved = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "matching written in method via subscribe:call",
+     "file": "src/app/components/archive-viewer/archive-viewer.component.ts",
+     "line": 317,
+     "snippet": "this.matching = matching",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selected_uids written in subscribe (.subscribe)",
+     "file": "src/app/components/archive-viewer/archive-viewer.component.ts",
+     "line": 202,
+     "snippet": "this.selected_uids = new Set([...this.selected_uids].filter(uid => available.has(uid)))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selected_uids written in method via subscribe:call",
+     "file": "src/app/components/archive-viewer/archive-viewer.component.ts",
+     "line": 264,
+     "snippet": "this.selected_uids.clear()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "page_index written in method via subscribe:call",
+     "file": "src/app/components/archive-viewer/archive-viewer.component.ts",
+     "line": 318,
+     "snippet": "this.page_index = Math.min(this.page_index, this.page_count - 1)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "uploading_archive written in subscribe (.subscribe)",
+     "file": "src/app/components/archive-viewer/archive-viewer.component.ts",
+     "line": 220,
+     "snippet": "this.uploading_archive = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "uploading_archive written in subscribe (.subscribe)",
+     "file": "src/app/components/archive-viewer/archive-viewer.component.ts",
+     "line": 228,
+     "snippet": "this.uploading_archive = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "uploaded_archive written in subscribe (.subscribe)",
+     "file": "src/app/components/archive-viewer/archive-viewer.component.ts",
+     "line": 222,
+     "snippet": "this.uploaded_archive = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "archives written in subscribe (.subscribe)",
+     "file": "src/app/components/archive-viewer/archive-viewer.component.ts",
+     "line": 199,
+     "snippet": "this.archives = res['archives']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "archives written in method via subscribe:call",
+     "file": "src/app/components/archive-viewer/archive-viewer.component.ts",
+     "line": 263,
+     "snippet": "this.archives = this.archives.filter(archive => !this.selected_uids.has(archive.uid))",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "postsService.subscriptions"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PickerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "postsService": "PostsService"
+   },
+   "children": {
+    "resolved": [
+     "PickerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 19,
+    "library_unknown": 4
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "archives_retrieved",
+     "text_filter",
+     "searchLabel",
+     "subscriptionLabel",
+     "sub_id",
+     "fileTypeLabel",
+     "typeFilterOptions",
+     "type",
+     "orderLabel",
+     "orderOptions",
+     "order",
+     "matching",
+     "selected_uids",
+     "page_index",
+     "page_size",
+     "untitledLabel",
+     "previousPageLabel",
+     "nextPageLabel",
+     "files",
+     "upload_sub_id",
+     "uploadTypeOptions",
+     "upload_type",
+     "uploading_archive",
+     "uploaded_archive",
+     "archives"
+    ],
+    "service": [
+     "postsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConcurrentStreamComponent",
+   "file": "src/app/components/concurrent-stream/concurrent-stream.component.ts",
+   "line": 8,
+   "selector": "app-concurrent-stream",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "server_already_exists written in subscribe (.subscribe)",
+     "file": "src/app/components/concurrent-stream/concurrent-stream.component.ts",
+     "line": 81,
+     "snippet": "this.server_already_exists = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "server_already_exists written in subscribe (.subscribe)",
+     "file": "src/app/components/concurrent-stream/concurrent-stream.component.ts",
+     "line": 85,
+     "snippet": "this.server_already_exists = true",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 5,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "watch_together_clicked",
+     "started",
+     "server_already_exists",
+     "server_mode"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CustomPlaylistsComponent",
+   "file": "src/app/components/custom-playlists/custom-playlists.component.ts",
+   "line": 17,
+   "selector": "app-custom-playlists",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "playlists written in subscribe (.subscribe)",
+     "file": "src/app/components/custom-playlists/custom-playlists.component.ts",
+     "line": 48,
+     "snippet": "this.playlists = res['playlists']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "playlists written in subscribe (.subscribe)",
+     "file": "src/app/components/custom-playlists/custom-playlists.component.ts",
+     "line": 114,
+     "snippet": "this.playlists = this.playlists.filter(existing_playlist => existing_playlist.id !== playlist.id)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "postsService.locale, isLoggedIn, token"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "UnifiedFileCardComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "postsService": "PostsService"
+   },
+   "children": {
+    "resolved": [
+     "UnifiedFileCardComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "playlists"
+    ],
+    "service": [
+     "postsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DownloadsComponent",
+   "file": "src/app/components/downloads/downloads.component.ts",
+   "line": 24,
+   "selector": "app-downloads",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "downloads written in subscribe (.subscribe)",
+     "file": "src/app/components/downloads/downloads.component.ts",
+     "line": 197,
+     "snippet": "this.downloads = this.groupDownloadsForDisplay(this.raw_downloads)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "running_download_exists written in subscribe (.subscribe)",
+     "file": "src/app/components/downloads/downloads.component.ts",
+     "line": 201,
+     "snippet": "this.running_download_exists = !!this.raw_downloads.find(download => !download['paused'] && !download['finished'])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "paused_download_exists written in subscribe (.subscribe)",
+     "file": "src/app/components/downloads/downloads.component.ts",
+     "line": 200,
+     "snippet": "this.paused_download_exists = !!this.raw_downloads.find(download => download['paused'] && !download['error'])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "failed_download_exists written in subscribe (.subscribe)",
+     "file": "src/app/components/downloads/downloads.component.ts",
+     "line": 202,
+     "snippet": "this.failed_download_exists = this.raw_downloads.some(download => this.isFailedDownload(download))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "clearable_download_exists written in subscribe (.subscribe)",
+     "file": "src/app/components/downloads/downloads.component.ts",
+     "line": 203,
+     "snippet": "this.clearable_download_exists = this.raw_downloads.some(download => download['finished'] || download['paused'])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "downloads_retrieved written in subscribe (.subscribe)",
+     "file": "src/app/components/downloads/downloads.component.ts",
+     "line": 206,
+     "snippet": "this.downloads_retrieved = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "downloads_retrieved written in subscribe (.subscribe)",
+     "file": "src/app/components/downloads/downloads.component.ts",
+     "line": 210,
+     "snippet": "this.downloads_retrieved = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "downloads_load_error written in subscribe (.subscribe)",
+     "file": "src/app/components/downloads/downloads.component.ts",
+     "line": 193,
+     "snippet": "this.downloads_load_error = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "downloads_load_error written in subscribe (.subscribe)",
+     "file": "src/app/components/downloads/downloads.component.ts",
+     "line": 211,
+     "snippet": "this.downloads_load_error = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "downloads_total_count written in method via subscribe:call",
+     "file": "src/app/components/downloads/downloads.component.ts",
+     "line": 256,
+     "snippet": "this.downloads_total_count = Number.isFinite(total_count) && total_count >= 0 ? Math.floor(total_count) : returned_downl",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "pageIndex written in method via subscribe:call",
+     "file": "src/app/components/downloads/downloads.component.ts",
+     "line": 262,
+     "snippet": "this.pageIndex = Math.floor(returned_page)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "pageSize written in method via subscribe:call",
+     "file": "src/app/components/downloads/downloads.component.ts",
+     "line": 267,
+     "snippet": "this.pageSize = Math.floor(returned_page_size)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PickerComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "downloads (subscribe); the same function just assigned downloads",
+     "line": 198
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "PickerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 14,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "downloads",
+     "running_download_exists",
+     "paused_download_exists",
+     "failed_download_exists",
+     "clearable_download_exists",
+     "downloads_retrieved",
+     "downloads_load_error",
+     "STEP_INDEX_TO_LABEL",
+     "downloadActions",
+     "moreActionsLabel",
+     "downloads_total_count",
+     "pageIndex",
+     "pageSize",
+     "perPageLabel",
+     "pageSizeOptions",
+     "previousPageLabel",
+     "nextPageLabel"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DuplicatesComponent",
+   "file": "src/app/components/duplicates/duplicates.component.ts",
+   "line": 19,
+   "selector": "app-duplicates",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "duplicates_retrieved written in subscribe (.subscribe)",
+     "file": "src/app/components/duplicates/duplicates.component.ts",
+     "line": 94,
+     "snippet": "this.duplicates_retrieved = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "duplicates_retrieved written in subscribe (.subscribe)",
+     "file": "src/app/components/duplicates/duplicates.component.ts",
+     "line": 100,
+     "snippet": "this.duplicates_retrieved = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "duplicate_groups written in subscribe (.subscribe)",
+     "file": "src/app/components/duplicates/duplicates.component.ts",
+     "line": 93,
+     "snippet": "this.duplicate_groups = Array.isArray(res && res.duplicates) ? res.duplicates : []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "duplicate_groups written in method via subscribe:call",
+     "file": "src/app/components/duplicates/duplicates.component.ts",
+     "line": 118,
+     "snippet": "groups.sort((a, b) => Number(b.duplicate_count || 0) - Number(a.duplicate_count || 0) || Number(b.newest_registered || 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "duplicate_groups written in method via subscribe:call",
+     "file": "src/app/components/duplicates/duplicates.component.ts",
+     "line": 122,
+     "snippet": "groups.sort((a, b) => this.getGroupTitle(a).localeCompare(this.getGroupTitle(b)))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "duplicate_groups written in method via subscribe:call",
+     "file": "src/app/components/duplicates/duplicates.component.ts",
+     "line": 125,
+     "snippet": "groups.sort((a, b) => Number(b.newest_registered || 0) - Number(a.newest_registered || 0))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "load_failed written in subscribe (.subscribe)",
+     "file": "src/app/components/duplicates/duplicates.component.ts",
+     "line": 95,
+     "snippet": "this.load_failed = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "load_failed written in subscribe (.subscribe)",
+     "file": "src/app/components/duplicates/duplicates.component.ts",
+     "line": 101,
+     "snippet": "this.load_failed = this.duplicate_groups.length === 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "page_index written in method via subscribe:call",
+     "file": "src/app/components/duplicates/duplicates.component.ts",
+     "line": 129,
+     "snippet": "this.page_index = Math.min(this.page_index, Math.max(0, this.page_count - 1))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "sorted written in method via subscribe:call",
+     "file": "src/app/components/duplicates/duplicates.component.ts",
+     "line": 127,
+     "snippet": "this.sorted = groups",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "expanded written in subscribe (.subscribe)",
+     "file": "src/app/components/duplicates/duplicates.component.ts",
+     "line": 254,
+     "snippet": "this.expanded.delete(group.duplicate_key)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "removing_duplicate_key written in subscribe (.subscribe)",
+     "file": "src/app/components/duplicates/duplicates.component.ts",
+     "line": 249,
+     "snippet": "this.removing_duplicate_key = group.duplicate_key",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "removing_duplicate_key written in subscribe (.subscribe)",
+     "file": "src/app/components/duplicates/duplicates.component.ts",
+     "line": 251,
+     "snippet": "this.removing_duplicate_key = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "removing_duplicate_key written in subscribe (.subscribe)",
+     "file": "src/app/components/duplicates/duplicates.component.ts",
+     "line": 261,
+     "snippet": "this.removing_duplicate_key = null",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "postsService.isLoggedIn, token"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PickerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "postsService": "PostsService"
+   },
+   "children": {
+    "resolved": [
+     "PickerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 9,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "duplicates_retrieved",
+     "duplicate_groups",
+     "load_failed",
+     "orderLabel",
+     "orderOptions",
+     "order",
+     "page_index",
+     "sorted",
+     "expanded",
+     "removing_duplicate_key",
+     "previousPageLabel",
+     "nextPageLabel"
+    ],
+    "service": [
+     "postsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LoginComponent",
+   "file": "src/app/components/login/login.component.ts",
+   "line": 14,
+   "selector": "app-login",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "loggingIn written in subscribe (.subscribe)",
+     "file": "src/app/components/login/login.component.ts",
+     "line": 160,
+     "snippet": "this.loggingIn = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loggingIn written in subscribe (.subscribe)",
+     "file": "src/app/components/login/login.component.ts",
+     "line": 167,
+     "snippet": "this.loggingIn = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "registering written in subscribe (.subscribe)",
+     "file": "src/app/components/login/login.component.ts",
+     "line": 207,
+     "snippet": "this.registering = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "registering written in subscribe (.subscribe)",
+     "file": "src/app/components/login/login.component.ts",
+     "line": 220,
+     "snippet": "this.registering = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "oidcRedirecting written in method via subscribe:call",
+     "file": "src/app/components/login/login.component.ts",
+     "line": 247,
+     "snippet": "this.oidcRedirecting = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "headerSigningIn written in method via subscribe:call",
+     "file": "src/app/components/login/login.component.ts",
+     "line": 235,
+     "snippet": "this.headerSigningIn = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "headerSigningIn written in unknown-callback (.headerLogin)",
+     "file": "src/app/components/login/login.component.ts",
+     "line": 238,
+     "snippet": "this.headerSigningIn = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "mode written in method via subscribe:call",
+     "file": "src/app/components/login/login.component.ts",
+     "line": 125,
+     "snippet": "this.mode = mode",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "oidcEnabled written in subscribe (.subscribe)",
+     "file": "src/app/components/login/login.component.ts",
+     "line": 103,
+     "snippet": "this.oidcEnabled = this.postsService.isOIDCEnabled()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "headerAuthEnabled written in subscribe (.subscribe)",
+     "file": "src/app/components/login/login.component.ts",
+     "line": 114,
+     "snippet": "this.headerAuthEnabled = this.postsService.isHeaderAuthEnabled()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "src/app/components/login/login.component.ts",
+     "line": 108,
+     "snippet": "this.error = $localize`:OIDC sign-in refused:That sign-in did not start in this tab, so it was not used.`",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in method via subscribe:call",
+     "file": "src/app/components/login/login.component.ts",
+     "line": 126,
+     "snippet": "this.error = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "src/app/components/login/login.component.ts",
+     "line": 164,
+     "snippet": "this.error = $localize`:Login failed unknown error:Login failed, unknown error.`",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "src/app/components/login/login.component.ts",
+     "line": 171,
+     "snippet": "this.error = $localize`:Login wrong credentials:User name or password is incorrect!`",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "src/app/components/login/login.component.ts",
+     "line": 173,
+     "snippet": "this.error = $localize`:Login server unreachable:Login failed, cannot connect to the server.`",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "src/app/components/login/login.component.ts",
+     "line": 175,
+     "snippet": "this.error = $localize`:Login rate limited:Too many authentication requests. Please wait and try again.`",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "src/app/components/login/login.component.ts",
+     "line": 177,
+     "snippet": "this.error = error_message || $localize`:Login failed unknown error:Login failed, unknown error.`",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "src/app/components/login/login.component.ts",
+     "line": 217,
+     "snippet": "this.error = $localize`:Registration failed unknown error:Failed to register user, unknown error.`",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "src/app/components/login/login.component.ts",
+     "line": 222,
+     "snippet": "this.error = err.error",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "src/app/components/login/login.component.ts",
+     "line": 224,
+     "snippet": "this.error = this.getErrorMessage(err) || $localize`:Registration failed unknown error:Failed to register user, unknown ",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in method via subscribe:call",
+     "file": "src/app/components/login/login.component.ts",
+     "line": 236,
+     "snippet": "this.error = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in unknown-callback (.headerLogin)",
+     "file": "src/app/components/login/login.component.ts",
+     "line": 239,
+     "snippet": "this.error = error || $localize`:Header login failed unknown error:Signing in through the reverse proxy failed.`",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in method via subscribe:call",
+     "file": "src/app/components/login/login.component.ts",
+     "line": 248,
+     "snippet": "this.error = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "registrationEnabled written in subscribe (.subscribe)",
+     "file": "src/app/components/login/login.component.ts",
+     "line": 119,
+     "snippet": "this.registrationEnabled = this.postsService.config['Users'] && this.postsService.config['Users']['allow_registration']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loginUsernameInput written in subscribe (.subscribe)",
+     "file": "src/app/components/login/login.component.ts",
+     "line": 210,
+     "snippet": "this.loginUsernameInput = name",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showPassword written in method via subscribe:call",
+     "file": "src/app/components/login/login.component.ts",
+     "line": 128,
+     "snippet": "this.showPassword = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loginPasswordInput written in subscribe (.subscribe)",
+     "file": "src/app/components/login/login.component.ts",
+     "line": 211,
+     "snippet": "this.loginPasswordInput = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "registrationPasswordInput written in subscribe (.subscribe)",
+     "file": "src/app/components/login/login.component.ts",
+     "line": 212,
+     "snippet": "this.registrationPasswordInput = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "registrationPasswordConfirmationInput written in subscribe (.subscribe)",
+     "file": "src/app/components/login/login.component.ts",
+     "line": 213,
+     "snippet": "this.registrationPasswordConfirmationInput = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "notice written in method via subscribe:call",
+     "file": "src/app/components/login/login.component.ts",
+     "line": 127,
+     "snippet": "this.notice = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "notice written in subscribe (.subscribe)",
+     "file": "src/app/components/login/login.component.ts",
+     "line": 215,
+     "snippet": "this.notice = $localize`:Registration succeeded:Registered ${name}:user name:. Log in to continue.`",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "postsService.getBaseTitle()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "postsService": "PostsService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 9,
+    "library_unknown": 6
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "loggingIn",
+     "registering",
+     "oidcRedirecting",
+     "headerSigningIn",
+     "mode",
+     "oidcEnabled",
+     "headerAuthEnabled",
+     "error",
+     "registrationEnabled",
+     "loginUsernameInput",
+     "showPassword",
+     "loginPasswordInput",
+     "registrationUsernameInput",
+     "registrationPasswordInput",
+     "registrationPasswordConfirmationInput",
+     "notice",
+     "showPasswordLabel",
+     "hidePasswordLabel"
+    ],
+    "service": [
+     "postsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": true,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LogsViewerComponent",
+   "file": "src/app/components/logs-viewer/logs-viewer.component.ts",
+   "line": 11,
+   "selector": "app-logs-viewer",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "logs_text written in subscribe (.subscribe)",
+     "file": "src/app/components/logs-viewer/logs-viewer.component.ts",
+     "line": 46,
+     "snippet": "this.logs_text = res['logs']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "logs_text written in subscribe (.subscribe)",
+     "file": "src/app/components/logs-viewer/logs-viewer.component.ts",
+     "line": 103,
+     "snippet": "this.logs_text = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "logs_loading written in method via subscribe:call",
+     "file": "src/app/components/logs-viewer/logs-viewer.component.ts",
+     "line": 42,
+     "snippet": "this.logs_loading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "logs_loading written in subscribe (.subscribe)",
+     "file": "src/app/components/logs-viewer/logs-viewer.component.ts",
+     "line": 44,
+     "snippet": "this.logs_loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "logs_loading written in subscribe (.subscribe)",
+     "file": "src/app/components/logs-viewer/logs-viewer.component.ts",
+     "line": 71,
+     "snippet": "this.logs_loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "logs written in subscribe (.subscribe)",
+     "file": "src/app/components/logs-viewer/logs-viewer.component.ts",
+     "line": 47,
+     "snippet": "this.logs = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "logs written in subscribe (.subscribe)",
+     "file": "src/app/components/logs-viewer/logs-viewer.component.ts",
+     "line": 58,
+     "snippet": "this.logs.push({ text: log_line, level: level })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "logs written in subscribe (.subscribe)",
+     "file": "src/app/components/logs-viewer/logs-viewer.component.ts",
+     "line": 102,
+     "snippet": "this.logs = []",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PickerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "PickerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "linesLabel",
+     "lineOptions",
+     "requested_lines",
+     "logs_text",
+     "logs_loading",
+     "logs"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ManageRoleComponent",
+   "file": "src/app/components/manage-role/manage-role.component.ts",
+   "line": 8,
+   "selector": "app-manage-role",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "permissions written in subscribe (.subscribe)",
+     "file": "src/app/components/manage-role/manage-role.component.ts",
+     "line": 72,
+     "snippet": "this.permissions[permission] = previous",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "permissions written in subscribe (.subscribe)",
+     "file": "src/app/components/manage-role/manage-role.component.ts",
+     "line": 75,
+     "snippet": "this.permissions[permission] = previous",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "role",
+     "available_permissions",
+     "permissionToLabel",
+     "permissionChoices",
+     "permissions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ManageUserComponent",
+   "file": "src/app/components/manage-user/manage-user.component.ts",
+   "line": 20,
+   "selector": "app-manage-user",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "currentPasswordInput written in subscribe (.subscribe)",
+     "file": "src/app/components/manage-user/manage-user.component.ts",
+     "line": 125,
+     "snippet": "this.currentPasswordInput = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "currentPasswordInput written in subscribe (.subscribe)",
+     "file": "src/app/components/manage-user/manage-user.component.ts",
+     "line": 131,
+     "snippet": "this.currentPasswordInput = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "newPasswordInput written in subscribe (.subscribe)",
+     "file": "src/app/components/manage-user/manage-user.component.ts",
+     "line": 124,
+     "snippet": "this.newPasswordInput = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "settingNewPassword written in subscribe (.subscribe)",
+     "file": "src/app/components/manage-user/manage-user.component.ts",
+     "line": 117,
+     "snippet": "this.settingNewPassword = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "settingNewPassword written in subscribe (.subscribe)",
+     "file": "src/app/components/manage-user/manage-user.component.ts",
+     "line": 128,
+     "snippet": "this.settingNewPassword = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "passwordError written in subscribe (.subscribe)",
+     "file": "src/app/components/manage-user/manage-user.component.ts",
+     "line": 119,
+     "snippet": "this.passwordError = passwordChangeError(null)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "passwordError written in subscribe (.subscribe)",
+     "file": "src/app/components/manage-user/manage-user.component.ts",
+     "line": 129,
+     "snippet": "this.passwordError = passwordChangeError(message)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "postsService.user"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "postsService": "PostsService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 8,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "user",
+     "currentPasswordInput",
+     "currentPasswordLabel",
+     "newPasswordInput",
+     "newPasswordLabel",
+     "settingNewPassword",
+     "passwordError",
+     "available_permissions",
+     "permissionToLabel",
+     "permissionChoices",
+     "permissions"
+    ],
+    "service": [
+     "postsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MediaLibraryComponent",
+   "file": "src/app/components/media-library/media-library.component.ts",
+   "line": 44,
+   "selector": "app-media-library",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "file_count written in method via subscribe:call",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 985,
+     "snippet": "this.file_count = res['file_count'] as number",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "file_count written in method via subscribe:call",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 990,
+     "snippet": "this.file_count = this.paged_data?.length ?? this.file_count",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "playlistLibraryItems written in subscribe (.subscribe)",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 696,
+     "snippet": "this.playlistLibraryItems = this.sub_id ? playlists.filter(playlist => playlist.source_sub_id === this.sub_id) : playlis",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "playlistLibraryItems written in subscribe (.subscribe)",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 1893,
+     "snippet": "this.playlistLibraryItems = this.playlistLibraryItems.filter(existing_playlist => existing_playlist.id !== playlist_id)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "narrowScreen written in method via listener:ref",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 1679,
+     "snippet": "this.narrowScreen = narrow_screen",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedFilters written in method via unknown-callback:call",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 773,
+     "snippet": "this.selectedFilters = this.selectedFilters.filter(existing_filter => existing_filter !== filter_key)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedFilters written in method via unknown-callback:call",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 776,
+     "snippet": "this.selectedFilters = this.selectedFilters.filter(existing_filter => { const filter_definition = this.getFilterDefiniti",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedFilters written in method via subscribe:call",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 873,
+     "snippet": "this.selectedFilters = sanitized_filters",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "playlistLibraryReceived written in method via subscribe:call",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 693,
+     "snippet": "this.playlistLibraryReceived = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "playlistLibraryReceived written in subscribe (.subscribe)",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 697,
+     "snippet": "this.playlistLibraryReceived = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "downloading_content written in subscribe (.subscribe)",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 1084,
+     "snippet": "this.downloading_content[file.uid] = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "downloading_content written in subscribe (.subscribe)",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 1862,
+     "snippet": "this.downloading_content[playlist_id] = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "normal_files_received written in subscribe (.subscribe)",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 301,
+     "snippet": "this.normal_files_received = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "normal_files_received written in method via subscribe:call",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 927,
+     "snippet": "this.normal_files_received = cache_mode || had_loaded_files",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "normal_files_received written in subscribe (.subscribe)",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 957,
+     "snippet": "this.normal_files_received = had_loaded_files",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "normal_files_received written in method via subscribe:call",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 997,
+     "snippet": "this.normal_files_received = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "paged_data written in subscribe (.subscribe)",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 300,
+     "snippet": "this.paged_data = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "paged_data written in method via subscribe:call",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 987,
+     "snippet": "this.paged_data = append ? this.mergeFiles(this.paged_data ?? [], files) : files",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "paged_data written in method via subscribe:call",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 1149,
+     "snippet": "this.paged_data.splice(index, 1)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "visibleVideoRowStart written in method via timer:call",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 1425,
+     "snippet": "this.visibleVideoRowStart = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "visibleVideoRowStart written in method via timer:call",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 1433,
+     "snippet": "this.visibleVideoRowStart = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "visibleVideoRowStart written in method via timer:call",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 1459,
+     "snippet": "this.visibleVideoRowStart = start_row",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "listLayoutContentWidth written in method via listener:ref",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 1693,
+     "snippet": "this.listLayoutContentWidth = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "listLayoutContentWidth written in method via listener:ref",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 1699,
+     "snippet": "this.listLayoutContentWidth = content_width > 0 ? content_width : null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "renderedVideoRows written in method via timer:call",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 1427,
+     "snippet": "this.renderedVideoRows = this.videoRows.slice()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "renderedVideoRows written in method via timer:call",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 1435,
+     "snippet": "this.renderedVideoRows = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "renderedVideoRows written in method via timer:call",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 1461,
+     "snippet": "this.renderedVideoRows = this.videoRows.slice(start_row, end_row)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "playlists written in subscribe (.subscribe)",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 687,
+     "snippet": "this.playlists = res['playlists']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "playlists written in subscribe (.subscribe)",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 1894,
+     "snippet": "this.playlists = this.playlists.filter(existing_playlist => existing_playlist.id !== playlist_id)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "videoRows written in method via subscribe:call",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 1419,
+     "snippet": "this.videoRows = this.buildMediaRows(this.paged_data ?? [], this.getAutoPageColumns())",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "visibleVideoRowEnd written in method via timer:call",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 1426,
+     "snippet": "this.visibleVideoRowEnd = this.videoRows.length",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "visibleVideoRowEnd written in method via timer:call",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 1434,
+     "snippet": "this.visibleVideoRowEnd = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "visibleVideoRowEnd written in method via timer:call",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 1460,
+     "snippet": "this.visibleVideoRowEnd = end_row",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading_files written in method via subscribe:call",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 929,
+     "snippet": "this.loading_files = Array(this.getLoadingPlaceholderCount()).fill(0)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading_files written in method via listener:ref",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 1680,
+     "snippet": "this.loading_files = Array(this.getLoadingPlaceholderCount()).fill(0)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "autoPageLoadInProgress written in method via subscribe:call",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 932,
+     "snippet": "this.autoPageLoadInProgress = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "autoPageLoadInProgress written in subscribe (.subscribe)",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 948,
+     "snippet": "this.autoPageLoadInProgress = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "autoPageLoadInProgress written in subscribe (.subscribe)",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 966,
+     "snippet": "this.autoPageLoadInProgress = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "manualPageIndex written in subscribe (.subscribe)",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 299,
+     "snippet": "this.manualPageIndex = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "manualPageIndex written in subscribe (.subscribe)",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 318,
+     "snippet": "this.manualPageIndex = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "manualPageIndex written in timer (setTimeout)",
+     "file": "src/app/components/media-library/media-library.component.ts",
+     "line": 766,
+     "snippet": "this.manualPageIndex = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "postsService.categories, locale, isLoggedIn, token, isShadowReadOnly, theme, config, viewedLibraryUid, viewed_library"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "paginatorIntl.previousPageLabel, nextPageLabel"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SortPropertyComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "UnifiedFileCardComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PickerComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "paginatorIntl.getRangeLabel()"
+    }
+   ],
+   "injected_types": {
+    "postsService": "PostsService",
+    "paginatorIntl": "MatPaginatorIntl"
+   },
+   "children": {
+    "resolved": [
+     "SortPropertyComponent",
+     "UnifiedFileCardComponent",
+     "PickerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 21,
+    "library_unknown": 9
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "activeLibraryTab",
+     "file_count",
+     "playlistLibraryItems",
+     "search_text",
+     "narrowScreen",
+     "sortProperty",
+     "descendingMode",
+     "fileFilters",
+     "selectedFilters",
+     "playlistSearchText",
+     "playlistLibraryReceived",
+     "downloading_content",
+     "sub_id",
+     "playlistLoadingCards",
+     "normal_files_received",
+     "autoPaginationEnabled",
+     "paged_data",
+     "visibleVideoRowStart",
+     "listLayoutContentWidth",
+     "videoGridContainerElement",
+     "renderedVideoRows",
+     "playlists",
+     "videoRows",
+     "visibleVideoRowEnd",
+     "loading_files",
+     "autoPageLoadInProgress",
+     "pageSizeTitle",
+     "pageSizeOptions",
+     "pageSize",
+     "manualPageIndex"
+    ],
+    "service": [
+     "postsService",
+     "paginatorIntl"
+    ],
+    "unknown": [],
+    "safe": [
+     "categoryFilterPrefix",
+     "autoPageSizeOption"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": true,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ModifyUsersComponent",
+   "file": "src/app/components/modify-users/modify-users.component.ts",
+   "line": 16,
+   "selector": "app-modify-users",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "users written in subscribe (.subscribe)",
+     "file": "src/app/components/modify-users/modify-users.component.ts",
+     "line": 105,
+     "snippet": "this.users = res['users']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "users written in method via subscribe:call",
+     "file": "src/app/components/modify-users/modify-users.component.ts",
+     "line": 263,
+     "snippet": "this.users.sort((a, b) => a.name.localeCompare(b.name))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "roles written in subscribe (.subscribe)",
+     "file": "src/app/components/modify-users/modify-users.component.ts",
+     "line": 112,
+     "snippet": "this.roles = res['roles']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "pageIndex written in method via subscribe:call",
+     "file": "src/app/components/modify-users/modify-users.component.ts",
+     "line": 265,
+     "snippet": "this.pageIndex = Math.min(this.pageIndex, this.pageCount - 1)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "editObject written in method via subscribe:call",
+     "file": "src/app/components/modify-users/modify-users.component.ts",
+     "line": 175,
+     "snippet": "this.editObject = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "constructedObject written in method via subscribe:call",
+     "file": "src/app/components/modify-users/modify-users.component.ts",
+     "line": 176,
+     "snippet": "this.constructedObject = {}",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "saving written in subscribe (.subscribe)",
+     "file": "src/app/components/modify-users/modify-users.component.ts",
+     "line": 222,
+     "snippet": "this.saving = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "saving written in subscribe (.subscribe)",
+     "file": "src/app/components/modify-users/modify-users.component.ts",
+     "line": 234,
+     "snippet": "this.saving = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "editError written in method via subscribe:call",
+     "file": "src/app/components/modify-users/modify-users.component.ts",
+     "line": 177,
+     "snippet": "this.editError = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "editError written in subscribe (.subscribe)",
+     "file": "src/app/components/modify-users/modify-users.component.ts",
+     "line": 224,
+     "snippet": "this.editError = $localize`Could not save this user.`",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "editError written in subscribe (.subscribe)",
+     "file": "src/app/components/modify-users/modify-users.component.ts",
+     "line": 235,
+     "snippet": "this.editError = typeof err === 'string' ? err : err?.error?.error || $localize`Could not save this user.`",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "postsService.isOIDCEnabled(), isHeaderAuthEnabled(), user"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PickerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "postsService": "PostsService"
+   },
+   "children": {
+    "resolved": [
+     "PickerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 13,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "users",
+     "filter",
+     "searchLabel",
+     "roles",
+     "pageIndex",
+     "pageSize",
+     "editObject",
+     "constructedObject",
+     "userNameLabel",
+     "saving",
+     "roleLabel",
+     "roleOptions",
+     "libraryLabel",
+     "libraryOptions",
+     "shadowTargetLabel",
+     "chooseTargetLabel",
+     "editError",
+     "previousPageLabel",
+     "nextPageLabel"
+    ],
+    "service": [
+     "postsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NotificationsComponent",
+   "file": "src/app/components/notifications/notifications.component.ts",
+   "line": 12,
+   "selector": "app-notifications",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "notifications written in subscribe (.subscribe)",
+     "file": "src/app/components/notifications/notifications.component.ts",
+     "line": 69,
+     "snippet": "this.notifications = res['notifications']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "notifications written in subscribe (.subscribe)",
+     "file": "src/app/components/notifications/notifications.component.ts",
+     "line": 103,
+     "snippet": "this.notifications = this.notifications.filter(notification => notification['uid'] !== uid)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "notifications written in subscribe (.subscribe)",
+     "file": "src/app/components/notifications/notifications.component.ts",
+     "line": 111,
+     "snippet": "this.notifications = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filtered_notifications written in subscribe (.subscribe)",
+     "file": "src/app/components/notifications/notifications.component.ts",
+     "line": 112,
+     "snippet": "this.filtered_notifications = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filtered_notifications written in method via subscribe:call",
+     "file": "src/app/components/notifications/notifications.component.ts",
+     "line": 127,
+     "snippet": "this.filtered_notifications = this.notifications.filter(notification => this.selectedFilters.length === 0 || this.select",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "list_height written in method via subscribe:call",
+     "file": "src/app/components/notifications/notifications.component.ts",
+     "line": 143,
+     "snippet": "this.list_height = calcHeight > window.innerHeight*0.6 ? '60vh' : `${calcHeight}px`",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "notifications (subscribe); the same function just assigned notifications",
+     "line": 70
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "NotificationsListComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "notifications",
+     "filtersLabel",
+     "notificationFilters",
+     "selectedFilters",
+     "filtered_notifications",
+     "list_height"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "originalOrder"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NotificationsListComponent",
+   "file": "src/app/components/notifications-list/notifications-list.component.ts",
+   "line": 14,
+   "selector": "app-notifications-list",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "rowHeight",
+     "notifications",
+     "NOTIFICATION_TYPE_ICON",
+     "NOTIFICATION_PREFIX",
+     "unreadLabel",
+     "NOTIFICATION_SUFFIX_KEY",
+     "NOTIFICATION_ACTION_TO_STRING",
+     "NOTIFICATION_ICON",
+     "removeLabel"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PickerSheetComponent",
+   "file": "src/app/components/picker/picker-sheet.component.ts",
+   "line": 38,
+   "selector": "app-picker-sheet",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PickerComponent",
+   "file": "src/app/components/picker/picker.component.ts",
+   "line": 19,
+   "selector": "app-picker",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "expanded written in subscribe (.subscribe)",
+     "file": "src/app/components/picker/picker.component.ts",
+     "line": 115,
+     "snippet": "this.expanded = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "value written in method via unknown-callback:call",
+     "file": "src/app/components/picker/picker.component.ts",
+     "line": 84,
+     "snippet": "this.value = value",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "segment written in method via unknown-callback:call",
+     "file": "src/app/components/picker/picker.component.ts",
+     "line": 93,
+     "snippet": "this.segment = segment",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 7,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "iconOnly",
+     "disabled",
+     "expanded",
+     "title",
+     "label",
+     "options",
+     "value",
+     "loading",
+     "icon",
+     "placeholder",
+     "segments",
+     "segment"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": true,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SeeMoreComponent",
+   "file": "src/app/components/see-more/see-more.component.ts",
+   "line": 44,
+   "selector": "app-see-more",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "see_more_active",
+     "line_limit",
+     "text"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SortPropertyComponent",
+   "file": "src/app/components/sort-property/sort-property.component.ts",
+   "line": 5,
+   "selector": "app-sort-property",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PickerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "PickerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "title",
+     "propertyOptions",
+     "sortProperty",
+     "orderOptions",
+     "descendingMode",
+     "orderTitle",
+     "iconOnly"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SubscriptionSettingsComponent",
+   "file": "src/app/components/subscription-settings/subscription-settings.component.ts",
+   "line": 19,
+   "selector": "app-subscription-settings",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "settings written in subscribe (.subscribe)",
+     "file": "src/app/components/subscription-settings/subscription-settings.component.ts",
+     "line": 124,
+     "snippet": "this.settings.custom_args = new_args",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PickerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "PickerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "showChoices",
+     "settings",
+     "qualityLabel",
+     "qualityOptions",
+     "disabled",
+     "uploadsLabel",
+     "timerangeOptions",
+     "customChosen",
+     "customAmount",
+     "customAmountLabel",
+     "customUnitLabel",
+     "unitOptions",
+     "customUnit",
+     "mode",
+     "audioOnlyFixedHint",
+     "showRows",
+     "name",
+     "isPlaylist",
+     "editArgsLabel"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TaskSettingsComponent",
+   "file": "src/app/components/task-settings/task-settings.component.ts",
+   "line": 52,
+   "selector": "app-task-settings",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "saving written in subscribe (.subscribe)",
+     "file": "src/app/components/task-settings/task-settings.component.ts",
+     "line": 200,
+     "snippet": "this.saving = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PickerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "PickerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "repeat",
+     "repeatLabel",
+     "repeatOptions",
+     "saving",
+     "weekdayLabels",
+     "days_of_week",
+     "weekdayNames",
+     "date",
+     "dateLabel",
+     "time",
+     "timeLabel",
+     "task",
+     "options",
+     "saved_schedule",
+     "saved_options"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TasksComponent",
+   "file": "src/app/components/tasks/tasks.component.ts",
+   "line": 22,
+   "selector": "app-tasks",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "tasks_retrieved written in subscribe (.subscribe)",
+     "file": "src/app/components/tasks/tasks.component.ts",
+     "line": 93,
+     "snippet": "this.tasks_retrieved = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tasks_retrieved written in subscribe (.subscribe)",
+     "file": "src/app/components/tasks/tasks.component.ts",
+     "line": 99,
+     "snippet": "this.tasks_retrieved = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tasks written in subscribe (.subscribe)",
+     "file": "src/app/components/tasks/tasks.component.ts",
+     "line": 91,
+     "snippet": "this.tasks = (res['tasks'] ?? []).map(task => this.withDownloaderName(task))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "load_failed written in subscribe (.subscribe)",
+     "file": "src/app/components/tasks/tasks.component.ts",
+     "line": 92,
+     "snippet": "this.load_failed = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "load_failed written in subscribe (.subscribe)",
+     "file": "src/app/components/tasks/tasks.component.ts",
+     "line": 98,
+     "snippet": "this.load_failed = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "open_settings_key written in subscribe (.subscribe)",
+     "file": "src/app/components/tasks/tasks.component.ts",
+     "line": 265,
+     "snippet": "this.open_settings_key = null",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "TaskSettingsComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TaskSettingsComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 12,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "tasks_retrieved",
+     "tasks",
+     "load_failed",
+     "open_settings_key",
+     "dismissErrorLabel"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TwitchChatComponent",
+   "file": "src/app/components/twitch-chat/twitch-chat.component.ts",
+   "line": 8,
+   "selector": "app-twitch-chat",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "visible_chat written in method via timer:call",
+     "file": "src/app/components/twitch-chat/twitch-chat.component.ts",
+     "line": 76,
+     "snippet": "this.visible_chat = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "visible_chat written in method via subscribe:call",
+     "file": "src/app/components/twitch-chat/twitch-chat.component.ts",
+     "line": 125,
+     "snippet": "this.visible_chat = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "scrollContainer written in method via timer:call",
+     "file": "src/app/components/twitch-chat/twitch-chat.component.ts",
+     "line": 63,
+     "snippet": "this.scrollContainer.scrollTop = this.scrollContainer.scrollHeight",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "scrollContainer written in method via timer:call",
+     "file": "src/app/components/twitch-chat/twitch-chat.component.ts",
+     "line": 69,
+     "snippet": "this.scrollContainer = this.scrollRef?.nativeElement",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "chat_response_received written in subscribe (.subscribe)",
+     "file": "src/app/components/twitch-chat/twitch-chat.component.ts",
+     "line": 95,
+     "snippet": "this.chat_response_received = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "full_chat written in method via subscribe:call",
+     "file": "src/app/components/twitch-chat/twitch-chat.component.ts",
+     "line": 124,
+     "snippet": "this.full_chat = full_chat",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "downloading_chat written in subscribe (.subscribe)",
+     "file": "src/app/components/twitch-chat/twitch-chat.component.ts",
+     "line": 110,
+     "snippet": "this.downloading_chat = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "downloading_chat written in subscribe (.subscribe)",
+     "file": "src/app/components/twitch-chat/twitch-chat.component.ts",
+     "line": 117,
+     "snippet": "this.downloading_chat = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "visible_chat (method); the same function just assigned visible_chat",
+     "line": 83
+    },
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "PlayerComponent mutates db_file.chapters bound to [db_file]; this template does not look at that inside db_file"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "visible_chat",
+     "scrollContainer",
+     "chat_response_received",
+     "full_chat",
+     "downloading_chat"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UnifiedFileCardComponent",
+   "file": "src/app/components/unified-file-card/unified-file-card.component.ts",
+   "line": 45,
+   "selector": "app-unified-file-card",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "file_obj written in subscribe (.subscribe)",
+     "file": "src/app/components/unified-file-card/unified-file-card.component.ts",
+     "line": 296,
+     "snippet": "this.file_obj = dialogRef.componentInstance.file",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showPreview written in timer (setTimeout)",
+     "file": "src/app/components/unified-file-card/unified-file-card.component.ts",
+     "line": 347,
+     "snippet": "this.showPreview = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "streamURL written in timer (setTimeout)",
+     "file": "src/app/components/unified-file-card/unified-file-card.component.ts",
+     "line": 346,
+     "snippet": "this.streamURL = this.generateStreamURL()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 23,
+    "library_unknown": 19
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "layout",
+     "card_size",
+     "contextMenuPosition",
+     "file_obj",
+     "library",
+     "readOnly",
+     "is_playlist",
+     "loading",
+     "availablePlaylists",
+     "use_youtubedl_archive",
+     "listThumbnailWidthPercent",
+     "listThumbnailAspectRatio",
+     "theme",
+     "thumbnailBlobURL",
+     "showPreview",
+     "elevated",
+     "streamURL",
+     "file_length",
+     "displayDateProperty",
+     "locale"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "YoutubeSearchResultsComponent",
+   "file": "src/app/components/youtube-search-results/youtube-search-results.component.ts",
+   "line": 7,
+   "selector": "app-youtube-search-results",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CreatePlaylistComponent",
+   "file": "src/app/create-playlist/create-playlist.component.ts",
+   "line": 51,
+   "selector": "app-create-playlist",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "selected written in method via subscribe:call",
+     "file": "src/app/create-playlist/create-playlist.component.ts",
+     "line": 251,
+     "snippet": "this.selected = files.filter(file => file?.uid && !seen.has(file.uid) && seen.add(file.uid))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "name written in subscribe (.subscribe)",
+     "file": "src/app/create-playlist/create-playlist.component.ts",
+     "line": 128,
+     "snippet": "this.name = res.playlist.name ?? ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "files_received written in subscribe (.subscribe)",
+     "file": "src/app/create-playlist/create-playlist.component.ts",
+     "line": 149,
+     "snippet": "this.files_received = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "files_received written in subscribe (.subscribe)",
+     "file": "src/app/create-playlist/create-playlist.component.ts",
+     "line": 154,
+     "snippet": "this.files_received = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "files written in subscribe (.subscribe)",
+     "file": "src/app/create-playlist/create-playlist.component.ts",
+     "line": 148,
+     "snippet": "this.files = res?.files ?? []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "files written in subscribe (.subscribe)",
+     "file": "src/app/create-playlist/create-playlist.component.ts",
+     "line": 153,
+     "snippet": "this.files = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "sources written in subscribe (.subscribe)",
+     "file": "src/app/create-playlist/create-playlist.component.ts",
+     "line": 162,
+     "snippet": "this.sources = res?.subscriptions ?? []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "sources written in subscribe (.subscribe)",
+     "file": "src/app/create-playlist/create-playlist.component.ts",
+     "line": 165,
+     "snippet": "this.sources = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "sourceOptions written in subscribe (.subscribe)",
+     "file": "src/app/create-playlist/create-playlist.component.ts",
+     "line": 163,
+     "snippet": "this.sourceOptions = this.buildSourceOptions()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "matching written in method via subscribe:call",
+     "file": "src/app/create-playlist/create-playlist.component.ts",
+     "line": 196,
+     "snippet": "this.matching = query ? this.files.filter(file => `${file.title ?? ''} ${file.uploader ?? ''}`.toLowerCase().includes(qu",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "matching_selected_count written in method via subscribe:call",
+     "file": "src/app/create-playlist/create-playlist.component.ts",
+     "line": 204,
+     "snippet": "this.matching_selected_count = this.matching.reduce((count, file) => count + (this.selected_uids.has(file.uid) ? 1 : 0),",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "files_failed written in subscribe (.subscribe)",
+     "file": "src/app/create-playlist/create-playlist.component.ts",
+     "line": 155,
+     "snippet": "this.files_failed = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "shown written in method via subscribe:call",
+     "file": "src/app/create-playlist/create-playlist.component.ts",
+     "line": 199,
+     "snippet": "this.shown = this.matching.slice(0, this.shown_limit)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selected_uids written in method via subscribe:call",
+     "file": "src/app/create-playlist/create-playlist.component.ts",
+     "line": 252,
+     "snippet": "this.selected_uids = seen",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "playlist written in subscribe (.subscribe)",
+     "file": "src/app/create-playlist/create-playlist.component.ts",
+     "line": 127,
+     "snippet": "this.playlist = res.playlist",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "playlist written in subscribe (.subscribe)",
+     "file": "src/app/create-playlist/create-playlist.component.ts",
+     "line": 340,
+     "snippet": "this.playlist = updated",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "playlist_failed written in subscribe (.subscribe)",
+     "file": "src/app/create-playlist/create-playlist.component.ts",
+     "line": 124,
+     "snippet": "this.playlist_failed = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "playlist_failed written in subscribe (.subscribe)",
+     "file": "src/app/create-playlist/create-playlist.component.ts",
+     "line": 131,
+     "snippet": "this.playlist_failed = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "regenerating_cover written in subscribe (.subscribe)",
+     "file": "src/app/create-playlist/create-playlist.component.ts",
+     "line": 369,
+     "snippet": "this.regenerating_cover = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "regenerating_cover written in subscribe (.subscribe)",
+     "file": "src/app/create-playlist/create-playlist.component.ts",
+     "line": 384,
+     "snippet": "this.regenerating_cover = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "saving written in subscribe (.subscribe)",
+     "file": "src/app/create-playlist/create-playlist.component.ts",
+     "line": 320,
+     "snippet": "this.saving = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "saving written in subscribe (.subscribe)",
+     "file": "src/app/create-playlist/create-playlist.component.ts",
+     "line": 329,
+     "snippet": "this.saving = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "saving written in subscribe (.subscribe)",
+     "file": "src/app/create-playlist/create-playlist.component.ts",
+     "line": 338,
+     "snippet": "this.saving = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "saving written in subscribe (.subscribe)",
+     "file": "src/app/create-playlist/create-playlist.component.ts",
+     "line": 348,
+     "snippet": "this.saving = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "postsService.hasPermission(), isLoggedIn, token"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PickerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "postsService": "PostsService"
+   },
+   "children": {
+    "resolved": [
+     "PickerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 23,
+    "library_unknown": 8
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "create_mode",
+     "selected",
+     "name",
+     "view",
+     "files_received",
+     "files",
+     "search_text",
+     "searchLabel",
+     "sources",
+     "sourceLabel",
+     "sourceOptions",
+     "source",
+     "matching",
+     "matching_selected_count",
+     "files_failed",
+     "shown",
+     "selected_uids",
+     "playlist",
+     "playlist_failed",
+     "moveLabel",
+     "removeLabel",
+     "regenerating_cover",
+     "saving"
+    ],
+    "service": [
+     "postsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AboutDialogComponent",
+   "file": "src/app/dialogs/about-dialog/about-dialog.component.ts",
+   "line": 8,
+   "selector": "app-about-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "postsService": "PostsService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 11,
+    "library_unknown": 4
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "projectLink",
+     "issuesLink"
+    ],
+    "service": [
+     "postsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AddUserDialogComponent",
+   "file": "src/app/dialogs/add-user-dialog/add-user-dialog.component.ts",
+   "line": 8,
+   "selector": "app-add-user-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "usernameInput",
+     "passwordInput"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ArgModifierDialogComponent",
+   "file": "src/app/dialogs/arg-modifier-dialog/arg-modifier-dialog.component.ts",
+   "line": 33,
+   "selector": "app-arg-modifier-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "chipCtrl written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/arg-modifier-dialog/arg-modifier-dialog.component.ts",
+     "line": 106,
+     "snippet": "this.chipCtrl.setValue(this.autoTrigger.activeOption.value)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 18,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "args_array",
+     "argsByKey",
+     "removable",
+     "chipCtrl",
+     "separatorKeysCodes",
+     "addOnBlur",
+     "argsChipLabel",
+     "stateCtrl",
+     "argLabel",
+     "secondArgEnabled",
+     "secondArg",
+     "argsByCategory",
+     "argsInfo",
+     "modified_args"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "filteredChipOptions",
+     "filteredOptions"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfirmDialogComponent",
+   "file": "src/app/dialogs/confirm-dialog/confirm-dialog.component.ts",
+   "line": 44,
+   "selector": "app-confirm-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 5,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "warnSubmitColor",
+     "submitActions",
+     "dialogIcon",
+     "dialogTitle",
+     "dialogType",
+     "dialogText",
+     "list",
+     "selected_items",
+     "submitClicked",
+     "cancelText",
+     "submitText"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CookiesUploaderDialogComponent",
+   "file": "src/app/dialogs/cookies-uploader-dialog/cookies-uploader-dialog.component.ts",
+   "line": 15,
+   "selector": "app-cookies-uploader-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "uploading written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/cookies-uploader-dialog/cookies-uploader-dialog.component.ts",
+     "line": 56,
+     "snippet": "this.uploading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "uploading written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/cookies-uploader-dialog/cookies-uploader-dialog.component.ts",
+     "line": 63,
+     "snippet": "this.uploading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "uploaded written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/cookies-uploader-dialog/cookies-uploader-dialog.component.ts",
+     "line": 58,
+     "snippet": "this.uploaded = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "testingCookies written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/cookies-uploader-dialog/cookies-uploader-dialog.component.ts",
+     "line": 83,
+     "snippet": "this.testingCookies = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "testingCookies written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/cookies-uploader-dialog/cookies-uploader-dialog.component.ts",
+     "line": 94,
+     "snippet": "this.testingCookies = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cookiesTestComplete written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/cookies-uploader-dialog/cookies-uploader-dialog.component.ts",
+     "line": 84,
+     "snippet": "this.cookiesTestComplete = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cookiesTestComplete written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/cookies-uploader-dialog/cookies-uploader-dialog.component.ts",
+     "line": 95,
+     "snippet": "this.cookiesTestComplete = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cookiesTestSuccess written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/cookies-uploader-dialog/cookies-uploader-dialog.component.ts",
+     "line": 85,
+     "snippet": "this.cookiesTestSuccess = !!res['success']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cookiesTestSuccess written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/cookies-uploader-dialog/cookies-uploader-dialog.component.ts",
+     "line": 96,
+     "snippet": "this.cookiesTestSuccess = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cookiesTestLogs written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/cookies-uploader-dialog/cookies-uploader-dialog.component.ts",
+     "line": 86,
+     "snippet": "this.cookiesTestLogs = Array.isArray(res['logs']) ? res['logs'] : []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cookiesTestLogs written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/cookies-uploader-dialog/cookies-uploader-dialog.component.ts",
+     "line": 99,
+     "snippet": "this.cookiesTestLogs = errorLogs && errorLogs.length > 0 ? errorLogs : [$localize`Cookies test failed due to a server er",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 11,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "files",
+     "uploading",
+     "uploaded",
+     "cookiesTestUrl",
+     "testUrlLabel",
+     "testingCookies",
+     "cookiesTestComplete",
+     "cookiesTestSuccess",
+     "cookiesTestLogs"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DeletePlaylistDialogComponent",
+   "file": "src/app/dialogs/delete-playlist-dialog/delete-playlist-dialog.component.ts",
+   "line": 10,
+   "selector": "app-delete-playlist-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 5,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "playlistName",
+     "fileCount"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EditCategoryDialogComponent",
+   "file": "src/app/dialogs/edit-category-dialog/edit-category-dialog.component.ts",
+   "line": 12,
+   "selector": "app-edit-category-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "updating written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/edit-category-dialog/edit-category-dialog.component.ts",
+     "line": 113,
+     "snippet": "this.updating = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "updating written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/edit-category-dialog/edit-category-dialog.component.ts",
+     "line": 117,
+     "snippet": "this.updating = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "original_category written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/edit-category-dialog/edit-category-dialog.component.ts",
+     "line": 114,
+     "snippet": "this.original_category = JSON.parse(JSON.stringify(this.category))",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PickerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "PickerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 11,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "category",
+     "operatorLabel",
+     "operatorOptions",
+     "propertyLabel",
+     "propertyOptions",
+     "comparatorLabel",
+     "comparatorOptions",
+     "valueLabel",
+     "updating",
+     "original_category"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "GenerateRssUrlComponent",
+   "file": "src/app/dialogs/generate-rss-url/generate-rss-url.component.ts",
+   "line": 16,
+   "selector": "app-generate-rss-url",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "apiToken written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/generate-rss-url/generate-rss-url.component.ts",
+     "line": 70,
+     "snippet": "this.apiToken = res.token",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tokenLoading written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/generate-rss-url/generate-rss-url.component.ts",
+     "line": 65,
+     "snippet": "this.tokenLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tokenLoading written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/generate-rss-url/generate-rss-url.component.ts",
+     "line": 72,
+     "snippet": "this.tokenLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tokenError written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/generate-rss-url/generate-rss-url.component.ts",
+     "line": 67,
+     "snippet": "this.tokenError = res?.error || $localize`Could not generate an RSS token.`",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tokenError written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/generate-rss-url/generate-rss-url.component.ts",
+     "line": 73,
+     "snippet": "this.tokenError = err?.error?.error || err || $localize`Could not generate an RSS token.`",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "postsService.subscriptions"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PickerComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SortPropertyComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "postsService": "PostsService"
+   },
+   "children": {
+    "resolved": [
+     "PickerComponent",
+     "SortPropertyComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 12,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "titleFilter",
+     "fileTypeLabel",
+     "fileTypeOptions",
+     "fileTypeFilter",
+     "subscriptionLabel",
+     "subscriptionFilter",
+     "itemLimit",
+     "favoriteFilter",
+     "multiUserMode",
+     "apiToken",
+     "tokenLoading",
+     "tokenError",
+     "tokenLabel",
+     "url",
+     "urlLabel"
+    ],
+    "service": [
+     "postsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PlaylistDownloadProgressDialogComponent",
+   "file": "src/app/dialogs/playlist-download-progress-dialog/playlist-download-progress-dialog.component.ts",
+   "line": 10,
+   "selector": "app-playlist-download-progress-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "overall_percent",
+     "playlist_item_progress"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RestoreDbDialogComponent",
+   "file": "src/app/dialogs/restore-db-dialog/restore-db-dialog.component.ts",
+   "line": 10,
+   "selector": "app-restore-db-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "db_backups written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/restore-db-dialog/restore-db-dialog.component.ts",
+     "line": 52,
+     "snippet": "this.db_backups = res['db_backups'] ?? []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/restore-db-dialog/restore-db-dialog.component.ts",
+     "line": 53,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/restore-db-dialog/restore-db-dialog.component.ts",
+     "line": 61,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "load_error written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/restore-db-dialog/restore-db-dialog.component.ts",
+     "line": 58,
+     "snippet": "this.load_error = err?.status === 403 ? $localize`Only an admin can restore the database.` : $localize`Couldn't load the",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "restoring written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/restore-db-dialog/restore-db-dialog.component.ts",
+     "line": 71,
+     "snippet": "this.restoring = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "restoring written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/restore-db-dialog/restore-db-dialog.component.ts",
+     "line": 79,
+     "snippet": "this.restoring = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "db_backups",
+     "backupsLabel",
+     "selected_backup",
+     "loading",
+     "load_error",
+     "restoring"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SetDefaultAdminDialogComponent",
+   "file": "src/app/dialogs/set-default-admin-dialog/set-default-admin-dialog.component.ts",
+   "line": 9,
+   "selector": "app-set-default-admin-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "failed written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/set-default-admin-dialog/set-default-admin-dialog.component.ts",
+     "line": 38,
+     "snippet": "this.failed = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "failed written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/set-default-admin-dialog/set-default-admin-dialog.component.ts",
+     "line": 43,
+     "snippet": "this.failed = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "creating written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/set-default-admin-dialog/set-default-admin-dialog.component.ts",
+     "line": 34,
+     "snippet": "this.creating = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "creating written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/set-default-admin-dialog/set-default-admin-dialog.component.ts",
+     "line": 42,
+     "snippet": "this.creating = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 5,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "input",
+     "failed",
+     "creating"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ShareMediaDialogComponent",
+   "file": "src/app/dialogs/share-media-dialog/share-media-dialog.component.ts",
+   "line": 14,
+   "selector": "app-share-media-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "sharing_enabled written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/share-media-dialog/share-media-dialog.component.ts",
+     "line": 89,
+     "snippet": "this.sharing_enabled = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "sharing_enabled written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/share-media-dialog/share-media-dialog.component.ts",
+     "line": 100,
+     "snippet": "this.sharing_enabled = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "postsService.isLoggedIn, user"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "postsService": "PostsService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 8,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "is_playlist",
+     "sharing_enabled",
+     "uuid",
+     "current_timestamp",
+     "timestamp_enabled",
+     "secondsLabel",
+     "share_url",
+     "linkLabel"
+    ],
+    "service": [
+     "postsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UpdateProgressDialogComponent",
+   "file": "src/app/dialogs/update-progress-dialog/update-progress-dialog.component.ts",
+   "line": 9,
+   "selector": "app-update-progress-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "updateStatus written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/update-progress-dialog/update-progress-dialog.component.ts",
+     "line": 43,
+     "snippet": "this.updateStatus = res",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "updateStatus"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UserProfileDialogComponent",
+   "file": "src/app/dialogs/user-profile-dialog/user-profile-dialog.component.ts",
+   "line": 16,
+   "selector": "app-user-profile-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "shared_libraries written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/user-profile-dialog/user-profile-dialog.component.ts",
+     "line": 90,
+     "snippet": "this.shared_libraries = res && Array.isArray(res.libraries) ? res.libraries : []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "shared_libraries written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/user-profile-dialog/user-profile-dialog.component.ts",
+     "line": 92,
+     "snippet": "this.shared_libraries = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "supported_locales written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/user-profile-dialog/user-profile-dialog.component.ts",
+     "line": 71,
+     "snippet": "this.supported_locales = ['en', 'en-GB']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "supported_locales written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/user-profile-dialog/user-profile-dialog.component.ts",
+     "line": 72,
+     "snippet": "this.supported_locales = this.supported_locales.concat(res['supported_locales'])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "library_sharing_saving written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/user-profile-dialog/user-profile-dialog.component.ts",
+     "line": 111,
+     "snippet": "this.library_sharing_saving = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "library_sharing_saving written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/user-profile-dialog/user-profile-dialog.component.ts",
+     "line": 118,
+     "snippet": "this.library_sharing_saving = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "new_token written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/user-profile-dialog/user-profile-dialog.component.ts",
+     "line": 141,
+     "snippet": "this.new_token = res['token']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "api_tokens_loading written in method via subscribe:call",
+     "file": "src/app/dialogs/user-profile-dialog/user-profile-dialog.component.ts",
+     "line": 124,
+     "snippet": "this.api_tokens_loading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "api_tokens_loading written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/user-profile-dialog/user-profile-dialog.component.ts",
+     "line": 126,
+     "snippet": "this.api_tokens_loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "api_tokens_loading written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/user-profile-dialog/user-profile-dialog.component.ts",
+     "line": 129,
+     "snippet": "this.api_tokens_loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "api_tokens written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/user-profile-dialog/user-profile-dialog.component.ts",
+     "line": 127,
+     "snippet": "this.api_tokens = res && res['tokens'] ? res['tokens'] : []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "api_tokens written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/user-profile-dialog/user-profile-dialog.component.ts",
+     "line": 130,
+     "snippet": "this.api_tokens = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "new_token_label written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/user-profile-dialog/user-profile-dialog.component.ts",
+     "line": 142,
+     "snippet": "this.new_token_label = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "token_error written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/user-profile-dialog/user-profile-dialog.component.ts",
+     "line": 138,
+     "snippet": "this.token_error = res && res['error'] ? res['error'] : $localize`Could not generate a token.`",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "token_error written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/user-profile-dialog/user-profile-dialog.component.ts",
+     "line": 145,
+     "snippet": "this.token_error = err && err.error && err.error.error ? err.error.error : $localize`Could not generate a token.`",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "postsService.isLoggedIn, user, viewed_library, viewedLibraryUid"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PickerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "postsService": "PostsService"
+   },
+   "children": {
+    "resolved": [
+     "PickerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 16,
+    "library_unknown": 10
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "shared_libraries",
+     "supported_locales",
+     "all_locales",
+     "initialLocale",
+     "sidepanel_options",
+     "sidepanel_mode",
+     "card_size_options",
+     "card_size",
+     "library_sharing_saving",
+     "new_token",
+     "api_tokens_loading",
+     "api_tokens",
+     "unnamedTokenLabel",
+     "new_token_label",
+     "token_error"
+    ],
+    "service": [
+     "postsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "VideoInfoDialogComponent",
+   "file": "src/app/dialogs/video-info-dialog/video-info-dialog.component.ts",
+   "line": 15,
+   "selector": "app-video-info-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "retrieving_file written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/video-info-dialog/video-info-dialog.component.ts",
+     "line": 101,
+     "snippet": "this.retrieving_file = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "retrieving_file written in method via subscribe:call",
+     "file": "src/app/dialogs/video-info-dialog/video-info-dialog.component.ts",
+     "line": 135,
+     "snippet": "this.retrieving_file = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "retrieving_file written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/video-info-dialog/video-info-dialog.component.ts",
+     "line": 137,
+     "snippet": "this.retrieving_file = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "retrieving_file written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/video-info-dialog/video-info-dialog.component.ts",
+     "line": 141,
+     "snippet": "this.retrieving_file = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "retrieving_file written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/video-info-dialog/video-info-dialog.component.ts",
+     "line": 225,
+     "snippet": "this.retrieving_file = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "retrieving_file written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/video-info-dialog/video-info-dialog.component.ts",
+     "line": 227,
+     "snippet": "this.retrieving_file = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "file written in method via subscribe:call",
+     "file": "src/app/dialogs/video-info-dialog/video-info-dialog.component.ts",
+     "line": 73,
+     "snippet": "this.file = file",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "file written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/video-info-dialog/video-info-dialog.component.ts",
+     "line": 138,
+     "snippet": "this.file = res['file']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "file written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/video-info-dialog/video-info-dialog.component.ts",
+     "line": 223,
+     "snippet": "this.file.favorite = favorite",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "initialized written in method via subscribe:call",
+     "file": "src/app/dialogs/video-info-dialog/video-info-dialog.component.ts",
+     "line": 85,
+     "snippet": "this.initialized = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "write_access written in method via subscribe:call",
+     "file": "src/app/dialogs/video-info-dialog/video-info-dialog.component.ts",
+     "line": 81,
+     "snippet": "this.write_access = !this.library && (!this.file?.user_uid || (this.file?.user_uid && this.postsService.user?.uid === th",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "editing written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/video-info-dialog/video-info-dialog.component.ts",
+     "line": 98,
+     "snippet": "this.editing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "new_file written in method via subscribe:call",
+     "file": "src/app/dialogs/video-info-dialog/video-info-dialog.component.ts",
+     "line": 74,
+     "snippet": "this.new_file = JSON.parse(JSON.stringify(file))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "new_file written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/video-info-dialog/video-info-dialog.component.ts",
+     "line": 224,
+     "snippet": "this.new_file.favorite = favorite",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "upload_date written in method via subscribe:call",
+     "file": "src/app/dialogs/video-info-dialog/video-info-dialog.component.ts",
+     "line": 77,
+     "snippet": "this.upload_date = new Date(this.new_file.upload_date)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "category written in method via subscribe:call",
+     "file": "src/app/dialogs/video-info-dialog/video-info-dialog.component.ts",
+     "line": 80,
+     "snippet": "this.category = this.file.category ? this.file.category : {}",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "used_frame written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/video-info-dialog/video-info-dialog.component.ts",
+     "line": 197,
+     "snippet": "this.used_frame = res['method'] === 'frame'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "frame_seconds_used written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/video-info-dialog/video-info-dialog.component.ts",
+     "line": 201,
+     "snippet": "this.frame_seconds_used = res['seek_seconds'] ?? null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "frame_seconds_used written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/video-info-dialog/video-info-dialog.component.ts",
+     "line": 205,
+     "snippet": "this.frame_seconds_used = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "thumbnail_timestamp written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/video-info-dialog/video-info-dialog.component.ts",
+     "line": 202,
+     "snippet": "this.thumbnail_timestamp = this.frame_seconds_used",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "generating_thumbnail written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/video-info-dialog/video-info-dialog.component.ts",
+     "line": 191,
+     "snippet": "this.generating_thumbnail = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "generating_thumbnail written in subscribe (.subscribe)",
+     "file": "src/app/dialogs/video-info-dialog/video-info-dialog.component.ts",
+     "line": 212,
+     "snippet": "this.generating_thumbnail = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "postsService.categories, hasPermission()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "file.category (method); the same function just assigned file",
+     "line": 84
+    },
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "new_file.category (method); the same function just assigned new_file",
+     "line": 84
+    }
+   ],
+   "injected_types": {
+    "postsService": "PostsService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 19,
+    "library_unknown": 9
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "library",
+     "retrieving_file",
+     "file",
+     "audioLabel",
+     "videoLabel",
+     "initialized",
+     "write_access",
+     "editing",
+     "new_file",
+     "upload_date",
+     "category",
+     "filesize",
+     "used_frame",
+     "frame_seconds_used",
+     "thumbnail_timestamp",
+     "generating_thumbnail",
+     "allow_snip"
+    ],
+    "service": [
+     "postsService"
+    ],
+    "unknown": [],
+    "safe": [
+     "categoryComparisonFunction"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "WebhookTemplateDialogComponent",
+   "file": "src/app/dialogs/webhook-template-dialog/webhook-template-dialog.component.ts",
+   "line": 20,
+   "selector": "app-webhook-template-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 5,
+    "library_unknown": 3
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "customEnabled",
+     "titleTemplate",
+     "bodyTemplate",
+     "availableVariables"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InputDialogComponent",
+   "file": "src/app/input-dialog/input-dialog.component.ts",
+   "line": 7,
+   "selector": "app-input-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "inputTitle",
+     "inputPlaceholder",
+     "inputText",
+     "inputSubmitted",
+     "submitText"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MainComponent",
+   "file": "src/app/main/main.component.ts",
+   "line": 38,
+   "selector": "app-root",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "pastedLinks written in subscribe (.subscribe)",
+     "file": "src/app/main/main.component.ts",
+     "line": 647,
+     "snippet": "this.pastedLinks = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "url written in method via subscribe:call",
+     "file": "src/app/main/main.component.ts",
+     "line": 536,
+     "snippet": "this.url = sanitized",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "url written in method via subscribe:call",
+     "file": "src/app/main/main.component.ts",
+     "line": 616,
+     "snippet": "this.url = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "url written in subscribe (.subscribe)",
+     "file": "src/app/main/main.component.ts",
+     "line": 646,
+     "snippet": "this.url = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "downloadingfile written in method via subscribe:call",
+     "file": "src/app/main/main.component.ts",
+     "line": 391,
+     "snippet": "this.downloadingfile = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "downloadingfile written in method via subscribe:call",
+     "file": "src/app/main/main.component.ts",
+     "line": 580,
+     "snippet": "this.downloadingfile = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "downloadingfile written in subscribe (.subscribe)",
+     "file": "src/app/main/main.component.ts",
+     "line": 588,
+     "snippet": "this.downloadingfile = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "downloadingfile written in subscribe (.subscribe)",
+     "file": "src/app/main/main.component.ts",
+     "line": 608,
+     "snippet": "this.downloadingfile = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "downloadingfile written in method via subscribe:call",
+     "file": "src/app/main/main.component.ts",
+     "line": 617,
+     "snippet": "this.downloadingfile = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "downloadingfile written in method via subscribe:call",
+     "file": "src/app/main/main.component.ts",
+     "line": 634,
+     "snippet": "this.downloadingfile = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "downloadingfile written in subscribe (.subscribe)",
+     "file": "src/app/main/main.component.ts",
+     "line": 643,
+     "snippet": "this.downloadingfile = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "downloadingfile written in subscribe (.subscribe)",
+     "file": "src/app/main/main.component.ts",
+     "line": 653,
+     "snippet": "this.downloadingfile = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "downloadingfile written in method via subscribe:call",
+     "file": "src/app/main/main.component.ts",
+     "line": 1780,
+     "snippet": "this.downloadingfile = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "youtubeSearchEnabled written in method via subscribe:call",
+     "file": "src/app/main/main.component.ts",
+     "line": 270,
+     "snippet": "this.youtubeSearchEnabled = !!(this.postsService.config['API'] && this.postsService.config['API']['use_youtube_API'] && ",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "results_showing written in rxjs-operator (switchMap)",
+     "file": "src/app/main/main.component.ts",
+     "line": 1110,
+     "snippet": "this.results_showing = this.inputMode === 'search' && query.length > 1",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "results_loading written in rxjs-operator (switchMap)",
+     "file": "src/app/main/main.component.ts",
+     "line": 1111,
+     "snippet": "this.results_loading = this.results_showing",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "results_loading written in subscribe (.subscribe)",
+     "file": "src/app/main/main.component.ts",
+     "line": 1127,
+     "snippet": "this.results_loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "searchFailed written in rxjs-operator (switchMap)",
+     "file": "src/app/main/main.component.ts",
+     "line": 1109,
+     "snippet": "this.searchFailed = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "searchFailed written in rxjs-operator (catchError)",
+     "file": "src/app/main/main.component.ts",
+     "line": 1119,
+     "snippet": "this.searchFailed = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "results written in rxjs-operator (switchMap)",
+     "file": "src/app/main/main.component.ts",
+     "line": 1108,
+     "snippet": "this.results = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "results written in subscribe (.subscribe)",
+     "file": "src/app/main/main.component.ts",
+     "line": 1128,
+     "snippet": "this.results = results",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "allowQualitySelect written in method via subscribe:call",
+     "file": "src/app/main/main.component.ts",
+     "line": 277,
+     "snippet": "this.allowQualitySelect = this.postsService.config['Extra']['allow_quality_select']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cachedAvailableFormats written in method via subscribe:call",
+     "file": "src/app/main/main.component.ts",
+     "line": 921,
+     "snippet": "this.cachedAvailableFormats[url] = Object.create(null)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cachedAvailableFormats written in method via subscribe:call",
+     "file": "src/app/main/main.component.ts",
+     "line": 927,
+     "snippet": "this.cachedAvailableFormats[url]['formats_loading'] = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cachedAvailableFormats written in method via subscribe:call",
+     "file": "src/app/main/main.component.ts",
+     "line": 928,
+     "snippet": "this.cachedAvailableFormats[url]['formats_failed'] = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cachedAvailableFormats written in method via subscribe:call",
+     "file": "src/app/main/main.component.ts",
+     "line": 932,
+     "snippet": "this.cachedAvailableFormats[url]['formats_loading'] = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cachedAvailableFormats written in subscribe (.subscribe)",
+     "file": "src/app/main/main.component.ts",
+     "line": 934,
+     "snippet": "this.cachedAvailableFormats[url]['formats_loading'] = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cachedAvailableFormats written in subscribe (.subscribe)",
+     "file": "src/app/main/main.component.ts",
+     "line": 940,
+     "snippet": "this.cachedAvailableFormats[url]['formats'] = this.getAudioAndVideoFormats(infos.formats, infos)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cachedAvailableFormats written in method via subscribe:call",
+     "file": "src/app/main/main.component.ts",
+     "line": 1098,
+     "snippet": "this.cachedAvailableFormats[url]['formats_loading'] = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cachedAvailableFormats written in method via subscribe:call",
+     "file": "src/app/main/main.component.ts",
+     "line": 1099,
+     "snippet": "this.cachedAvailableFormats[url]['formats_failed'] = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedQuality written in method via subscribe:call",
+     "file": "src/app/main/main.component.ts",
+     "line": 576,
+     "snippet": "this.selectedQuality = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedAudioLanguage written in method via subscribe:call",
+     "file": "src/app/main/main.component.ts",
+     "line": 577,
+     "snippet": "this.selectedAudioLanguage = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedSubtitleLanguage written in method via subscribe:call",
+     "file": "src/app/main/main.component.ts",
+     "line": 578,
+     "snippet": "this.selectedSubtitleLanguage = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "current_download written in subscribe (.subscribe)",
+     "file": "src/app/main/main.component.ts",
+     "line": 589,
+     "snippet": "this.current_download = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "current_download written in subscribe (.subscribe)",
+     "file": "src/app/main/main.component.ts",
+     "line": 609,
+     "snippet": "this.current_download = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "current_download written in subscribe (.subscribe)",
+     "file": "src/app/main/main.component.ts",
+     "line": 1743,
+     "snippet": "this.current_download = res['download']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "current_download written in method via subscribe:call",
+     "file": "src/app/main/main.component.ts",
+     "line": 1781,
+     "snippet": "this.current_download = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "current_download written in method via subscribe:call",
+     "file": "src/app/main/main.component.ts",
+     "line": 1826,
+     "snippet": "this.current_download = queued_download",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "current_download written in method via subscribe:call",
+     "file": "src/app/main/main.component.ts",
+     "line": 1829,
+     "snippet": "this.current_download = {uid: download_uid} as Download",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "forceAutoplay written in method via subscribe:call",
+     "file": "src/app/main/main.component.ts",
+     "line": 268,
+     "snippet": "this.forceAutoplay = this.postsService.config['Extra']['force_autoplay']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "allowAdvancedDownload written in method via subscribe:call",
+     "file": "src/app/main/main.component.ts",
+     "line": 280,
+     "snippet": "this.allowAdvancedDownload = this.postsService.hasPermission('advanced_download')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "sponsorBlockDownloadsEnabled written in method via subscribe:call",
+     "file": "src/app/main/main.component.ts",
+     "line": 276,
+     "snippet": "this.sponsorBlockDownloadsEnabled = !!(this.postsService.config['API'] && this.postsService.config['API']['use_sponsorbl",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "advancedMode written in method via subscribe:call",
+     "file": "src/app/main/main.component.ts",
+     "line": 289,
+     "snippet": "this.advancedMode = this.allowAdvancedDownload && localStorage.getItem('advancedMode') === 'true'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "simulatedOutput written in subscribe (.subscribe)",
+     "file": "src/app/main/main.component.ts",
+     "line": 1092,
+     "snippet": "this.simulatedOutput = `${downloader} ${this.url} ${simulated_args.join(' ')}`",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "customArgsEnabled written in method via subscribe:call",
+     "file": "src/app/main/main.component.ts",
+     "line": 295,
+     "snippet": "this.customArgsEnabled = localStorage.getItem('customArgsEnabled') === 'true'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "replaceArgs written in method via subscribe:call",
+     "file": "src/app/main/main.component.ts",
+     "line": 303,
+     "snippet": "this.replaceArgs = localStorage.getItem('replaceArgs') === 'true'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "customArgs written in method via subscribe:call",
+     "file": "src/app/main/main.component.ts",
+     "line": 315,
+     "snippet": "this.customArgs = customArgs",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "customArgs written in subscribe (.subscribe)",
+     "file": "src/app/main/main.component.ts",
+     "line": 1732,
+     "snippet": "this.customArgs = new_args",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "customOutputEnabled written in method via subscribe:call",
+     "file": "src/app/main/main.component.ts",
+     "line": 299,
+     "snippet": "this.customOutputEnabled = localStorage.getItem('customOutputEnabled') === 'true'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "customOutput written in method via subscribe:call",
+     "file": "src/app/main/main.component.ts",
+     "line": 316,
+     "snippet": "this.customOutput = customOutput",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "youtubeAuthEnabled written in method via subscribe:call",
+     "file": "src/app/main/main.component.ts",
+     "line": 307,
+     "snippet": "this.youtubeAuthEnabled = localStorage.getItem('youtubeAuthEnabled') === 'true'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "youtubeUsername written in method via subscribe:call",
+     "file": "src/app/main/main.component.ts",
+     "line": 317,
+     "snippet": "this.youtubeUsername = youtubeUsername",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cachedFileManagerEnabled written in method via subscribe:call",
+     "file": "src/app/main/main.component.ts",
+     "line": 287,
+     "snippet": "this.cachedFileManagerEnabled = this.fileManagerEnabled",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "fileManagerEnabled written in method via subscribe:call",
+     "file": "src/app/main/main.component.ts",
+     "line": 265,
+     "snippet": "this.fileManagerEnabled = this.postsService.config['Extra']['file_manager_enabled'] && (this.postsService.hasPermission(",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "postsService.isShadowReadOnly"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PickerComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MediaLibraryComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "postsService": "PostsService"
+   },
+   "children": {
+    "resolved": [
+     "YoutubeSearchResultsComponent",
+     "PickerComponent",
+     "MediaLibraryComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 36,
+    "library_unknown": 9
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "inputMode",
+     "toggleLabels",
+     "pastedLinks",
+     "url",
+     "searchQuery",
+     "inputLabels",
+     "downloadingfile",
+     "clearLinksLabel",
+     "downloadLabel",
+     "youtubeSearchEnabled",
+     "results_showing",
+     "results_loading",
+     "searchFailed",
+     "results",
+     "allowQualitySelect",
+     "qualityLabel",
+     "bestQualityLabel",
+     "cachedAvailableFormats",
+     "audioOnly",
+     "qualityOptions",
+     "selectedQuality",
+     "audioLanguageLabel",
+     "defaultAudioLanguageLabel",
+     "selectedAudioLanguage",
+     "subtitleLanguageLabel",
+     "defaultSubtitleLanguageLabel",
+     "selectedSubtitleLanguage",
+     "autoplay",
+     "current_download",
+     "forceAutoplay",
+     "allowAdvancedDownload",
+     "sponsorBlockDownloadsEnabled",
+     "moreDownloadOptionsLabel",
+     "mediaLibrary",
+     "createPlaylistLabel",
+     "advancedMode",
+     "simulatedOutput",
+     "customArgsEnabled",
+     "replaceArgs",
+     "customArgs",
+     "customOutputEnabled",
+     "customOutput",
+     "youtubeAuthDisabledOverride",
+     "youtubeAuthEnabled",
+     "youtubeUsername",
+     "youtubePassword",
+     "cropFile",
+     "cropFileStart",
+     "cropFileEnd",
+     "cachedFileManagerEnabled",
+     "fileManagerEnabled"
+    ],
+    "service": [
+     "postsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MediaControlsComponent",
+   "file": "src/app/player/media-controls/media-controls.component.ts",
+   "line": 112,
+   "selector": "app-media-controls",
+   "strategy": "OnPush",
+   "angular_major": 22,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PlayerComponent",
+   "file": "src/app/player/player.component.ts",
+   "line": 94,
+   "selector": "app-player",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/player/player.component.ts",
+     "line": 277,
+     "snippet": "this.cdr.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/player/player.component.ts",
+     "line": 482,
+     "snippet": "this.cdr.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/player/player.component.ts",
+     "line": 1126,
+     "snippet": "this.cdr.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/player/player.component.ts",
+     "line": 1134,
+     "snippet": "this.cdr.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/player/player.component.ts",
+     "line": 1243,
+     "snippet": "this.cdr.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/player/player.component.ts",
+     "line": 1251,
+     "snippet": "this.cdr.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/player/player.component.ts",
+     "line": 1264,
+     "snippet": "this.cdr.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/player/player.component.ts",
+     "line": 1636,
+     "snippet": "this.cdr.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/player/player.component.ts",
+     "line": 1750,
+     "snippet": "this.cdr.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "playlist written in method via subscribe:call",
+     "file": "src/app/player/player.component.ts",
+     "line": 357,
+     "snippet": "this.playlist = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "playlist written in method via subscribe:call",
+     "file": "src/app/player/player.component.ts",
+     "line": 441,
+     "snippet": "this.playlist = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "playlist written in subscribe (.subscribe)",
+     "file": "src/app/player/player.component.ts",
+     "line": 1452,
+     "snippet": "this.playlist = newPlaylist",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "show_player written in method via subscribe:call",
+     "file": "src/app/player/player.component.ts",
+     "line": 368,
+     "snippet": "this.show_player = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "show_player written in method via subscribe:call",
+     "file": "src/app/player/player.component.ts",
+     "line": 460,
+     "snippet": "this.show_player = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "show_player written in method via subscribe:call",
+     "file": "src/app/player/player.component.ts",
+     "line": 471,
+     "snippet": "this.show_player = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "currentItem written in method via subscribe:call",
+     "file": "src/app/player/player.component.ts",
+     "line": 458,
+     "snippet": "this.currentItem = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cast_src written in method via listener:call",
+     "file": "src/app/player/player.component.ts",
+     "line": 823,
+     "snippet": "this.cast_src = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "castSource written in after-await",
+     "file": "src/app/player/player.component.ts",
+     "line": 710,
+     "snippet": "this.castSource = this.castSourceFor(item)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "castSource written in after-await",
+     "file": "src/app/player/player.component.ts",
+     "line": 718,
+     "snippet": "this.castSource = this.castSourceFor(item)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "castSource written in listener (media.addEventListener)",
+     "file": "src/app/player/player.component.ts",
+     "line": 761,
+     "snippet": "this.castSource = 'ready'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "castSource written in method via listener:call",
+     "file": "src/app/player/player.component.ts",
+     "line": 835,
+     "snippet": "this.castSource = this.castSourceFor(this.currentItem)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "mediaElement written in method via listener:call",
+     "file": "src/app/player/player.component.ts",
+     "line": 1616,
+     "snippet": "media_element.textTracks[i].mode = 'disabled'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "mediaElement written in stored-callback (restore_media_state)",
+     "file": "src/app/player/player.component.ts",
+     "line": 1666,
+     "snippet": "media_element.currentTime = Math.min(resume_time, duration)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "mediaElement written in method via listener:call",
+     "file": "src/app/player/player.component.ts",
+     "line": 1733,
+     "snippet": "media_element.textTracks[i].mode = i === default_track_index ? 'showing' : 'disabled'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "currentIndex written in method via subscribe:call",
+     "file": "src/app/player/player.component.ts",
+     "line": 469,
+     "snippet": "this.currentIndex = currentIndex >= 0 && currentIndex < this.playlist.length ? currentIndex : 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "currentFile written in method via subscribe:call",
+     "file": "src/app/player/player.component.ts",
+     "line": 459,
+     "snippet": "this.currentFile = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "db_file written in subscribe (.subscribe)",
+     "file": "src/app/player/player.component.ts",
+     "line": 375,
+     "snippet": "this.db_file = res['file']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "theater_toolbar_visible written in timer (setTimeout)",
+     "file": "src/app/player/player.component.ts",
+     "line": 957,
+     "snippet": "this.theater_toolbar_visible = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "currentChapterLabel written in method via listener:call",
+     "file": "src/app/player/player.component.ts",
+     "line": 1825,
+     "snippet": "this.currentChapterLabel = $localize`Chapters`",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "currentChapterLabel written in method via listener:call",
+     "file": "src/app/player/player.component.ts",
+     "line": 1831,
+     "snippet": "this.currentChapterLabel = this.currentChapters[this.activeChapterIndex]?.title ?? $localize`Chapters`",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "activeChapterIndex written in method via listener:call",
+     "file": "src/app/player/player.component.ts",
+     "line": 1824,
+     "snippet": "this.activeChapterIndex = -1",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "activeChapterIndex written in method via listener:call",
+     "file": "src/app/player/player.component.ts",
+     "line": 1830,
+     "snippet": "this.activeChapterIndex = next_active_index >= 0 ? next_active_index : 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "db_playlist written in subscribe (.subscribe)",
+     "file": "src/app/player/player.component.ts",
+     "line": 408,
+     "snippet": "this.db_playlist = res['playlist']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "downloading written in method via subscribe:call",
+     "file": "src/app/player/player.component.ts",
+     "line": 989,
+     "snippet": "this.downloading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "downloading written in subscribe (.subscribe)",
+     "file": "src/app/player/player.component.ts",
+     "line": 991,
+     "snippet": "this.downloading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "downloading written in subscribe (.subscribe)",
+     "file": "src/app/player/player.component.ts",
+     "line": 997,
+     "snippet": "this.downloading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "downloading written in subscribe (.subscribe)",
+     "file": "src/app/player/player.component.ts",
+     "line": 1017,
+     "snippet": "this.downloading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "downloading written in subscribe (.subscribe)",
+     "file": "src/app/player/player.component.ts",
+     "line": 1022,
+     "snippet": "this.downloading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "subscription written in subscribe (.subscribe)",
+     "file": "src/app/player/player.component.ts",
+     "line": 394,
+     "snippet": "this.subscription = subscription",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "autoplay_queue_initialized written in method via subscribe:call",
+     "file": "src/app/player/player.component.ts",
+     "line": 442,
+     "snippet": "this.autoplay_queue_initialized = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "autoplay_queue_initialized written in subscribe (.subscribe)",
+     "file": "src/app/player/player.component.ts",
+     "line": 1454,
+     "snippet": "this.autoplay_queue_initialized = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "autoplay_queue_loading written in method via subscribe:call",
+     "file": "src/app/player/player.component.ts",
+     "line": 1426,
+     "snippet": "this.autoplay_queue_loading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "autoplay_queue_loading written in subscribe (.subscribe)",
+     "file": "src/app/player/player.component.ts",
+     "line": 1437,
+     "snippet": "this.autoplay_queue_loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "autoplay_queue_loading written in subscribe (.subscribe)",
+     "file": "src/app/player/player.component.ts",
+     "line": 1442,
+     "snippet": "this.autoplay_queue_loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "autoplay_queue_loading written in subscribe (.subscribe)",
+     "file": "src/app/player/player.component.ts",
+     "line": 1463,
+     "snippet": "this.autoplay_queue_loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "playbackTime written in method via listener:call",
+     "file": "src/app/player/player.component.ts",
+     "line": 1816,
+     "snippet": "this.playbackTime = this.media?.currentTime ?? 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "playbackTime written in method via listener:call",
+     "file": "src/app/player/player.component.ts",
+     "line": 1822,
+     "snippet": "this.playbackTime = current_time",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "postsService.theme, isShadowReadOnly, isLoggedIn, permissions, config"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ConcurrentStreamComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "TwitchChatComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "playlist (method); the same function just assigned playlist",
+     "line": 366
+    },
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "playlist (method); the same function just assigned playlist",
+     "line": 455
+    }
+   ],
+   "injected_types": {
+    "postsService": "PostsService"
+   },
+   "children": {
+    "resolved": [
+     "MediaControlsComponent",
+     "SeeMoreComponent",
+     "ConcurrentStreamComponent",
+     "TwitchChatComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 23,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "playlist",
+     "show_player",
+     "currentItem",
+     "theater_mode_enabled",
+     "cast_src",
+     "native_video_controls",
+     "castSource",
+     "currentSubtitleTracks",
+     "currentChapters",
+     "mediaElement",
+     "subtitlesEnabled",
+     "currentIndex",
+     "repeat_enabled",
+     "currentFile",
+     "snip_mode",
+     "snip_start",
+     "snip_end",
+     "db_file",
+     "snip_in_progress",
+     "snip_percent",
+     "theater_toolbar_visible",
+     "currentChapterLabel",
+     "chapterDropdownOpen",
+     "activeChapterIndex",
+     "db_playlist",
+     "library",
+     "downloading",
+     "auto",
+     "subscription",
+     "autoplay_queue_initialized",
+     "autoplay_queue_loading",
+     "dragStartDelay",
+     "failed_thumbnails",
+     "media_ready",
+     "playbackTime",
+     "autoplay_enabled"
+    ],
+    "service": [
+     "postsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SettingsComponent",
+   "file": "src/app/settings/settings.component.ts",
+   "line": 48,
+   "selector": "app-settings",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "tab written in subscribe (.subscribe)",
+     "file": "src/app/settings/settings.component.ts",
+     "line": 428,
+     "snippet": "this.tab = this.tabs.some(candidate => candidate.key === tab) ? tab : 'main'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "new_config written in method via subscribe:call",
+     "file": "src/app/settings/settings.component.ts",
+     "line": 434,
+     "snippet": "this.new_config = JSON.parse(JSON.stringify(this.initial_config))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "new_config written in subscribe (.subscribe)",
+     "file": "src/app/settings/settings.component.ts",
+     "line": 696,
+     "snippet": "this.new_config['Downloader']['custom_args'] = new_args",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "new_config written in subscribe (.subscribe)",
+     "file": "src/app/settings/settings.component.ts",
+     "line": 733,
+     "snippet": "this.new_config['API']['use_custom_webhook_template'] = !!res.customEnabled",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "new_config written in subscribe (.subscribe)",
+     "file": "src/app/settings/settings.component.ts",
+     "line": 734,
+     "snippet": "this.new_config['API']['custom_webhook_title_template'] = typeof res.titleTemplate === 'string' ? res.titleTemplate : ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "new_config written in subscribe (.subscribe)",
+     "file": "src/app/settings/settings.component.ts",
+     "line": 735,
+     "snippet": "this.new_config['API']['custom_webhook_body_template'] = typeof res.bodyTemplate === 'string' ? res.bodyTemplate : ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "addingDefaultCategories written in subscribe (.subscribe)",
+     "file": "src/app/settings/settings.component.ts",
+     "line": 595,
+     "snippet": "this.addingDefaultCategories = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "addingDefaultCategories written in subscribe (.subscribe)",
+     "file": "src/app/settings/settings.component.ts",
+     "line": 605,
+     "snippet": "this.addingDefaultCategories = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "db_info written in subscribe (.subscribe)",
+     "file": "src/app/settings/settings.component.ts",
+     "line": 798,
+     "snippet": "this.db_info = res",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "testing_connection_string written in subscribe (.subscribe)",
+     "file": "src/app/settings/settings.component.ts",
+     "line": 836,
+     "snippet": "this.testing_connection_string = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "testing_connection_string written in subscribe (.subscribe)",
+     "file": "src/app/settings/settings.component.ts",
+     "line": 843,
+     "snippet": "this.testing_connection_string = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "db_transferring written in method via subscribe:call",
+     "file": "src/app/settings/settings.component.ts",
+     "line": 816,
+     "snippet": "this.db_transferring = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "db_transferring written in subscribe (.subscribe)",
+     "file": "src/app/settings/settings.component.ts",
+     "line": 818,
+     "snippet": "this.db_transferring = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "db_transferring written in subscribe (.subscribe)",
+     "file": "src/app/settings/settings.component.ts",
+     "line": 827,
+     "snippet": "this.db_transferring = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "downloaderInfo written in subscribe (.subscribe)",
+     "file": "src/app/settings/settings.component.ts",
+     "line": 440,
+     "snippet": "this.downloaderInfo = versionInfo.downloader_info || {}",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "initial_config written in method via subscribe:call",
+     "file": "src/app/settings/settings.component.ts",
+     "line": 433,
+     "snippet": "this.initial_config = this.postsService.config",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "initial_config written in subscribe (.subscribe)",
+     "file": "src/app/settings/settings.component.ts",
+     "line": 529,
+     "snippet": "this.initial_config = JSON.parse(JSON.stringify(this.new_config))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "testingCookies written in subscribe (.subscribe)",
+     "file": "src/app/settings/settings.component.ts",
+     "line": 861,
+     "snippet": "this.testingCookies = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "testingCookies written in subscribe (.subscribe)",
+     "file": "src/app/settings/settings.component.ts",
+     "line": 872,
+     "snippet": "this.testingCookies = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cookiesTestComplete written in subscribe (.subscribe)",
+     "file": "src/app/settings/settings.component.ts",
+     "line": 862,
+     "snippet": "this.cookiesTestComplete = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cookiesTestComplete written in subscribe (.subscribe)",
+     "file": "src/app/settings/settings.component.ts",
+     "line": 873,
+     "snippet": "this.cookiesTestComplete = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cookiesTestSuccess written in subscribe (.subscribe)",
+     "file": "src/app/settings/settings.component.ts",
+     "line": 863,
+     "snippet": "this.cookiesTestSuccess = !!res['success']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cookiesTestSuccess written in subscribe (.subscribe)",
+     "file": "src/app/settings/settings.component.ts",
+     "line": 874,
+     "snippet": "this.cookiesTestSuccess = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cookiesTestLogs written in subscribe (.subscribe)",
+     "file": "src/app/settings/settings.component.ts",
+     "line": 864,
+     "snippet": "this.cookiesTestLogs = Array.isArray(res['logs']) ? res['logs'] : []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cookiesTestLogs written in subscribe (.subscribe)",
+     "file": "src/app/settings/settings.component.ts",
+     "line": 877,
+     "snippet": "this.cookiesTestLogs = errorLogs && errorLogs.length > 0 ? errorLogs : [$localize`Cookies test failed due to a server er",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "oidcStatus written in subscribe (.subscribe)",
+     "file": "src/app/settings/settings.component.ts",
+     "line": 392,
+     "snippet": "this.oidcStatus = res",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "oidcStatus written in subscribe (.subscribe)",
+     "file": "src/app/settings/settings.component.ts",
+     "line": 394,
+     "snippet": "this.oidcStatus = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "headerAuthStatus written in subscribe (.subscribe)",
+     "file": "src/app/settings/settings.component.ts",
+     "line": 343,
+     "snippet": "this.headerAuthStatus = res",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "headerAuthStatus written in subscribe (.subscribe)",
+     "file": "src/app/settings/settings.component.ts",
+     "line": 346,
+     "snippet": "this.headerAuthStatus = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "headerAuthStatusUnavailable written in subscribe (.subscribe)",
+     "file": "src/app/settings/settings.component.ts",
+     "line": 344,
+     "snippet": "this.headerAuthStatusUnavailable = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "headerAuthStatusUnavailable written in subscribe (.subscribe)",
+     "file": "src/app/settings/settings.component.ts",
+     "line": 347,
+     "snippet": "this.headerAuthStatusUnavailable = true",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "postsService.config, serverRuntime, transcodingStatus, ytdlpImpersonationAvailable, categories"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PickerComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "UpdaterComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ModifyUsersComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "LogsViewerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "postsService": "PostsService"
+   },
+   "children": {
+    "resolved": [
+     "PickerComponent",
+     "UpdaterComponent",
+     "ModifyUsersComponent",
+     "LogsViewerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 61,
+    "library_unknown": 10
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "tabs",
+     "tab",
+     "usersTabDisabledTooltip",
+     "new_config",
+     "themeLabel",
+     "themeOptions",
+     "argsLabel",
+     "transcodingLabel",
+     "transcodingOptions",
+     "preferredCodecLabel",
+     "preferredCodecOptions",
+     "addingDefaultCategories",
+     "dateFormatLabel",
+     "dateFormatOptions",
+     "bookmarkletAudioOnly",
+     "generated_bookmarklet_code",
+     "db_info",
+     "remoteDbTypeLabel",
+     "remoteDbTypeOptions",
+     "postgresLabel",
+     "testing_connection_string",
+     "mongoLabel",
+     "redisLabel",
+     "dbMigrateLabel",
+     "dbMigrateOptions",
+     "db_transferring",
+     "notificationTypesLabel",
+     "notificationTypes",
+     "webhookLabel",
+     "discordLabel",
+     "slackLabel",
+     "downloaderLabel",
+     "downloaderInfo",
+     "initial_config",
+     "downloadingAgentLabel",
+     "downloadingAgentOptions",
+     "loggerLevelLabel",
+     "loggerLevelOptions",
+     "jwtExpirationLabel",
+     "jwtExpirationOptions",
+     "cookiesTestUrl",
+     "cookiesTestUrlLabel",
+     "testingCookies",
+     "cookiesTestComplete",
+     "cookiesTestSuccess",
+     "cookiesTestLogs",
+     "authMethodLabel",
+     "oidcAuthMethodOptions",
+     "headerAuthMethodOptions",
+     "authMethodOptions",
+     "oidcStatus",
+     "headerAuthStatus",
+     "headerAuthStatusUnavailable"
+    ],
+    "service": [
+     "postsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SubscriptionComponent",
+   "file": "src/app/subscription/subscription/subscription.component.ts",
+   "line": 27,
+   "selector": "app-subscription",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "subscription written in subscribe (.subscribe)",
+     "file": "src/app/subscription/subscription/subscription.component.ts",
+     "line": 70,
+     "snippet": "this.subscription = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "subscription written in subscribe (.subscribe)",
+     "file": "src/app/subscription/subscription/subscription.component.ts",
+     "line": 124,
+     "snippet": "this.subscription = { ...this.subscription, ...next_subscription, videos: this.subscription.videos }",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "subscription written in subscribe (.subscribe)",
+     "file": "src/app/subscription/subscription/subscription.component.ts",
+     "line": 134,
+     "snippet": "this.subscription = next_subscription",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "subscription written in after-await",
+     "file": "src/app/subscription/subscription/subscription.component.ts",
+     "line": 298,
+     "snippet": "this.subscription = { ...this.subscription, ...changes }",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "subscription written in after-await",
+     "file": "src/app/subscription/subscription/subscription.component.ts",
+     "line": 308,
+     "snippet": "this.subscription = { ...this.subscription, paused }",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cancel_clicked written in subscribe (.subscribe)",
+     "file": "src/app/subscription/subscription/subscription.component.ts",
+     "line": 356,
+     "snippet": "this.cancel_clicked = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "cancel_clicked written in subscribe (.subscribe)",
+     "file": "src/app/subscription/subscription/subscription.component.ts",
+     "line": 365,
+     "snippet": "this.cancel_clicked = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "check_clicked written in subscribe (.subscribe)",
+     "file": "src/app/subscription/subscription/subscription.component.ts",
+     "line": 339,
+     "snippet": "this.check_clicked = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "check_clicked written in subscribe (.subscribe)",
+     "file": "src/app/subscription/subscription/subscription.component.ts",
+     "line": 348,
+     "snippet": "this.check_clicked = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "settingsOpen written in method via subscribe:call",
+     "file": "src/app/subscription/subscription/subscription.component.ts",
+     "line": 270,
+     "snippet": "this.settingsOpen = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "settingsOpen written in method via subscribe:call",
+     "file": "src/app/subscription/subscription/subscription.component.ts",
+     "line": 274,
+     "snippet": "this.settingsOpen = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "downloading written in method via subscribe:call",
+     "file": "src/app/subscription/subscription/subscription.component.ts",
+     "line": 182,
+     "snippet": "this.downloading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "downloading written in subscribe (.subscribe)",
+     "file": "src/app/subscription/subscription/subscription.component.ts",
+     "line": 184,
+     "snippet": "this.downloading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "downloading written in subscribe (.subscribe)",
+     "file": "src/app/subscription/subscription/subscription.component.ts",
+     "line": 190,
+     "snippet": "this.downloading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "settingsDraft written in method via subscribe:call",
+     "file": "src/app/subscription/subscription/subscription.component.ts",
+     "line": 269,
+     "snippet": "this.settingsDraft = settingsFromSubscription(this.subscription)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "settingsDraft written in method via subscribe:call",
+     "file": "src/app/subscription/subscription/subscription.component.ts",
+     "line": 275,
+     "snippet": "this.settingsDraft = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "savingSettings written in after-await",
+     "file": "src/app/subscription/subscription/subscription.component.ts",
+     "line": 295,
+     "snippet": "this.savingSettings = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "settingsSaved written in method via subscribe:call",
+     "file": "src/app/subscription/subscription/subscription.component.ts",
+     "line": 268,
+     "snippet": "this.settingsSaved = settingsFromSubscription(this.subscription)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "settingsSaved written in method via subscribe:call",
+     "file": "src/app/subscription/subscription/subscription.component.ts",
+     "line": 276,
+     "snippet": "this.settingsSaved = null",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "postsService.isShadowReadOnly, config, hasPermission()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SubscriptionSettingsComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MediaLibraryComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "actions": "SubscriptionActionsService",
+    "postsService": "PostsService"
+   },
+   "children": {
+    "resolved": [
+     "SubscriptionSettingsComponent",
+     "MediaLibraryComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 25,
+    "library_unknown": 5
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "subscription",
+     "backLabel",
+     "refreshDetailsOpen",
+     "cancel_clicked",
+     "check_clicked",
+     "settingsOpen",
+     "downloading",
+     "moreActionsLabel",
+     "settingsDraft",
+     "savingSettings",
+     "settingsSaved"
+    ],
+    "service": [
+     "actions",
+     "postsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SubscriptionsComponent",
+   "file": "src/app/subscriptions/subscriptions.component.ts",
+   "line": 26,
+   "selector": "app-subscriptions",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "subscribing written in after-await",
+     "file": "src/app/subscriptions/subscriptions.component.ts",
+     "line": 155,
+     "snippet": "this.subscribing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "subscribeError written in after-await",
+     "file": "src/app/subscriptions/subscriptions.component.ts",
+     "line": 149,
+     "snippet": "this.subscribeError = res?.['error'] || $localize`Couldn't read that link. Check that it points to a channel or a playli",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "subscribeError written in after-await",
+     "file": "src/app/subscriptions/subscriptions.component.ts",
+     "line": 153,
+     "snippet": "this.subscribeError = err?.error?.error || $localize`Couldn't subscribe. Try again in a moment.`",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "subscriptions written in after-await",
+     "file": "src/app/subscriptions/subscriptions.component.ts",
+     "line": 109,
+     "snippet": "this.subscriptions = this.sortSubscriptions(res?.subscriptions ?? [])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "subscriptions written in after-await",
+     "file": "src/app/subscriptions/subscriptions.component.ts",
+     "line": 115,
+     "snippet": "this.subscriptions = this.subscriptions ?? []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadFailed written in after-await",
+     "file": "src/app/subscriptions/subscriptions.component.ts",
+     "line": 110,
+     "snippet": "this.loadFailed = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadFailed written in after-await",
+     "file": "src/app/subscriptions/subscriptions.component.ts",
+     "line": 114,
+     "snippet": "this.loadFailed = true",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "postsService.isShadowReadOnly"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SubscriptionSettingsComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "postsService": "PostsService",
+    "actions": "SubscriptionActionsService"
+   },
+   "children": {
+    "resolved": [
+     "SubscriptionSettingsComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 21,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "url",
+     "subscribing",
+     "urlLabel",
+     "settings",
+     "name",
+     "optionsOpen",
+     "optionsLabel",
+     "subscribeError",
+     "subscriptions",
+     "loadFailed",
+     "filter",
+     "moreActionsLabel"
+    ],
+    "service": [
+     "postsService",
+     "actions"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UpdaterComponent",
+   "file": "src/app/updater/updater.component.ts",
+   "line": 17,
+   "selector": "app-updater",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "versionsLoaded written in method via subscribe:call",
+     "file": "src/app/updater/updater.component.ts",
+     "line": 193,
+     "snippet": "this.versionsLoaded = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "versionsLoaded written in subscribe (.subscribe)",
+     "file": "src/app/updater/updater.component.ts",
+     "line": 221,
+     "snippet": "this.versionsLoaded = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "versionsLoaded written in subscribe (.subscribe)",
+     "file": "src/app/updater/updater.component.ts",
+     "line": 226,
+     "snippet": "this.versionsLoaded = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "availableVersionsFiltered written in method via subscribe:call",
+     "file": "src/app/updater/updater.component.ts",
+     "line": 171,
+     "snippet": "this.availableVersionsFiltered = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "availableVersionsFiltered written in method via subscribe:call",
+     "file": "src/app/updater/updater.component.ts",
+     "line": 196,
+     "snippet": "this.availableVersionsFiltered = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "availableVersionsFiltered written in subscribe (.subscribe)",
+     "file": "src/app/updater/updater.component.ts",
+     "line": 212,
+     "snippet": "this.availableVersionsFiltered.push(currentVersion)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "latestStableRelease written in method via subscribe:call",
+     "file": "src/app/updater/updater.component.ts",
+     "line": 170,
+     "snippet": "this.latestStableRelease = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "latestStableRelease written in method via subscribe:call",
+     "file": "src/app/updater/updater.component.ts",
+     "line": 194,
+     "snippet": "this.latestStableRelease = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "latestStableRelease written in subscribe (.subscribe)",
+     "file": "src/app/updater/updater.component.ts",
+     "line": 204,
+     "snippet": "this.latestStableRelease = currentVersion",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedVersion written in method via subscribe:call",
+     "file": "src/app/updater/updater.component.ts",
+     "line": 172,
+     "snippet": "this.selectedVersion = this.currentVersionOptionValue",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedVersion written in method via subscribe:call",
+     "file": "src/app/updater/updater.component.ts",
+     "line": 195,
+     "snippet": "this.selectedVersion = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedVersion written in subscribe (.subscribe)",
+     "file": "src/app/updater/updater.component.ts",
+     "line": 205,
+     "snippet": "this.selectedVersion = this.latestStableRelease.tag_name",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedVersion written in subscribe (.subscribe)",
+     "file": "src/app/updater/updater.component.ts",
+     "line": 218,
+     "snippet": "this.selectedVersion = this.NIGHTLY_VERSION_LABEL",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PickerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "postsService": "PostsService"
+   },
+   "children": {
+    "resolved": [
+     "PickerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 3
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "CURRENT_VERSION",
+     "versionsLoaded",
+     "versionLabel",
+     "availableVersionsFiltered",
+     "latestStableRelease",
+     "selectedVersion"
+    ],
+    "service": [
+     "postsService"
+    ],
+    "unknown": [],
+    "safe": [
+     "NIGHTLY_VERSION_LABEL"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

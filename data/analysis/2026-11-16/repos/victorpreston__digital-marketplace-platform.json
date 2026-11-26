@@ -1,0 +1,1934 @@
+{
+ "full_name": "victorpreston/digital-marketplace-platform",
+ "angular_major": 18,
+ "eager_only": false,
+ "main": true,
+ "results": [
+  {
+   "class": "AppComponent",
+   "file": "frontend/src/app/app.component.ts",
+   "line": 16,
+   "selector": "app-root",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "currentUser written in subscribe (.subscribe)",
+     "file": "frontend/src/app/app.component.ts",
+     "line": 51,
+     "snippet": "this.currentUser = user",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "authService.hasRole()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "authService": "AuthService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 15,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "currentUser"
+    ],
+    "service": [
+     "authService"
+    ],
+    "unknown": [],
+    "safe": [
+     "loading$",
+     "isAuthenticated$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LoginComponent",
+   "file": "frontend/src/app/features/auth/login/login.component.ts",
+   "line": 13,
+   "selector": "app-login",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/auth/login/login.component.ts",
+     "line": 134,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/auth/login/login.component.ts",
+     "line": 138,
+     "snippet": "this.loading = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 13,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "loginForm",
+     "hidePassword",
+     "loading"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RegisterComponent",
+   "file": "frontend/src/app/features/auth/register/register.component.ts",
+   "line": 14,
+   "selector": "app-register",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/auth/register/register.component.ts",
+     "line": 167,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/auth/register/register.component.ts",
+     "line": 171,
+     "snippet": "this.loading = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 26,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "registerForm",
+     "hidePassword",
+     "loading"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CartComponent",
+   "file": "frontend/src/app/features/cart/cart.component.ts",
+   "line": 16,
+   "selector": "app-cart",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 23,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "cartItems",
+     "cartSummary"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CheckoutComponent",
+   "file": "frontend/src/app/features/cart/checkout.component.ts",
+   "line": 22,
+   "selector": "app-checkout",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isProcessingOrder written in after-await",
+     "file": "frontend/src/app/features/cart/checkout.component.ts",
+     "line": 666,
+     "snippet": "this.isProcessingOrder = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 79,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "shippingForm",
+     "states",
+     "paymentForm",
+     "cartItems",
+     "isProcessingOrder",
+     "cartSummary"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CourierDashboardComponent",
+   "file": "frontend/src/app/features/courier/dashboard/courier-dashboard.component.ts",
+   "line": 4,
+   "selector": "app-courier-dashboard",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CustomerAddressesComponent",
+   "file": "frontend/src/app/features/customer/addresses/customer-addresses.component.ts",
+   "line": 17,
+   "selector": "app-customer-addresses",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "addresses written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/customer/addresses/customer-addresses.component.ts",
+     "line": 393,
+     "snippet": "this.addresses.push(address)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "addresses written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/customer/addresses/customer-addresses.component.ts",
+     "line": 396,
+     "snippet": "a.isDefault = a.id === address.id",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 15,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "addresses"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "trackByAddressId"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CustomerDashboardComponent",
+   "file": "frontend/src/app/features/customer/dashboard/customer-dashboard.component.ts",
+   "line": 11,
+   "selector": "app-customer-dashboard",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "unknown",
+   "own_verdict": "unknown",
+   "reasons": [
+    {
+     "rule": "template-parse-error",
+     "detail": "Unexpected character \"EOF\" (Do you have an unescaped \"{\" in your template? Use \"{{ '{' }}\") to escape it.)"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CustomerOrdersComponent",
+   "file": "frontend/src/app/features/customer/orders/customer-orders.component.ts",
+   "line": 21,
+   "selector": "app-customer-orders",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "unknown",
+   "own_verdict": "unknown",
+   "reasons": [
+    {
+     "rule": "template-parse-error",
+     "detail": "Unexpected character \"EOF\" (Do you have an unescaped \"{\" in your template? Use \"{{ '{' }}\") to escape it.)"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CustomerProfileComponent",
+   "file": "frontend/src/app/features/customer/profile/customer-profile.component.ts",
+   "line": 17,
+   "selector": "app-customer-profile",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isUpdating written in timer (setTimeout)",
+     "file": "frontend/src/app/features/customer/profile/customer-profile.component.ts",
+     "line": 518,
+     "snippet": "this.isUpdating = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isUpdating written in timer (setTimeout)",
+     "file": "frontend/src/app/features/customer/profile/customer-profile.component.ts",
+     "line": 539,
+     "snippet": "this.isUpdating = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isUpdating written in timer (setTimeout)",
+     "file": "frontend/src/app/features/customer/profile/customer-profile.component.ts",
+     "line": 572,
+     "snippet": "this.isUpdating = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "passwordForm written in timer (setTimeout)",
+     "file": "frontend/src/app/features/customer/profile/customer-profile.component.ts",
+     "line": 540,
+     "snippet": "this.passwordForm.reset()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 99,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "personalInfoForm",
+     "isUpdating",
+     "passwordForm",
+     "hideCurrentPassword",
+     "hideNewPassword",
+     "hideConfirmPassword",
+     "twoFactorEnabled",
+     "preferencesForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CustomerReviewsComponent",
+   "file": "frontend/src/app/features/customer/reviews/customer-reviews.component.ts",
+   "line": 20,
+   "selector": "app-customer-reviews",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "totalReviews written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/customer/reviews/customer-reviews.component.ts",
+     "line": 817,
+     "snippet": "this.totalReviews++",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "filteredReviews written in method via subscribe:call",
+     "file": "frontend/src/app/features/customer/reviews/customer-reviews.component.ts",
+     "line": 784,
+     "snippet": "this.filteredReviews = filtered",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 54,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "totalReviews",
+     "averageRating",
+     "helpfulVotes",
+     "ratingFilter",
+     "sortBy",
+     "searchTerm",
+     "filteredReviews",
+     "pendingReviews"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CustomerWishlistComponent",
+   "file": "frontend/src/app/features/customer/wishlist/customer-wishlist.component.ts",
+   "line": 19,
+   "selector": "app-customer-wishlist",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "unknown",
+   "own_verdict": "unknown",
+   "reasons": [
+    {
+     "rule": "template-parse-error",
+     "detail": "Unexpected character \"EOF\" (Do you have an unescaped \"{\" in your template? Use \"{{ '{' }}\") to escape it.)"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DashboardComponent",
+   "file": "frontend/src/app/features/dashboard/dashboard.component.ts",
+   "line": 4,
+   "selector": "app-dashboard",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "OrderListComponent",
+   "file": "frontend/src/app/features/orders/order-list/order-list.component.ts",
+   "line": 4,
+   "selector": "app-order-list",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ProductDetailComponent",
+   "file": "frontend/src/app/features/products/product-detail/product-detail.component.ts",
+   "line": 4,
+   "selector": "app-product-detail",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ProductDetailComponent",
+   "file": "frontend/src/app/features/products/product-detail.component.ts",
+   "line": 22,
+   "selector": "app-product-detail",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "product written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/products/product-detail.component.ts",
+     "line": 870,
+     "snippet": "this.product = product",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedImage written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/products/product-detail.component.ts",
+     "line": 871,
+     "snippet": "this.selectedImage = product.images[0]?.url || ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "recentReviews written in method via subscribe:call",
+     "file": "frontend/src/app/features/products/product-detail.component.ts",
+     "line": 964,
+     "snippet": "this.recentReviews = [ { id: '1', productId: productId, customerId: 'customer1', customerName: 'John D.', rating: 5, com",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "relatedProducts written in method via subscribe:call",
+     "file": "frontend/src/app/features/products/product-detail.component.ts",
+     "line": 990,
+     "snippet": "this.relatedProducts = [ { id: '2', name: 'Smart Watch Pro', description: 'Advanced fitness tracking', price: 299.99, or",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "authService.isAuthenticated()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "authService": "AuthService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 34,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "product",
+     "selectedImage",
+     "selectedQuantity",
+     "isInWishlist",
+     "recentReviews",
+     "relatedProducts"
+    ],
+    "service": [
+     "authService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ProductListComponent",
+   "file": "frontend/src/app/features/products/product-list/product-list.component.ts",
+   "line": 16,
+   "selector": "app-product-list",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in timer (setTimeout)",
+     "file": "frontend/src/app/features/products/product-list/product-list.component.ts",
+     "line": 378,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "products written in timer (setTimeout)",
+     "file": "frontend/src/app/features/products/product-list/product-list.component.ts",
+     "line": 377,
+     "snippet": "this.products = this.sampleProducts",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "cartService.isInCart(), getItemQuantity()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "cartService": "CartService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 24,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "loading",
+     "products"
+    ],
+    "service": [
+     "cartService"
+    ],
+    "unknown": [],
+    "safe": [
+     "isAuthenticated$",
+     "cartCount$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ProductReviewsComponent",
+   "file": "frontend/src/app/features/products/product-reviews.component.ts",
+   "line": 17,
+   "selector": "app-product-reviews",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "productId written in rxjs-operator (switchMap)",
+     "file": "frontend/src/app/features/products/product-reviews.component.ts",
+     "line": 584,
+     "snippet": "this.productId = params['id']",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "totalReviews written in method via rxjs-operator:call",
+     "file": "frontend/src/app/features/products/product-reviews.component.ts",
+     "line": 707,
+     "snippet": "this.totalReviews = filteredReviews.length",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "averageRating written in method via subscribe:call",
+     "file": "frontend/src/app/features/products/product-reviews.component.ts",
+     "line": 717,
+     "snippet": "this.averageRating = allRatings.reduce((sum, rating) => sum + rating, 0) / allRatings.length",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "ratingBreakdown written in method via subscribe:call",
+     "file": "frontend/src/app/features/products/product-reviews.component.ts",
+     "line": 720,
+     "snippet": "this.ratingBreakdown = [ { stars: 5, count: 2, percentage: 50 }, { stars: 4, count: 1, percentage: 25 }, { stars: 3, cou",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/products/product-reviews.component.ts",
+     "line": 594,
+     "snippet": "this.isLoading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in method via rxjs-operator:call",
+     "file": "frontend/src/app/features/products/product-reviews.component.ts",
+     "line": 651,
+     "snippet": "this.isLoading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "reviews written in subscribe (.subscribe)",
+     "file": "frontend/src/app/features/products/product-reviews.component.ts",
+     "line": 593,
+     "snippet": "this.reviews = reviews",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "authService.getCurrentUser(), isAuthenticated()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "authService": "AuthService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 18,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "productId",
+     "totalReviews",
+     "averageRating",
+     "ratingBreakdown",
+     "isLoading",
+     "reviews",
+     "selectedRating",
+     "pageSize",
+     "currentPage"
+    ],
+    "service": [
+     "authService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ProfileComponent",
+   "file": "frontend/src/app/features/profile/profile.component.ts",
+   "line": 4,
+   "selector": "app-profile",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SellerAnalyticsComponent",
+   "file": "frontend/src/app/features/seller/analytics/seller-analytics.component.ts",
+   "line": 48,
+   "selector": "app-seller-analytics",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "analytics written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "frontend/src/app/features/seller/analytics/seller-analytics.component.ts",
+     "line": 719,
+     "snippet": "this.analytics = { revenue: { current: 42850, previous: 38200, growth: 12.2 }, orders: { current: 156, previous: 142, gr",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 48,
+    "library_unknown": 6
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "periodControl",
+     "analytics",
+     "productPerformance",
+     "performanceColumns"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SellerDashboardComponent",
+   "file": "frontend/src/app/features/seller/dashboard/seller-dashboard.component.ts",
+   "line": 48,
+   "selector": "app-seller-dashboard",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 41,
+    "library_unknown": 7
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "stats",
+     "recentOrders",
+     "displayedColumns",
+     "topProducts"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "OrderDetailComponent",
+   "file": "frontend/src/app/features/seller/orders/order-detail/order-detail.component.ts",
+   "line": 5,
+   "selector": "app-order-detail",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SellerOrdersComponent",
+   "file": "frontend/src/app/features/seller/orders/seller-orders.component.ts",
+   "line": 33,
+   "selector": "app-seller-orders",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "filteredOrders written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "frontend/src/app/features/seller/orders/seller-orders.component.ts",
+     "line": 691,
+     "snippet": "this.filteredOrders = filtered",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "totalOrders written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "frontend/src/app/features/seller/orders/seller-orders.component.ts",
+     "line": 692,
+     "snippet": "this.totalOrders = filtered.length",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 39,
+    "library_unknown": 7
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "orders",
+     "searchControl",
+     "statusControl",
+     "dateRangeControl",
+     "filteredOrders",
+     "displayedColumns",
+     "totalOrders",
+     "pageSize"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AddProductComponent",
+   "file": "frontend/src/app/features/seller/products/add-product/add-product.component.ts",
+   "line": 16,
+   "selector": "app-add-product",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "uploadedImages written in listener (reader.onload)",
+     "file": "frontend/src/app/features/seller/products/add-product/add-product.component.ts",
+     "line": 659,
+     "snippet": "this.uploadedImages.push({ file: file, preview: e.target?.result, isPrimary: this.uploadedImages.length === 0 })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isSubmitting written in timer (setTimeout)",
+     "file": "frontend/src/app/features/seller/products/add-product/add-product.component.ts",
+     "line": 728,
+     "snippet": "this.isSubmitting = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 61,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "basicInfoForm",
+     "imagesForm",
+     "uploadedImages",
+     "specificationsForm",
+     "categories",
+     "isSubmitting"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EditProductComponent",
+   "file": "frontend/src/app/features/seller/products/edit-product/edit-product.component.ts",
+   "line": 5,
+   "selector": "app-edit-product",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SellerProductsComponent",
+   "file": "frontend/src/app/features/seller/products/seller-products.component.ts",
+   "line": 23,
+   "selector": "app-seller-products",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "filteredProducts written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "frontend/src/app/features/seller/products/seller-products.component.ts",
+     "line": 651,
+     "snippet": "this.filteredProducts = filtered",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "totalProducts written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "frontend/src/app/features/seller/products/seller-products.component.ts",
+     "line": 652,
+     "snippet": "this.totalProducts = filtered.length",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 43,
+    "library_unknown": 7
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "searchControl",
+     "categoryControl",
+     "statusControl",
+     "filteredProducts",
+     "displayedColumns",
+     "totalProducts",
+     "pageSize",
+     "currentPage"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SellerProfileComponent",
+   "file": "frontend/src/app/features/seller/profile/seller-profile.component.ts",
+   "line": 5,
+   "selector": "app-seller-profile",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AdvancedSearchFiltersComponent",
+   "file": "frontend/src/app/shared/components/advanced-search-filters/advanced-search-filters.component.ts",
+   "line": 39,
+   "selector": "app-advanced-search-filters",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "unknown",
+   "own_verdict": "unknown",
+   "reasons": [
+    {
+     "rule": "template-parse-error",
+     "detail": "Unexpected character \"EOF\" (Do you have an unescaped \"{\" in your template? Use \"{{ '{' }}\") to escape it.)"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BackendTestComponent",
+   "file": "frontend/src/app/shared/components/backend-test/backend-test.component.ts",
+   "line": 11,
+   "selector": "app-backend-test",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "status written in subscribe (.subscribe)",
+     "file": "frontend/src/app/shared/components/backend-test/backend-test.component.ts",
+     "line": 330,
+     "snippet": "this.status = status",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "status written in subscribe (.subscribe)",
+     "file": "frontend/src/app/shared/components/backend-test/backend-test.component.ts",
+     "line": 341,
+     "snippet": "this.status = status",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "testing written in subscribe (.subscribe)",
+     "file": "frontend/src/app/shared/components/backend-test/backend-test.component.ts",
+     "line": 342,
+     "snippet": "this.testing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "testing written in subscribe (.subscribe)",
+     "file": "frontend/src/app/shared/components/backend-test/backend-test.component.ts",
+     "line": 346,
+     "snippet": "this.testing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "testing written in subscribe (.subscribe)",
+     "file": "frontend/src/app/shared/components/backend-test/backend-test.component.ts",
+     "line": 356,
+     "snippet": "this.testing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "testing written in subscribe (.subscribe)",
+     "file": "frontend/src/app/shared/components/backend-test/backend-test.component.ts",
+     "line": 360,
+     "snippet": "this.testing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "testResults written in subscribe (.subscribe)",
+     "file": "frontend/src/app/shared/components/backend-test/backend-test.component.ts",
+     "line": 355,
+     "snippet": "this.testResults = results",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 36,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "status",
+     "testing",
+     "testResults"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EmptyStateComponent",
+   "file": "frontend/src/app/shared/components/empty-state/empty-state.component.ts",
+   "line": 8,
+   "selector": "app-empty-state",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 30,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "type",
+     "icon",
+     "title",
+     "description",
+     "primaryAction",
+     "secondaryAction",
+     "searchSuggestions",
+     "errorIcon",
+     "maintenanceEndTime",
+     "iconClass",
+     "illustrationUrl",
+     "showCustomContent"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HealthDashboardComponent",
+   "file": "frontend/src/app/shared/components/health-dashboard/health-dashboard.component.ts",
+   "line": 19,
+   "selector": "app-health-dashboard",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "lastUpdated written in method via subscribe:call",
+     "file": "frontend/src/app/shared/components/health-dashboard/health-dashboard.component.ts",
+     "line": 646,
+     "snippet": "this.lastUpdated = new Date()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "refreshing written in timer (setTimeout)",
+     "file": "frontend/src/app/shared/components/health-dashboard/health-dashboard.component.ts",
+     "line": 682,
+     "snippet": "this.refreshing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "overallHealthScore written in method via subscribe:call",
+     "file": "frontend/src/app/shared/components/health-dashboard/health-dashboard.component.ts",
+     "line": 675,
+     "snippet": "this.overallHealthScore = Math.max(0, Math.min(100, score))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "connectionState written in method via subscribe:call",
+     "file": "frontend/src/app/shared/components/health-dashboard/health-dashboard.component.ts",
+     "line": 635,
+     "snippet": "this.connectionState = this.connectionService.getConnectionState()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "errorStats written in method via subscribe:call",
+     "file": "frontend/src/app/shared/components/health-dashboard/health-dashboard.component.ts",
+     "line": 626,
+     "snippet": "this.errorStats = this.errorHandlingService.getErrorStats()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "performanceSummary written in method via subscribe:call",
+     "file": "frontend/src/app/shared/components/health-dashboard/health-dashboard.component.ts",
+     "line": 629,
+     "snippet": "this.performanceSummary = this.performanceService.getPerformanceSummary()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "performanceAlerts written in method via subscribe:call",
+     "file": "frontend/src/app/shared/components/health-dashboard/health-dashboard.component.ts",
+     "line": 632,
+     "snippet": "this.performanceAlerts = this.performanceService.checkPerformanceAlerts()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "appState written in method via subscribe:call",
+     "file": "frontend/src/app/shared/components/health-dashboard/health-dashboard.component.ts",
+     "line": 638,
+     "snippet": "this.appState = this.stateService.getCurrentState()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "offlineStats written in method via subscribe:call",
+     "file": "frontend/src/app/shared/components/health-dashboard/health-dashboard.component.ts",
+     "line": 641,
+     "snippet": "this.offlineStats = this.offlineService.getOfflineStats()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 71,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "lastUpdated",
+     "refreshing",
+     "overallHealthScore",
+     "connectionState",
+     "errorStats",
+     "performanceSummary",
+     "performanceAlerts",
+     "appState",
+     "offlineStats"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ImageViewerComponent",
+   "file": "frontend/src/app/shared/components/image-viewer/image-viewer.component.ts",
+   "line": 13,
+   "selector": "app-image-viewer",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "currentIndex written in method via listener:ref",
+     "file": "frontend/src/app/shared/components/image-viewer/image-viewer.component.ts",
+     "line": 390,
+     "snippet": "this.currentIndex = this.currentIndex > 0 ? this.currentIndex - 1 : this.images.length - 1",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "currentIndex written in method via listener:ref",
+     "file": "frontend/src/app/shared/components/image-viewer/image-viewer.component.ts",
+     "line": 397,
+     "snippet": "this.currentIndex = this.currentIndex < this.images.length - 1 ? this.currentIndex + 1 : 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "zoomLevel written in method via listener:ref",
+     "file": "frontend/src/app/shared/components/image-viewer/image-viewer.component.ts",
+     "line": 408,
+     "snippet": "this.zoomLevel = Math.min(this.zoomLevel * 1.2, 3)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "zoomLevel written in method via listener:ref",
+     "file": "frontend/src/app/shared/components/image-viewer/image-viewer.component.ts",
+     "line": 412,
+     "snippet": "this.zoomLevel = Math.max(this.zoomLevel / 1.2, 0.5)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "zoomLevel written in method via listener:ref",
+     "file": "frontend/src/app/shared/components/image-viewer/image-viewer.component.ts",
+     "line": 417,
+     "snippet": "this.zoomLevel = 1",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "translateX written in method via listener:ref",
+     "file": "frontend/src/app/shared/components/image-viewer/image-viewer.component.ts",
+     "line": 418,
+     "snippet": "this.translateX = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "translateX written in method via listener:ref",
+     "file": "frontend/src/app/shared/components/image-viewer/image-viewer.component.ts",
+     "line": 473,
+     "snippet": "this.translateX = Math.max(-maxTranslate, Math.min(maxTranslate, this.translateX))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "translateY written in method via listener:ref",
+     "file": "frontend/src/app/shared/components/image-viewer/image-viewer.component.ts",
+     "line": 419,
+     "snippet": "this.translateY = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "translateY written in method via listener:ref",
+     "file": "frontend/src/app/shared/components/image-viewer/image-viewer.component.ts",
+     "line": 474,
+     "snippet": "this.translateY = Math.max(-maxTranslate, Math.min(maxTranslate, this.translateY))",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 9,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "currentIndex",
+     "images",
+     "zoomLevel",
+     "translateX",
+     "translateY",
+     "isDragging",
+     "isLoading",
+     "hasError"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LoadingStateComponent",
+   "file": "frontend/src/app/shared/components/loading-state/loading-state.component.ts",
+   "line": 8,
+   "selector": "app-loading-state",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "type",
+     "size",
+     "color",
+     "message",
+     "details",
+     "progressMode",
+     "progressValue",
+     "skeletonType",
+     "skeletonItems",
+     "skeletonColumns",
+     "skeletonRows",
+     "customIcon",
+     "overlay"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NotFoundComponent",
+   "file": "frontend/src/app/shared/components/not-found/not-found.component.ts",
+   "line": 7,
+   "selector": "app-not-found",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 5,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PaymentFormComponent",
+   "file": "frontend/src/app/shared/components/payment/payment-form.component.ts",
+   "line": 27,
+   "selector": "app-payment-form",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "paymentForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "frontend/src/app/shared/components/payment/payment-form.component.ts",
+     "line": 398,
+     "snippet": "this.paymentForm.get(key)?.clearValidators()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "paymentForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "frontend/src/app/shared/components/payment/payment-form.component.ts",
+     "line": 405,
+     "snippet": "this.paymentForm.get('cardNumber')?.setValidators([ Validators.required, Validators.pattern(/^[0-9\\s]{13,19}$/) ])",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "paymentForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "frontend/src/app/shared/components/payment/payment-form.component.ts",
+     "line": 409,
+     "snippet": "this.paymentForm.get('expiryMonth')?.setValidators([Validators.required])",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "paymentForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "frontend/src/app/shared/components/payment/payment-form.component.ts",
+     "line": 410,
+     "snippet": "this.paymentForm.get('expiryYear')?.setValidators([Validators.required])",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "paymentForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "frontend/src/app/shared/components/payment/payment-form.component.ts",
+     "line": 411,
+     "snippet": "this.paymentForm.get('cvv')?.setValidators([ Validators.required, Validators.pattern(/^[0-9]{3,4}$/) ])",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "paymentForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "frontend/src/app/shared/components/payment/payment-form.component.ts",
+     "line": 415,
+     "snippet": "this.paymentForm.get('cardholderName')?.setValidators([Validators.required])",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "paymentForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "frontend/src/app/shared/components/payment/payment-form.component.ts",
+     "line": 419,
+     "snippet": "this.paymentForm.get('paypalEmail')?.setValidators([ Validators.required, Validators.email ])",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "paymentForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "frontend/src/app/shared/components/payment/payment-form.component.ts",
+     "line": 426,
+     "snippet": "this.paymentForm.get('bankAccount')?.setValidators([Validators.required])",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "paymentForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "frontend/src/app/shared/components/payment/payment-form.component.ts",
+     "line": 427,
+     "snippet": "this.paymentForm.get('bankRoutingNumber')?.setValidators([Validators.required])",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "paymentForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "frontend/src/app/shared/components/payment/payment-form.component.ts",
+     "line": 433,
+     "snippet": "this.paymentForm.get(key)?.updateValueAndValidity()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 55,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "paymentForm",
+     "months",
+     "years"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ReviewDialogComponent",
+   "file": "frontend/src/app/shared/components/review-dialog/review-dialog.component.ts",
+   "line": 38,
+   "selector": "app-review-dialog",
+   "strategy": "unspecified",
+   "angular_major": 18,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "uploadedImages written in listener (reader.onload)",
+     "file": "frontend/src/app/shared/components/review-dialog/review-dialog.component.ts",
+     "line": 629,
+     "snippet": "this.uploadedImages.push({ file, preview: e.target?.result as string, uploading: false })",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 28,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data",
+     "isEditing",
+     "reviewForm",
+     "ratingTexts",
+     "pros",
+     "cons",
+     "uploadedImages",
+     "wouldRecommend",
+     "isSubmitting"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

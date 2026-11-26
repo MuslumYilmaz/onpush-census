@@ -1,0 +1,5864 @@
+{
+ "full_name": "Zefling/classement-client",
+ "angular_major": 22,
+ "eager_only": false,
+ "main": true,
+ "results": [
+  {
+   "class": "AppComponent",
+   "file": "src/app/app.component.ts",
+   "line": 43,
+   "selector": "app-root",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "preferencesService.preferences"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "userService.logged"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "router.url"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "BingoSizeDialogComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "PreferencesMagmaDialog"
+    }
+   ],
+   "notes": [
+    {
+     "note": "signal-written-in-same-callback",
+     "detail": "helpComponent with showHelp, showHelpButton",
+     "line": 164
+    }
+   ],
+   "injected_types": {
+    "preferencesService": "PreferencesService",
+    "globalService": "GlobalService",
+    "userService": "APIUserService",
+    "router": "Router"
+   },
+   "children": {
+    "resolved": [
+     "BingoTextDialogComponent",
+     "BingoSizeDialogComponent",
+     "PreferencesMagmaDialog"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 8
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "loading",
+     "helpComponent",
+     "modes",
+     "_visibility",
+     "_modeTemp",
+     "_index"
+    ],
+    "service": [
+     "preferencesService",
+     "globalService",
+     "userService",
+     "router"
+    ],
+    "unknown": [],
+    "safe": [
+     "showHelpButton",
+     "preferences",
+     "modeApi",
+     "modeModerator"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ClassementInfosComponent",
+   "file": "src/app/components/classement-infos/classement-infos.component.ts",
+   "line": 17,
+   "selector": "classement-infos",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "userService.logged"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "userService": "APIUserService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "userService"
+    ],
+    "unknown": [],
+    "safe": [
+     "classementInfo",
+     "votes",
+     "readonly"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BingoSizeDialogComponent",
+   "file": "src/app/components/dialogs/bingo-size-dialog.component.ts",
+   "line": 27,
+   "selector": "bingo-size-dialog",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R6-template-moved",
+     "detail": "#templatesBingoSizes -> <mg-input-select [templates]>"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 12
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "bingoSizes",
+     "bingoSize",
+     "bingoCustomX",
+     "bingoCustomY",
+     "bingoFreeCell"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "BingoTextDialogComponent",
+   "file": "src/app/components/dialogs/bingo-text-dialog.component.ts",
+   "line": 19,
+   "selector": "bingo-text-dialog",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 7
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "bingoTextSizes",
+     "bingoTextSize",
+     "bingoTextInput"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ImagePickComponent",
+   "file": "src/app/components/image-pick/image-pick.component.ts",
+   "line": 13,
+   "selector": "image-pick",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "data written in after-await",
+     "file": "src/app/components/image-pick/image-pick.component.ts",
+     "line": 110,
+     "snippet": "this.data = await blobToBase64((event as any).target.files[0])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "croppedImage written in after-await",
+     "file": "src/app/components/image-pick/image-pick.component.ts",
+     "line": 121,
+     "snippet": "this.croppedImage = await blobToBase64(event.blob)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data",
+     "imageChangedEvent",
+     "croppedImage",
+     "maintainAspectRatio",
+     "aspectRatio",
+     "mode"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "label",
+     "currentValue"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ImportJsonComponent",
+   "file": "src/app/components/import-json/import-json.component.ts",
+   "line": 34,
+   "selector": "import-json",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 3
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "onLoad",
+     "jsonTmp"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "multi",
+     "actions"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NgxMoveableComponent",
+   "file": "src/app/components/moveable/moveable.component.ts",
+   "line": 20,
+   "selector": "moveable-zone",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "transformTarget"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NavigateResultComponent",
+   "file": "src/app/components/navigate-result/navigate-result.component.ts",
+   "line": 10,
+   "selector": "navigate-result",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "classements",
+     "isAction",
+     "isCategoryList",
+     "onlyRanking",
+     "hideUser",
+     "hideDerivatives"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PreferencesMagmaDialog",
+   "file": "src/app/components/preferences/preferences.component.ts",
+   "line": 54,
+   "selector": "preferences-dialog",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "preferencesForm written in a valueChanges/statusChanges subscription",
+     "file": "src/app/components/preferences/preferences.component.ts",
+     "line": 341,
+     "snippet": "this.preferencesForm!.get('pageSize')?.setValue(Math.min(50, Math.max(9, value || 24)), { emitEvent: false, })",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "preferencesForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/components/preferences/preferences.component.ts",
+     "line": 370,
+     "snippet": "data.emojiList = this.emojiSort",
+     "inherited": null
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#templatesLanguages -> <mg-input-select [templates]>"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#templatesResizes -> <mg-input-select [templates]>"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#templatesExportScales -> <mg-input-select [templates]>"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#templatesModes -> <mg-input-select [templates]>"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#themesTemplate -> <mg-input-select [templates]>"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 66
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "preferencesForm",
+     "languages",
+     "resizeMode",
+     "exportScales",
+     "modes",
+     "emojiSort",
+     "emojiList",
+     "loggedUInUser",
+     "saveLoading"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "modeApi",
+     "themes",
+     "themesList"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SearchBarComponent",
+   "file": "src/app/components/search-bar/search-bar.component.ts",
+   "line": 15,
+   "selector": "search-bar",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "categoriesList written in method via subscribe:call",
+     "file": "src/app/components/search-bar/search-bar.component.ts",
+     "line": 54,
+     "snippet": "this.categoriesList = [{ value: '', label: '\\u00a0' }, ...this.categories.categoriesList]",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "ClassementNavigateComponent mutates fields.searchKey bound to [data]; this template does not look at that inside data"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 9
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "searchKey",
+     "categoriesList",
+     "category",
+     "listMode",
+     "mode"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SeeClassementComponent",
+   "file": "src/app/components/see-classement/see-classement.component.ts",
+   "line": 50,
+   "selector": "see-classement",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/components/see-classement/see-classement.component.ts",
+     "line": 283,
+     "snippet": "this.cd.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "emojiDefault written in after-await",
+     "file": "src/app/components/see-classement/see-classement.component.ts",
+     "line": 249,
+     "snippet": "this.emojiDefault = initPreferences.emojiList[0]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "contextMenuBingo written in after-await",
+     "file": "src/app/components/see-classement/see-classement.component.ts",
+     "line": 251,
+     "snippet": "this.contextMenuBingo = [ { iconText: '', label: this.translate.translate('preferences.emoji.remove'), action: data => {",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "dataService.value()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.category bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 418,
+     "snippet": "this.options.category ??= ''"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 791,
+     "snippet": "this.options.col.splice(colIdx, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 792,
+     "snippet": "this.options.col.splice(colIdx - 1, 0, col)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 811,
+     "snippet": "this.options.col.splice(colIdx, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 812,
+     "snippet": "this.options.col.splice(colIdx + 1, 0, col)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 851,
+     "snippet": "this.options.col.splice(colIdx, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.sizeX bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 862,
+     "snippet": "this.options.sizeX = colCount"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 880,
+     "snippet": "this.options.col.splice(insertIdx, 0, newCol)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.sizeX bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 890,
+     "snippet": "this.options.sizeX = colCount"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1103,
+     "snippet": "this.groups[0].list.push({ id: `${new Date().getTime()}`, title: this.translate.translate('new') + numb, name: '', size:"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1294,
+     "snippet": "this.groups.splice(index - 1, 0, this.groups.splice(index, 1)[0])"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1294,
+     "snippet": "this.groups.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1309,
+     "snippet": "this.groups.splice(index + 1, 0, this.groups.splice(index, 1)[0])"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1309,
+     "snippet": "this.groups.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1325,
+     "snippet": "this.groups.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1327,
+     "snippet": "this.groups.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1331,
+     "snippet": "this.groups.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list.[] bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1349,
+     "snippet": "group.list[index] = null"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1351,
+     "snippet": "group.list.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1354,
+     "snippet": "group.list.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1432,
+     "snippet": "this.groups[0].list.push(item)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1459,
+     "snippet": "group.list.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1495,
+     "snippet": "this.groups.splice(nextIndex, 0, { name: this.translate.translate('generator.ranking.new'), txtColor, bgColor, list: [],"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list.[].x bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1633,
+     "snippet": "delete item.x"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list.[].y bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1634,
+     "snippet": "delete item.y"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1641,
+     "snippet": "line.list = line.list.map(_ => null)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1643,
+     "snippet": "line.list = []"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list.type bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1885,
+     "snippet": "(group.list as any).type ??= `group`"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list.id bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1886,
+     "snippet": "(group.list as any).id ??= `group-${randomNumber()}`"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list.[].id bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1891,
+     "snippet": "tile.id ??= `tile-${randomNumber()}`"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "ClassementEditComponent mutates list bound to [list]; this template does not look at that inside list"
+    }
+   ],
+   "injected_types": {
+    "dataService": "DataService"
+   },
+   "children": {
+    "resolved": [
+     "NgxMoveableComponent",
+     "ZoneAreaComponent",
+     "ZoneAxisComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 5
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "checkChoices",
+     "checkChoice",
+     "emojiDefault",
+     "color",
+     "editMode",
+     "contextMenuBingo"
+    ],
+    "service": [
+     "dataService"
+    ],
+    "unknown": [],
+    "safe": [
+     "options",
+     "render",
+     "bingoRoute",
+     "demo",
+     "groups",
+     "withAnnotation",
+     "link",
+     "effectiveGroups",
+     "effectiveId"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ThemeIconComponent",
+   "file": "src/app/components/theme-icon/theme-icon.component.ts",
+   "line": 18,
+   "selector": "theme-icon",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "styles"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "theme",
+     "custom"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TileComponent",
+   "file": "src/app/components/tile/tile.component.ts",
+   "line": 9,
+   "selector": "tile-item",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "options",
+     "item"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TileContentComponent",
+   "file": "src/app/components/tile-content/tile-content.component.ts",
+   "line": 19,
+   "selector": "tile-content",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/components/tile-content/tile-content.component.ts",
+     "line": 55,
+     "snippet": "this.cd.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "elRef.nativeElement"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "elRef": "ElementRef"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "elRef"
+    ],
+    "unknown": [],
+    "safe": [
+     "item",
+     "options",
+     "editableTitle"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ZoneAreaComponent",
+   "file": "src/app/components/zone-area/zone-area.component.ts",
+   "line": 6,
+   "selector": "zone-area",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "options"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ZoneAxisComponent",
+   "file": "src/app/components/zone-axis/zone-axis.component.ts",
+   "line": 6,
+   "selector": "zone-axis",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "options"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AdminClassementsComponent",
+   "file": "src/app/content/admin/admin-classements.component.ts",
+   "line": 23,
+   "selector": "admin-classements",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "categoriesList written in method via subscribe:call",
+     "file": "src/app/content/admin/admin-classements.component.ts",
+     "line": 153,
+     "snippet": "this.categoriesList = [{ value: '', label: '\\u00a0' }, ...this.categories.categoriesList]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "classements written in promise (.then)",
+     "file": "src/app/content/admin/admin-classements.component.ts",
+     "line": 120,
+     "snippet": "this.classements[page] = result.list",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "page written in promise (.then)",
+     "file": "src/app/content/admin/admin-classements.component.ts",
+     "line": 119,
+     "snippet": "this.page = page",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "total written in promise (.then)",
+     "file": "src/app/content/admin/admin-classements.component.ts",
+     "line": 118,
+     "snippet": "this.total = result.total",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ListClassementsComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ListClassementsComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 9
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "categoriesList",
+     "searchKey",
+     "category",
+     "loading",
+     "classements",
+     "page",
+     "total",
+     "sort",
+     "direction"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AdminStatsComponent",
+   "file": "src/app/content/admin/admin-stats.component.ts",
+   "line": 46,
+   "selector": "admin-stats",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R6-template-moved",
+     "detail": "#template -> <mg-input-select [templates]>"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "lightDark.isLight()"
+    }
+   ],
+   "injected_types": {
+    "lightDark": "LightDark"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "period",
+     "selectedPeriod",
+     "chartOptionUser",
+     "chartOptionClassement"
+    ],
+    "service": [
+     "lightDark"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AdminUsersComponent",
+   "file": "src/app/content/admin/admin-users.component.ts",
+   "line": 35,
+   "selector": "admin-users",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "users written in promise (.then)",
+     "file": "src/app/content/admin/admin-users.component.ts",
+     "line": 156,
+     "snippet": "this.users[page] = result.list",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "page written in promise (.then)",
+     "file": "src/app/content/admin/admin-users.component.ts",
+     "line": 155,
+     "snippet": "this.page = page",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "total written in promise (.then)",
+     "file": "src/app/content/admin/admin-users.component.ts",
+     "line": 154,
+     "snippet": "this.total = result.total",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "currentUser written in promise (.then)",
+     "file": "src/app/content/admin/admin-users.component.ts",
+     "line": 203,
+     "snippet": "Object.assign(this.currentUser!, user)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "currentUser written in method via promise:call",
+     "file": "src/app/content/admin/admin-users.component.ts",
+     "line": 214,
+     "snippet": "this.currentUser = undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "currentUser written in promise (.then)",
+     "file": "src/app/content/admin/admin-users.component.ts",
+     "line": 227,
+     "snippet": "this.currentUser!.username = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "currentUser written in promise (.then)",
+     "file": "src/app/content/admin/admin-users.component.ts",
+     "line": 228,
+     "snippet": "this.currentUser!.roles = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "currentUser written in method via promise:call",
+     "file": "src/app/content/admin/admin-users.component.ts",
+     "line": 238,
+     "snippet": "this.currentUser = undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "userForm written in method via promise:call",
+     "file": "src/app/content/admin/admin-users.component.ts",
+     "line": 213,
+     "snippet": "this.userForm = undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showError written in promise (.catch)",
+     "file": "src/app/content/admin/admin-users.component.ts",
+     "line": 208,
+     "snippet": "this.showError = this.translate.translate('error.api-code.' + e.error.errorCode)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ListClassementsComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "userForm.[] (effect); the template only binds userForm",
+     "line": 113
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "userForm.[] (effect); the template only binds userForm",
+     "line": 115
+    },
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ListClassementsComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 26
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "searchKey",
+     "loading",
+     "users",
+     "page",
+     "total",
+     "sort",
+     "direction",
+     "currentUser",
+     "userForm",
+     "isAdmin",
+     "showError"
+    ],
+    "service": [],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AdminComponent",
+   "file": "src/app/content/admin/admin.component.ts",
+   "line": 6,
+   "selector": "admin-page",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ListClassementsComponent",
+   "file": "src/app/content/admin/list-classements.component.ts",
+   "line": 32,
+   "selector": "list-classements",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "currentClassement written in method via promise:call",
+     "file": "src/app/content/admin/list-classements.component.ts",
+     "line": 134,
+     "snippet": "this.currentClassement = undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "currentClassement written in method via promise:call",
+     "file": "src/app/content/admin/list-classements.component.ts",
+     "line": 139,
+     "snippet": "this.currentClassement = undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#templatesModes -> <mg-input-select [templates]>"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "AdminClassementsComponent mutates classements.[].[] bound to [classements]=\"classements.[]\"",
+     "file": "src/app/content/admin/admin-classements.component.ts",
+     "line": 144,
+     "snippet": "this.classements[page]![index] = classement"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "ClassementInfosComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SeeClassementComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ClassementInfosComponent",
+     "SeeClassementComponent",
+     "TileComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 9
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "currentClassement",
+     "categoriesList"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "sort",
+     "direction",
+     "classements"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ClassementEditComponent",
+   "file": "src/app/content/classement/classement-edit.component.ts",
+   "line": 138,
+   "selector": "classement-edit",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1543,
+     "snippet": "this.cd.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1589,
+     "snippet": "this.cd.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1601,
+     "snippet": "this.cd.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1858,
+     "snippet": "this.cd.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "classement written in promise (.then)",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1680,
+     "snippet": "this.classement.localId = this.id",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "id written in promise (.then)",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1677,
+     "snippet": "this.id = item.data.id",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "derivatives written in promise (.then)",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 980,
+     "snippet": "this.derivatives = classements",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "list written in method via promise:call",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 674,
+     "snippet": "this.list.push(...removed.flatMap(g => g.list.filter((i): i is NonNullable<FileType> => !!i)))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "list written in method via promise:call",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1898,
+     "snippet": "(this.list as any).type ??= `list`",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "list written in method via promise:call",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1899,
+     "snippet": "(this.list as any).id ??= 'list'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "list written in method via promise:call",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1904,
+     "snippet": "tile.id ??= `tile-${randomNumber()}`",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "size written in method via subscribe:call",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1479,
+     "snippet": "this.size = this.optimiseImage.size(this.list, this.groups, this.options.mode).size",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "logged written in subscribe (.subscribe)",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 389,
+     "snippet": "this.logged = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "logged written in promise (.then)",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 558,
+     "snippet": "this.logged = this.userService.logged ?? false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ClassementOptionsComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ClassementModeTierlistComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ClassementModeZoneComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ClassementModeBingoComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ClassementModeTableComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ClassementModeColumnsComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SeeClassementComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ClassementRankingDiffComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ClassementGroupOptionComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ClassementColOptionComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ClassementSaveServerComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ClassementImportTileComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ClassementEditImageComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "groups.[].list.type (method); the template only binds groups",
+     "line": 1885
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "groups.[].list.id (method); the template only binds groups",
+     "line": 1886
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "groups.[].list.[].id (method); the template only binds groups",
+     "line": 1891
+    },
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ClassementOptionsComponent",
+     "ClassementModeTierlistComponent",
+     "ClassementModeZoneComponent",
+     "ClassementModeBingoComponent",
+     "ClassementModeTableComponent",
+     "ClassementModeColumnsComponent",
+     "SeeClassementComponent",
+     "ClassementDerivativesComponent",
+     "ClassementRankingDiffComponent",
+     "ClassementClearComponent",
+     "ClassementGroupOptionComponent",
+     "ClassementColOptionComponent",
+     "ClassementTextsComponent",
+     "ClassementSaveServerComponent",
+     "ImportJsonComponent",
+     "ClassementOptimiseComponent",
+     "ClassementImportTileComponent",
+     "ClassementEditImageComponent",
+     "ClassementLoginComponent",
+     "ExternalTmdbComponent",
+     "ExternalAnilistComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 19
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "options",
+     "exportProgressLoaded",
+     "exportProgressTotal",
+     "classement",
+     "id",
+     "derivatives",
+     "lockCategory",
+     "classScreenMode",
+     "groups",
+     "contextMenu",
+     "pinnedList",
+     "scrollArrows",
+     "list",
+     "contextMenuList",
+     "exportImageDisabled",
+     "exportImageLoading",
+     "size",
+     "logged",
+     "webp",
+     "altImage",
+     "currentGroup",
+     "currentCol",
+     "currentTile"
+    ],
+    "service": [],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [
+     "loading",
+     "modeApi",
+     "tmdbActive",
+     "anilistActive",
+     "selectionTileSig",
+     "selectionGroupSig",
+     "tableCellList",
+     "hasItems"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ClassementOptionsComponent",
+   "file": "src/app/content/classement/classement-options.component.ts",
+   "line": 102,
+   "selector": "classement-options",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "categoriesList written in method via subscribe:call",
+     "file": "src/app/content/classement/classement-options.component.ts",
+     "line": 615,
+     "snippet": "this.categoriesList = this.categories.categoriesList",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tagProposals written in subscribe (.subscribe)",
+     "file": "src/app/content/classement/classement-options.component.ts",
+     "line": 219,
+     "snippet": "this.tagProposals = proposals.message",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "tagProposals written in subscribe (.subscribe)",
+     "file": "src/app/content/classement/classement-options.component.ts",
+     "line": 222,
+     "snippet": "this.tagProposals = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "themeError written in listener (reader.onloadend)",
+     "file": "src/app/content/classement/classement-options.component.ts",
+     "line": 576,
+     "snippet": "this.themeError = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "themeError written in listener (reader.onloadend)",
+     "file": "src/app/content/classement/classement-options.component.ts",
+     "line": 578,
+     "snippet": "this.themeError = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "themeTmp written in listener (reader.onloadend)",
+     "file": "src/app/content/classement/classement-options.component.ts",
+     "line": 575,
+     "snippet": "this.themeTmp = importOptions",
+     "inherited": null
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#templatesCoverage -> <mg-input-select [templates]>"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#templatesCoverageO -> <mg-input-select [templates]>"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#templatesText -> <mg-input-select [templates]>"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#templatesDirection -> <mg-input-select [templates]>"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#templatesNameBgImageSize -> <mg-input-select [templates]>"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#templatesVAlign -> <mg-input-select [templates]>"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#templatesHAlign -> <mg-input-select [templates]>"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#templatesCellDir -> <mg-input-select [templates]>"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#templatesCellAlign -> <mg-input-select [templates]>"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#templatesTableWidth -> <mg-input-select [templates]>"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#templates -> <mg-input-select [templates]>"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#templatesFont -> <mg-input-select [templates]>"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.category bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 418,
+     "snippet": "this.options.category ??= ''"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 791,
+     "snippet": "this.options.col.splice(colIdx, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 792,
+     "snippet": "this.options.col.splice(colIdx - 1, 0, col)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 811,
+     "snippet": "this.options.col.splice(colIdx, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 812,
+     "snippet": "this.options.col.splice(colIdx + 1, 0, col)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 851,
+     "snippet": "this.options.col.splice(colIdx, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.sizeX bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 862,
+     "snippet": "this.options.sizeX = colCount"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 880,
+     "snippet": "this.options.col.splice(insertIdx, 0, newCol)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.sizeX bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 890,
+     "snippet": "this.options.sizeX = colCount"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ClassementThemesComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SeeClassementComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ClassementThemesManagerComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ClassementThemesComponent",
+     "SeeClassementComponent",
+     "ClassementThemesManagerComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 181
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "categoriesList",
+     "listMode",
+     "showAdvanceOptions",
+     "zoneMode",
+     "listCover",
+     "tagProposals",
+     "_modeTemp",
+     "textPosition",
+     "directionList",
+     "listNameBgImageSize",
+     "alignList",
+     "tableCellDirection",
+     "tableCellAlign",
+     "tableWidth",
+     "listThemes",
+     "fontList",
+     "themeError",
+     "themeTmp",
+     "replacePattern"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "options",
+     "lockCategory",
+     "modeApi",
+     "groupExample",
+     "themeCurrent"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ClassementSaveServerComponent",
+   "file": "src/app/content/classement/classement-save-server.component.ts",
+   "line": 57,
+   "selector": "classement-save-server",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "update written in promise (.then)",
+     "file": "src/app/content/classement/classement-save-server.component.ts",
+     "line": 137,
+     "snippet": "this.update = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "categoriesList written in method via subscribe:call",
+     "file": "src/app/content/classement/classement-save-server.component.ts",
+     "line": 378,
+     "snippet": "this.categoriesList = this.categories.categoriesList",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "linkIdValid written in promise (.then)",
+     "file": "src/app/content/classement/classement-save-server.component.ts",
+     "line": 328,
+     "snippet": "this.linkIdValid = linkIdValid",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "hidden written in promise (.then)",
+     "file": "src/app/content/classement/classement-save-server.component.ts",
+     "line": 139,
+     "snippet": "this.hidden = this.classement()?.hidden ?? false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "history written in promise (.then)",
+     "file": "src/app/content/classement/classement-save-server.component.ts",
+     "line": 138,
+     "snippet": "this.history = false",
+     "inherited": null
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates classement.localId bound to [classement]=\"classement\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1680,
+     "snippet": "this.classement.localId = this.id"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.category bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 418,
+     "snippet": "this.options.category ??= ''"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 791,
+     "snippet": "this.options.col.splice(colIdx, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 792,
+     "snippet": "this.options.col.splice(colIdx - 1, 0, col)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 811,
+     "snippet": "this.options.col.splice(colIdx, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 812,
+     "snippet": "this.options.col.splice(colIdx + 1, 0, col)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 851,
+     "snippet": "this.options.col.splice(colIdx, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.sizeX bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 862,
+     "snippet": "this.options.sizeX = colCount"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 880,
+     "snippet": "this.options.col.splice(insertIdx, 0, newCol)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.sizeX bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 890,
+     "snippet": "this.options.sizeX = colCount"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    },
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "ClassementEditComponent mutates list bound to [list]; this template does not look at that inside list"
+    },
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]; this template does not look at that inside groups"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 31
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "update",
+     "categoriesList",
+     "imageChangedEvent",
+     "imageBase64",
+     "croppedImage",
+     "linkIdValid",
+     "hidden",
+     "password",
+     "saveLocal",
+     "history",
+     "adult",
+     "showError",
+     "loading",
+     "lang"
+    ],
+    "service": [],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [
+     "classement",
+     "options",
+     "step",
+     "total",
+     "loaded"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ClassementThemesManagerComponent",
+   "file": "src/app/content/classement/classement-themes-manager.component.ts",
+   "line": 24,
+   "selector": "classement-themes-manager",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "themeName written in after-await",
+     "file": "src/app/content/classement/classement-themes-manager.component.ts",
+     "line": 170,
+     "snippet": "this.themeName = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "themeName written in after-await",
+     "file": "src/app/content/classement/classement-themes-manager.component.ts",
+     "line": 184,
+     "snippet": "this.themeName = ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "themeBrowser written in after-await",
+     "file": "src/app/content/classement/classement-themes-manager.component.ts",
+     "line": 156,
+     "snippet": "this.themeBrowser.splice(this.themeBrowser.indexOf(this.selectedTheme!), 1)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedTheme written in after-await",
+     "file": "src/app/content/classement/classement-themes-manager.component.ts",
+     "line": 171,
+     "snippet": "this.selectedTheme = undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedTheme written in after-await",
+     "file": "src/app/content/classement/classement-themes-manager.component.ts",
+     "line": 185,
+     "snippet": "this.selectedTheme = undefined",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ThemeIconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 27
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "themeName",
+     "saveMode",
+     "saveVisibility",
+     "themeBrowser",
+     "selectedTheme",
+     "themeServer"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "themeCurrent",
+     "modeApi"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ClassementThemesComponent",
+   "file": "src/app/content/classement/classement-themes.component.ts",
+   "line": 25,
+   "selector": "classement-themes",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "keysThemes written in promise (.then)",
+     "file": "src/app/content/classement/classement-themes.component.ts",
+     "line": 153,
+     "snippet": "this.keysThemes?.push( ...result.list.map<Theme<string>>(theme => ({ id: theme.themeId!, name: theme.name, options: them",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "viewchild-call-marked",
+     "detail": "ClassementOptionsComponent calls classementThemes.open(), which marks the view"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ThemeIconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 13
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "advancedOptions",
+     "key",
+     "themes",
+     "currentTheme",
+     "themeDraft",
+     "user",
+     "usersThemes",
+     "keysThemes"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "modeApi"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ClassementClearComponent",
+   "file": "src/app/content/classement/dialogs/classement-clear.component.ts",
+   "line": 7,
+   "selector": "classement-clear",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 3
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "randomize"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ClassementColOptionComponent",
+   "file": "src/app/content/classement/dialogs/classement-col-option.component.ts",
+   "line": 10,
+   "selector": "classement-col-option",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ImagePickComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ImagePickComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 4
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "currentCol"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ClassementDerivativesComponent",
+   "file": "src/app/content/classement/dialogs/classement-derivatives.component.ts",
+   "line": 11,
+   "selector": "classement-derivatives",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "derivatives",
+     "currentRankingId"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ClassementEditImageComponent",
+   "file": "src/app/content/classement/dialogs/classement-edit-image.component.ts",
+   "line": 31,
+   "selector": "classement-edit-image",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ImagePickComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ImagePickComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 13
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "colorListBg",
+     "colorListTxt",
+     "_options"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "currentTile"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ClassementGroupOptionComponent",
+   "file": "src/app/content/classement/dialogs/classement-group-option.component.ts",
+   "line": 10,
+   "selector": "classement-group-option",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ImagePickComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ImagePickComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "currentGroup",
+     "mode"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ClassementImportTileComponent",
+   "file": "src/app/content/classement/dialogs/classement-import-tile.component.ts",
+   "line": 12,
+   "selector": "classement-import-tile",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "classements written in promise (.then)",
+     "file": "src/app/content/classement/dialogs/classement-import-tile.component.ts",
+     "line": 55,
+     "snippet": "this.classements = classements.list",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "classements written in promise (.catch)",
+     "file": "src/app/content/classement/dialogs/classement-import-tile.component.ts",
+     "line": 58,
+     "snippet": "this.classements = []",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SearchBarComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SearchBarComponent",
+     "NavigateResultComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "classements",
+     "classement",
+     "list"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ClassementLoginComponent",
+   "file": "src/app/content/classement/dialogs/classement-login.component.ts",
+   "line": 13,
+   "selector": "classement-login",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "loginComponent"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ClassementOptimiseComponent",
+   "file": "src/app/content/classement/dialogs/classement-optimise.component.ts",
+   "line": 10,
+   "selector": "classement-optimise",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "signal-written-in-same-callback",
+     "detail": "countResize with progress",
+     "line": 102
+    },
+    {
+     "note": "signal-written-in-same-callback",
+     "detail": "reduceSize with progress",
+     "line": 103
+    },
+    {
+     "note": "signal-written-in-same-callback",
+     "detail": "finalSize with progress",
+     "line": 104
+    },
+    {
+     "note": "signal-written-in-same-callback",
+     "detail": "listOptimise with progress",
+     "line": 105
+    },
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "ClassementEditComponent mutates list bound to [list]; this template does not look at that inside list"
+    },
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]; this template does not look at that inside groups"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "start",
+     "totalSize",
+     "total",
+     "detail",
+     "countResize",
+     "reduceSize",
+     "finalSize",
+     "listOptimise"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "progress"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ClassementRankingDiffComponent",
+   "file": "src/app/content/classement/dialogs/classement-ranking-diff.component.ts",
+   "line": 10,
+   "selector": "classement-ranking-diff",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/content/classement/dialogs/classement-ranking-diff.component.ts",
+     "line": 46,
+     "snippet": "this.cd.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "diff written in method via promise:call",
+     "file": "src/app/content/classement/dialogs/classement-ranking-diff.component.ts",
+     "line": 54,
+     "snippet": "this.diff = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "diff written in method via promise:call",
+     "file": "src/app/content/classement/dialogs/classement-ranking-diff.component.ts",
+     "line": 80,
+     "snippet": "this.diff.push(tile)",
+     "inherited": null
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.category bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 418,
+     "snippet": "this.options.category ??= ''"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 791,
+     "snippet": "this.options.col.splice(colIdx, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 792,
+     "snippet": "this.options.col.splice(colIdx - 1, 0, col)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 811,
+     "snippet": "this.options.col.splice(colIdx, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 812,
+     "snippet": "this.options.col.splice(colIdx + 1, 0, col)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 851,
+     "snippet": "this.options.col.splice(colIdx, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.sizeX bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 862,
+     "snippet": "this.options.sizeX = colCount"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 880,
+     "snippet": "this.options.col.splice(insertIdx, 0, newCol)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.sizeX bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 890,
+     "snippet": "this.options.sizeX = colCount"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    },
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "ClassementEditComponent mutates list bound to [list]; this template does not look at that inside list"
+    },
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]; this template does not look at that inside groups"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "diff"
+    ],
+    "service": [],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [
+     "options"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ClassementTextsComponent",
+   "file": "src/app/content/classement/dialogs/classement-texts.component.ts",
+   "line": 9,
+   "selector": "classement-texts",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 3
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "inputTexts"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ExternalAnilistComponent",
+   "file": "src/app/content/classement/external/external.anilist.component.ts",
+   "line": 23,
+   "selector": "external-anilist",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    }
+   ],
+   "injected_types": {
+    "anilist": "APIAnilistService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 20
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "searchAnilistForm",
+     "results",
+     "withTitle",
+     "withYear",
+     "include",
+     "titleSource"
+    ],
+    "service": [
+     "anilist"
+    ],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ExternalTmdbComponent",
+   "file": "src/app/content/classement/external/external.tmdb.component.ts",
+   "line": 27,
+   "selector": "external-tmdb",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "tmdb": "APITmdbService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 13
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "languages",
+     "searchMovieForm",
+     "results",
+     "withTitle",
+     "withYear"
+    ],
+    "service": [
+     "tmdb"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HelpAxisComponent",
+   "file": "src/app/content/classement/help/help.axis.component.ts",
+   "line": 8,
+   "selector": "help.axis",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "memory": "MemoryService",
+    "keyboard": "EditKeyBoardService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "memory",
+     "keyboard"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HelpBingoComponent",
+   "file": "src/app/content/classement/help/help.bingo.component.ts",
+   "line": 8,
+   "selector": "help.bingo",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "memory": "MemoryService",
+    "keyboard": "EditKeyBoardService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "memory",
+     "keyboard"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HelpColumnsComponent",
+   "file": "src/app/content/classement/help/help.columns.component.ts",
+   "line": 8,
+   "selector": "help.columns",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "memory": "MemoryService",
+    "keyboard": "EditKeyBoardService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "memory",
+     "keyboard"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HelpIcebergComponent",
+   "file": "src/app/content/classement/help/help.iceberg.component.ts",
+   "line": 8,
+   "selector": "help.iceberg",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "memory": "MemoryService",
+    "keyboard": "EditKeyBoardService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "memory",
+     "keyboard"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HelpTableComponent",
+   "file": "src/app/content/classement/help/help.table.component.ts",
+   "line": 8,
+   "selector": "help.table",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "memory": "MemoryService",
+    "keyboard": "EditKeyBoardService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "memory",
+     "keyboard"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HelpTeamsComponent",
+   "file": "src/app/content/classement/help/help.teams.component.ts",
+   "line": 8,
+   "selector": "help.teams",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "memory": "MemoryService",
+    "keyboard": "EditKeyBoardService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "memory",
+     "keyboard"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HelpTierListComponent",
+   "file": "src/app/content/classement/help/help.tierlist.component.ts",
+   "line": 8,
+   "selector": "help.tierlist",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "memory": "MemoryService",
+    "keyboard": "EditKeyBoardService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "memory",
+     "keyboard"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ClassementModeBingoComponent",
+   "file": "src/app/content/classement/modes/classement-mode-bingo.component.ts",
+   "line": 17,
+   "selector": "classement-mode-bingo",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/content/classement/modes/classement-mode-base.ts",
+     "line": 61,
+     "snippet": "this.cd.detectChanges()",
+     "inherited": "ClassementModeBase"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.category bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 418,
+     "snippet": "this.options.category ??= ''"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 791,
+     "snippet": "this.options.col.splice(colIdx, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 792,
+     "snippet": "this.options.col.splice(colIdx - 1, 0, col)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 811,
+     "snippet": "this.options.col.splice(colIdx, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 812,
+     "snippet": "this.options.col.splice(colIdx + 1, 0, col)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 851,
+     "snippet": "this.options.col.splice(colIdx, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.sizeX bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 862,
+     "snippet": "this.options.sizeX = colCount"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 880,
+     "snippet": "this.options.col.splice(insertIdx, 0, newCol)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.sizeX bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 890,
+     "snippet": "this.options.sizeX = colCount"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1103,
+     "snippet": "this.groups[0].list.push({ id: `${new Date().getTime()}`, title: this.translate.translate('new') + numb, name: '', size:"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1294,
+     "snippet": "this.groups.splice(index - 1, 0, this.groups.splice(index, 1)[0])"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1294,
+     "snippet": "this.groups.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1309,
+     "snippet": "this.groups.splice(index + 1, 0, this.groups.splice(index, 1)[0])"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1309,
+     "snippet": "this.groups.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1325,
+     "snippet": "this.groups.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1327,
+     "snippet": "this.groups.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1331,
+     "snippet": "this.groups.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list.[] bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1349,
+     "snippet": "group.list[index] = null"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1351,
+     "snippet": "group.list.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1354,
+     "snippet": "group.list.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1432,
+     "snippet": "this.groups[0].list.push(item)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1459,
+     "snippet": "group.list.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1495,
+     "snippet": "this.groups.splice(nextIndex, 0, { name: this.translate.translate('generator.ranking.new'), txtColor, bgColor, list: [],"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list.[].x bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1633,
+     "snippet": "delete item.x"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list.[].y bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1634,
+     "snippet": "delete item.y"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1641,
+     "snippet": "line.list = line.list.map(_ => null)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1643,
+     "snippet": "line.list = []"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list.type bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1885,
+     "snippet": "(group.list as any).type ??= `group`"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list.id bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1886,
+     "snippet": "(group.list as any).id ??= `group-${randomNumber()}`"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list.[].id bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1891,
+     "snippet": "tile.id ??= `tile-${randomNumber()}`"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "TileContentComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TileContentComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "options",
+     "groups",
+     "selectionTile",
+     "selectionGroup",
+     "contextMenu"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "ClassementModeBase"
+   ],
+   "base_files": [
+    "src/app/content/classement/modes/classement-mode-base.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "ClassementModeColumnsComponent",
+   "file": "src/app/content/classement/modes/classement-mode-columns.component.ts",
+   "line": 22,
+   "selector": "classement-mode-columns",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/content/classement/modes/classement-mode-base.ts",
+     "line": 61,
+     "snippet": "this.cd.detectChanges()",
+     "inherited": "ClassementModeBase"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.category bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 418,
+     "snippet": "this.options.category ??= ''"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 791,
+     "snippet": "this.options.col.splice(colIdx, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 792,
+     "snippet": "this.options.col.splice(colIdx - 1, 0, col)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 811,
+     "snippet": "this.options.col.splice(colIdx, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 812,
+     "snippet": "this.options.col.splice(colIdx + 1, 0, col)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 851,
+     "snippet": "this.options.col.splice(colIdx, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.sizeX bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 862,
+     "snippet": "this.options.sizeX = colCount"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 880,
+     "snippet": "this.options.col.splice(insertIdx, 0, newCol)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.sizeX bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 890,
+     "snippet": "this.options.sizeX = colCount"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1103,
+     "snippet": "this.groups[0].list.push({ id: `${new Date().getTime()}`, title: this.translate.translate('new') + numb, name: '', size:"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1294,
+     "snippet": "this.groups.splice(index - 1, 0, this.groups.splice(index, 1)[0])"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1294,
+     "snippet": "this.groups.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1309,
+     "snippet": "this.groups.splice(index + 1, 0, this.groups.splice(index, 1)[0])"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1309,
+     "snippet": "this.groups.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1325,
+     "snippet": "this.groups.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1327,
+     "snippet": "this.groups.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1331,
+     "snippet": "this.groups.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list.[] bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1349,
+     "snippet": "group.list[index] = null"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1351,
+     "snippet": "group.list.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1354,
+     "snippet": "group.list.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1432,
+     "snippet": "this.groups[0].list.push(item)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1459,
+     "snippet": "group.list.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1495,
+     "snippet": "this.groups.splice(nextIndex, 0, { name: this.translate.translate('generator.ranking.new'), txtColor, bgColor, list: [],"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list.[].x bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1633,
+     "snippet": "delete item.x"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list.[].y bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1634,
+     "snippet": "delete item.y"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1641,
+     "snippet": "line.list = line.list.map(_ => null)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1643,
+     "snippet": "line.list = []"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list.type bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1885,
+     "snippet": "(group.list as any).type ??= `group`"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list.id bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1886,
+     "snippet": "(group.list as any).id ??= `group-${randomNumber()}`"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list.[].id bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1891,
+     "snippet": "tile.id ??= `tile-${randomNumber()}`"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "TileContentComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TileContentComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "color"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "options",
+     "groups",
+     "selectionGroup",
+     "selectionTile",
+     "contextMenu"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "ClassementModeGroupBase",
+    "ClassementModeBase"
+   ],
+   "base_files": [
+    "src/app/content/classement/modes/classement-mode-base.ts",
+    "src/app/content/classement/modes/classement-mode-base.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "ClassementModeTableComponent",
+   "file": "src/app/content/classement/modes/classement-mode-table.component.ts",
+   "line": 26,
+   "selector": "classement-mode-table",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/content/classement/modes/classement-mode-base.ts",
+     "line": 61,
+     "snippet": "this.cd.detectChanges()",
+     "inherited": "ClassementModeBase"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.category bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 418,
+     "snippet": "this.options.category ??= ''"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 791,
+     "snippet": "this.options.col.splice(colIdx, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 792,
+     "snippet": "this.options.col.splice(colIdx - 1, 0, col)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 811,
+     "snippet": "this.options.col.splice(colIdx, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 812,
+     "snippet": "this.options.col.splice(colIdx + 1, 0, col)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 851,
+     "snippet": "this.options.col.splice(colIdx, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.sizeX bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 862,
+     "snippet": "this.options.sizeX = colCount"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 880,
+     "snippet": "this.options.col.splice(insertIdx, 0, newCol)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.sizeX bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 890,
+     "snippet": "this.options.sizeX = colCount"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1103,
+     "snippet": "this.groups[0].list.push({ id: `${new Date().getTime()}`, title: this.translate.translate('new') + numb, name: '', size:"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1294,
+     "snippet": "this.groups.splice(index - 1, 0, this.groups.splice(index, 1)[0])"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1294,
+     "snippet": "this.groups.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1309,
+     "snippet": "this.groups.splice(index + 1, 0, this.groups.splice(index, 1)[0])"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1309,
+     "snippet": "this.groups.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1325,
+     "snippet": "this.groups.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1327,
+     "snippet": "this.groups.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1331,
+     "snippet": "this.groups.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list.[] bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1349,
+     "snippet": "group.list[index] = null"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1351,
+     "snippet": "group.list.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1354,
+     "snippet": "group.list.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1432,
+     "snippet": "this.groups[0].list.push(item)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1459,
+     "snippet": "group.list.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1495,
+     "snippet": "this.groups.splice(nextIndex, 0, { name: this.translate.translate('generator.ranking.new'), txtColor, bgColor, list: [],"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list.[].x bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1633,
+     "snippet": "delete item.x"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list.[].y bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1634,
+     "snippet": "delete item.y"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1641,
+     "snippet": "line.list = line.list.map(_ => null)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1643,
+     "snippet": "line.list = []"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list.type bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1885,
+     "snippet": "(group.list as any).type ??= `group`"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list.id bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1886,
+     "snippet": "(group.list as any).id ??= `group-${randomNumber()}`"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list.[].id bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1891,
+     "snippet": "tile.id ??= `tile-${randomNumber()}`"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "TileContentComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TileContentComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 4
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "color"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "options",
+     "groups",
+     "tableCellList",
+     "selectionGroup",
+     "selectionTile",
+     "contextMenu"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "ClassementModeGroupBase",
+    "ClassementModeBase"
+   ],
+   "base_files": [
+    "src/app/content/classement/modes/classement-mode-base.ts",
+    "src/app/content/classement/modes/classement-mode-base.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "ClassementModeTierlistComponent",
+   "file": "src/app/content/classement/modes/classement-mode-tierlist.component.ts",
+   "line": 22,
+   "selector": "classement-mode-tierlist",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/content/classement/modes/classement-mode-base.ts",
+     "line": 61,
+     "snippet": "this.cd.detectChanges()",
+     "inherited": "ClassementModeBase"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.category bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 418,
+     "snippet": "this.options.category ??= ''"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 791,
+     "snippet": "this.options.col.splice(colIdx, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 792,
+     "snippet": "this.options.col.splice(colIdx - 1, 0, col)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 811,
+     "snippet": "this.options.col.splice(colIdx, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 812,
+     "snippet": "this.options.col.splice(colIdx + 1, 0, col)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 851,
+     "snippet": "this.options.col.splice(colIdx, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.sizeX bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 862,
+     "snippet": "this.options.sizeX = colCount"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 880,
+     "snippet": "this.options.col.splice(insertIdx, 0, newCol)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.sizeX bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 890,
+     "snippet": "this.options.sizeX = colCount"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1103,
+     "snippet": "this.groups[0].list.push({ id: `${new Date().getTime()}`, title: this.translate.translate('new') + numb, name: '', size:"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1294,
+     "snippet": "this.groups.splice(index - 1, 0, this.groups.splice(index, 1)[0])"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1294,
+     "snippet": "this.groups.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1309,
+     "snippet": "this.groups.splice(index + 1, 0, this.groups.splice(index, 1)[0])"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1309,
+     "snippet": "this.groups.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1325,
+     "snippet": "this.groups.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1327,
+     "snippet": "this.groups.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1331,
+     "snippet": "this.groups.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list.[] bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1349,
+     "snippet": "group.list[index] = null"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1351,
+     "snippet": "group.list.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1354,
+     "snippet": "group.list.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1432,
+     "snippet": "this.groups[0].list.push(item)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1459,
+     "snippet": "group.list.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1495,
+     "snippet": "this.groups.splice(nextIndex, 0, { name: this.translate.translate('generator.ranking.new'), txtColor, bgColor, list: [],"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list.[].x bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1633,
+     "snippet": "delete item.x"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list.[].y bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1634,
+     "snippet": "delete item.y"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1641,
+     "snippet": "line.list = line.list.map(_ => null)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1643,
+     "snippet": "line.list = []"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list.type bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1885,
+     "snippet": "(group.list as any).type ??= `group`"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list.id bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1886,
+     "snippet": "(group.list as any).id ??= `group-${randomNumber()}`"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list.[].id bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1891,
+     "snippet": "tile.id ??= `tile-${randomNumber()}`"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "TileContentComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TileContentComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "color"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "options",
+     "groups",
+     "selectionGroup",
+     "selectionTile",
+     "contextMenu"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "ClassementModeGroupBase",
+    "ClassementModeBase"
+   ],
+   "base_files": [
+    "src/app/content/classement/modes/classement-mode-base.ts",
+    "src/app/content/classement/modes/classement-mode-base.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "ClassementModeZoneComponent",
+   "file": "src/app/content/classement/modes/classement-mode-zone.component.ts",
+   "line": 21,
+   "selector": "classement-mode-zone",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/content/classement/modes/classement-mode-base.ts",
+     "line": 61,
+     "snippet": "this.cd.detectChanges()",
+     "inherited": "ClassementModeBase"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.category bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 418,
+     "snippet": "this.options.category ??= ''"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 791,
+     "snippet": "this.options.col.splice(colIdx, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 792,
+     "snippet": "this.options.col.splice(colIdx - 1, 0, col)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 811,
+     "snippet": "this.options.col.splice(colIdx, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 812,
+     "snippet": "this.options.col.splice(colIdx + 1, 0, col)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 851,
+     "snippet": "this.options.col.splice(colIdx, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.sizeX bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 862,
+     "snippet": "this.options.sizeX = colCount"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.col bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 880,
+     "snippet": "this.options.col.splice(insertIdx, 0, newCol)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates options.sizeX bound to [options]=\"options\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 890,
+     "snippet": "this.options.sizeX = colCount"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1103,
+     "snippet": "this.groups[0].list.push({ id: `${new Date().getTime()}`, title: this.translate.translate('new') + numb, name: '', size:"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1294,
+     "snippet": "this.groups.splice(index - 1, 0, this.groups.splice(index, 1)[0])"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1294,
+     "snippet": "this.groups.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1309,
+     "snippet": "this.groups.splice(index + 1, 0, this.groups.splice(index, 1)[0])"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1309,
+     "snippet": "this.groups.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1325,
+     "snippet": "this.groups.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1327,
+     "snippet": "this.groups.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1331,
+     "snippet": "this.groups.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list.[] bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1349,
+     "snippet": "group.list[index] = null"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1351,
+     "snippet": "group.list.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1354,
+     "snippet": "group.list.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1432,
+     "snippet": "this.groups[0].list.push(item)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1459,
+     "snippet": "group.list.splice(index, 1)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1495,
+     "snippet": "this.groups.splice(nextIndex, 0, { name: this.translate.translate('generator.ranking.new'), txtColor, bgColor, list: [],"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list.[].x bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1633,
+     "snippet": "delete item.x"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list.[].y bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1634,
+     "snippet": "delete item.y"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1641,
+     "snippet": "line.list = line.list.map(_ => null)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1643,
+     "snippet": "line.list = []"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list.type bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1885,
+     "snippet": "(group.list as any).type ??= `group`"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list.id bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1886,
+     "snippet": "(group.list as any).id ??= `group-${randomNumber()}`"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ClassementEditComponent mutates groups.[].list.[].id bound to [groups]=\"groups\"",
+     "file": "src/app/content/classement/classement-edit.component.ts",
+     "line": 1891,
+     "snippet": "tile.id ??= `tile-${randomNumber()}`"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "TileContentComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ZoneAreaComponent",
+     "ZoneAxisComponent",
+     "TileContentComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "groups",
+     "options",
+     "contextMenu"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "ClassementModeBase"
+   ],
+   "base_files": [
+    "src/app/content/classement/modes/classement-mode-base.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "ClassementHomeComponent",
+   "file": "src/app/content/home/classement-home.component.ts",
+   "line": 17,
+   "selector": "classement-home",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "classements written in promise (.then)",
+     "file": "src/app/content/home/classement-home.component.ts",
+     "line": 67,
+     "snippet": "this.classements = classements",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "classements written in promise (.catch)",
+     "file": "src/app/content/home/classement-home.component.ts",
+     "line": 70,
+     "snippet": "this.classements = []",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SearchBarComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SearchBarComponent",
+     "NavigateResultComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 12
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "preferences",
+     "logged",
+     "loading",
+     "classements",
+     "version"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "modeApi"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InfoChangelogComponent",
+   "file": "src/app/content/infos/infos-changelog.component.ts",
+   "line": 11,
+   "selector": "infos-changelog",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 3
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "loading",
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InfoContributorsComponent",
+   "file": "src/app/content/infos/infos-contributors.component.ts",
+   "line": 11,
+   "selector": "infos-contributors",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 3
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "loading",
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InfosLicensesComponent",
+   "file": "src/app/content/infos/infos-licenses.component.ts",
+   "line": 9,
+   "selector": "infos-third-party-licenses",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 3
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "loading",
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InfosMessageComponent",
+   "file": "src/app/content/infos/infos-message.component.ts",
+   "line": 20,
+   "selector": "infos-message",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "formConfig.[] (promise); the template only binds formConfig",
+     "line": 94
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "formConfig.[] (promise); the template only binds formConfig",
+     "line": 95
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "formConfig.[] (promise); the template only binds formConfig",
+     "line": 96
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 10
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "formConfig"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InfosComponent",
+   "file": "src/app/content/infos/infos.component.ts",
+   "line": 8,
+   "selector": "infos-page",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "modeApi"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ClassementListComponent",
+   "file": "src/app/content/list/classement-list.component.ts",
+   "line": 43,
+   "selector": "classement-list",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "result written in promise (.then)",
+     "file": "src/app/content/list/classement-list.component.ts",
+     "line": 233,
+     "snippet": "this.result.splice(this.result.indexOf(this.itemCurrent!), 1)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "result written in promise (.then)",
+     "file": "src/app/content/list/classement-list.component.ts",
+     "line": 262,
+     "snippet": "this.result.push(item)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "result written in promise (.then)",
+     "file": "src/app/content/list/classement-list.component.ts",
+     "line": 292,
+     "snippet": "this.result.push(item.infos)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "result written in promise (.then)",
+     "file": "src/app/content/list/classement-list.component.ts",
+     "line": 295,
+     "snippet": "this.result[index] = item.infos",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "itemCurrent written in promise (.then)",
+     "file": "src/app/content/list/classement-list.component.ts",
+     "line": 239,
+     "snippet": "this.itemCurrent = undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "itemCurrent written in promise (.then)",
+     "file": "src/app/content/list/classement-list.component.ts",
+     "line": 257,
+     "snippet": "this.itemCurrent = undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "itemCurrent written in promise (.then)",
+     "file": "src/app/content/list/classement-list.component.ts",
+     "line": 288,
+     "snippet": "this.itemCurrent = undefined",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ImportJsonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 13
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "quota",
+     "filter",
+     "result",
+     "serverIds",
+     "itemCurrent",
+     "changeTemplate"
+    ],
+    "service": [],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [
+     "pageMode",
+     "sortableFilter",
+     "translateSort",
+     "modeApi"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ClassementNavigateComponent",
+   "file": "src/app/content/navigate/classement-navigate.component.ts",
+   "line": 23,
+   "selector": "classement-navigate",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "fields written in promise (.then)",
+     "file": "src/app/content/navigate/classement-navigate.component.ts",
+     "line": 156,
+     "snippet": "this.fields = this.fields",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isCategoryList written in promise (.then)",
+     "file": "src/app/content/navigate/classement-navigate.component.ts",
+     "line": 157,
+     "snippet": "this.isCategoryList = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "total written in promise (.then)",
+     "file": "src/app/content/navigate/classement-navigate.component.ts",
+     "line": 119,
+     "snippet": "this.total = this.classements.length",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "total written in promise (.then)",
+     "file": "src/app/content/navigate/classement-navigate.component.ts",
+     "line": 155,
+     "snippet": "this.total = classements.total",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "total written in promise (.catch)",
+     "file": "src/app/content/navigate/classement-navigate.component.ts",
+     "line": 163,
+     "snippet": "this.total = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "classements written in promise (.then)",
+     "file": "src/app/content/navigate/classement-navigate.component.ts",
+     "line": 118,
+     "snippet": "this.classements = classements",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "classements written in promise (.catch)",
+     "file": "src/app/content/navigate/classement-navigate.component.ts",
+     "line": 122,
+     "snippet": "this.classements = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "classements written in promise (.then)",
+     "file": "src/app/content/navigate/classement-navigate.component.ts",
+     "line": 154,
+     "snippet": "this.classements = classements.list",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "classements written in promise (.catch)",
+     "file": "src/app/content/navigate/classement-navigate.component.ts",
+     "line": 162,
+     "snippet": "this.classements = []",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "preferences.preferences"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SearchBarComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "preferences": "PreferencesService"
+   },
+   "children": {
+    "resolved": [
+     "SearchBarComponent",
+     "NavigateResultComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 5
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "fields",
+     "isCategoryList",
+     "loading",
+     "total",
+     "page",
+     "url",
+     "queryParams",
+     "classements"
+    ],
+    "service": [
+     "preferences"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ClassementTemplateComponent",
+   "file": "src/app/content/navigate/classement-template.component.ts",
+   "line": 13,
+   "selector": "classement-template",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "classements written in promise (.then)",
+     "file": "src/app/content/navigate/classement-template.component.ts",
+     "line": 49,
+     "snippet": "this.classements = classements",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "NavigateResultComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 3
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "loading",
+     "classements"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ClassementViewComponent",
+   "file": "src/app/content/navigate/classement-view.component.ts",
+   "line": 61,
+   "selector": "classement-view",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "showError written in promise (.catch)",
+     "file": "src/app/content/navigate/classement-view.component.ts",
+     "line": 242,
+     "snippet": "this.showError = this.translate.translate(`error.api-code.${(e as MessageError).errorCode}`)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "ClassementInfosComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SeeClassementComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ClassementInfosComponent",
+     "SeeClassementComponent",
+     "TileComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 27
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "bingoSeed",
+     "classement",
+     "loading",
+     "currentUser",
+     "logged",
+     "myClassement",
+     "history",
+     "myClassementCount",
+     "exportImageDisabled",
+     "showLink",
+     "historyId",
+     "classScreenMode",
+     "bingoRoute",
+     "emptyGroups",
+     "exportProgressLoaded",
+     "exportProgressTotal",
+     "altImage",
+     "myClassements",
+     "showError",
+     "optionFork"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "modeApi",
+     "loadingMessage"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HelpBingoEmojiComponent",
+   "file": "src/app/content/navigate/help/help.bingo.component.ts",
+   "line": 5,
+   "selector": "help.bingo",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UserListComponent",
+   "file": "src/app/content/user/user-list.component.ts",
+   "line": 32,
+   "selector": "user-list",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "localIds written in promise (.then)",
+     "file": "src/app/content/user/user-list.component.ts",
+     "line": 110,
+     "snippet": "this.localIds.push(e.id)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ClassementListComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ClassementListComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 11
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "filter",
+     "user",
+     "localIds",
+     "currentClassement",
+     "currentAction"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "sortableFilter",
+     "translateSort"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UserLoginOauthComponent",
+   "file": "src/app/content/user/user-login-oauth.component.ts",
+   "line": 10,
+   "selector": "user-login-oauth",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "showError written in promise (.catch)",
+     "file": "src/app/content/user/user-login-oauth.component.ts",
+     "line": 53,
+     "snippet": "this.showError = e",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loader written in promise (.finally)",
+     "file": "src/app/content/user/user-login-oauth.component.ts",
+     "line": 56,
+     "snippet": "this.loader = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 4
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "showError",
+     "loader"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UserLoginComponent",
+   "file": "src/app/content/user/user-login.component.ts",
+   "line": 23,
+   "selector": "user-login",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "loader written in promise (.finally)",
+     "file": "src/app/content/user/user-login.component.ts",
+     "line": 121,
+     "snippet": "this.loader = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 10
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "formLogin",
+     "loader"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "showError",
+     "popup"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UserProfileComponent",
+   "file": "src/app/content/user/user-profile.component.ts",
+   "line": 33,
+   "selector": "user-profile",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "user written in subscribe (.subscribe)",
+     "file": "src/app/content/user/user-profile.component.ts",
+     "line": 136,
+     "snippet": "this.user = this.userService.user",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "user written in promise (.then)",
+     "file": "src/app/content/user/user-profile.component.ts",
+     "line": 309,
+     "snippet": "this.user!.username = value.username",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "user written in promise (.then)",
+     "file": "src/app/content/user/user-profile.component.ts",
+     "line": 384,
+     "snippet": "this.user!.avatar = data.avatar",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "user written in promise (.then)",
+     "file": "src/app/content/user/user-profile.component.ts",
+     "line": 385,
+     "snippet": "this.user!.avatarUrl = data.url ? data.url + '?time=' + new Date().getTime() : undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "localSizeClassements written in promise (.then)",
+     "file": "src/app/content/user/user-profile.component.ts",
+     "line": 225,
+     "snippet": "this.localSizeClassements = e.length",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "localThemes written in promise (.then)",
+     "file": "src/app/content/user/user-profile.component.ts",
+     "line": 226,
+     "snippet": "this.localThemes = e",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "usernameValidity written in promise (.then)",
+     "file": "src/app/content/user/user-profile.component.ts",
+     "line": 171,
+     "snippet": "this.usernameValidity = !test",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "usernameValidity written in promise (.catch)",
+     "file": "src/app/content/user/user-profile.component.ts",
+     "line": 181,
+     "snippet": "this.usernameValidity = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "usernameValidity written in a valueChanges/statusChanges subscription",
+     "file": "src/app/content/user/user-profile.component.ts",
+     "line": 185,
+     "snippet": "this.usernameValidity = undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showError written in promise (.then)",
+     "file": "src/app/content/user/user-profile.component.ts",
+     "line": 172,
+     "snippet": "this.showError[0] = test ? this.translate.translate( testValue === this.user?.username ? 'error.username.yours' : 'error",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showError written in promise (.catch)",
+     "file": "src/app/content/user/user-profile.component.ts",
+     "line": 182,
+     "snippet": "this.showError[0] = e",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "showError written in a valueChanges/statusChanges subscription",
+     "file": "src/app/content/user/user-profile.component.ts",
+     "line": 198,
+     "snippet": "this.showError[0] = value && !this.emailOldValid ? this.translate.translate('error.email.old.invalid') : ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showError written in promise (.then)",
+     "file": "src/app/content/user/user-profile.component.ts",
+     "line": 209,
+     "snippet": "this.showError[1] = test ? this.translate.translate('error.email.already.used') : ''",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showError written in promise (.catch)",
+     "file": "src/app/content/user/user-profile.component.ts",
+     "line": 213,
+     "snippet": "this.showError[1] = e",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "showError written in a valueChanges/statusChanges subscription",
+     "file": "src/app/content/user/user-profile.component.ts",
+     "line": 217,
+     "snippet": "this.showError[1] = this.translate.translate('error.email.new.invalid')",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "strong written in a valueChanges/statusChanges subscription",
+     "file": "src/app/content/user/user-password.ts",
+     "line": 28,
+     "snippet": "this.strong = test.strong || test.isPassphrase",
+     "inherited": "UserPassword"
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "passedTests written in a valueChanges/statusChanges subscription",
+     "file": "src/app/content/user/user-password.ts",
+     "line": 27,
+     "snippet": "this.passedTests = test.passedTests",
+     "inherited": "UserPassword"
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "confirm written in a valueChanges/statusChanges subscription",
+     "file": "src/app/content/user/user-password.ts",
+     "line": 31,
+     "snippet": "this.confirm = this.strong && this.changePasswordForm.get('password')?.value === value",
+     "inherited": "UserPassword"
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "emailOldValid written in a valueChanges/statusChanges subscription",
+     "file": "src/app/content/user/user-profile.component.ts",
+     "line": 197,
+     "snippet": "this.emailOldValid = testEmail(value)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "emailNewValid written in promise (.then)",
+     "file": "src/app/content/user/user-profile.component.ts",
+     "line": 208,
+     "snippet": "this.emailNewValid = !test",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "emailNewValid written in promise (.catch)",
+     "file": "src/app/content/user/user-profile.component.ts",
+     "line": 212,
+     "snippet": "this.emailNewValid = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "emailNewValid written in a valueChanges/statusChanges subscription",
+     "file": "src/app/content/user/user-profile.component.ts",
+     "line": 216,
+     "snippet": "this.emailNewValid = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "translate.translate()"
+    }
+   ],
+   "injected_types": {
+    "translate": "TranslocoService"
+   },
+   "children": {
+    "resolved": [
+     "NavigateResultComponent",
+     "ThemeIconComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 43
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "user",
+     "localSizeClassements",
+     "filterClassements",
+     "localThemes",
+     "filterThemes",
+     "changeUsernameForm",
+     "usernameValidity",
+     "showError",
+     "changePasswordForm",
+     "strong",
+     "passedTests",
+     "confirm",
+     "changeEmailForm",
+     "emailOldValid",
+     "emailNewValid",
+     "imageChangedEvent",
+     "imageBase64",
+     "croppedImage"
+    ],
+    "service": [
+     "translate"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "UserPassword"
+   ],
+   "base_files": [
+    "src/app/content/user/user-password.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "UserPwLostChangeComponent",
+   "file": "src/app/content/user/user-pw-lost-change.component.ts",
+   "line": 10,
+   "selector": "user-pw-lost-change",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "strong written in a valueChanges/statusChanges subscription",
+     "file": "src/app/content/user/user-password.ts",
+     "line": 28,
+     "snippet": "this.strong = test.strong || test.isPassphrase",
+     "inherited": "UserPassword"
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "passedTests written in a valueChanges/statusChanges subscription",
+     "file": "src/app/content/user/user-password.ts",
+     "line": 27,
+     "snippet": "this.passedTests = test.passedTests",
+     "inherited": "UserPassword"
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "confirm written in a valueChanges/statusChanges subscription",
+     "file": "src/app/content/user/user-password.ts",
+     "line": 31,
+     "snippet": "this.confirm = this.strong && this.changePasswordForm.get('password')?.value === value",
+     "inherited": "UserPassword"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showError written in subscribe (.subscribe)",
+     "file": "src/app/content/user/user-pw-lost-change.component.ts",
+     "line": 31,
+     "snippet": "this.showError = [this.translate.translate('error.token.not')]",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 9
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "changePasswordForm",
+     "strong",
+     "passedTests",
+     "confirm",
+     "showError"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "UserPassword"
+   ],
+   "base_files": [
+    "src/app/content/user/user-password.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "UserPwLostComponent",
+   "file": "src/app/content/user/user-pw-lost.component.ts",
+   "line": 20,
+   "selector": "user-pw-lost",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "valide written in promise (.then)",
+     "file": "src/app/content/user/user-pw-lost.component.ts",
+     "line": 100,
+     "snippet": "this.valide = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showError written in promise (.catch)",
+     "file": "src/app/content/user/user-pw-lost.component.ts",
+     "line": 103,
+     "snippet": "this.showError = e",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 7
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "valide",
+     "form",
+     "showError"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UserSignupValidateComponent",
+   "file": "src/app/content/user/user-signup-validate.component.ts",
+   "line": 9,
+   "selector": "user-signup-validate",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in promise (.catch)",
+     "file": "src/app/content/user/user-signup-validate.component.ts",
+     "line": 37,
+     "snippet": "this.error = this.translate.translate('error.token.invalid')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "src/app/content/user/user-signup-validate.component.ts",
+     "line": 40,
+     "snippet": "this.error = this.translate.translate('error.token.not')",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "error"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UserSignupComponent",
+   "file": "src/app/content/user/user-signup.component.ts",
+   "line": 24,
+   "selector": "user-signup",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "usernameExist written in promise (.then)",
+     "file": "src/app/content/user/user-signup.component.ts",
+     "line": 84,
+     "snippet": "this.usernameExist = test",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "strong written in a valueChanges/statusChanges subscription",
+     "file": "src/app/content/user/user-signup.component.ts",
+     "line": 91,
+     "snippet": "this.strong = test.strong || test.isPassphrase",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "passedTests written in a valueChanges/statusChanges subscription",
+     "file": "src/app/content/user/user-signup.component.ts",
+     "line": 90,
+     "snippet": "this.passedTests = test.passedTests",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "confirm written in a valueChanges/statusChanges subscription",
+     "file": "src/app/content/user/user-signup.component.ts",
+     "line": 94,
+     "snippet": "this.confirm = this.strong && this.profileForm.get('password')?.value === value",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "emailExist written in promise (.then)",
+     "file": "src/app/content/user/user-signup.component.ts",
+     "line": 103,
+     "snippet": "this.emailExist = test",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "emailInvalide written in a valueChanges/statusChanges subscription",
+     "file": "src/app/content/user/user-signup.component.ts",
+     "line": 101,
+     "snippet": "this.emailInvalide = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "emailInvalide written in a valueChanges/statusChanges subscription",
+     "file": "src/app/content/user/user-signup.component.ts",
+     "line": 106,
+     "snippet": "this.emailInvalide = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "showError written in promise (.catch)",
+     "file": "src/app/content/user/user-signup.component.ts",
+     "line": 169,
+     "snippet": "this.showError = [e]",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 17
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "profileForm",
+     "usernameExist",
+     "strong",
+     "passedTests",
+     "confirm",
+     "emailExist",
+     "emailInvalide",
+     "showError"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UserViewComponent",
+   "file": "src/app/content/user/user-view.component.ts",
+   "line": 12,
+   "selector": "user-view",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "NavigateResultComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "loading",
+     "user"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

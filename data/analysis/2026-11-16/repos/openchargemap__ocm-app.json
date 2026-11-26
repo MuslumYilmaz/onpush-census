@@ -1,0 +1,1724 @@
+{
+ "full_name": "openchargemap/ocm-app",
+ "angular_major": 22,
+ "eager_only": true,
+ "main": false,
+ "results": [
+  {
+   "class": "AppComponent",
+   "file": "src/app/app.component.ts",
+   "line": 33,
+   "selector": "app-root",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "appManager.title, isUserAuthenticated()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "appManager": "AppManager"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 41,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "enabledFeatures"
+    ],
+    "service": [
+     "appManager"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConnectionTypeLookupComponent",
+   "file": "src/app/components/connection-type-lookup/connection-type-lookup.component.ts",
+   "line": 5,
+   "selector": "app-connection-type-lookup",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isSearchFocused written in timer (window.setTimeout)",
+     "file": "src/app/components/connection-type-lookup/connection-type-lookup.component.ts",
+     "line": 110,
+     "snippet": "this.isSearchFocused = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "connectionTypeSearchResults written in timer (window.setTimeout)",
+     "file": "src/app/components/connection-type-lookup/connection-type-lookup.component.ts",
+     "line": 111,
+     "snippet": "this.connectionTypeSearchResults = []",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "referenceDataManager.getConnectionTypes()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "SearchFiltersComponent mutates searchSettings.ConnectionTypeList bound to [connectionTypeList]=\"searchSettings.ConnectionTypeList\"",
+     "file": "src/app/components/search-filters/search-filters.component.ts",
+     "line": 162,
+     "snippet": "this.searchSettings.ConnectionTypeList.push(connectionTypeId)"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "referenceDataManager": "ReferenceDataManager"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 18,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "mode",
+     "selectedConnectionType",
+     "useFilteredConnectionTypes",
+     "connectionTypeId",
+     "showUnknownOption",
+     "connectionTypeCache",
+     "suggestedConnectionTypeId",
+     "connectionTypeSearchKeyword",
+     "isSearchFocused",
+     "connectionTypeSearchResults",
+     "connectionTypeList"
+    ],
+    "service": [
+     "referenceDataManager"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EquipmentDetailsComponent",
+   "file": "src/app/components/equipment-details/equipment-details.ts",
+   "line": 5,
+   "selector": "app-equipment-details",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "PoiEditorPage mutates item.Connections bound to [item]=\"item\"",
+     "file": "src/app/pages/poi-editor/poi-editor.page.ts",
+     "line": 367,
+     "snippet": "this.item.Connections = this.item.Connections.filter(f => f.ID != source.ID)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "PoiEditorPage mutates item.Connections.[] bound to [item]=\"item\"",
+     "file": "src/app/pages/poi-editor/poi-editor.page.ts",
+     "line": 415,
+     "snippet": "Object.assign(update, conn)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "PoiEditorPage mutates item.Connections bound to [item]=\"item\"",
+     "file": "src/app/pages/poi-editor/poi-editor.page.ts",
+     "line": 418,
+     "snippet": "this.item.Connections.push(conn)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "PoiEditorPage mutates item.Connections bound to [item]=\"item\"",
+     "file": "src/app/pages/poi-editor/poi-editor.page.ts",
+     "line": 623,
+     "snippet": "Object.assign(this.item.Connections, source.Connections)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "PoiEditorPage mutates item.Connections.[].ID bound to [item]=\"item\"",
+     "file": "src/app/pages/poi-editor/poi-editor.page.ts",
+     "line": 627,
+     "snippet": "i.ID = -Utils.getRandomInt(10000)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "PoiEditorPage mutates item.Connections.[].Reference bound to [item]=\"item\"",
+     "file": "src/app/pages/poi-editor/poi-editor.page.ts",
+     "line": 628,
+     "snippet": "i.Reference = null"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "PoiEditorPage mutates item.Connections.[].Comments bound to [item]=\"item\"",
+     "file": "src/app/pages/poi-editor/poi-editor.page.ts",
+     "line": 629,
+     "snippet": "i.Comments = null"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "PoiEditorPage mutates item.Connections.[].StatusTypeID bound to [item]=\"item\"",
+     "file": "src/app/pages/poi-editor/poi-editor.page.ts",
+     "line": 630,
+     "snippet": "i.StatusTypeID = StandardStatusTypes.Operational"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "PoiDetails mutates poi._hasPhotos bound to [item]; this template does not look at that inside item"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 5,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "item",
+     "enableEdit"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "OperatorLookupComponent",
+   "file": "src/app/components/operator-lookup/operator-lookup.component.ts",
+   "line": 5,
+   "selector": "app-operator-lookup",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isSearchFocused written in timer (window.setTimeout)",
+     "file": "src/app/components/operator-lookup/operator-lookup.component.ts",
+     "line": 88,
+     "snippet": "this.isSearchFocused = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "operatorSearchResults written in timer (window.setTimeout)",
+     "file": "src/app/components/operator-lookup/operator-lookup.component.ts",
+     "line": 89,
+     "snippet": "this.operatorSearchResults = []",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "referenceDataManager.getNetworkOperators()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "SearchFiltersComponent mutates searchSettings.OperatorList bound to [operatorList]=\"searchSettings.OperatorList\"",
+     "file": "src/app/components/search-filters/search-filters.component.ts",
+     "line": 147,
+     "snippet": "this.searchSettings.OperatorList.push(operatorInfo.ID)"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "referenceDataManager": "ReferenceDataManager"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 19,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "useFilteredOperators",
+     "selectedOperator",
+     "operatorId",
+     "operatorSearchKeyword",
+     "isSearchFocused",
+     "operatorSearchResults",
+     "operatorList",
+     "operatorCache"
+    ],
+    "service": [
+     "referenceDataManager"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PlaceSearch",
+   "file": "src/app/components/place-search/place-search.ts",
+   "line": 18,
+   "selector": "place-search",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "placeSearchActive written in after-await",
+     "file": "src/app/components/place-search/place-search.ts",
+     "line": 191,
+     "snippet": "this.placeSearchActive = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "placeSearchActive written in after-await",
+     "file": "src/app/components/place-search/place-search.ts",
+     "line": 204,
+     "snippet": "this.placeSearchActive = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "searchInProgress written in after-await",
+     "file": "src/app/components/place-search/place-search.ts",
+     "line": 196,
+     "snippet": "this.searchInProgress = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "searchInProgress written in after-await",
+     "file": "src/app/components/place-search/place-search.ts",
+     "line": 203,
+     "snippet": "this.searchInProgress = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "placeList written in after-await",
+     "file": "src/app/components/place-search/place-search.ts",
+     "line": 185,
+     "snippet": "this.placeList = placeList",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "placeList written in after-await",
+     "file": "src/app/components/place-search/place-search.ts",
+     "line": 189,
+     "snippet": "this.placeList = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "placeList written in after-await",
+     "file": "src/app/components/place-search/place-search.ts",
+     "line": 201,
+     "snippet": "this.placeList = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "placeAttribution written in after-await",
+     "file": "src/app/components/place-search/place-search.ts",
+     "line": 186,
+     "snippet": "this.placeAttribution = placeList.find(item => item.Attribution)?.Attribution || \"\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "placeAttribution written in after-await",
+     "file": "src/app/components/place-search/place-search.ts",
+     "line": 190,
+     "snippet": "this.placeAttribution = \"\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "placeAttribution written in after-await",
+     "file": "src/app/components/place-search/place-search.ts",
+     "line": 202,
+     "snippet": "this.placeAttribution = \"\"",
+     "inherited": null
+    },
+    {
+     "rule": "R2-viewchild-call",
+     "detail": "SearchPage calls placeSearchMapPOI.getPlacesAutoComplete() through a view/content query of PlaceSearch; getPlacesAutoComplete writes activeResultIndex",
+     "file": "src/app/pages/search/search.ts",
+     "line": 541,
+     "snippet": "this.placeSearchMapPOI.getPlacesAutoComplete(ev, 'poiSearch')"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 5,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "placeSearchActive",
+     "anchoredToInput",
+     "searchInProgress",
+     "resultsId",
+     "placeList",
+     "activeResultIndex",
+     "placeAttribution"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PoiDetails",
+   "file": "src/app/components/poi-details/poi-details.ts",
+   "line": 17,
+   "selector": "poi-details",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "poi written in method via promise:call",
+     "file": "src/app/components/poi-details/poi-details.ts",
+     "line": 69,
+     "snippet": "this.poi._hasPhotos = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "poi written in method via promise:call",
+     "file": "src/app/components/poi-details/poi-details.ts",
+     "line": 71,
+     "snippet": "i.ItemMediumURL = i.ItemThumbnailURL?.replace('.thmb.', '.medi.') || i.ItemURL",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "poi written in method via promise:call",
+     "file": "src/app/components/poi-details/poi-details.ts",
+     "line": 75,
+     "snippet": "this.poi._hasPhotos = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "poi written in method via promise:call",
+     "file": "src/app/components/poi-details/poi-details.ts",
+     "line": 80,
+     "snippet": "this.poi._hasComments = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "poi written in method via promise:call",
+     "file": "src/app/components/poi-details/poi-details.ts",
+     "line": 97,
+     "snippet": "this.poi._hasComments = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "poi written in promise (.then)",
+     "file": "src/app/components/poi-details/poi-details.ts",
+     "line": 400,
+     "snippet": "this.poi = p",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "backdropImage written in method via promise:call",
+     "file": "src/app/components/poi-details/poi-details.ts",
+     "line": 73,
+     "snippet": "this.backdropImage = this.poi.MediaItems[this.poi.MediaItems.length - 1].ItemMediumURL",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "backdropImage written in method via promise:call",
+     "file": "src/app/components/poi-details/poi-details.ts",
+     "line": 76,
+     "snippet": "this.backdropImage = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "maxPowerKW written in method via promise:call",
+     "file": "src/app/components/poi-details/poi-details.ts",
+     "line": 65,
+     "snippet": "this.maxPowerKW = Math.max(0, ...(this.poi.Connections || []).map(c => c.PowerKW || 0))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "avgRating written in method via promise:call",
+     "file": "src/app/components/poi-details/poi-details.ts",
+     "line": 63,
+     "snippet": "this.avgRating = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "avgRating written in method via promise:call",
+     "file": "src/app/components/poi-details/poi-details.ts",
+     "line": 89,
+     "snippet": "this.avgRating = sum / ratings.length",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "avgRating written in method via promise:call",
+     "file": "src/app/components/poi-details/poi-details.ts",
+     "line": 91,
+     "snippet": "this.avgRating = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedTab written in method via promise:call",
+     "file": "src/app/components/poi-details/poi-details.ts",
+     "line": 62,
+     "snippet": "this.selectedTab = 'location'",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "journeyManager.isFavourite()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "appManager.isUserAuthenticated(), isDebugMode"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "EquipmentDetailsComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "journeyManager": "JourneyManager",
+    "appManager": "AppManager"
+   },
+   "children": {
+    "resolved": [
+     "EquipmentDetailsComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 82,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "poi",
+     "backdropImage",
+     "maxPowerKW",
+     "avgRating",
+     "selectedTab",
+     "json"
+    ],
+    "service": [
+     "journeyManager",
+     "appManager"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PoiEquipmentEditorComponent",
+   "file": "src/app/components/poi-equipment-editor/poi-equipment-editor.ts",
+   "line": 7,
+   "selector": "app-poi-equipment-editor",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "referenceDataManager.getOutputCurrentTypes(), getStatusTypes()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ConnectionTypeLookupComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "referenceDataManager": "ReferenceDataManager"
+   },
+   "children": {
+    "resolved": [
+     "ConnectionTypeLookupComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 31,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "conn",
+     "useFilteredConnectionTypes"
+    ],
+    "service": [
+     "referenceDataManager"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PoiListComponent",
+   "file": "src/app/components/poi-list/poi-list.ts",
+   "line": 5,
+   "selector": "app-poi-list",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "poiList",
+     "enableSelection",
+     "enableCopyOption",
+     "enableEditOption"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PoiLocationEditorComponent",
+   "file": "src/app/components/poi-location-editor/poi-location-editor.ts",
+   "line": 12,
+   "selector": "app-poi-location-editor",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "suggestedAddress written in promise (.then)",
+     "file": "src/app/components/poi-location-editor/poi-location-editor.ts",
+     "line": 110,
+     "snippet": "this.suggestedAddress = results.AddressInfo",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "suggestedAddress"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RoutePlanner",
+   "file": "src/app/components/route-planner/route-planner.ts",
+   "line": 16,
+   "selector": "route-planner",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/components/route-planner/route-planner.ts",
+     "line": 68,
+     "snippet": "this.changeDetector.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/components/route-planner/route-planner.ts",
+     "line": 75,
+     "snippet": "this.changeDetector.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/components/route-planner/route-planner.ts",
+     "line": 79,
+     "snippet": "this.changeDetector.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/components/route-planner/route-planner.ts",
+     "line": 83,
+     "snippet": "this.changeDetector.detectChanges()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PlaceSearch"
+    }
+   ],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "numberPipe.transform()"
+    }
+   ],
+   "injected_types": {
+    "numberPipe": "DecimalPipe"
+   },
+   "children": {
+    "resolved": [
+     "PlaceSearch"
+    ],
+    "ambiguous": [],
+    "library_onpush": 35,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "routeStartPlace",
+     "routeStart",
+     "routeDestinationPlace",
+     "routeDestination",
+     "advancedSettingsMode",
+     "routeCalcInProgress",
+     "selectedJourneyRoute",
+     "routeSearchDistance",
+     "kWhPerKM"
+    ],
+    "service": [
+     "numberPipe"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SearchFiltersComponent",
+   "file": "src/app/components/search-filters/search-filters.component.ts",
+   "line": 13,
+   "selector": "app-search-filters",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "OperatorLookupComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ConnectionTypeLookupComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "appManager": "AppManager"
+   },
+   "children": {
+    "resolved": [
+     "OperatorLookupComponent",
+     "ConnectionTypeLookupComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 31,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "searchSettings",
+     "idPrefix",
+     "powerRange",
+     "maxPower",
+     "triStateFilterOptions"
+    ],
+    "service": [
+     "appManager"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AboutPage",
+   "file": "src/app/pages/about/about.page.ts",
+   "line": 5,
+   "selector": "app-about",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 14,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CommentPage",
+   "file": "src/app/pages/comment/comment.ts",
+   "line": 8,
+   "selector": null,
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 29,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "poi",
+     "commentModel",
+     "commentTypes",
+     "checkinTypes"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FavouriteEditorPage",
+   "file": "src/app/pages/journeys/favourite-editor.ts",
+   "line": 7,
+   "selector": null,
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "journeyManager.journeys, getJourneyStages()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "journeyManager": "JourneyManager"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 29,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isEditMode",
+     "poi",
+     "selectedJourneyID",
+     "selectedStageIndex",
+     "newJourneyName",
+     "waypoint"
+    ],
+    "service": [
+     "journeyManager"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "JourneysPage",
+   "file": "src/app/pages/journeys/journeys.ts",
+   "line": 10,
+   "selector": null,
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "journeyManager.favourites, journeys"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "journeyManager": "JourneyManager"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 37,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "selectedTab"
+    ],
+    "service": [
+     "journeyManager"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LayerEditorPage",
+   "file": "src/app/pages/layer-editor/layer-editor.page.ts",
+   "line": 5,
+   "selector": "app-layer-editor",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "fileData written in listener (reader.onload)",
+     "file": "src/app/pages/layer-editor/layer-editor.page.ts",
+     "line": 49,
+     "snippet": "this.fileData = this.refData.hydrateCompactPOIList(<Array<any>>parsedList)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "PoiListComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 15,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "fileData"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MediaUploadPage",
+   "file": "src/app/pages/mediaupload/mediaupload.ts",
+   "line": 23,
+   "selector": null,
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isBatchUploading written in after-await",
+     "file": "src/app/pages/mediaupload/mediaupload.ts",
+     "line": 123,
+     "snippet": "this.isBatchUploading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isBatchUploading written in after-await",
+     "file": "src/app/pages/mediaupload/mediaupload.ts",
+     "line": 148,
+     "snippet": "this.isBatchUploading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "batchItems written in after-await",
+     "file": "src/app/pages/mediaupload/mediaupload.ts",
+     "line": 126,
+     "snippet": "item.uploadStatus = 'uploading'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "batchItems written in after-await",
+     "file": "src/app/pages/mediaupload/mediaupload.ts",
+     "line": 127,
+     "snippet": "item.processState = 'processing'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "batchItems written in after-await",
+     "file": "src/app/pages/mediaupload/mediaupload.ts",
+     "line": 128,
+     "snippet": "item.lastError = undefined",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "batchItems written in after-await",
+     "file": "src/app/pages/mediaupload/mediaupload.ts",
+     "line": 138,
+     "snippet": "item.uploadStatus = 'uploaded'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "batchItems written in after-await",
+     "file": "src/app/pages/mediaupload/mediaupload.ts",
+     "line": 139,
+     "snippet": "item.processState = 'idle'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "batchItems written in after-await",
+     "file": "src/app/pages/mediaupload/mediaupload.ts",
+     "line": 141,
+     "snippet": "item.uploadStatus = 'failed'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "batchItems written in after-await",
+     "file": "src/app/pages/mediaupload/mediaupload.ts",
+     "line": 142,
+     "snippet": "item.processState = 'error'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "batchItems written in after-await",
+     "file": "src/app/pages/mediaupload/mediaupload.ts",
+     "line": 143,
+     "snippet": "item.lastError = error?.message || 'Upload failed'",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 26,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "poi",
+     "isBatchUploading",
+     "isBatchReviewOpen",
+     "batchItems"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "POIDetailsPage",
+   "file": "src/app/pages/poi-details/poi-details.ts",
+   "line": 5,
+   "selector": null,
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PoiDetails"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "PoiDetails"
+    ],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "poi"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PoiEditorPage",
+   "file": "src/app/pages/poi-editor/poi-editor.page.ts",
+   "line": 18,
+   "selector": "app-poi-editor",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "item written in subscribe (.subscribe)",
+     "file": "src/app/pages/poi-editor/poi-editor.page.ts",
+     "line": 174,
+     "snippet": "this.item.AddressInfo.Latitude = p.coords.latitude",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "item written in subscribe (.subscribe)",
+     "file": "src/app/pages/poi-editor/poi-editor.page.ts",
+     "line": 175,
+     "snippet": "this.item.AddressInfo.Longitude = p.coords.longitude",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "item written in stored-callback ({ handler: fn })",
+     "file": "src/app/pages/poi-editor/poi-editor.page.ts",
+     "line": 367,
+     "snippet": "this.item.Connections = this.item.Connections.filter(f => f.ID != source.ID)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "item written in method via promise:call",
+     "file": "src/app/pages/poi-editor/poi-editor.page.ts",
+     "line": 415,
+     "snippet": "Object.assign(update, conn)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "item written in method via promise:call",
+     "file": "src/app/pages/poi-editor/poi-editor.page.ts",
+     "line": 418,
+     "snippet": "this.item.Connections.push(conn)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "item written in promise (.then)",
+     "file": "src/app/pages/poi-editor/poi-editor.page.ts",
+     "line": 602,
+     "snippet": "this.item = Object.assign({}, poi)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedTab written in after-await",
+     "file": "src/app/pages/poi-editor/poi-editor.page.ts",
+     "line": 282,
+     "snippet": "this.selectedTab = 'location'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedTab written in after-await",
+     "file": "src/app/pages/poi-editor/poi-editor.page.ts",
+     "line": 284,
+     "snippet": "this.selectedTab = 'equipment'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedTab written in after-await",
+     "file": "src/app/pages/poi-editor/poi-editor.page.ts",
+     "line": 290,
+     "snippet": "this.selectedTab = 'equipment'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedTab written in after-await",
+     "file": "src/app/pages/poi-editor/poi-editor.page.ts",
+     "line": 292,
+     "snippet": "this.selectedTab = 'info'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "step written in after-await",
+     "file": "src/app/pages/poi-editor/poi-editor.page.ts",
+     "line": 250,
+     "snippet": "this.step = this.isAddMode ? 'poi-nearby' : 'edit-equipment'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "step written in after-await",
+     "file": "src/app/pages/poi-editor/poi-editor.page.ts",
+     "line": 253,
+     "snippet": "this.step = this.isAddMode ? 'copy-equipment' : 'edit-equipment'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "step written in after-await",
+     "file": "src/app/pages/poi-editor/poi-editor.page.ts",
+     "line": 256,
+     "snippet": "this.step = 'edit-equipment'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "step written in after-await",
+     "file": "src/app/pages/poi-editor/poi-editor.page.ts",
+     "line": 259,
+     "snippet": "this.step = 'info'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nearbySites written in after-await",
+     "file": "src/app/pages/poi-editor/poi-editor.page.ts",
+     "line": 554,
+     "snippet": "this.nearbySites = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nearbySites written in after-await",
+     "file": "src/app/pages/poi-editor/poi-editor.page.ts",
+     "line": 570,
+     "snippet": "this.nearbySites = results",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "templateSites written in after-await",
+     "file": "src/app/pages/poi-editor/poi-editor.page.ts",
+     "line": 526,
+     "snippet": "this.templateSites = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "templateSites written in after-await",
+     "file": "src/app/pages/poi-editor/poi-editor.page.ts",
+     "line": 540,
+     "snippet": "this.templateSites = results",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PoiLocationEditorComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "OperatorLookupComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "EquipmentDetailsComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "item.OperatorID (promise); the same function just assigned item",
+     "line": 605
+    }
+   ],
+   "injected_types": {
+    "appManager": "AppManager"
+   },
+   "children": {
+    "resolved": [
+     "PoiLocationEditorComponent",
+     "PoiListComponent",
+     "OperatorLookupComponent",
+     "EquipmentDetailsComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 73,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "item",
+     "selectedTab",
+     "step",
+     "nearbySites",
+     "skipPOICopy",
+     "selectedTemplatePOI",
+     "templateSites",
+     "validationMsg"
+    ],
+    "service": [
+     "appManager"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ProfilePage",
+   "file": "src/app/pages/profile/profile.ts",
+   "line": 7,
+   "selector": null,
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "userProfile written in method via promise:call",
+     "file": "src/app/pages/profile/profile.ts",
+     "line": 37,
+     "snippet": "this.userProfile = this.appManager.getUserProfile()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 16,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "userProfile"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RoutePlannerPage",
+   "file": "src/app/pages/route-planner/route-planner.ts",
+   "line": 4,
+   "selector": null,
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "RoutePlanner"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "RoutePlanner"
+    ],
+    "ambiguous": [],
+    "library_onpush": 7,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MapLegendComponent",
+   "file": "src/app/pages/search/map-legend/map-legend.component.ts",
+   "line": 7,
+   "selector": "app-map-legend",
+   "strategy": "unspecified",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "expanded",
+     "groups"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SearchPage",
+   "file": "src/app/pages/search/search.ts",
+   "line": 25,
+   "selector": null,
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isLocatingUser written in method via subscribe:call",
+     "file": "src/app/pages/search/search.ts",
+     "line": 581,
+     "snippet": "this.isLocatingUser = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLocatingUser written in after-await",
+     "file": "src/app/pages/search/search.ts",
+     "line": 614,
+     "snippet": "this.isLocatingUser = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "appManager.isEmbeddedMode, title, searchSettings"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "poiManager.poiList"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PlaceSearch"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SearchFiltersComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "appManager": "AppManager",
+    "poiManager": "POIManager"
+   },
+   "children": {
+    "resolved": [
+     "PlaceSearch",
+     "MapLegendComponent",
+     "PoiListComponent",
+     "SearchFiltersComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 32,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "searchKeyword",
+     "routePlannerEnabled",
+     "sideViewAvailable",
+     "poiViewMode",
+     "resultsExpanded",
+     "panelTab",
+     "resultLimit",
+     "isLocatingUser"
+    ],
+    "service": [
+     "appManager",
+     "poiManager"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SettingsPage",
+   "file": "src/app/pages/settings/settings.ts",
+   "line": 7,
+   "selector": null,
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "appManager": "AppManager"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 22,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "searchSettings",
+     "_languages"
+    ],
+    "service": [
+     "appManager"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SignInPage",
+   "file": "src/app/pages/signin/signin.ts",
+   "line": 10,
+   "selector": null,
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 32,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "mode",
+     "email",
+     "password",
+     "username",
+     "confirmpassword"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

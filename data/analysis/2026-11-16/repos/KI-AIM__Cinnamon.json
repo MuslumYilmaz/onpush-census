@@ -1,0 +1,5255 @@
+{
+ "full_name": "KI-AIM/Cinnamon",
+ "angular_major": 22,
+ "eager_only": true,
+ "main": true,
+ "results": [
+  {
+   "class": "AppComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/app.component.ts",
+   "line": 14,
+   "selector": "app-root",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "titleService.getPageTitle()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "LoadingSpinnerComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "NavigationComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "titleService": "TitleService"
+   },
+   "children": {
+    "resolved": [
+     "LoadingSpinnerComponent",
+     "NavigationComponent",
+     "UserCenterComponent",
+     "NotificationCenterComponent",
+     "InfoCardComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 3
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "UserRole",
+     "LockedReason"
+    ],
+    "service": [
+     "titleService"
+    ],
+    "unknown": [],
+    "safe": [
+     "user$",
+     "latestNotification$",
+     "locked$",
+     "appConfig$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NavigationComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/core/components/navigation/navigation.component.ts",
+   "line": 16,
+   "selector": "app-navigation",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "statusService.getCompletedSteps()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "userService.isAuthenticated()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ProjectSettingsComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ProjectExportComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "statusService": "StatusService",
+    "userService": "UserService"
+   },
+   "children": {
+    "resolved": [
+     "ProjectSettingsComponent",
+     "ProjectExportComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "NavigationKey",
+     "AdminPageConfiguration",
+     "StepConfiguration"
+    ],
+    "service": [
+     "statusService",
+     "userService"
+    ],
+    "unknown": [],
+    "safe": [
+     "pageData$",
+     "indexOrderAsc"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NotFoundComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/core/components/not-found/not-found.component.ts",
+   "line": 5,
+   "selector": null,
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NotificationCenterComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/core/components/notification-center/notification-center.component.ts",
+   "line": 13,
+   "selector": "app-notification-center",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 7,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "numberUnreadNotifications$",
+     "notifications$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UserCenterComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/core/components/user-center/user-center.component.ts",
+   "line": 7,
+   "selector": "app-user-center",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "user$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AdminMailSettingsComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/admin-mail-settings/admin-mail-settings.component.ts",
+   "line": 16,
+   "selector": "app-admin-mail-settings",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "mailSettingsConfigured written in method via rxjs-operator:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/admin-mail-settings/admin-mail-settings.component.ts",
+     "line": 178,
+     "snippet": "this.mailSettingsConfigured = mailSettings != null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "mailSettingsForm written in method via rxjs-operator:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/admin-mail-settings/admin-mail-settings.component.ts",
+     "line": 182,
+     "snippet": "this.mailSettingsForm.patchValue({ mailHost: mailSettings.mailHost, mailPort: mailSettings.mailPort, mailTLS: mailSettin",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "mailSettingsForm written in method via rxjs-operator:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/admin-mail-settings/admin-mail-settings.component.ts",
+     "line": 192,
+     "snippet": "this.mailSettingsForm.patchValue({mailPassword: ''})",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "mailSettingsForm written in method via rxjs-operator:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/admin-mail-settings/admin-mail-settings.component.ts",
+     "line": 194,
+     "snippet": "this.mailSettingsForm.markAsPristine()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "mailSettingsForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/admin-mail-settings/admin-mail-settings.component.ts",
+     "line": 206,
+     "snippet": "usernameControl.setValidators(this.smtpAuthEnabled ? [Validators.required] : [])",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "mailSettingsForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/admin-mail-settings/admin-mail-settings.component.ts",
+     "line": 207,
+     "snippet": "usernameControl.updateValueAndValidity({emitEvent: false})",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "mailSettingsForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/admin-mail-settings/admin-mail-settings.component.ts",
+     "line": 210,
+     "snippet": "passwordControl.setValidators(this.mailPasswordRequired ? [Validators.required] : [])",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "mailSettingsForm written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/admin-mail-settings/admin-mail-settings.component.ts",
+     "line": 211,
+     "snippet": "passwordControl.updateValueAndValidity({emitEvent: false})",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "mailPasswordSet written in method via rxjs-operator:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/admin-mail-settings/admin-mail-settings.component.ts",
+     "line": 179,
+     "snippet": "this.mailPasswordSet = mailSettings != null && mailSettings.mailPasswordSet",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "savingMailSettings written in subscribe (.subscribe)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/admin-mail-settings/admin-mail-settings.component.ts",
+     "line": 129,
+     "snippet": "this.savingMailSettings = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "savingMailSettings written in subscribe (.subscribe)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/admin-mail-settings/admin-mail-settings.component.ts",
+     "line": 137,
+     "snippet": "this.savingMailSettings = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "sendingTestMail written in subscribe (.subscribe)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/admin-mail-settings/admin-mail-settings.component.ts",
+     "line": 157,
+     "snippet": "this.sendingTestMail = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "sendingTestMail written in subscribe (.subscribe)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/admin-mail-settings/admin-mail-settings.component.ts",
+     "line": 164,
+     "snippet": "this.sendingTestMail = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "MailTemplatesComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InfoCardComponent",
+     "MailTemplatesComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 25,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "mailSettingsConfigured",
+     "mailSettingsForm",
+     "hideMailPassword",
+     "mailPasswordSet",
+     "savingMailSettings",
+     "testMailControl",
+     "sendingTestMail"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "pageData$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AdminShellComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/admin-shell/admin-shell.component.ts",
+   "line": 11,
+   "selector": "app-admin-shell",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AdminUsersComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/admin-users/admin-users.component.ts",
+   "line": 18,
+   "selector": "app-admin-users",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "datasource-write",
+     "detail": "dataSource.data (rxjs-operator); the template only binds dataSource",
+     "line": 62
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "UserInvitationsComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 10,
+    "library_unknown": 5
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "dataSource",
+     "UserRole",
+     "userTableColumns"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "pageData$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MailTemplatesComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/mail-templates/mail-templates.component.ts",
+   "line": 18,
+   "selector": "app-mail-templates",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in method via subscribe:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/mail-templates/mail-templates.component.ts",
+     "line": 305,
+     "snippet": "this.loading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/mail-templates/mail-templates.component.ts",
+     "line": 309,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/mail-templates/mail-templates.component.ts",
+     "line": 319,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedTemplateId written in method via subscribe:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/mail-templates/mail-templates.component.ts",
+     "line": 119,
+     "snippet": "this.selectedTemplateId = template?.id ?? null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "templates written in method via subscribe:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/mail-templates/mail-templates.component.ts",
+     "line": 114,
+     "snippet": "this.templates = this.templates.filter(template => template.id !== -1)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "templates written in subscribe (.subscribe)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/mail-templates/mail-templates.component.ts",
+     "line": 311,
+     "snippet": "this.templates = value.templates",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in method via subscribe:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/mail-templates/mail-templates.component.ts",
+     "line": 360,
+     "snippet": "this.form.patchValue({name: template?.name ?? ''})",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in method via subscribe:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/mail-templates/mail-templates.component.ts",
+     "line": 364,
+     "snippet": "this.form.markAsPristine()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in method via subscribe:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/mail-templates/mail-templates.component.ts",
+     "line": 365,
+     "snippet": "this.form.markAsUntouched()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "languages written in subscribe (.subscribe)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/mail-templates/mail-templates.component.ts",
+     "line": 310,
+     "snippet": "this.languages = value.languages",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedTabIndex written in method via subscribe:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/mail-templates/mail-templates.component.ts",
+     "line": 361,
+     "snippet": "this.selectedTabIndex = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "saving written in subscribe (request.subscribe)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/mail-templates/mail-templates.component.ts",
+     "line": 152,
+     "snippet": "this.saving = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "saving written in subscribe (request.subscribe)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/mail-templates/mail-templates.component.ts",
+     "line": 157,
+     "snippet": "this.saving = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PlaceholderInputComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "addLanguageControl (method); the template only binds addLanguageControl",
+     "line": 280
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "addLanguageControl (method); the template only binds addLanguageControl",
+     "line": 282
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "addLanguageControl (method); the template only binds addLanguageControl",
+     "line": 362
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "PlaceholderInputComponent",
+     "InfoCardComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 22,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "loading",
+     "selectedTemplateId",
+     "templates",
+     "form",
+     "languages",
+     "selectedTabIndex",
+     "addLanguageControl",
+     "saving"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UserInvitationFormComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/user-invitation-form/user-invitation-form.component.ts",
+   "line": 14,
+   "selector": "app-user-invitation-form",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "invitationForm written in method via rxjs-operator:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/user-invitation-form/user-invitation-form.component.ts",
+     "line": 315,
+     "snippet": "this.invitationForm.patchValue({ emailCustomSubject: match?.item.subject, emailCustomBody: match?.item.body, })",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "invitationForm written in method via rxjs-operator:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/user-invitation-form/user-invitation-form.component.ts",
+     "line": 351,
+     "snippet": "subjectControl.enable()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "invitationForm written in method via rxjs-operator:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/user-invitation-form/user-invitation-form.component.ts",
+     "line": 352,
+     "snippet": "bodyControl.enable()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "invitationForm written in method via rxjs-operator:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/user-invitation-form/user-invitation-form.component.ts",
+     "line": 354,
+     "snippet": "subjectControl.setValidators([Validators.required])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "invitationForm written in method via rxjs-operator:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/user-invitation-form/user-invitation-form.component.ts",
+     "line": 355,
+     "snippet": "bodyControl.setValidators([Validators.required])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "invitationForm written in method via rxjs-operator:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/user-invitation-form/user-invitation-form.component.ts",
+     "line": 357,
+     "snippet": "subjectControl.disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "invitationForm written in method via rxjs-operator:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/user-invitation-form/user-invitation-form.component.ts",
+     "line": 358,
+     "snippet": "bodyControl.disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "invitationForm written in method via rxjs-operator:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/user-invitation-form/user-invitation-form.component.ts",
+     "line": 359,
+     "snippet": "subjectControl.clearValidators()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "invitationForm written in method via rxjs-operator:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/user-invitation-form/user-invitation-form.component.ts",
+     "line": 360,
+     "snippet": "bodyControl.clearValidators()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "invitationForm written in method via rxjs-operator:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/user-invitation-form/user-invitation-form.component.ts",
+     "line": 362,
+     "snippet": "subjectControl.updateValueAndValidity()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "invitationForm written in method via rxjs-operator:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/user-invitation-form/user-invitation-form.component.ts",
+     "line": 363,
+     "snippet": "bodyControl.updateValueAndValidity()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedTemplateId written in method via rxjs-operator:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/user-invitation-form/user-invitation-form.component.ts",
+     "line": 310,
+     "snippet": "this.selectedTemplateId = match?.template.id ?? null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "emailTemplateList written in rxjs-operator (tap)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/user-invitation-form/user-invitation-form.component.ts",
+     "line": 69,
+     "snippet": "this.emailTemplateList = emailTemplateList",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedLanguage written in method via rxjs-operator:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/user-invitation-form/user-invitation-form.component.ts",
+     "line": 311,
+     "snippet": "this.selectedLanguage = match?.item.language ?? null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "useCustomMail written in method via rxjs-operator:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/user-invitation-form/user-invitation-form.component.ts",
+     "line": 312,
+     "snippet": "this.useCustomMail = match === null",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "PlaceholderInputComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "write-inside-async-piped-stream",
+     "detail": "invitationForm in currentInvitation$",
+     "line": 77
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "PlaceholderInputComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 21,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "UserInvitationStatus",
+     "invitationForm",
+     "Object",
+     "UserRole",
+     "selectedTemplateId",
+     "emailTemplateList",
+     "selectedLanguage",
+     "useCustomMail",
+     "currentInvitation"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "currentInvitation$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UserInvitationsComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/features/administration/components/user-invitations/user-invitations.component.ts",
+   "line": 8,
+   "selector": "app-user-invitations",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "datasource-write",
+     "detail": "dataSource.data (rxjs-operator); the template only binds dataSource",
+     "line": 31
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 3
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "dataSource",
+     "tableColumns"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "invitations$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AnonymizationAttributeConfigurationComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/features/anonymization/components/anonymization-attribute-configuration/anonymization-attribute-configuration.component.ts",
+   "line": 12,
+   "selector": "app-anonymization-attribute-configuration",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "dataConfiguration written in subscribe (.subscribe)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/anonymization/components/anonymization-attribute-configuration/anonymization-attribute-configuration.component.ts",
+     "line": 44,
+     "snippet": "this.dataConfiguration = value",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "attributeConfigurationService": "AnonymizationAttributeConfigurationService"
+   },
+   "children": {
+    "resolved": [
+     "AnonymizationAttributeRowComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 7,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "disabled",
+     "form",
+     "dataConfiguration"
+    ],
+    "service": [
+     "attributeConfigurationService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AnonymizationAttributeRowComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/features/anonymization/components/anonymization-attribute-row/anonymization-attribute-row.component.ts",
+   "line": 12,
+   "selector": "app-anonymization-attribute-row",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "anonConfigService": "AnonymizationAttributeConfigurationService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 24,
+    "library_unknown": 8
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "form",
+     "validTransformations",
+     "intervalIsSelect",
+     "intervalMin",
+     "intervalMax",
+     "disabled"
+    ],
+    "service": [
+     "anonConfigService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TextAnonymizationConfigurationComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/features/anonymization/components/text-anonymization-configuration/text-anonymization-configuration.component.ts",
+   "line": 12,
+   "selector": "app-text-anonymization-configuration",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "textColumns written in subscribe (.subscribe)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/anonymization/components/text-anonymization-configuration/text-anonymization-configuration.component.ts",
+     "line": 98,
+     "snippet": "this.textColumns = configuration.configurations .filter(column => column.type === DataType.TEXT) .map(column => ({name: ",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ConfigurationInputInfoComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "textAnonymizationConfigurationService": "TextAnonymizationConfigurationService"
+   },
+   "children": {
+    "resolved": [
+     "ConfigurationInputInfoComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 24,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form",
+     "modelTypes",
+     "disabled",
+     "modelTypeInfo",
+     "textColumns",
+     "textColumnsInfo",
+     "confidenceThresholdInfo",
+     "AnonymizationMode",
+     "anonymizationModeInfo"
+    ],
+    "service": [
+     "textAnonymizationConfigurationService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AnonymizationConfigurationComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/features/anonymization/pages/anonymization-configuration/anonymization-configuration.component.ts",
+   "line": 25,
+   "selector": "app-anonymization-configuration",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ConfigurationPageComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ConfigurationPageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "additionalConfigs",
+     "Steps"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "configurationInfo$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LoginComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/features/auth/pages/login/login.component.ts",
+   "line": 15,
+   "selector": "app-login",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "PasswordInputComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "loginForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "isInvitationRequired$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RegisterComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/features/auth/pages/register/register.component.ts",
+   "line": 18,
+   "selector": "app-register",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "write-inside-async-piped-stream",
+     "detail": "registerForm in appConfig$",
+     "line": 45
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "PasswordInputComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "registerForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "appConfig$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AddedConfigurationListComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/features/data-upload/components/added-configuration-list/added-configuration-list.component.ts",
+   "line": 8,
+   "selector": "app-added-configuration-list",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "form",
+     "disabled"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AdditionalConfigurationComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/features/data-upload/components/additional-configuration/additional-configuration.component.ts",
+   "line": 17,
+   "selector": "app-additional-configuration",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "isInvalid written in a valueChanges/statusChanges subscription",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/data-upload/components/additional-configuration/additional-configuration.component.ts",
+     "line": 66,
+     "snippet": "this.isInvalid = status === \"INVALID\"",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "dataType written in a valueChanges/statusChanges subscription",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/data-upload/components/additional-configuration/additional-configuration.component.ts",
+     "line": 61,
+     "snippet": "this.dataType = this.getType()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selected written in method via subscribe:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/data-upload/components/additional-configuration/additional-configuration.component.ts",
+     "line": 142,
+     "snippet": "this.selected = \"standardSelection\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selected written in method via subscribe:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/data-upload/components/additional-configuration/additional-configuration.component.ts",
+     "line": 152,
+     "snippet": "this.selected = \"standardSelection\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selected written in method via subscribe:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/data-upload/components/additional-configuration/additional-configuration.component.ts",
+     "line": 163,
+     "snippet": "this.selected = \"standardSelection\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selected written in method via subscribe:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/data-upload/components/additional-configuration/additional-configuration.component.ts",
+     "line": 173,
+     "snippet": "this.selected = \"standardSelection\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selected written in method via subscribe:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/data-upload/components/additional-configuration/additional-configuration.component.ts",
+     "line": 183,
+     "snippet": "this.selected = \"standardSelection\"",
+     "inherited": null
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "AttributeConfigurationComponent mutates columnConfigurationForm.controls.[] bound to [form]=\"columnConfigurationForm\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/data-upload/components/attribute-configuration/attribute-configuration.component.ts",
+     "line": 43,
+     "snippet": "this.columnConfigurationForm.controls['name'].markAsTouched()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "DateformatComponent",
+     "DatetimeformatComponent",
+     "RangeComponent",
+     "StringpatternComponent",
+     "InformationDialogComponent",
+     "InformationDialogExplanationComponent",
+     "InformationDialogOptionsComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 15,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isInvalid",
+     "attrNumber",
+     "disabled",
+     "dataType",
+     "form",
+     "selected",
+     "ConfigurationTypeMetadata",
+     "textLanguages",
+     "DataType"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AttributeConfigurationComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/features/data-upload/components/attribute-configuration/attribute-configuration.component.ts",
+   "line": 8,
+   "selector": "app-attribute-configuration",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "columnConfigurationForm written in a valueChanges/statusChanges subscription",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/data-upload/components/attribute-configuration/attribute-configuration.component.ts",
+     "line": 43,
+     "snippet": "this.columnConfigurationForm.controls['name'].markAsTouched()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "AdditionalConfigurationComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "TooltipComponent",
+     "AdditionalConfigurationComponent",
+     "InformationDialogComponent",
+     "InformationDialogExplanationComponent",
+     "InformationDialogOptionsComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 20,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "columnConfigurationForm",
+     "confidence",
+     "attrNumber",
+     "DataTypeMetadata",
+     "DataScaleMetadata",
+     "disabled",
+     "fileType",
+     "FileType",
+     "DataType",
+     "DataScale"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DateformatComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/features/data-upload/components/configurationSettings/dateformat/dateformat.component.ts",
+   "line": 4,
+   "selector": "app-dateformat",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InformationDialogComponent",
+     "InformationDialogExplanationComponent",
+     "InformationDialogPartComponent",
+     "InformationDialogExamplesComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DatetimeformatComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/features/data-upload/components/configurationSettings/datetimeformat/datetimeformat.component.ts",
+   "line": 4,
+   "selector": "app-datetimeformat",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InformationDialogComponent",
+     "InformationDialogExplanationComponent",
+     "InformationDialogPartComponent",
+     "InformationDialogExamplesComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RangeComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/features/data-upload/components/configurationSettings/range/range.component.ts",
+   "line": 5,
+   "selector": "app-range",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InformationDialogComponent",
+     "InformationDialogExplanationComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 8,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form",
+     "type"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "StringpatternComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/features/data-upload/components/configurationSettings/stringpattern/stringpattern.component.ts",
+   "line": 4,
+   "selector": "app-stringpattern",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InformationDialogComponent",
+     "InformationDialogExplanationComponent",
+     "InformationDialogExamplesComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DataConfigurationComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/features/data-upload/pages/data-configuration/data-configuration.component.ts",
+   "line": 52,
+   "selector": "app-data-configuration",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "attributeConfigurationForm written in rxjs-operator (tap)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/data-upload/pages/data-configuration/data-configuration.component.ts",
+     "line": 123,
+     "snippet": "this.attributeConfigurationForm = this.createAttributeConfigurationForm(this.configuration.localDataConfiguration, value",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "attributeConfigurationForm written in rxjs-operator (tap)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/data-upload/pages/data-configuration/data-configuration.component.ts",
+     "line": 126,
+     "snippet": "this.attributeConfigurationForm = this.createAttributeConfigurationForm(dataConfiguration, value.fileType)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataSetConfigurationForm written in method via rxjs-operator:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/data-upload/pages/data-configuration/data-configuration.component.ts",
+     "line": 358,
+     "snippet": "this.dataSetConfigurationForm = this.formBuilder.group({ createHoldOutSplit: [{value: createHoldOutSplit, disabled: this",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "dataSetConfigurationForm written in a valueChanges/statusChanges subscription",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/data-upload/pages/data-configuration/data-configuration.component.ts",
+     "line": 370,
+     "snippet": "this.dataSetConfigurationForm!.controls['holdOutSplitPercentage'].disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "dataSetConfigurationForm written in a valueChanges/statusChanges subscription",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/data-upload/pages/data-configuration/data-configuration.component.ts",
+     "line": 373,
+     "snippet": "this.dataSetConfigurationForm!.controls['holdOutSplitPercentage'].enable()",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "isAdvanceConfigurationExpanded written in a valueChanges/statusChanges subscription",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/data-upload/pages/data-configuration/data-configuration.component.ts",
+     "line": 371,
+     "snippet": "this.isAdvanceConfigurationExpanded = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "configuration.confidence"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "WorkstepListComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "WorkstepItemComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "AttributeConfigurationComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ConfigurationInputComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "attributeConfigurationForm (rxjs-operator); the same function just assigned attributeConfigurationForm",
+     "line": 130
+    }
+   ],
+   "injected_types": {
+    "configuration": "DataConfigurationService"
+   },
+   "children": {
+    "resolved": [
+     "WorkstepListComponent",
+     "WorkstepItemComponent",
+     "WorkstepBoxComponent",
+     "AttributeConfigurationComponent",
+     "ConfigurationInputComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 7
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "FileType",
+     "Mode",
+     "attributeConfigurationForm",
+     "dataSetConfigurationForm",
+     "Steps",
+     "isAdvanceConfigurationExpanded"
+    ],
+    "service": [
+     "configuration"
+    ],
+    "unknown": [],
+    "safe": [
+     "pageData$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DataValidationComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/features/data-upload/pages/data-validation/data-validation.component.ts",
+   "line": 14,
+   "selector": "app-data-validation",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "WorkstepListComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "WorkstepItemComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DataTableComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DataInspectionComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "WorkstepListComponent",
+     "WorkstepItemComponent",
+     "DataTableComponent",
+     "DataInspectionComponent",
+     "WorkstepBoxComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 7
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "Mode",
+     "Steps"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "pageData$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UploadFileComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/features/data-upload/pages/upload-file/upload-file.component.ts",
+   "line": 30,
+   "selector": "app-upload-file",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "fileConfiguration written in method via subscribe:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/data-upload/pages/upload-file/upload-file.component.ts",
+     "line": 392,
+     "snippet": "this.fileConfiguration.fileType = FileType.CSV",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "fileConfiguration written in method via subscribe:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/data-upload/pages/upload-file/upload-file.component.ts",
+     "line": 395,
+     "snippet": "this.fileConfiguration.fileType = FileType.FHIR",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "fileConfiguration written in method via subscribe:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/data-upload/pages/upload-file/upload-file.component.ts",
+     "line": 398,
+     "snippet": "this.fileConfiguration.fileType = FileType.XLSX",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "fileConfiguration written in method via subscribe:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/data-upload/pages/upload-file/upload-file.component.ts",
+     "line": 422,
+     "snippet": "this.fileConfiguration = value.estimation",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingEstimation written in method via subscribe:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/data-upload/pages/upload-file/upload-file.component.ts",
+     "line": 424,
+     "snippet": "this.loadingEstimation = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loadingEstimation written in method via subscribe:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/data-upload/pages/upload-file/upload-file.component.ts",
+     "line": 441,
+     "snippet": "this.loadingEstimation = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataSourceConfigurationForm written in method via rxjs-operator:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/data-upload/pages/upload-file/upload-file.component.ts",
+     "line": 254,
+     "snippet": "this.dataSourceConfigurationForm = this.formBuilder.group({ dataSourceType: [ {value: initialValue.dataSourceType, disab",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "statusService.isStepCompleted()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "WorkstepListComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "WorkstepItemComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FileUploadComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "write-inside-async-piped-stream",
+     "detail": "fileConfiguration in pageData$",
+     "line": 132
+    },
+    {
+     "note": "write-inside-async-piped-stream",
+     "detail": "fhirResourceTypes in pageData$",
+     "line": 136
+    }
+   ],
+   "injected_types": {
+    "statusService": "StatusService"
+   },
+   "children": {
+    "resolved": [
+     "WorkstepListComponent",
+     "WorkstepItemComponent",
+     "WorkstepBoxComponent",
+     "FileUploadComponent",
+     "InformationDialogComponent",
+     "InformationDialogExplanationComponent",
+     "InformationDialogOptionsComponent",
+     "InformationDialogExamplesComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 43,
+    "library_unknown": 15
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "Mode",
+     "configurationFile",
+     "fileConfiguration",
+     "loadingEstimation",
+     "Steps",
+     "dataSourceConfigurationForm",
+     "DataSourceType",
+     "dataFile",
+     "FileType",
+     "delimiters",
+     "delimiterLabels",
+     "lineEndings",
+     "lineEndingLabels",
+     "quoteChars",
+     "quoteCharLabels",
+     "fhirResourceTypes",
+     "delimiterExamples",
+     "lineEndingOs",
+     "quoteCharExamples"
+    ],
+    "service": [
+     "statusService"
+    ],
+    "unknown": [],
+    "safe": [
+     "pageData$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EvaluationComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/features/evaluation/pages/evaluation/evaluation.component.ts",
+   "line": 15,
+   "selector": "app-evaluation",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DataInspectionComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "evaluationService.getLineClass()"
+    }
+   ],
+   "injected_types": {
+    "evaluationService": "EvaluationService"
+   },
+   "children": {
+    "resolved": [
+     "DataInspectionComponent",
+     "DataInspectionUtilityComponent",
+     "DataInspectionRisksComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 29,
+    "library_unknown": 7
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "StageStatus",
+     "ProcessStatus"
+    ],
+    "service": [
+     "evaluationService"
+    ],
+    "unknown": [],
+    "safe": [
+     "pageData$",
+     "statistics$",
+     "risks$",
+     "risks2$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ExecutionComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/features/execution/pages/execution/execution.component.ts",
+   "line": 17,
+   "selector": "app-execution",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DataTableComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DataInspectionComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "executionService.getLineClass()"
+    }
+   ],
+   "injected_types": {
+    "executionService": "ExecutionService",
+    "statisticsService": "StatisticsService"
+   },
+   "children": {
+    "resolved": [
+     "DataTableComponent",
+     "DataInspectionComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 17,
+    "library_unknown": 5
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "StageStatus",
+     "ProcessStatus"
+    ],
+    "service": [
+     "executionService",
+     "statisticsService"
+    ],
+    "unknown": [],
+    "safe": [
+     "pageData$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ProjectShellComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/features/project/components/project-shell/project-shell.component.ts",
+   "line": 10,
+   "selector": "app-project-shell",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ReportComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/features/report/pages/report/report.component.ts",
+   "line": 48,
+   "selector": "app-report",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "platform.BLINK, ANDROID, FIREFOX"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DataInspectionMetricTableComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ProjectExportComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "platform": "Platform",
+    "statisticsService": "StatisticsService"
+   },
+   "children": {
+    "resolved": [
+     "InfoCardComponent",
+     "ChartCorrelationComponent",
+     "DataInspectionMetricTableComponent",
+     "ChartFrequencyComponent",
+     "ChartDensityComponent",
+     "DataInspectionUtilityComponent",
+     "DataInspectionRisksComponent",
+     "ProjectExportComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 21
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "reportDate",
+     "ProcessStatus",
+     "DateFormatConfiguration",
+     "DateTimeFormatConfiguration",
+     "StringPatternConfiguration",
+     "RangeConfiguration",
+     "AttributeProtectionMetadata",
+     "MetricTableType"
+    ],
+    "service": [
+     "platform",
+     "statisticsService"
+    ],
+    "unknown": [],
+    "safe": [
+     "pageData$",
+     "CHART_BAR",
+     "CHART_MARGIN"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "RiskAssessmentConfigurationComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/features/risk-assessment/pages/risk-assessment-configuration/risk-assessment-configuration.component.ts",
+   "line": 7,
+   "selector": "app-risk-assessment-configuration",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ConfigurationPageComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ConfigurationPageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "Steps"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "configurationInfo$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "StartpageComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/features/start/pages/startpage/startpage.component.ts",
+   "line": 10,
+   "selector": "app-startpage",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "WorkstepBoxComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 13,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "Mode"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "status$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HtConfigurationComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/features/synthetization/components/ht-configuration/ht-configuration.component.ts",
+   "line": 6,
+   "selector": "app-ht-configuration",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "SynthetizationConfigurationComponent mutates htFormGroup.[] bound to [htFormGroup]=\"htFormGroup\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/synthetization/pages/synthetization-configuration/synthetization-configuration.component.ts",
+     "line": 156,
+     "snippet": "studyGroup.patchValue(studyValues, { emitEvent: false })"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ConfigurationInputComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InformationDialogComponent",
+     "InformationDialogExplanationComponent",
+     "ConfigurationInputComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 16,
+    "library_unknown": 5
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "enabled",
+     "htFormGroup",
+     "studyDefinition"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TextSynthesisConfigurationComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/features/synthetization/components/text-synthesis-configuration/text-synthesis-configuration.component.ts",
+   "line": 9,
+   "selector": "app-text-synthesis-configuration",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "textSynthesisConfigurationService": "TextSynthesisConfigurationService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 40,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "form"
+    ],
+    "service": [
+     "textSynthesisConfigurationService"
+    ],
+    "unknown": [],
+    "safe": [
+     "textSynthesizerAlgorithms$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SynthetizationConfigurationComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/features/synthetization/pages/synthetization-configuration/synthetization-configuration.component.ts",
+   "line": 27,
+   "selector": "app-synthetization-configuration",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "useHyperparameterTuning written in method via subscribe:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/synthetization/pages/synthetization-configuration/synthetization-configuration.component.ts",
+     "line": 151,
+     "snippet": "this.useHyperparameterTuning = !!cfg.enabled",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "htFormGroup written in subscribe (.subscribe)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/synthetization/pages/synthetization-configuration/synthetization-configuration.component.ts",
+     "line": 95,
+     "snippet": "this.htFormGroup = this.buildHtFormGroup(def)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "studyDefinition written in subscribe (.subscribe)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/synthetization/pages/synthetization-configuration/synthetization-configuration.component.ts",
+     "line": 94,
+     "snippet": "this.studyDefinition = def",
+     "inherited": null
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#htStep -> <app-configuration-page [intermediateStep]>"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ConfigurationPageComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "HtConfigurationComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "htFormGroup.[] (method); the template only binds htFormGroup",
+     "line": 156
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ConfigurationPageComponent",
+     "HtConfigurationComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "Steps",
+     "additionalConfigs",
+     "useHyperparameterTuning",
+     "htFormGroup",
+     "studyDefinition"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "configurationInfo$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TechnicalEvaluationConfigurationComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/features/technical-evaluation/pages/technical-evaluation-configuration/technical-evaluation-configuration.component.ts",
+   "line": 8,
+   "selector": "app-technical-evaluation-configuration",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ConfigurationPageComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ConfigurationPageComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "Steps"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "configurationInfo$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UserHomePageComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/features/user/pages/user-home-page/user-home-page.component.ts",
+   "line": 10,
+   "selector": "app-user-home-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "form-status-signal",
+     "detail": "createProjectForm (subscribe); the template reads only the form's status, a signal since Angular 19, next to a form directive that subscribes to it",
+     "line": 58
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 4
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "tableColumns",
+     "createProjectForm"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "pageData$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UserSettingsComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/features/user/pages/user-settings/user-settings.component.ts",
+   "line": 11,
+   "selector": "app-user-settings",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "updateUsernameForm written in subscribe (.subscribe)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/user/pages/user-settings/user-settings.component.ts",
+     "line": 95,
+     "snippet": "this.updateUsernameForm.reset()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "updatePasswordForm written in subscribe (.subscribe)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/user/pages/user-settings/user-settings.component.ts",
+     "line": 149,
+     "snippet": "this.updatePasswordForm.reset()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "confirmDeletionForm written in subscribe (.subscribe)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/user/pages/user-settings/user-settings.component.ts",
+     "line": 201,
+     "snippet": "this.confirmDeletionForm.reset()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "deletionError written in subscribe (.subscribe)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/user/pages/user-settings/user-settings.component.ts",
+     "line": 224,
+     "snippet": "this.deletionError = e.error.errorMessage",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "userService.getUser()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "write-inside-async-piped-stream",
+     "detail": "updatePasswordForm in appConfig$",
+     "line": 62
+    }
+   ],
+   "injected_types": {
+    "userService": "UserService"
+   },
+   "children": {
+    "resolved": [
+     "PasswordInputComponent",
+     "InfoCardComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 12,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "updateUsernameForm",
+     "updatePasswordForm",
+     "confirmDeletionForm",
+     "deletionError"
+    ],
+    "service": [
+     "userService"
+    ],
+    "unknown": [],
+    "safe": [
+     "appConfig$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChartComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/chart/chart.component.ts",
+   "line": 8,
+   "selector": "app-chart",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "options",
+     "zoom"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChartCalendarComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/chart-calendar/chart-calendar.component.ts",
+   "line": 9,
+   "selector": "app-chart-calendar",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "options.calendar.range (listener); the template only binds options",
+     "line": 52
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "options.calendar.range (listener); the template only binds options",
+     "line": 75
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "options",
+     "zoom"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "ChartComponent"
+   ],
+   "base_files": [
+    "cinnamon-platform/cinnamon-frontend/src/app/shared/components/chart/chart.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChartCorrelationComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/chart-correlation/chart-correlation.component.ts",
+   "line": 7,
+   "selector": "app-chart-correlation",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "options",
+     "zoom"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "ChartComponent"
+   ],
+   "base_files": [
+    "cinnamon-platform/cinnamon-frontend/src/app/shared/components/chart/chart.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChartDensityComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/chart-density/chart-density.component.ts",
+   "line": 7,
+   "selector": "app-chart-density",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "options",
+     "zoom"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "ChartComponent"
+   ],
+   "base_files": [
+    "cinnamon-platform/cinnamon-frontend/src/app/shared/components/chart/chart.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChartFrequencyComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/chart-frequency/chart-frequency.component.ts",
+   "line": 8,
+   "selector": "app-chart-frequency",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "options",
+     "zoom"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "ChartComponent"
+   ],
+   "base_files": [
+    "cinnamon-platform/cinnamon-frontend/src/app/shared/components/chart/chart.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChartSelectComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/chart-select/chart-select.component.ts",
+   "line": 6,
+   "selector": "app-chart-select",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 8,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "graph",
+     "dataType",
+     "DataType",
+     "showWordcloudIndependent",
+     "comparison",
+     "continuous"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ChartWordcloudComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/chart-wordcloud/chart-wordcloud.component.ts",
+   "line": 8,
+   "selector": "app-chart-wordcloud",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "options",
+     "zoom"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "ChartComponent"
+   ],
+   "base_files": [
+    "cinnamon-platform/cinnamon-frontend/src/app/shared/components/chart/chart.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "ColorLegendComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/color-legend/color-legend.component.ts",
+   "line": 7,
+   "selector": "app-color-legend",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "statisticsService": "StatisticsService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "goodLabel",
+     "badLabel"
+    ],
+    "service": [
+     "statisticsService"
+    ],
+    "unknown": [],
+    "safe": [
+     "projectConfig$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfigurationFormComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-form/configuration-form.component.ts",
+   "line": 36,
+   "selector": "app-configuration-form",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-form/configuration-form.component.ts",
+     "line": 192,
+     "snippet": "this.changeD.detectChanges()",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ConfigurationGroupComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "write-inside-async-piped-stream",
+     "detail": "form in configurationData$",
+     "line": 128
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "form.controls.[] (method); the template only binds form",
+     "line": 388
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "form.controls.[] (method); the template only binds form",
+     "line": 390
+    },
+    {
+     "note": "write-inside-async-piped-stream",
+     "detail": "algorithmDefinition in configurationData$",
+     "line": 123
+    },
+    {
+     "note": "write-inside-async-piped-stream",
+     "detail": "applicableAdditionalConfigs in configurationData$",
+     "line": 127
+    },
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "ConfigurationPageComponent mutates processEnabled.[] bound to [processEnabled]; this template does not look at that inside processEnabled"
+    },
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "ConfigurationPageComponent mutates processEnabled.[] bound to [processEnabled]; this template does not look at that inside processEnabled"
+    },
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "ConfigurationPageComponent mutates processEnabled.[] bound to [processEnabled]; this template does not look at that inside processEnabled"
+    },
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "ConfigurationPageComponent mutates processEnabled.[] bound to [processEnabled]; this template does not look at that inside processEnabled"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ConfigurationGroupComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form",
+     "algorithmDefinition",
+     "disabled",
+     "applicableAdditionalConfigs",
+     "processEnabled"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "configurationData$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfigurationGroupComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-group/configuration-group.component.ts",
+   "line": 24,
+   "selector": "app-configuration-group",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ConfigurationFormComponent mutates form bound to [form]=\"form\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-form/configuration-form.component.ts",
+     "line": 183,
+     "snippet": "this.form.patchValue(configuration)"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ConfigurationFormComponent mutates form bound to [form]=\"form\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-form/configuration-form.component.ts",
+     "line": 185,
+     "snippet": "this.form.updateValueAndValidity()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ConfigurationFormComponent mutates form.controls.[] bound to [form]=\"form\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-form/configuration-form.component.ts",
+     "line": 388,
+     "snippet": "control.disable({emitEvent: false})"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ConfigurationFormComponent mutates form.controls.[] bound to [form]=\"form\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-form/configuration-form.component.ts",
+     "line": 390,
+     "snippet": "control.enable({emitEvent: false})"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ConfigurationInputComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "componentRef.instance.form = this.form",
+     "line": 293
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ConfigurationInputComponent",
+     "TooltipComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 19,
+    "library_unknown": 11
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "group",
+     "fromGroupName",
+     "form",
+     "disabled",
+     "processEnabled",
+     "additionalConfigs",
+     "VisualizationType"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfigurationInputComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+   "line": 14,
+   "selector": "app-configuration-input",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 97,
+     "snippet": "control.setValue(this.configurationInputDefinition.default_value, {emitEvent: false})",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "form written in a valueChanges/statusChanges subscription",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 98,
+     "snippet": "control.updateValueAndValidity({emitEvent: false, onlySelf: true})",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "configurationInputDefinition written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 121,
+     "snippet": "this.configurationInputDefinition.values = matchedCondition.values",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "configurationInputDefinition written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 126,
+     "snippet": "this.configurationInputDefinition.min_value = matchedCondition.min_value",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "configurationInputDefinition written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 130,
+     "snippet": "this.configurationInputDefinition.max_value = matchedCondition.max_value",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataConfiguration written in subscribe (.subscribe)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 81,
+     "snippet": "this.dataConfiguration = value.configurations",
+     "inherited": null
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "DataConfigurationComponent mutates dataSetConfigurationForm.controls.[] bound to [form]=\"dataSetConfigurationForm\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/data-upload/pages/data-configuration/data-configuration.component.ts",
+     "line": 370,
+     "snippet": "this.dataSetConfigurationForm!.controls['holdOutSplitPercentage'].disable()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "DataConfigurationComponent mutates dataSetConfigurationForm.controls.[] bound to [form]=\"dataSetConfigurationForm\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/features/data-upload/pages/data-configuration/data-configuration.component.ts",
+     "line": 373,
+     "snippet": "this.dataSetConfigurationForm!.controls['holdOutSplitPercentage'].enable()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ConfigurationInputAttributeListComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ConfigurationInputArrayComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ConfigurationInputNamedListComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ConfigurationInputInfoComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ConfigurationInputAttributeListComponent",
+     "ConfigurationInputArrayComponent",
+     "ConfigurationInputNamedListComponent",
+     "ConfigurationInputInfoComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 24,
+    "library_unknown": 12
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form",
+     "configurationInputDefinition",
+     "ConfigurationInputType",
+     "dataConfiguration",
+     "disabled"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfigurationInputArrayComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input-array/configuration-input-array.component.ts",
+   "line": 6,
+   "selector": "app-configuration-input-array",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ConfigurationInputComponent mutates form.controls.[] bound to [parentForm]=\"form\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 97,
+     "snippet": "control.setValue(this.configurationInputDefinition.default_value, {emitEvent: false})"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ConfigurationInputComponent mutates form.controls.[] bound to [parentForm]=\"form\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 98,
+     "snippet": "control.updateValueAndValidity({emitEvent: false, onlySelf: true})"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ConfigurationInputComponent mutates form.controls.[] bound to [parentForm]=\"form\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 142,
+     "snippet": "formArray.clear()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ConfigurationInputComponent mutates form.controls.[] bound to [parentForm]=\"form\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 144,
+     "snippet": "formArray.push(new FormControl(defaultValue, Validators.required))"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ConfigurationInputComponent mutates form.controls.[] bound to [parentForm]=\"form\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 148,
+     "snippet": "formArray.clear()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ConfigurationInputComponent mutates form.controls.[] bound to [parentForm]=\"form\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 150,
+     "snippet": "formArray.push(this.createNamedListItemGroup(item))"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ConfigurationInputComponent mutates form.controls.[] bound to [parentForm]=\"form\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 154,
+     "snippet": "formArray.clear()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ConfigurationInputComponent mutates form.controls.[] bound to [parentForm]=\"form\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 158,
+     "snippet": "formArrayInverted.clear()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ConfigurationInputComponent mutates form.controls.[] bound to [parentForm]=\"form\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 161,
+     "snippet": "formArrayInverted.push(new FormControl(attribute.name))"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ConfigurationInputComponent mutates form.controls.[] bound to [parentForm]=\"form\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 165,
+     "snippet": "this.form.controls[this.configurationInputDefinition.name].setValue(this.configurationInputDefinition.default_value)"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "ConfigurationInputComponent mutates configurationInputDefinition.values bound to [configurationInputDefinition]; this template does not look at that inside configurationInputDefinition"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "disabled",
+     "parentForm",
+     "configurationInputDefinition"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfigurationInputAttributeListComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input-attribute-list/configuration-input-attribute-list.component.ts",
+   "line": 8,
+   "selector": "app-configuration-input-attribute-list",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ConfigurationInputComponent mutates form.controls.[] bound to [parentForm]=\"form\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 97,
+     "snippet": "control.setValue(this.configurationInputDefinition.default_value, {emitEvent: false})"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ConfigurationInputComponent mutates form.controls.[] bound to [parentForm]=\"form\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 98,
+     "snippet": "control.updateValueAndValidity({emitEvent: false, onlySelf: true})"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ConfigurationInputComponent mutates form.controls.[] bound to [parentForm]=\"form\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 142,
+     "snippet": "formArray.clear()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ConfigurationInputComponent mutates form.controls.[] bound to [parentForm]=\"form\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 144,
+     "snippet": "formArray.push(new FormControl(defaultValue, Validators.required))"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ConfigurationInputComponent mutates form.controls.[] bound to [parentForm]=\"form\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 148,
+     "snippet": "formArray.clear()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ConfigurationInputComponent mutates form.controls.[] bound to [parentForm]=\"form\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 150,
+     "snippet": "formArray.push(this.createNamedListItemGroup(item))"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ConfigurationInputComponent mutates form.controls.[] bound to [parentForm]=\"form\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 154,
+     "snippet": "formArray.clear()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ConfigurationInputComponent mutates form.controls.[] bound to [parentForm]=\"form\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 158,
+     "snippet": "formArrayInverted.clear()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ConfigurationInputComponent mutates form.controls.[] bound to [parentForm]=\"form\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 161,
+     "snippet": "formArrayInverted.push(new FormControl(attribute.name))"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ConfigurationInputComponent mutates form.controls.[] bound to [parentForm]=\"form\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 165,
+     "snippet": "this.form.controls[this.configurationInputDefinition.name].setValue(this.configurationInputDefinition.default_value)"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "ConfigurationInputComponent mutates configurationInputDefinition.values bound to [configurationInputDefinition]; this template does not look at that inside configurationInputDefinition"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "disabled",
+     "parentForm",
+     "configurationInputDefinition"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "dataConfiguration$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfigurationInputInfoComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input-info/configuration-input-info.component.ts",
+   "line": 11,
+   "selector": "app-configuration-input-info",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ConfigurationInputComponent mutates configurationInputDefinition.min_value bound to [configurationInputDefinition]=\"configurationInputDefinition\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 126,
+     "snippet": "this.configurationInputDefinition.min_value = matchedCondition.min_value"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ConfigurationInputComponent mutates configurationInputDefinition.max_value bound to [configurationInputDefinition]=\"configurationInputDefinition\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 130,
+     "snippet": "this.configurationInputDefinition.max_value = matchedCondition.max_value"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 3
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "configurationInputDefinition",
+     "ConfigurationInputType"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfigurationInputNamedListComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input-named-list/configuration-input-named-list.component.ts",
+   "line": 8,
+   "selector": "app-configuration-input-named-list",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "suggesting written in subscribe (.subscribe)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input-named-list/configuration-input-named-list.component.ts",
+     "line": 80,
+     "snippet": "this.suggesting = false",
+     "inherited": null
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ConfigurationInputComponent mutates form.controls.[] bound to [parentForm]=\"form\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 97,
+     "snippet": "control.setValue(this.configurationInputDefinition.default_value, {emitEvent: false})"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ConfigurationInputComponent mutates form.controls.[] bound to [parentForm]=\"form\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 98,
+     "snippet": "control.updateValueAndValidity({emitEvent: false, onlySelf: true})"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ConfigurationInputComponent mutates form.controls.[] bound to [parentForm]=\"form\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 142,
+     "snippet": "formArray.clear()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ConfigurationInputComponent mutates form.controls.[] bound to [parentForm]=\"form\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 144,
+     "snippet": "formArray.push(new FormControl(defaultValue, Validators.required))"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ConfigurationInputComponent mutates form.controls.[] bound to [parentForm]=\"form\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 148,
+     "snippet": "formArray.clear()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ConfigurationInputComponent mutates form.controls.[] bound to [parentForm]=\"form\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 150,
+     "snippet": "formArray.push(this.createNamedListItemGroup(item))"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ConfigurationInputComponent mutates form.controls.[] bound to [parentForm]=\"form\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 154,
+     "snippet": "formArray.clear()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ConfigurationInputComponent mutates form.controls.[] bound to [parentForm]=\"form\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 158,
+     "snippet": "formArrayInverted.clear()"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ConfigurationInputComponent mutates form.controls.[] bound to [parentForm]=\"form\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 161,
+     "snippet": "formArrayInverted.push(new FormControl(attribute.name))"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "ConfigurationInputComponent mutates form.controls.[] bound to [parentForm]=\"form\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-input/configuration-input.component.ts",
+     "line": 165,
+     "snippet": "this.form.controls[this.configurationInputDefinition.name].setValue(this.configurationInputDefinition.default_value)"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "input-mutated-by-parent-not-read-inside",
+     "detail": "ConfigurationInputComponent mutates configurationInputDefinition.values bound to [configurationInputDefinition]; this template does not look at that inside configurationInputDefinition"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "parentForm",
+     "disabled",
+     "configurationInputDefinition",
+     "suggesting"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfigurationPageComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-page/configuration-page.component.ts",
+   "line": 42,
+   "selector": "app-configuration-page",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-page/configuration-page.component.ts",
+     "line": 475,
+     "snippet": "this.changeDetectorRef.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-page/configuration-page.component.ts",
+     "line": 520,
+     "snippet": "this.changeDetectorRef.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selection written in method via unknown-callback:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-page/configuration-page.component.ts",
+     "line": 564,
+     "snippet": "this.selection.selectedOption = selectedAlgorithm",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedAlgorithm written in rxjs-operator (tap)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-page/configuration-page.component.ts",
+     "line": 420,
+     "snippet": "this.selectedAlgorithm = value.selectedAlgorithm",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedAlgorithm written in rxjs-operator (tap)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-page/configuration-page.component.ts",
+     "line": 425,
+     "snippet": "this.selectedAlgorithm = primaryAlgorithms[0]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedAlgorithm written in rxjs-operator (tap)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-page/configuration-page.component.ts",
+     "line": 429,
+     "snippet": "this.selectedAlgorithm = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedAlgorithm written in rxjs-operator (catchError)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-page/configuration-page.component.ts",
+     "line": 445,
+     "snippet": "this.selectedAlgorithm = primaryAlgorithms[0]",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedAlgorithm written in method via unknown-callback:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-page/configuration-page.component.ts",
+     "line": 562,
+     "snippet": "this.selectedAlgorithm = selectedAlgorithm",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "oneEnabled written in rxjs-operator (catchError)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-page/configuration-page.component.ts",
+     "line": 385,
+     "snippet": "this.oneEnabled = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "oneEnabled written in method via rxjs-operator:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-page/configuration-page.component.ts",
+     "line": 509,
+     "snippet": "this.oneEnabled = Object.values(this.processEnabled).some(enabled => enabled)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "configFileCache written in subscribe (.subscribe)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-page/configuration-page.component.ts",
+     "line": 597,
+     "snippet": "this.configFileCache = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "hasAlgorithmSelection written in rxjs-operator (tap)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-page/configuration-page.component.ts",
+     "line": 381,
+     "snippet": "this.hasAlgorithmSelection = this.getStructuredAlgorithms(algorithms).length > 1",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processEnabled written in rxjs-operator (catchError)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-page/configuration-page.component.ts",
+     "line": 387,
+     "snippet": "this.processEnabled[process.job] = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processEnabled written in method via rxjs-operator:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-page/configuration-page.component.ts",
+     "line": 494,
+     "snippet": "this.processEnabled[process.job] = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "processEnabled written in method via rxjs-operator:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-page/configuration-page.component.ts",
+     "line": 503,
+     "snippet": "this.processEnabled = {...this.processEnabled}",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "WorkstepListComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "WorkstepItemComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FileUploadComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ConfigurationFormComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ConfigurationGroupComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "write-inside-async-piped-stream",
+     "detail": "hasAlgorithmSelection in pageData$",
+     "line": 405
+    }
+   ],
+   "injected_types": {
+    "algorithmService": "AlgorithmService",
+    "textSynthesisConfigurationService": "TextSynthesisConfigurationService",
+    "configurationService": "ConfigurationService"
+   },
+   "children": {
+    "resolved": [
+     "WorkstepListComponent",
+     "WorkstepItemComponent",
+     "FileUploadComponent",
+     "ConfigurationSelectionComponent",
+     "ConfigurationFormComponent",
+     "ConfigurationGroupComponent",
+     "WorkstepBoxComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 10,
+    "library_unknown": 26
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "Mode",
+     "intermediateStep",
+     "step",
+     "forms",
+     "selection",
+     "selectedAlgorithm",
+     "oneEnabled",
+     "configFileCache",
+     "hasAlgorithmSelection",
+     "hideAlgorithmConfigForm",
+     "hiddenAlgorithmConfigMessage",
+     "processEnabled",
+     "additionalConfigs",
+     "configurationInfo",
+     "jobLabels"
+    ],
+    "service": [
+     "algorithmService",
+     "textSynthesisConfigurationService",
+     "configurationService"
+    ],
+    "unknown": [],
+    "safe": [
+     "pageData$",
+     "freeTextDefinitionCache"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": true,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ConfigurationSelectionComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/configuration-selection/configuration-selection.component.ts",
+   "line": 5,
+   "selector": "app-configuration-selection",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InformationDialogComponent",
+     "InformationDialogOptionsComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "disabled",
+     "initialValue",
+     "algorithms",
+     "selectElement"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DataInspectionComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/data-inspection/data-inspection.component.ts",
+   "line": 21,
+   "selector": "app-data-inspection",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "startedCalculation written in subscribe (.subscribe)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/data-inspection/data-inspection.component.ts",
+     "line": 78,
+     "snippet": "this.startedCalculation = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "startedCalculation written in subscribe (.subscribe)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/data-inspection/data-inspection.component.ts",
+     "line": 113,
+     "snippet": "this.startedCalculation = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "startedCalculation written in subscribe (.subscribe)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/data-inspection/data-inspection.component.ts",
+     "line": 117,
+     "snippet": "this.startedCalculation = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DataInspectionAttributeComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "DataInspectionAttributeComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 14,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "ProcessStatus",
+     "filterText",
+     "statisticsSortType",
+     "mainData",
+     "statisticsSortDirection",
+     "sourceDataset",
+     "sourceProcess",
+     "processingSteps",
+     "startedCalculation"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "statistics$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DataInspectionAttributeComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/data-inspection-attribute/data-inspection-attribute.component.ts",
+   "line": 17,
+   "selector": "app-data-inspection-attribute",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DataInspectionAttributeDetailsComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "statisticsService": "StatisticsService"
+   },
+   "children": {
+    "resolved": [
+     "ChartSelectComponent",
+     "ChartCorrelationComponent",
+     "ChartDensityComponent",
+     "ChartFrequencyComponent",
+     "ChartWordcloudComponent",
+     "ChartCalendarComponent",
+     "DataInspectionAttributeDetailsComponent",
+     "ColorLegendComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 9
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "attributeStatistics",
+     "hasSynthetic",
+     "metrics",
+     "MetricImportance",
+     "mainData",
+     "areEnumValuesEqual",
+     "DataScale",
+     "graphType",
+     "originalDisplayName",
+     "syntheticDisplayName",
+     "DataType",
+     "sourceDataset",
+     "sourceProcess",
+     "processingSteps"
+    ],
+    "service": [
+     "statisticsService"
+    ],
+    "unknown": [],
+    "safe": [
+     "pageData$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DataInspectionAttributeDetailsComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/data-inspection-attribute-details/data-inspection-attribute-details.component.ts",
+   "line": 18,
+   "selector": "app-data-inspection-attribute-details",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DataInspectionMetricTableComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "DataTableComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "DataInspectionMetricTableComponent",
+     "ChartSelectComponent",
+     "ChartCorrelationComponent",
+     "ChartDensityComponent",
+     "ChartFrequencyComponent",
+     "ChartWordcloudComponent",
+     "ChartCalendarComponent",
+     "DataTableComponent",
+     "ColorLegendComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 13
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "attributeStatistics",
+     "hasSynthetic",
+     "datasetDisplayName",
+     "importantMetricsTableData",
+     "MetricTableType",
+     "mainData",
+     "graphType",
+     "originalDisplayName",
+     "DataType",
+     "additionalMetricsTableData",
+     "sourceDataset",
+     "sourceProcess"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "metricConfig$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DataInspectionMetricTableComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/data-inspection-metric-table/data-inspection-metric-table.component.ts",
+   "line": 14,
+   "selector": "app-data-inspection-metric-table",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "DataInspectionAttributeDetailsComponent mutates importantMetricsTableData.filter.importance bound to [tableData]=\"importantMetricsTableData\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/data-inspection-attribute-details/data-inspection-attribute-details.component.ts",
+     "line": 50,
+     "snippet": "this.importantMetricsTableData.filter.importance = MetricImportance.IMPORTANT"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "DataInspectionAttributeDetailsComponent mutates importantMetricsTableData.sort.direction bound to [tableData]=\"importantMetricsTableData\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/data-inspection-attribute-details/data-inspection-attribute-details.component.ts",
+     "line": 64,
+     "snippet": "this.importantMetricsTableData.sort.direction = 'desc'"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "DataInspectionAttributeDetailsComponent mutates importantMetricsTableData.sort.column bound to [tableData]=\"importantMetricsTableData\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/data-inspection-attribute-details/data-inspection-attribute-details.component.ts",
+     "line": 65,
+     "snippet": "this.importantMetricsTableData.sort.column = 'colorIndex'"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "DataInspectionAttributeDetailsComponent mutates importantMetricsTableData.filter.importance bound to [tableData]=\"importantMetricsTableData\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/data-inspection-attribute-details/data-inspection-attribute-details.component.ts",
+     "line": 50,
+     "snippet": "this.importantMetricsTableData.filter.importance = MetricImportance.IMPORTANT"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "DataInspectionAttributeDetailsComponent mutates importantMetricsTableData.sort.direction bound to [tableData]=\"importantMetricsTableData\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/data-inspection-attribute-details/data-inspection-attribute-details.component.ts",
+     "line": 64,
+     "snippet": "this.importantMetricsTableData.sort.direction = 'desc'"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "DataInspectionAttributeDetailsComponent mutates importantMetricsTableData.sort.column bound to [tableData]=\"importantMetricsTableData\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/data-inspection-attribute-details/data-inspection-attribute-details.component.ts",
+     "line": 65,
+     "snippet": "this.importantMetricsTableData.sort.column = 'colorIndex'"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "DataInspectionAttributeDetailsComponent mutates additionalMetricsTableData.filter.importance bound to [tableData]=\"additionalMetricsTableData\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/data-inspection-attribute-details/data-inspection-attribute-details.component.ts",
+     "line": 51,
+     "snippet": "this.additionalMetricsTableData.filter.importance = MetricImportance.ADDITIONAL"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "DataInspectionAttributeDetailsComponent mutates additionalMetricsTableData.sort.direction bound to [tableData]=\"additionalMetricsTableData\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/data-inspection-attribute-details/data-inspection-attribute-details.component.ts",
+     "line": 67,
+     "snippet": "this.additionalMetricsTableData.sort.direction = 'desc'"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "DataInspectionAttributeDetailsComponent mutates additionalMetricsTableData.sort.column bound to [tableData]=\"additionalMetricsTableData\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/data-inspection-attribute-details/data-inspection-attribute-details.component.ts",
+     "line": 68,
+     "snippet": "this.additionalMetricsTableData.sort.column = 'colorIndex'"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "DataInspectionAttributeDetailsComponent mutates additionalMetricsTableData.filter.importance bound to [tableData]=\"additionalMetricsTableData\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/data-inspection-attribute-details/data-inspection-attribute-details.component.ts",
+     "line": 51,
+     "snippet": "this.additionalMetricsTableData.filter.importance = MetricImportance.ADDITIONAL"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "DataInspectionAttributeDetailsComponent mutates additionalMetricsTableData.sort.direction bound to [tableData]=\"additionalMetricsTableData\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/data-inspection-attribute-details/data-inspection-attribute-details.component.ts",
+     "line": 67,
+     "snippet": "this.additionalMetricsTableData.sort.direction = 'desc'"
+    },
+    {
+     "rule": "R2-input-mutated-by-parent",
+     "detail": "DataInspectionAttributeDetailsComponent mutates additionalMetricsTableData.sort.column bound to [tableData]=\"additionalMetricsTableData\"",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/data-inspection-attribute-details/data-inspection-attribute-details.component.ts",
+     "line": 68,
+     "snippet": "this.additionalMetricsTableData.sort.column = 'colorIndex'"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    }
+   ],
+   "injected_types": {
+    "statisticsService": "StatisticsService"
+   },
+   "children": {
+    "resolved": [
+     "ColorLegendComponent",
+     "MetricInfoTableComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 9,
+    "library_unknown": 13
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "tableData",
+     "tableType",
+     "MetricTableType",
+     "metrics",
+     "showInfo",
+     "datasetDisplayName",
+     "MetricTableFilterData",
+     "mainData",
+     "attributeStatistics"
+    ],
+    "service": [
+     "statisticsService"
+    ],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [
+     "pageData$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DataInspectionRisksComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/data-inspection-risks/data-inspection-risks.component.ts",
+   "line": 14,
+   "selector": "app-data-inspection-risks",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "unknown-member",
+     "detail": "$safeNavigationMigration"
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ColorLegendComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 2
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "showInfo",
+     "summary",
+     "risks"
+    ],
+    "service": [],
+    "unknown": [
+     "$safeNavigationMigration"
+    ],
+    "safe": [
+     "pageData$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DataInspectionUtilityComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/data-inspection-utility/data-inspection-utility.component.ts",
+   "line": 9,
+   "selector": "app-data-inspection-utility",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "DataInspectionUtilityTableComponent",
+     "MetricInfoTableComponent",
+     "ColorLegendComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "metrics",
+     "showInfo",
+     "UtilityMetricData2",
+     "UtilityMetricData3"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DataInspectionUtilityTableComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/data-inspection-utility-table/data-inspection-utility-table.component.ts",
+   "line": 8,
+   "selector": "app-data-inspection-utility-table",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "predictions"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "pageData$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DataTableComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/data-table/data-table.component.ts",
+   "line": 16,
+   "selector": "app-data-table",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "total written in rxjs-operator (map)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/data-table/data-table.component.ts",
+     "line": 84,
+     "snippet": "this.total = value.total",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "dataSource written in subscribe (.subscribe)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/data-table/data-table.component.ts",
+     "line": 92,
+     "snippet": "this.dataSource = new MatTableDataSource<TableElement>(this.addColumnErrorsToTableData(this.transformDataSet(dataSet, va",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "displayedColumns written in subscribe (.subscribe)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/data-table/data-table.component.ts",
+     "line": 68,
+     "snippet": "this.displayedColumns = this.displayedColumns.concat(this.getColumnNames(dataConfiguration))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in rxjs-operator (switchMap)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/data-table/data-table.component.ts",
+     "line": 74,
+     "snippet": "this.isLoading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isLoading written in rxjs-operator (map)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/data-table/data-table.component.ts",
+     "line": 83,
+     "snippet": "this.isLoading = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "datasource-write",
+     "detail": "dataSource.paginator (after-view-hook); the template only binds dataSource",
+     "line": 55
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 14,
+    "library_unknown": 4
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "total",
+     "hideHoldOutSplit",
+     "holdOutFilter",
+     "HoldOutSelector",
+     "errorFilter",
+     "dataSource",
+     "displayedColumns",
+     "isLoading"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "dataSetInfo$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FileUploadComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/file-upload/file-upload.component.ts",
+   "line": 6,
+   "selector": "app-file-upload",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "errors written in subscribe (.subscribe)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/file-upload/file-upload.component.ts",
+     "line": 167,
+     "snippet": "this.errors.large = true",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isDragging",
+     "disabled",
+     "accept",
+     "dataFile",
+     "errors"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "appConfig$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InfoCardComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/info-card/info-card.component.ts",
+   "line": 3,
+   "selector": "app-info-card",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "typeClass",
+     "closable"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InformationDialogComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/information-dialog/information-dialog.component.ts",
+   "line": 9,
+   "selector": "app-information-dialog",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "title"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "InformationDialogExamplesComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/information-dialog-examples/information-dialog-examples.component.ts",
+   "line": 12,
+   "selector": "info-examples",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "_title"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "InformationDialogPartComponent"
+   ],
+   "base_files": [
+    "cinnamon-platform/cinnamon-frontend/src/app/shared/components/information-dialog-part/information-dialog-part.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "InformationDialogExplanationComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/information-dialog-explanation/information-dialog-explanation.component.ts",
+   "line": 12,
+   "selector": "info-explanation",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "_title"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "InformationDialogPartComponent"
+   ],
+   "base_files": [
+    "cinnamon-platform/cinnamon-frontend/src/app/shared/components/information-dialog-part/information-dialog-part.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "InformationDialogOptionsComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/information-dialog-options/information-dialog-options.component.ts",
+   "line": 12,
+   "selector": "info-options",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "_title"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "InformationDialogPartComponent"
+   ],
+   "base_files": [
+    "cinnamon-platform/cinnamon-frontend/src/app/shared/components/information-dialog-part/information-dialog-part.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "InformationDialogPartComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/information-dialog-part/information-dialog-part.component.ts",
+   "line": 9,
+   "selector": "info-part",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "_title"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LoadingSpinnerComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/loading-spinner/loading-spinner.component.ts",
+   "line": 4,
+   "selector": "app-loading-spinner",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "loadingService.loading"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "loadingService": "LoadingService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "loadingService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MetricConfigurationComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/metric-configuration/metric-configuration.component.ts",
+   "line": 7,
+   "selector": "app-metric-configuration",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "statisticsService": "StatisticsService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "projectSettingsForm",
+     "algorithmDefinition",
+     "Object",
+     "MetricImportance",
+     "MetricImportanceData"
+    ],
+    "service": [
+     "statisticsService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MetricInfoTableComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/metric-info-table/metric-info-table.component.ts",
+   "line": 7,
+   "selector": "app-metric-info-table",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "metricInfo"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PasswordInputComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/password-input/password-input.component.ts",
+   "line": 6,
+   "selector": "app-password-input",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 7,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "heading",
+     "inlineHeading",
+     "inlineInfo",
+     "label",
+     "hidePassword",
+     "control",
+     "autocomplete",
+     "passwordRequirements"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PlaceholderInputComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/placeholder-input/placeholder-input.component.ts",
+   "line": 54,
+   "selector": "app-placeholder-input",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "control written in subscribe (.subscribe)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/placeholder-input/placeholder-input.component.ts",
+     "line": 260,
+     "snippet": "this.control.disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isPreviewEnabled written in subscribe (.subscribe)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/placeholder-input/placeholder-input.component.ts",
+     "line": 259,
+     "snippet": "this.isPreviewEnabled = true",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "previewInput.value (subscribe); the template only binds previewInput",
+     "line": 261
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "previewInput.hidden (subscribe); the template only binds previewInput",
+     "line": 262
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 8,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "control",
+     "previewInput",
+     "isPreviewEnabled",
+     "categories",
+     "formatting"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ProjectExportComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/project-export/project-export.component.ts",
+   "line": 23,
+   "selector": "app-project-export",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "selectedResources written in method via after-view-hook:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/project-export/project-export.component.ts",
+     "line": 112,
+     "snippet": "this.selectedResources = this.getResources()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "datasetFileType written in subscribe (.subscribe)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/project-export/project-export.component.ts",
+     "line": 71,
+     "snippet": "this.datasetFileType = fileInformation.type",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "numberChecked written in method via after-view-hook:call",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/project-export/project-export.component.ts",
+     "line": 113,
+     "snippet": "this.numberChecked = this.selectedResources.length",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "statusService.isStepCompleted()"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "configurationService.getRegisteredConfigurations()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "statusService": "StatusService",
+    "configurationService": "ConfigurationService",
+    "executionService": "ExecutionService",
+    "evaluationService": "EvaluationService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 27,
+    "library_unknown": 3
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "selectedResources",
+     "Steps",
+     "bundleConfigurations",
+     "ProcessStatus",
+     "holdOutSelector",
+     "HoldOutSelector",
+     "datasetFileType",
+     "FileType",
+     "numberChecked"
+    ],
+    "service": [
+     "statusService",
+     "configurationService",
+     "executionService",
+     "evaluationService"
+    ],
+    "unknown": [],
+    "safe": [
+     "dataSetInfo$",
+     "executionInfo$",
+     "evaluationInfo$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ProjectSettingsComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/project-settings/project-settings.component.ts",
+   "line": 30,
+   "selector": "app-project-settings",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "deletionError written in subscribe (.subscribe)",
+     "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/project-settings/project-settings.component.ts",
+     "line": 196,
+     "snippet": "this.deletionError = e.error.errorMessage",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "projectService.project"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "userService.getUser()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "write-inside-async-piped-stream",
+     "detail": "projectSettingsForm in pageData$",
+     "line": 102
+    }
+   ],
+   "injected_types": {
+    "projectService": "ProjectService",
+    "userService": "UserService"
+   },
+   "children": {
+    "resolved": [
+     "MetricConfigurationComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 19,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "projectSettingsForm",
+     "hidePassword",
+     "deletionError",
+     "isMainOpen"
+    ],
+    "service": [
+     "projectService",
+     "userService"
+    ],
+    "unknown": [],
+    "safe": [
+     "pageData$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TooltipComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/tooltip/tooltip.component.ts",
+   "line": 9,
+   "selector": "app-tooltip",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "WorkstepComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/workstep/workstep.component.ts",
+   "line": 5,
+   "selector": "app-workstep",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "locked",
+     "valid",
+     "loading",
+     "altConfirm",
+     "altConfirmValid"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "WorkstepBoxComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/workstep-box/workstep-box.component.ts",
+   "line": 9,
+   "selector": "app-workstep-box",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "toggleable",
+     "header",
+     "invalid"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "WorkstepItemComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/workstep-item/workstep-item.component.ts",
+   "line": 4,
+   "selector": "app-workstep-item",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "workstepService.currentStep, isCompleted"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "WorkstepTitleComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "workstepService": "WorkstepService"
+   },
+   "children": {
+    "resolved": [
+     "WorkstepTitleComponent",
+     "WorkstepComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "stepIndex",
+     "skip",
+     "header",
+     "loading",
+     "locked",
+     "invalid",
+     "altConfirm",
+     "altConfirmValid",
+     "altConfirmAll"
+    ],
+    "service": [
+     "workstepService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "WorkstepListComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/workstep-list/workstep-list.component.ts",
+   "line": 6,
+   "selector": "app-workstep-list",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "workstepService.isCompleted"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "workstepService": "WorkstepService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "locked",
+     "invalid",
+     "confirmLabel"
+    ],
+    "service": [
+     "workstepService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "WorkstepTitleComponent",
+   "file": "cinnamon-platform/cinnamon-frontend/src/app/shared/components/workstep-title/workstep-title.component.ts",
+   "line": 6,
+   "selector": "app-workstep-title",
+   "strategy": "Eager",
+   "angular_major": 22,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "workstepService.isFinished, currentStep"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "workstepService": "WorkstepService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 4
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "stepIndex"
+    ],
+    "service": [
+     "workstepService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

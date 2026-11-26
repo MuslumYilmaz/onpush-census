@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>OnPush migration report</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #f6f7f9;
+  --text: #1c2128;
+  --muted: #5f6b7a;
+  --border: #dde1e6;
+  --accent: #2457c5;
+  --row-hover: #f0f4fb;
+  --eager-bg: #fdf0d5;
+  --eager-text: #8a4b00;
+  --onpush-bg: #dcf3e3;
+  --onpush-text: #1a6b3a;
+  --ready-bg: #dde8fd;
+  --ready-text: #1f4fa8;
+  --ambiguous-bg: #f1e4fb;
+  --ambiguous-text: #6c2c96;
+  --bar: #4f7fd9;
+  --shadow: 0 6px 24px rgb(15 23 42 / 0.16);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171c;
+    --surface: #1c2027;
+    --text: #e3e7ec;
+    --muted: #97a1ad;
+    --border: #2f3540;
+    --accent: #8ab4ff;
+    --row-hover: #1f2631;
+    --eager-bg: #47320d;
+    --eager-text: #f7c96b;
+    --onpush-bg: #173a25;
+    --onpush-text: #7fdc9f;
+    --ready-bg: #1d3157;
+    --ready-text: #a9c6ff;
+    --ambiguous-bg: #3b2450;
+    --ambiguous-text: #d7b0f5;
+    --bar: #5d8ee8;
+    --shadow: 0 6px 24px rgb(0 0 0 / 0.5);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+code {
+  font: 12.5px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+h1 .muted {
+  font-weight: 400;
+}
+
+h2 {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+
+h3 {
+  font-size: 14px;
+  margin: 24px 0 8px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.page-header,
+main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.page-header {
+  padding-top: 20px;
+  padding-bottom: 12px;
+}
+
+main {
+  padding-bottom: 48px;
+}
+
+.page-header p {
+  margin: 4px 0 0;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+  align-content: start;
+}
+
+.stat,
+.waves {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+button.stat {
+  display: flex;
+  flex-direction: column;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+button.stat:hover {
+  border-color: var(--accent);
+}
+
+button.stat:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button.stat[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  background: var(--row-hover);
+}
+
+.stat-value,
+.stat-label {
+  display: block;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  color: var(--muted);
+}
+
+.meter,
+.wave-bar {
+  display: block;
+  height: 6px;
+  margin-top: 6px;
+  border-radius: 3px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.meter span,
+.wave-bar span {
+  display: block;
+  height: 100%;
+  background: var(--bar);
+}
+
+.meter span {
+  background: var(--onpush-text);
+}
+
+.wave-row {
+  display: grid;
+  grid-template-columns: 56px 1fr 40px;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wave-row .wave-bar {
+  height: 10px;
+  margin: 0;
+}
+
+.filters td {
+  background: var(--surface);
+  vertical-align: middle;
+}
+
+.filters input,
+.filters select {
+  font: inherit;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.name-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.name-filters input {
+  flex: 1 1 160px;
+}
+
+.name-filters select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+#match-count {
+  white-space: nowrap;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 6px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.components {
+  min-width: 860px;
+}
+
+.components thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.components thead th {
+  background: var(--surface);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+th.group {
+  text-align: center;
+  color: var(--muted);
+  font-weight: 500;
+  border-bottom: none;
+}
+
+th button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+th[aria-sort] button {
+  color: var(--accent);
+}
+
+th[aria-sort="ascending"] button::after {
+  content: " \25B2";
+  font-size: 10px;
+}
+
+th[aria-sort="descending"] button::after {
+  content: " \25BC";
+  font-size: 10px;
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.components tbody tr:hover {
+  background: var(--row-hover);
+}
+
+.name .sub,
+.edges .sub {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.badge,
+.tag {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.badge.eager {
+  background: var(--eager-bg);
+  color: var(--eager-text);
+}
+
+.badge.onpush {
+  background: var(--onpush-bg);
+  color: var(--onpush-text);
+}
+
+.badge.ready {
+  background: var(--ready-bg);
+  color: var(--ready-text);
+}
+
+.tag {
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.tag.ambiguous {
+  border-color: transparent;
+  background: var(--ambiguous-bg);
+  color: var(--ambiguous-text);
+}
+
+button.count {
+  font: inherit;
+  color: var(--accent);
+  background: none;
+  border: none;
+  border-bottom: 1px dotted var(--accent);
+  padding: 0;
+  cursor: pointer;
+}
+
+.popover {
+  position: fixed;
+  z-index: 10;
+  width: 400px;
+  max-width: calc(100vw - 16px);
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 8px 0;
+  text-align: left;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.popover-title {
+  padding: 0 12px 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.popover ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.popover li {
+  padding: 2px 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.popover .more {
+  display: block;
+  padding: 4px 12px 0;
+}
+
+.empty {
+  padding: 24px 0;
+  text-align: center;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.detail-title {
+  font-size: 20px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+  margin: 12px 0 0;
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 0 32px;
+}
+
+.edges {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.edges li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.warnings th {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+@media (max-width: 760px) {
+  .summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+<body>
+<header class="page-header">
+  <h1><span id="workspace"></span> <span class="muted">OnPush migration</span></h1>
+  <p id="meta" class="muted"></p>
+</header>
+<main>
+  <section id="list-view">
+    <div id="summary" class="summary"></div>
+    <table class="components">
+      <thead>
+        <tr>
+          <th rowspan="2"><button type="button" data-sort="name">Component</button></th>
+          <th rowspan="2"><button type="button" data-sort="state">State</button></th>
+          <th rowspan="2"><button type="button" data-sort="ready">Ready</button></th>
+          <th rowspan="2" class="num"><button type="button" data-sort="wave">Wave</button></th>
+          <th colspan="2" class="group">Dependents</th>
+          <th colspan="2" class="group">Dependencies</th>
+          <th rowspan="2" class="num"><button type="button" data-sort="warnings">Warnings</button></th>
+        </tr>
+        <tr>
+          <th class="num"><button type="button" data-sort="dependents">direct</button></th>
+          <th class="num"><button type="button" data-sort="transitiveDependents">transitive</button></th>
+          <th class="num"><button type="button" data-sort="dependencies">direct</button></th>
+          <th class="num"><button type="button" data-sort="transitiveDependencies">transitive</button></th>
+        </tr>
+        <tr id="filters" class="filters">
+          <td>
+            <div class="name-filters">
+              <input id="query" type="search" placeholder="Search name, selector or file" aria-label="Search name, selector or file">
+              <select id="project" aria-label="Project">
+                <option value="">All projects</option>
+              </select>
+            </div>
+          </td>
+          <td>
+            <select id="state" aria-label="Change detection">
+              <option value="">All states</option>
+              <option value="eager">Eager</option>
+              <option value="onpush">OnPush</option>
+            </select>
+          </td>
+          <td>
+            <select id="ready" aria-label="Ready to migrate">
+              <option value="">All</option>
+              <option value="ready">Ready</option>
+              <option value="not-ready">Not ready</option>
+            </select>
+          </td>
+          <td colspan="6" class="num"><output id="match-count" class="muted"></output></td>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="empty" class="empty muted" hidden>No components match the filters.</p>
+  </section>
+  <section id="detail-view" hidden></section>
+</main>
+<script id="report-data" type="application/json">{"meta":{"generatedAt":"2026-11-18T15:25:09.035Z","workspace":"Automatica.WebNew","angularVersion":"22.2.0","gitCommit":"333d0db3e2eb296a2a5ff41812d3152ed594bcb4","counts":{"total":101,"eager":91,"onpush":10,"ready":44,"perWave":{"0":44,"1":36,"2":8,"3":2,"4":1},"cycles":2}},"components":[{"id":"src/app/admin/admin.component.ts#AdminComponent","name":"AdminComponent","file":"src/app/admin/admin.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-admin","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/admin/admin.component.html","line":1},"dependencies":[{"to":"src/app/layouts/side-nav-inner-toolbar/side-nav-inner-toolbar.component.ts#SideNavInnerToolbarComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":3,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["router-outlet"],"warnings":[]},{"id":"src/app/app.component.ts#AppComponent","name":"AppComponent","file":"src/app/app.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-root","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/app.component.html","line":1},"dependencies":[{"to":"src/app/shared/starting-overlay/starting-overlay.component.ts#StartingOverlayComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["router-outlet"],"warnings":[]},{"id":"src/app/base/color/box-color-picker/box-color-picker.component.ts#BoxColorPickerComponent","name":"BoxColorPickerComponent","file":"src/app/base/color/box-color-picker/box-color-picker.component.ts","project":"automatica-web","projectAssigned":true,"selector":"ng-color-box, ng-color-basic, ng-color-basic-preview","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/color/box-color-picker/box-color-picker.component.html","line":1},"dependencies":[{"to":"src/app/base/color/box-color-picker/box-hsl/box-hsl.component.ts#BoxHslComponent","kind":"template","ambiguous":true},{"to":"src/app/base/color/box-color-picker/box-hue/box-hue.component.ts#BoxHueComponent","kind":"template","ambiguous":true},{"to":"src/app/base/color/circle-color-picker/circle-hsl/circle-hsl.component.ts#HslComponent","kind":"template","ambiguous":true},{"to":"src/app/base/color/circle-color-picker/circle-hue/circle-hue.component.ts#CircleHueComponent","kind":"template","ambiguous":true}],"dependents":[],"transitiveDependencies":6,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":[],"warnings":[]},{"id":"src/app/base/color/box-color-picker/box-cursor/box-cursor.component.ts#BoxCursorComponent","name":"BoxCursorComponent","file":"src/app/base/color/box-color-picker/box-cursor/box-cursor.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-cursor","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/color/box-color-picker/box-cursor/box-cursor.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/base/color/box-color-picker/box-hsl/box-hsl.component.ts#BoxHslComponent","kind":"template","ambiguous":true},{"from":"src/app/base/color/box-color-picker/box-hue/box-hue.component.ts#BoxHueComponent","kind":"template","ambiguous":true},{"from":"src/app/base/color/circle-color-picker/circle-hsl/circle-hsl.component.ts#HslComponent","kind":"template","ambiguous":true},{"from":"src/app/base/color/circle-color-picker/circle-hue/circle-hue.component.ts#CircleHueComponent","kind":"template","ambiguous":true}],"transitiveDependencies":0,"transitiveDependents":6,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/base/color/box-color-picker/box-hsl/box-hsl.component.ts#BoxHslComponent","name":"BoxHslComponent","file":"src/app/base/color/box-color-picker/box-hsl/box-hsl.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-hsl","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/color/box-color-picker/box-hsl/box-hsl.component.html","line":1},"dependencies":[{"to":"src/app/base/color/box-color-picker/box-cursor/box-cursor.component.ts#BoxCursorComponent","kind":"template","ambiguous":true},{"to":"src/app/base/color/circle-color-picker/cursor/cursor.component.ts#CursorComponent","kind":"template","ambiguous":true}],"dependents":[{"from":"src/app/base/color/box-color-picker/box-color-picker.component.ts#BoxColorPickerComponent","kind":"template","ambiguous":true},{"from":"src/app/base/color/circle-color-picker/circle-color-picker.component.ts#CircleColorPickerComponent","kind":"template","ambiguous":true}],"transitiveDependencies":2,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/base/color/box-color-picker/box-hue/box-hue.component.ts#BoxHueComponent","name":"BoxHueComponent","file":"src/app/base/color/box-color-picker/box-hue/box-hue.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-hue","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/color/box-color-picker/box-hue/box-hue.component.html","line":1},"dependencies":[{"to":"src/app/base/color/box-color-picker/box-cursor/box-cursor.component.ts#BoxCursorComponent","kind":"template","ambiguous":true},{"to":"src/app/base/color/circle-color-picker/cursor/cursor.component.ts#CursorComponent","kind":"template","ambiguous":true}],"dependents":[{"from":"src/app/base/color/box-color-picker/box-color-picker.component.ts#BoxColorPickerComponent","kind":"template","ambiguous":true},{"from":"src/app/base/color/circle-color-picker/circle-color-picker.component.ts#CircleColorPickerComponent","kind":"template","ambiguous":true}],"transitiveDependencies":2,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/base/color/circle-color-picker/circle-color-picker.component.ts#CircleColorPickerComponent","name":"CircleColorPickerComponent","file":"src/app/base/color/circle-color-picker/circle-color-picker.component.ts","project":"automatica-web","projectAssigned":true,"selector":"ng-color-circle","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/color/circle-color-picker/circle-color-picker.component.html","line":1},"dependencies":[{"to":"src/app/base/color/box-color-picker/box-hsl/box-hsl.component.ts#BoxHslComponent","kind":"template","ambiguous":true},{"to":"src/app/base/color/box-color-picker/box-hue/box-hue.component.ts#BoxHueComponent","kind":"template","ambiguous":true},{"to":"src/app/base/color/circle-color-picker/circle-hsl/circle-hsl.component.ts#HslComponent","kind":"template","ambiguous":true},{"to":"src/app/base/color/circle-color-picker/circle-hue/circle-hue.component.ts#CircleHueComponent","kind":"template","ambiguous":true}],"dependents":[],"transitiveDependencies":6,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":[],"warnings":[]},{"id":"src/app/base/color/circle-color-picker/circle-hsl/circle-hsl.component.ts#HslComponent","name":"HslComponent","file":"src/app/base/color/circle-color-picker/circle-hsl/circle-hsl.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-hsl","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/color/circle-color-picker/circle-hsl/circle-hsl.component.html","line":1},"dependencies":[{"to":"src/app/base/color/box-color-picker/box-cursor/box-cursor.component.ts#BoxCursorComponent","kind":"template","ambiguous":true},{"to":"src/app/base/color/circle-color-picker/cursor/cursor.component.ts#CursorComponent","kind":"template","ambiguous":true}],"dependents":[{"from":"src/app/base/color/box-color-picker/box-color-picker.component.ts#BoxColorPickerComponent","kind":"template","ambiguous":true},{"from":"src/app/base/color/circle-color-picker/circle-color-picker.component.ts#CircleColorPickerComponent","kind":"template","ambiguous":true}],"transitiveDependencies":2,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/base/color/circle-color-picker/circle-hue/circle-hue.component.ts#CircleHueComponent","name":"CircleHueComponent","file":"src/app/base/color/circle-color-picker/circle-hue/circle-hue.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-hue","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/color/circle-color-picker/circle-hue/circle-hue.component.html","line":1},"dependencies":[{"to":"src/app/base/color/box-color-picker/box-cursor/box-cursor.component.ts#BoxCursorComponent","kind":"template","ambiguous":true},{"to":"src/app/base/color/circle-color-picker/cursor/cursor.component.ts#CursorComponent","kind":"template","ambiguous":true}],"dependents":[{"from":"src/app/base/color/box-color-picker/box-color-picker.component.ts#BoxColorPickerComponent","kind":"template","ambiguous":true},{"from":"src/app/base/color/circle-color-picker/circle-color-picker.component.ts#CircleColorPickerComponent","kind":"template","ambiguous":true}],"transitiveDependencies":2,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/base/color/circle-color-picker/cursor/cursor.component.ts#CursorComponent","name":"CursorComponent","file":"src/app/base/color/circle-color-picker/cursor/cursor.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-cursor","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/color/circle-color-picker/cursor/circle-cursor.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/base/color/box-color-picker/box-hsl/box-hsl.component.ts#BoxHslComponent","kind":"template","ambiguous":true},{"from":"src/app/base/color/box-color-picker/box-hue/box-hue.component.ts#BoxHueComponent","kind":"template","ambiguous":true},{"from":"src/app/base/color/circle-color-picker/circle-hsl/circle-hsl.component.ts#HslComponent","kind":"template","ambiguous":true},{"from":"src/app/base/color/circle-color-picker/circle-hue/circle-hue.component.ts#CircleHueComponent","kind":"template","ambiguous":true}],"transitiveDependencies":0,"transitiveDependents":6,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/base/visu/components/slider/slider.component.ts#SliderComponent","name":"SliderComponent","file":"src/app/base/visu/components/slider/slider.component.ts","project":"automatica-web","projectAssigned":true,"selector":"visu-component-slider","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/visu/components/slider/slider.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/base/visu/controls/dimmer/dimmer.component.ts#DimmerComponent","kind":"template","ambiguous":false},{"from":"src/app/base/visu/controls/lighting-controller/lighting-controller.component.ts#LightingControllerComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["dx-slider","dxo-tooltip"],"warnings":[]},{"id":"src/app/base/visu/components/switch-button/switch-button.component.ts#SwitchButtonComponent","name":"SwitchButtonComponent","file":"src/app/base/visu/components/switch-button/switch-button.component.ts","project":"automatica-web","projectAssigned":true,"selector":"visu-component-switch-button","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/visu/components/switch-button/switch-button.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/base/visu/controls/dimmer/dimmer.component.ts#DimmerComponent","kind":"template","ambiguous":false},{"from":"src/app/base/visu/controls/lighting-controller/lighting-controller.component.ts#LightingControllerComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/base/visu/controls/ThreeRangeGauge/three-range-gauge.component.ts#ThreeRangeGaugeComponent","name":"ThreeRangeGaugeComponent","file":"src/app/base/visu/controls/ThreeRangeGauge/three-range-gauge.component.ts","project":"automatica-web","projectAssigned":true,"selector":"visu-three-range-gauge","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/visu/controls/ThreeRangeGauge/three-range-gauge.component.html","line":1},"dependencies":[{"to":"src/app/base/visu/controls/base-control/base-control.component.ts#BaseControlComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["dx-circular-gauge","dxi-range","dxo-animation","dxo-font","dxo-geometry","dxo-label","dxo-minor-tick","dxo-range-container","dxo-scale","dxo-size","dxo-tick","dxo-value-indicator"],"warnings":[{"kind":"async-assignment","message":"this.firstScaleStart assigned after await without markForCheck","line":106,"file":"src/app/base/visu/controls/ThreeRangeGauge/three-range-gauge.component.ts"},{"kind":"async-assignment","message":"this.firstScaleEnd assigned after await without markForCheck","line":109,"file":"src/app/base/visu/controls/ThreeRangeGauge/three-range-gauge.component.ts"},{"kind":"async-assignment","message":"this.firstColor assigned after await without markForCheck","line":112,"file":"src/app/base/visu/controls/ThreeRangeGauge/three-range-gauge.component.ts"},{"kind":"async-assignment","message":"this.secondScaleStart assigned after await without markForCheck","line":116,"file":"src/app/base/visu/controls/ThreeRangeGauge/three-range-gauge.component.ts"},{"kind":"async-assignment","message":"this.secondScaleEnd assigned after await without markForCheck","line":119,"file":"src/app/base/visu/controls/ThreeRangeGauge/three-range-gauge.component.ts"},{"kind":"async-assignment","message":"this.secondColor assigned after await without markForCheck","line":122,"file":"src/app/base/visu/controls/ThreeRangeGauge/three-range-gauge.component.ts"},{"kind":"async-assignment","message":"this.thirdScaleStart assigned after await without markForCheck","line":126,"file":"src/app/base/visu/controls/ThreeRangeGauge/three-range-gauge.component.ts"},{"kind":"async-assignment","message":"this.thirdScaleEnd assigned after await without markForCheck","line":129,"file":"src/app/base/visu/controls/ThreeRangeGauge/three-range-gauge.component.ts"},{"kind":"async-assignment","message":"this.thirdColor assigned after await without markForCheck","line":132,"file":"src/app/base/visu/controls/ThreeRangeGauge/three-range-gauge.component.ts"},{"kind":"async-assignment","message":"this.ticks assigned after await without markForCheck","line":135,"file":"src/app/base/visu/controls/ThreeRangeGauge/three-range-gauge.component.ts"},{"kind":"async-assignment","message":"this.value assigned after await without markForCheck","line":138,"file":"src/app/base/visu/controls/ThreeRangeGauge/three-range-gauge.component.ts"}]},{"id":"src/app/base/visu/controls/alarm-clock/alarm-clock.component.ts#AlarmClockComponent","name":"AlarmClockComponent","file":"src/app/base/visu/controls/alarm-clock/alarm-clock.component.ts","project":"automatica-web","projectAssigned":true,"selector":"visu-alarm-clock","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/visu/controls/alarm-clock/alarm-clock.component.html","line":1},"dependencies":[{"to":"src/app/base/visu/controls/base-control/base-control.component.ts#BaseControlComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["dx-button","dx-switch","dx-tag-box","fa-icon"],"warnings":[{"kind":"async-assignment","message":"this.nextAlarm assigned after await without markForCheck","line":101,"file":"src/app/base/visu/controls/alarm-clock/alarm-clock.component.ts"},{"kind":"async-assignment","message":"this.alarmActive assigned after await without markForCheck","line":102,"file":"src/app/base/visu/controls/alarm-clock/alarm-clock.component.ts"},{"kind":"async-assignment","message":"this.modeItems assigned after await without markForCheck (also lines 223)","line":221,"file":"src/app/base/visu/controls/alarm-clock/alarm-clock.component.ts"},{"kind":"async-assignment","message":"this.saving assigned after await without markForCheck","line":269,"file":"src/app/base/visu/controls/alarm-clock/alarm-clock.component.ts"}]},{"id":"src/app/base/visu/controls/base-control/base-control.component.ts#BaseControlComponent","name":"BaseControlComponent","file":"src/app/base/visu/controls/base-control/base-control.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-visualization-control","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/visu/controls/base-control/base-control.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/base/visu/controls/ThreeRangeGauge/three-range-gauge.component.ts#ThreeRangeGaugeComponent","kind":"template","ambiguous":false},{"from":"src/app/base/visu/controls/alarm-clock/alarm-clock.component.ts#AlarmClockComponent","kind":"template","ambiguous":false},{"from":"src/app/base/visu/controls/buttons/push/push.component.ts#PushComponent","kind":"template","ambiguous":false},{"from":"src/app/base/visu/controls/buttons/toggle/toggle.component.ts#ToggleComponent","kind":"template","ambiguous":false},{"from":"src/app/base/visu/controls/buttons/toggle/toggle.node.component.ts#ToggleNodeComponent","kind":"template","ambiguous":false},{"from":"src/app/base/visu/controls/camera/camera.component.ts#CameraComponent","kind":"template","ambiguous":false},{"from":"src/app/base/visu/controls/climate/climate-central.component.ts#ClimateCentralComponent","kind":"template","ambiguous":false},{"from":"src/app/base/visu/controls/climate/climate-unit.component.ts#ClimateUnitComponent","kind":"template","ambiguous":false},{"from":"src/app/base/visu/controls/default/default.component.ts#DefaultComponent","kind":"template","ambiguous":false},{"from":"src/app/base/visu/controls/dimmer/dimmer.component.ts#DimmerComponent","kind":"template","ambiguous":false},{"from":"src/app/base/visu/controls/energy-flow/energy-flow.component.ts#EnergyFlowComponent","kind":"template","ambiguous":false},{"from":"src/app/base/visu/controls/garage/garage.component.ts#GarageComponent","kind":"template","ambiguous":false},{"from":"src/app/base/visu/controls/gauge/gauge.component.ts#GaugeComponent","kind":"template","ambiguous":false},{"from":"src/app/base/visu/controls/irrigation/irrigation.component.ts#IrrigationComponent","kind":"template","ambiguous":false},{"from":"src/app/base/visu/controls/label/label.component.ts#LabelComponent","kind":"template","ambiguous":false},{"from":"src/app/base/visu/controls/lighting-controller/lighting-controller.component.ts#LightingControllerComponent","kind":"template","ambiguous":false},{"from":"src/app/base/visu/controls/link/link.component.ts#LinkComponent","kind":"template","ambiguous":false},{"from":"src/app/base/visu/controls/logic-default/logic-default.component.ts#LogicDefaultComponent","kind":"template","ambiguous":false},{"from":"src/app/base/visu/controls/media-controller/media-controller.component.ts#MediaControllerComponent","kind":"template","ambiguous":false},{"from":"src/app/base/visu/controls/media-player/media-player.component.ts#MediaPlayerComponent","kind":"template","ambiguous":false},{"from":"src/app/base/visu/controls/pulse-at/pulse-at.component.ts#PulseAtComponent","kind":"template","ambiguous":false},{"from":"src/app/base/visu/controls/room-controller/room-controller.component.ts#RoomControllerComponent","kind":"template","ambiguous":false},{"from":"src/app/base/visu/controls/security/security.component.ts#SecurityComponent","kind":"template","ambiguous":false},{"from":"src/app/base/visu/controls/shutter/shutter.component.ts#ShutterComponent","kind":"template","ambiguous":false},{"from":"src/app/base/visu/controls/slider/slider.component.ts#SliderComponent","kind":"template","ambiguous":false},{"from":"src/app/base/visu/controls/text-status/status-monitor/status-monitor.component.ts#StatusMonitorComponent","kind":"template","ambiguous":false},{"from":"src/app/base/visu/controls/text-status/status/status.component.ts#StatusComponent","kind":"template","ambiguous":false},{"from":"src/app/base/visu/controls/text-status/tracker/tracker.component.ts#TrackerComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":28,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["dx-popup","dx-scroll-view","fa-icon"],"warnings":[{"kind":"async-assignment","message":"this.firing assigned inside setTimeout() callback without markForCheck","line":297,"file":"src/app/base/visu/controls/base-control/base-control.component.ts"},{"kind":"async-assignment","message":"this.popupVisible assigned after await without markForCheck","line":302,"file":"src/app/base/visu/controls/base-control/base-control.component.ts"}]},{"id":"src/app/base/visu/controls/buttons/push/push.component.ts#PushComponent","name":"PushComponent","file":"src/app/base/visu/controls/buttons/push/push.component.ts","project":"automatica-web","projectAssigned":true,"selector":"visu-push","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/visu/controls/buttons/push/push.component.html","line":1},"dependencies":[{"to":"src/app/base/visu/controls/base-control/base-control.component.ts#BaseControlComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/base/visu/controls/buttons/toggle/toggle.component.ts#ToggleComponent","name":"ToggleComponent","file":"src/app/base/visu/controls/buttons/toggle/toggle.component.ts","project":"automatica-web","projectAssigned":true,"selector":"visu-toggle","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/visu/controls/buttons/toggle/toggle.component.html","line":1},"dependencies":[{"to":"src/app/base/visu/controls/base-control/base-control.component.ts#BaseControlComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/base/visu/controls/buttons/toggle/toggle.node.component.ts#ToggleNodeComponent","name":"ToggleNodeComponent","file":"src/app/base/visu/controls/buttons/toggle/toggle.node.component.ts","project":"automatica-web","projectAssigned":true,"selector":"visu-toggle-node","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/visu/controls/buttons/toggle/toggle.component.html","line":1},"dependencies":[{"to":"src/app/base/visu/controls/base-control/base-control.component.ts#BaseControlComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/base/visu/controls/camera/camera.component.ts#CameraComponent","name":"CameraComponent","file":"src/app/base/visu/controls/camera/camera.component.ts","project":"automatica-web","projectAssigned":true,"selector":"visu-camera","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/visu/controls/camera/camera.component.html","line":1},"dependencies":[{"to":"src/app/base/visu/controls/base-control/base-control.component.ts#BaseControlComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["dx-popup","fa-icon"],"warnings":[]},{"id":"src/app/base/visu/controls/climate/climate-central.component.ts#ClimateCentralComponent","name":"ClimateCentralComponent","file":"src/app/base/visu/controls/climate/climate-central.component.ts","project":"automatica-web","projectAssigned":true,"selector":"visu-climate-central","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/visu/controls/climate/climate-central.component.html","line":1},"dependencies":[{"to":"src/app/base/visu/controls/base-control/base-control.component.ts#BaseControlComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/base/visu/controls/climate/climate-unit.component.ts#ClimateUnitComponent","name":"ClimateUnitComponent","file":"src/app/base/visu/controls/climate/climate-unit.component.ts","project":"automatica-web","projectAssigned":true,"selector":"visu-climate-unit","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/visu/controls/climate/climate-unit.component.html","line":1},"dependencies":[{"to":"src/app/base/visu/controls/base-control/base-control.component.ts#BaseControlComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["fa-icon"],"warnings":[{"kind":"async-assignment","message":"this.target assigned after await without markForCheck","line":100,"file":"src/app/base/visu/controls/climate/climate-unit.component.ts"},{"kind":"async-assignment","message":"this.busy assigned after await without markForCheck (also lines 118, 134)","line":103,"file":"src/app/base/visu/controls/climate/climate-unit.component.ts"},{"kind":"async-assignment","message":"this.values assigned after await without markForCheck","line":131,"file":"src/app/base/visu/controls/climate/climate-unit.component.ts"}]},{"id":"src/app/base/visu/controls/default/default.component.ts#DefaultComponent","name":"DefaultComponent","file":"src/app/base/visu/controls/default/default.component.ts","project":"automatica-web","projectAssigned":true,"selector":"visu-default","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/visu/controls/default/default.component.html","line":1},"dependencies":[{"to":"src/app/base/visu/controls/base-control/base-control.component.ts#BaseControlComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/base/visu/controls/label/label.component.ts#LabelComponent","kind":"extends","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[{"kind":"async-assignment","message":"this.hyperSeriesValues assigned after await without markForCheck","line":46,"file":"src/app/base/visu/controls/default/default.component.ts"}]},{"id":"src/app/base/visu/controls/dimmer/dimmer.component.ts#DimmerComponent","name":"DimmerComponent","file":"src/app/base/visu/controls/dimmer/dimmer.component.ts","project":"automatica-web","projectAssigned":true,"selector":"visu-dimmer","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/visu/controls/dimmer/dimmer.component.html","line":1},"dependencies":[{"to":"src/app/base/visu/components/slider/slider.component.ts#SliderComponent","kind":"template","ambiguous":false},{"to":"src/app/base/visu/components/switch-button/switch-button.component.ts#SwitchButtonComponent","kind":"template","ambiguous":false},{"to":"src/app/base/visu/controls/base-control/base-control.component.ts#BaseControlComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":3,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[{"kind":"async-assignment","message":"this.state assigned after await without markForCheck","line":69,"file":"src/app/base/visu/controls/dimmer/dimmer.component.ts"}]},{"id":"src/app/base/visu/controls/energy-flow/energy-flow.component.ts#EnergyFlowComponent","name":"EnergyFlowComponent","file":"src/app/base/visu/controls/energy-flow/energy-flow.component.ts","project":"automatica-web","projectAssigned":true,"selector":"visu-energy-flow","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/visu/controls/energy-flow/energy-flow.component.html","line":1},"dependencies":[{"to":"src/app/base/visu/controls/base-control/base-control.component.ts#BaseControlComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["fa-icon"],"warnings":[]},{"id":"src/app/base/visu/controls/garage/garage.component.ts#GarageComponent","name":"GarageComponent","file":"src/app/base/visu/controls/garage/garage.component.ts","project":"automatica-web","projectAssigned":true,"selector":"visu-garage","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/visu/controls/garage/garage.component.html","line":1},"dependencies":[{"to":"src/app/base/visu/controls/base-control/base-control.component.ts#BaseControlComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["fa-icon"],"warnings":[{"kind":"async-assignment","message":"this.openInput assigned after await without markForCheck","line":49,"file":"src/app/base/visu/controls/garage/garage.component.ts"},{"kind":"async-assignment","message":"this.closeInput assigned after await without markForCheck","line":50,"file":"src/app/base/visu/controls/garage/garage.component.ts"},{"kind":"async-assignment","message":"this.stopInput assigned after await without markForCheck","line":51,"file":"src/app/base/visu/controls/garage/garage.component.ts"},{"kind":"async-assignment","message":"this.partialInput assigned after await without markForCheck","line":52,"file":"src/app/base/visu/controls/garage/garage.component.ts"}]},{"id":"src/app/base/visu/controls/gauge/gauge.component.ts#GaugeComponent","name":"GaugeComponent","file":"src/app/base/visu/controls/gauge/gauge.component.ts","project":"automatica-web","projectAssigned":true,"selector":"visu-gauge","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/visu/controls/gauge/gauge.component.html","line":1},"dependencies":[{"to":"src/app/base/visu/controls/base-control/base-control.component.ts#BaseControlComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["dx-circular-gauge","dx-linear-gauge","dxo-animation","dxo-font","dxo-geometry","dxo-label","dxo-minor-tick","dxo-range-container","dxo-scale","dxo-size","dxo-tick","dxo-value-indicator"],"warnings":[{"kind":"async-assignment","message":"this.scaleStart assigned after await without markForCheck","line":79,"file":"src/app/base/visu/controls/gauge/gauge.component.ts"},{"kind":"async-assignment","message":"this.scaleEnd assigned after await without markForCheck","line":82,"file":"src/app/base/visu/controls/gauge/gauge.component.ts"},{"kind":"async-assignment","message":"this.ticks assigned after await without markForCheck","line":85,"file":"src/app/base/visu/controls/gauge/gauge.component.ts"},{"kind":"async-assignment","message":"this.type assigned after await without markForCheck","line":88,"file":"src/app/base/visu/controls/gauge/gauge.component.ts"},{"kind":"async-assignment","message":"this.value assigned after await without markForCheck","line":91,"file":"src/app/base/visu/controls/gauge/gauge.component.ts"}]},{"id":"src/app/base/visu/controls/irrigation/irrigation.component.ts#IrrigationComponent","name":"IrrigationComponent","file":"src/app/base/visu/controls/irrigation/irrigation.component.ts","project":"automatica-web","projectAssigned":true,"selector":"visu-irrigation","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/visu/controls/irrigation/irrigation.component.html","line":1},"dependencies":[{"to":"src/app/base/visu/controls/base-control/base-control.component.ts#BaseControlComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["fa-icon"],"warnings":[{"kind":"async-assignment","message":"this.startInput assigned after await without markForCheck","line":64,"file":"src/app/base/visu/controls/irrigation/irrigation.component.ts"},{"kind":"async-assignment","message":"this.stopInput assigned after await without markForCheck","line":65,"file":"src/app/base/visu/controls/irrigation/irrigation.component.ts"},{"kind":"async-assignment","message":"this.selectInput assigned after await without markForCheck","line":66,"file":"src/app/base/visu/controls/irrigation/irrigation.component.ts"}]},{"id":"src/app/base/visu/controls/label/label.component.ts#LabelComponent","name":"LabelComponent","file":"src/app/base/visu/controls/label/label.component.ts","project":"automatica-web","projectAssigned":true,"selector":"visu-label","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":"src/app/base/visu/controls/default/default.component.ts#DefaultComponent","implements":[]},"template":{"file":"src/app/base/visu/controls/label/label.component.html","line":1},"dependencies":[{"to":"src/app/base/visu/controls/base-control/base-control.component.ts#BaseControlComponent","kind":"template","ambiguous":false},{"to":"src/app/base/visu/controls/default/default.component.ts#DefaultComponent","kind":"extends","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["dx-chart","dx-date-range-box","dx-number-box","dx-select-box","dx-text-box","dxi-series","dxi-value-axis","dxo-argument-axis","dxo-format","dxo-label","dxo-legend","dxo-tooltip"],"warnings":[{"kind":"async-assignment","message":"this.enablePopup assigned after await without markForCheck","line":86,"file":"src/app/base/visu/controls/label/label.component.ts"},{"kind":"async-assignment","message":"this.hyperSeriesChartValues assigned after await without markForCheck","line":107,"file":"src/app/base/visu/controls/label/label.component.ts"}]},{"id":"src/app/base/visu/controls/lighting-controller/lighting-controller.component.ts#LightingControllerComponent","name":"LightingControllerComponent","file":"src/app/base/visu/controls/lighting-controller/lighting-controller.component.ts","project":"automatica-web","projectAssigned":true,"selector":"visu-lighting-controller","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/visu/controls/lighting-controller/lighting-controller.component.html","line":1},"dependencies":[{"to":"src/app/base/visu/components/slider/slider.component.ts#SliderComponent","kind":"template","ambiguous":false},{"to":"src/app/base/visu/components/switch-button/switch-button.component.ts#SwitchButtonComponent","kind":"template","ambiguous":false},{"to":"src/app/base/visu/controls/base-control/base-control.component.ts#BaseControlComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":3,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["dx-slider","fa-icon"],"warnings":[]},{"id":"src/app/base/visu/controls/link/link.component.ts#LinkComponent","name":"LinkComponent","file":"src/app/base/visu/controls/link/link.component.ts","project":"automatica-web","projectAssigned":true,"selector":"visu-link","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/visu/controls/link/link.component.html","line":1},"dependencies":[{"to":"src/app/base/visu/controls/base-control/base-control.component.ts#BaseControlComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[{"kind":"async-assignment","message":"this.value assigned after await without markForCheck (also lines 80, 82)","line":75,"file":"src/app/base/visu/controls/link/link.component.ts"}]},{"id":"src/app/base/visu/controls/logic-default/logic-default.component.ts#LogicDefaultComponent","name":"LogicDefaultComponent","file":"src/app/base/visu/controls/logic-default/logic-default.component.ts","project":"automatica-web","projectAssigned":true,"selector":"visu-logic-default","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/visu/controls/logic-default/logic-default.component.html","line":1},"dependencies":[{"to":"src/app/base/visu/controls/base-control/base-control.component.ts#BaseControlComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/base/visu/controls/media-controller/media-controller.component.ts#MediaControllerComponent","name":"MediaControllerComponent","file":"src/app/base/visu/controls/media-controller/media-controller.component.ts","project":"automatica-web","projectAssigned":true,"selector":"visu-media-controller","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/visu/controls/media-controller/media-controller.component.html","line":1},"dependencies":[{"to":"src/app/base/visu/controls/base-control/base-control.component.ts#BaseControlComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["fa-icon"],"warnings":[{"kind":"async-assignment","message":"this.groups assigned after await without markForCheck","line":46,"file":"src/app/base/visu/controls/media-controller/media-controller.component.ts"}]},{"id":"src/app/base/visu/controls/media-player/media-player.component.ts#MediaPlayerComponent","name":"MediaPlayerComponent","file":"src/app/base/visu/controls/media-player/media-player.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-media-player","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/visu/controls/media-player/media-player.component.html","line":1},"dependencies":[{"to":"src/app/base/visu/controls/base-control/base-control.component.ts#BaseControlComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["dx-slider","dxo-tooltip","fa-icon"],"warnings":[{"kind":"async-assignment","message":"this.stations assigned after await without markForCheck","line":118,"file":"src/app/base/visu/controls/media-player/media-player.component.ts"},{"kind":"async-assignment","message":"this.currentStationValue assigned after await without markForCheck","line":120,"file":"src/app/base/visu/controls/media-player/media-player.component.ts"},{"kind":"async-assignment","message":"this.nextOutput assigned after await without markForCheck","line":161,"file":"src/app/base/visu/controls/media-player/media-player.component.ts"},{"kind":"async-assignment","message":"this.prevOutput assigned after await without markForCheck","line":162,"file":"src/app/base/visu/controls/media-player/media-player.component.ts"},{"kind":"async-assignment","message":"this.volumeOutput assigned after await without markForCheck","line":163,"file":"src/app/base/visu/controls/media-player/media-player.component.ts"},{"kind":"async-assignment","message":"this._isPlaying assigned after await without markForCheck","line":171,"file":"src/app/base/visu/controls/media-player/media-player.component.ts"},{"kind":"async-assignment","message":"this._volume assigned after await without markForCheck","line":172,"file":"src/app/base/visu/controls/media-player/media-player.component.ts"}]},{"id":"src/app/base/visu/controls/pulse-at/pulse-at.component.ts#PulseAtComponent","name":"PulseAtComponent","file":"src/app/base/visu/controls/pulse-at/pulse-at.component.ts","project":"automatica-web","projectAssigned":true,"selector":"visu-pulse-at","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/visu/controls/pulse-at/pulse-at.component.html","line":1},"dependencies":[{"to":"src/app/base/visu/controls/base-control/base-control.component.ts#BaseControlComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["dx-button"],"warnings":[{"kind":"async-assignment","message":"this.time assigned after await without markForCheck (also lines 105)","line":58,"file":"src/app/base/visu/controls/pulse-at/pulse-at.component.ts"},{"kind":"async-assignment","message":"this.editTime assigned after await without markForCheck (also lines 94)","line":60,"file":"src/app/base/visu/controls/pulse-at/pulse-at.component.ts"},{"kind":"async-assignment","message":"this.type assigned after await without markForCheck","line":62,"file":"src/app/base/visu/controls/pulse-at/pulse-at.component.ts"},{"kind":"async-assignment","message":"this.next assigned after await without markForCheck","line":63,"file":"src/app/base/visu/controls/pulse-at/pulse-at.component.ts"},{"kind":"async-assignment","message":"this.saving assigned after await without markForCheck","line":111,"file":"src/app/base/visu/controls/pulse-at/pulse-at.component.ts"}]},{"id":"src/app/base/visu/controls/room-controller/room-controller.component.ts#RoomControllerComponent","name":"RoomControllerComponent","file":"src/app/base/visu/controls/room-controller/room-controller.component.ts","project":"automatica-web","projectAssigned":true,"selector":"visu-room-controller","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/visu/controls/room-controller/room-controller.component.html","line":1},"dependencies":[{"to":"src/app/base/visu/controls/base-control/base-control.component.ts#BaseControlComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["fa-icon"],"warnings":[{"kind":"async-assignment","message":"this.target assigned after await without markForCheck (also lines 167)","line":163,"file":"src/app/base/visu/controls/room-controller/room-controller.component.ts"},{"kind":"async-assignment","message":"this.busy assigned after await without markForCheck","line":173,"file":"src/app/base/visu/controls/room-controller/room-controller.component.ts"}]},{"id":"src/app/base/visu/controls/security/security.component.ts#SecurityComponent","name":"SecurityComponent","file":"src/app/base/visu/controls/security/security.component.ts","project":"automatica-web","projectAssigned":true,"selector":"visu-security","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/visu/controls/security/security.component.html","line":1},"dependencies":[{"to":"src/app/base/visu/controls/base-control/base-control.component.ts#BaseControlComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["fa-icon"],"warnings":[{"kind":"async-assignment","message":"this.info assigned after await without markForCheck (also lines 203)","line":139,"file":"src/app/base/visu/controls/security/security.component.ts"},{"kind":"async-assignment","message":"this.loadFailed assigned after await without markForCheck (also lines 143)","line":140,"file":"src/app/base/visu/controls/security/security.component.ts"},{"kind":"async-assignment","message":"this.busy assigned after await without markForCheck","line":216,"file":"src/app/base/visu/controls/security/security.component.ts"},{"kind":"async-assignment","message":"this.userForm assigned after await without markForCheck","line":260,"file":"src/app/base/visu/controls/security/security.component.ts"}]},{"id":"src/app/base/visu/controls/shutter/shutter.component.ts#ShutterComponent","name":"ShutterComponent","file":"src/app/base/visu/controls/shutter/shutter.component.ts","project":"automatica-web","projectAssigned":true,"selector":"visu-shutter","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/visu/controls/shutter/shutter.component.html","line":1},"dependencies":[{"to":"src/app/base/visu/controls/base-control/base-control.component.ts#BaseControlComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["fa-icon"],"warnings":[{"kind":"async-assignment","message":"this.shadingState assigned after await without markForCheck","line":88,"file":"src/app/base/visu/controls/shutter/shutter.component.ts"},{"kind":"async-assignment","message":"this.shadingBusy assigned after await without markForCheck","line":126,"file":"src/app/base/visu/controls/shutter/shutter.component.ts"}]},{"id":"src/app/base/visu/controls/slider/slider.component.ts#SliderComponent","name":"SliderComponent","file":"src/app/base/visu/controls/slider/slider.component.ts","project":"automatica-web","projectAssigned":true,"selector":"visu-slider","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/visu/controls/slider/slider.component.html","line":1},"dependencies":[{"to":"src/app/base/visu/controls/base-control/base-control.component.ts#BaseControlComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["dx-slider","dxo-tooltip"],"warnings":[{"kind":"async-assignment","message":"this.valueMax assigned after await without markForCheck","line":84,"file":"src/app/base/visu/controls/slider/slider.component.ts"},{"kind":"async-assignment","message":"this.valueMin assigned after await without markForCheck","line":85,"file":"src/app/base/visu/controls/slider/slider.component.ts"},{"kind":"async-assignment","message":"this.state assigned after await without markForCheck","line":89,"file":"src/app/base/visu/controls/slider/slider.component.ts"}]},{"id":"src/app/base/visu/controls/text-status/status-monitor/status-monitor.component.ts#StatusMonitorComponent","name":"StatusMonitorComponent","file":"src/app/base/visu/controls/text-status/status-monitor/status-monitor.component.ts","project":"automatica-web","projectAssigned":true,"selector":"visu-status-monitor","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/visu/controls/text-status/status-monitor/status-monitor.component.html","line":1},"dependencies":[{"to":"src/app/base/visu/controls/base-control/base-control.component.ts#BaseControlComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/base/visu/controls/text-status/status/status.component.ts#StatusComponent","name":"StatusComponent","file":"src/app/base/visu/controls/text-status/status/status.component.ts","project":"automatica-web","projectAssigned":true,"selector":"visu-status","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/visu/controls/text-status/status/status.component.html","line":1},"dependencies":[{"to":"src/app/base/visu/controls/base-control/base-control.component.ts#BaseControlComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[{"kind":"async-assignment","message":"this.value assigned after await without markForCheck","line":54,"file":"src/app/base/visu/controls/text-status/status/status.component.ts"}]},{"id":"src/app/base/visu/controls/text-status/tracker/tracker.component.ts#TrackerComponent","name":"TrackerComponent","file":"src/app/base/visu/controls/text-status/tracker/tracker.component.ts","project":"automatica-web","projectAssigned":true,"selector":"visu-tracker","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/visu/controls/text-status/tracker/tracker.component.html","line":1},"dependencies":[{"to":"src/app/base/visu/controls/base-control/base-control.component.ts#BaseControlComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/base/visu/controls/visu-item.component.ts#VisuItemComponent","name":"VisuItemComponent","file":"src/app/base/visu/controls/visu-item.component.ts","project":"automatica-web","projectAssigned":true,"selector":"visu-component","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/base/visu/controls/visu-item.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/visualization/mobile/mobile-container/container/section/element/element.component.ts#ElementComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":4,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["dx-load-indicator"],"warnings":[]},{"id":"src/app/layouts/side-nav-inner-toolbar/side-nav-inner-toolbar.component.ts#SideNavInnerToolbarComponent","name":"SideNavInnerToolbarComponent","file":"src/app/layouts/side-nav-inner-toolbar/side-nav-inner-toolbar.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-side-nav-inner-toolbar","standalone":false,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/layouts/side-nav-inner-toolbar/side-nav-inner-toolbar.component.html","line":1},"dependencies":[{"to":"src/app/shared/components/header/header.component.ts#HeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/components/side-navigation-menu/side-navigation-menu.component.ts#SideNavigationMenuComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/admin/admin.component.ts#AdminComponent","kind":"template","ambiguous":false},{"from":"src/app/visualization/visualization.component.ts#VisualizationComponent","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["fa-icon"],"warnings":[]},{"id":"src/app/pages/area-config/area-config.component.ts#AreaConfigComponent","name":"AreaConfigComponent","file":"src/app/pages/area-config/area-config.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-area-config","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/area-config/area-config.component.html","line":1},"dependencies":[{"to":"src/app/shared/propertyeditor/propertyeditor.component.ts#PropertyEditorComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/skeleton/skeleton.component.ts#SkeletonComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":8,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["as-split","as-split-area","dx-menu","dx-tree-list","dxi-column","dxo-selection","dxo-state-storing","fa-icon","router-outlet"],"warnings":[{"kind":"service-state-in-template","message":"template reads viewport.splitDirection from an injected service; OnPush will not see its changes","line":22,"file":"src/app/pages/area-config/area-config.component.html"},{"kind":"async-assignment","message":"this.instances assigned after await without markForCheck (also lines 111, 122, 219, 260)","line":90,"file":"src/app/pages/area-config/area-config.component.ts"},{"kind":"async-assignment","message":"this.userGroups assigned after await without markForCheck","line":108,"file":"src/app/pages/area-config/area-config.component.ts"},{"kind":"async-assignment","message":"this.loaded assigned after await without markForCheck","line":126,"file":"src/app/pages/area-config/area-config.component.ts"}]},{"id":"src/app/pages/area-config/areas-ets-import/areas-ets-import.component.ts#AreasEtsImportComponent","name":"AreasEtsImportComponent","file":"src/app/pages/area-config/areas-ets-import/areas-ets-import.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-areas-ets-import","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/area-config/areas-ets-import/areas-ets-import.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["dx-button","dx-file-uploader","dx-popup","dx-scroll-view","dx-text-box","dx-tree-list","dxi-column","dxo-selection"],"warnings":[]},{"id":"src/app/pages/automations/automation-editor/automation-editor.component.ts#AutomationEditorComponent","name":"AutomationEditorComponent","file":"src/app/pages/automations/automation-editor/automation-editor.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-automation-editor","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/automations/automation-editor/automation-editor.component.html","line":1},"dependencies":[{"to":"src/app/pages/automations/blocks/automation-action-list.component.ts#AutomationActionListComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/automations/blocks/automation-condition-list.component.ts#AutomationConditionListComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/automations/blocks/automation-trigger-card.component.ts#AutomationTriggerCardComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/automations/fields/automation-fields.ts#AutomationAddMenuComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/automations/run-history/automation-run-history.component.ts#AutomationRunHistoryComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/config-tree/config-tree.component.ts#ConfigTreeComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/skeleton/skeleton.component.ts#SkeletonComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":15,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":3,"unmatchedElements":["dx-button","dx-drop-down-button","dx-number-box","dx-popup","dx-select-box","dx-switch","dx-text-area","dx-text-box","fa-icon"],"warnings":[{"kind":"service-state-in-template","message":"template reads ctx.optionText from an injected service; OnPush will not see its changes (also lines 128)","line":17,"file":"src/app/pages/automations/automation-editor/automation-editor.component.html"},{"kind":"async-assignment","message":"this.id assigned inside subscribe() callback without markForCheck","line":94,"file":"src/app/pages/automations/automation-editor/automation-editor.component.ts"},{"kind":"service-state-in-template","message":"template reads ctx.problems from an injected service; OnPush will not see its changes","line":174,"file":"src/app/pages/automations/automation-editor/automation-editor.component.html"},{"kind":"async-assignment","message":"this.notFound assigned after await without markForCheck","line":214,"file":"src/app/pages/automations/automation-editor/automation-editor.component.ts"},{"kind":"async-assignment","message":"this.loaded assigned after await without markForCheck (also lines 343)","line":221,"file":"src/app/pages/automations/automation-editor/automation-editor.component.ts"},{"kind":"async-assignment","message":"this.loadFailed assigned after await without markForCheck","line":223,"file":"src/app/pages/automations/automation-editor/automation-editor.component.ts"},{"kind":"async-assignment","message":"this.validating assigned after await without markForCheck","line":319,"file":"src/app/pages/automations/automation-editor/automation-editor.component.ts"},{"kind":"async-assignment","message":"this.savedJson assigned after await without markForCheck (also lines 427)","line":336,"file":"src/app/pages/automations/automation-editor/automation-editor.component.ts"},{"kind":"async-assignment","message":"this.saving assigned after await without markForCheck","line":353,"file":"src/app/pages/automations/automation-editor/automation-editor.component.ts"},{"kind":"async-assignment","message":"this.testPassed assigned after await without markForCheck","line":382,"file":"src/app/pages/automations/automation-editor/automation-editor.component.ts"},{"kind":"async-assignment","message":"this.testing assigned after await without markForCheck","line":397,"file":"src/app/pages/automations/automation-editor/automation-editor.component.ts"},{"kind":"async-assignment","message":"this.tab assigned after await without markForCheck","line":408,"file":"src/app/pages/automations/automation-editor/automation-editor.component.ts"}]},{"id":"src/app/pages/automations/automations-list/automations-list.component.ts#AutomationsListComponent","name":"AutomationsListComponent","file":"src/app/pages/automations/automations-list/automations-list.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-automations-list","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/automations/automations-list/automations-list.component.html","line":1},"dependencies":[{"to":"src/app/shared/skeleton/skeleton.component.ts#SkeletonComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["dx-button","dx-select-box","dx-switch","dx-text-box","fa-icon"],"warnings":[{"kind":"async-assignment","message":"this.loadError assigned after await without markForCheck (also lines 101)","line":97,"file":"src/app/pages/automations/automations-list/automations-list.component.ts"},{"kind":"async-assignment","message":"this.loaded assigned after await without markForCheck","line":103,"file":"src/app/pages/automations/automations-list/automations-list.component.ts"}]},{"id":"src/app/pages/automations/blocks/automation-action-list.component.ts#AutomationActionCardComponent","name":"AutomationActionCardComponent","file":"src/app/pages/automations/blocks/automation-action-list.component.ts","project":"automatica-web","projectAssigned":true,"selector":"automation-action-card","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/automations/blocks/automation-action-card.component.html","line":1},"dependencies":[{"to":"src/app/pages/automations/blocks/automation-action-list.component.ts#AutomationActionListComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/automations/blocks/automation-block-card.component.ts#AutomationBlockCardComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/automations/blocks/automation-condition-list.component.ts#AutomationConditionCardComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/automations/blocks/automation-condition-list.component.ts#AutomationConditionListComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/automations/fields/automation-fields.ts#AutomationDurationInputComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/automations/fields/automation-fields.ts#AutomationNodeFieldComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/automations/fields/automation-fields.ts#AutomationValueInputComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/pages/automations/blocks/automation-action-list.component.ts#AutomationActionListComponent","kind":"template","ambiguous":false}],"transitiveDependencies":10,"transitiveDependents":2,"cycleId":0,"ready":false,"wave":2,"unmatchedElements":["dx-button","dx-check-box","dx-number-box","dx-select-box","dx-switch","dx-tag-box","dx-text-area","dx-text-box"],"warnings":[{"kind":"service-state-in-template","message":"template reads ctx.optionText from an injected service; OnPush will not see its changes (also lines 54, 79, 158, 230, 238)","line":22,"file":"src/app/pages/automations/blocks/automation-action-card.component.html"},{"kind":"service-state-in-template","message":"template reads ctx.lookups from an injected service; OnPush will not see its changes (also lines 69, 74, 211, 225, 242, 247, 252)","line":49,"file":"src/app/pages/automations/blocks/automation-action-card.component.html"},{"kind":"input-mutation","message":"input action mutated in place; assign a new value instead (also lines 128, 131, 136, 138, 145, 163, 165, 174, 182, 191)","line":100,"file":"src/app/pages/automations/blocks/automation-action-list.component.ts"}]},{"id":"src/app/pages/automations/blocks/automation-action-list.component.ts#AutomationActionListComponent","name":"AutomationActionListComponent","file":"src/app/pages/automations/blocks/automation-action-list.component.ts","project":"automatica-web","projectAssigned":true,"selector":"automation-action-list","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/automations/blocks/automation-action-list.component.ts","line":12},"dependencies":[{"to":"src/app/pages/automations/blocks/automation-action-list.component.ts#AutomationActionCardComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/automations/fields/automation-fields.ts#AutomationAddMenuComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/pages/automations/automation-editor/automation-editor.component.ts#AutomationEditorComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/automations/blocks/automation-action-list.component.ts#AutomationActionCardComponent","kind":"template","ambiguous":false}],"transitiveDependencies":10,"transitiveDependents":2,"cycleId":0,"ready":false,"wave":2,"unmatchedElements":[],"warnings":[{"kind":"input-mutation","message":"input actions mutated in place; assign a new value instead (also lines 48, 49, 53)","line":39,"file":"src/app/pages/automations/blocks/automation-action-list.component.ts"}]},{"id":"src/app/pages/automations/blocks/automation-block-card.component.ts#AutomationBlockCardComponent","name":"AutomationBlockCardComponent","file":"src/app/pages/automations/blocks/automation-block-card.component.ts","project":"automatica-web","projectAssigned":true,"selector":"automation-block-card","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/automations/blocks/automation-block-card.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/pages/automations/blocks/automation-action-list.component.ts#AutomationActionCardComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/automations/blocks/automation-condition-list.component.ts#AutomationConditionCardComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/automations/blocks/automation-trigger-card.component.ts#AutomationTriggerCardComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":6,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["fa-icon"],"warnings":[{"kind":"input-mutation","message":"input block mutated in place; assign a new value instead","line":99,"file":"src/app/pages/automations/blocks/automation-block-card.component.ts"}]},{"id":"src/app/pages/automations/blocks/automation-condition-list.component.ts#AutomationConditionCardComponent","name":"AutomationConditionCardComponent","file":"src/app/pages/automations/blocks/automation-condition-list.component.ts","project":"automatica-web","projectAssigned":true,"selector":"automation-condition-card","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/automations/blocks/automation-condition-card.component.html","line":1},"dependencies":[{"to":"src/app/pages/automations/blocks/automation-block-card.component.ts#AutomationBlockCardComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/automations/blocks/automation-condition-list.component.ts#AutomationConditionListComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/automations/fields/automation-fields.ts#AutomationDaysPickerComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/automations/fields/automation-fields.ts#AutomationNodeFieldComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/automations/fields/automation-fields.ts#AutomationTimeInputComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/automations/fields/automation-fields.ts#AutomationValueInputComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/pages/automations/blocks/automation-action-list.component.ts#AutomationActionCardComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/automations/blocks/automation-condition-list.component.ts#AutomationConditionListComponent","kind":"template","ambiguous":false}],"transitiveDependencies":7,"transitiveDependents":5,"cycleId":1,"ready":false,"wave":1,"unmatchedElements":["dx-button","dx-number-box","dx-select-box"],"warnings":[{"kind":"service-state-in-template","message":"template reads ctx.optionText from an injected service; OnPush will not see its changes (also lines 58, 69, 92, 105, 121)","line":20,"file":"src/app/pages/automations/blocks/automation-condition-card.component.html"},{"kind":"service-state-in-template","message":"template reads ctx.lookups from an injected service; OnPush will not see its changes (also lines 100, 116)","line":87,"file":"src/app/pages/automations/blocks/automation-condition-card.component.html"},{"kind":"input-mutation","message":"input condition mutated in place; assign a new value instead (also lines 110)","line":103,"file":"src/app/pages/automations/blocks/automation-condition-list.component.ts"}]},{"id":"src/app/pages/automations/blocks/automation-condition-list.component.ts#AutomationConditionListComponent","name":"AutomationConditionListComponent","file":"src/app/pages/automations/blocks/automation-condition-list.component.ts","project":"automatica-web","projectAssigned":true,"selector":"automation-condition-list","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/automations/blocks/automation-condition-list.component.ts","line":10},"dependencies":[{"to":"src/app/pages/automations/blocks/automation-condition-list.component.ts#AutomationConditionCardComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/automations/fields/automation-fields.ts#AutomationAddMenuComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/pages/automations/automation-editor/automation-editor.component.ts#AutomationEditorComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/automations/blocks/automation-action-list.component.ts#AutomationActionCardComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/automations/blocks/automation-condition-list.component.ts#AutomationConditionCardComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/automations/blocks/automation-trigger-card.component.ts#AutomationTriggerCardComponent","kind":"template","ambiguous":false}],"transitiveDependencies":7,"transitiveDependents":5,"cycleId":1,"ready":false,"wave":1,"unmatchedElements":["dx-select-box","fa-icon"],"warnings":[{"kind":"service-state-in-template","message":"template reads ctx.optionText from an injected service; OnPush will not see its changes","line":14,"file":"src/app/pages/automations/blocks/automation-condition-list.component.ts"},{"kind":"input-mutation","message":"input group mutated in place; assign a new value instead (also lines 67)","line":62,"file":"src/app/pages/automations/blocks/automation-condition-list.component.ts"}]},{"id":"src/app/pages/automations/blocks/automation-trigger-card.component.ts#AutomationTriggerCardComponent","name":"AutomationTriggerCardComponent","file":"src/app/pages/automations/blocks/automation-trigger-card.component.ts","project":"automatica-web","projectAssigned":true,"selector":"automation-trigger-card","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/automations/blocks/automation-trigger-card.component.html","line":1},"dependencies":[{"to":"src/app/pages/automations/blocks/automation-block-card.component.ts#AutomationBlockCardComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/automations/blocks/automation-condition-list.component.ts#AutomationConditionListComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/automations/fields/automation-fields.ts#AutomationDaysPickerComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/automations/fields/automation-fields.ts#AutomationDurationInputComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/automations/fields/automation-fields.ts#AutomationNodeFieldComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/automations/fields/automation-fields.ts#AutomationTimeInputComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/automations/fields/automation-fields.ts#AutomationValueInputComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/pages/automations/automation-editor/automation-editor.component.ts#AutomationEditorComponent","kind":"template","ambiguous":false}],"transitiveDependencies":9,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["dx-button","dx-check-box","dx-number-box","dx-select-box","dx-text-box"],"warnings":[{"kind":"service-state-in-template","message":"template reads ctx.optionText from an injected service; OnPush will not see its changes (also lines 53, 80)","line":16,"file":"src/app/pages/automations/blocks/automation-trigger-card.component.html"},{"kind":"input-mutation","message":"input trigger mutated in place; assign a new value instead (also lines 48)","line":41,"file":"src/app/pages/automations/blocks/automation-trigger-card.component.ts"},{"kind":"service-state-in-template","message":"template reads ctx.lookups from an injected service; OnPush will not see its changes (also lines 89)","line":75,"file":"src/app/pages/automations/blocks/automation-trigger-card.component.html"}]},{"id":"src/app/pages/automations/fields/automation-fields.ts#AutomationAddMenuComponent","name":"AutomationAddMenuComponent","file":"src/app/pages/automations/fields/automation-fields.ts","project":"automatica-web","projectAssigned":true,"selector":"automation-add-menu","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/automations/fields/automation-fields.ts","line":308},"dependencies":[],"dependents":[{"from":"src/app/pages/automations/automation-editor/automation-editor.component.ts#AutomationEditorComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/automations/blocks/automation-action-list.component.ts#AutomationActionListComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/automations/blocks/automation-condition-list.component.ts#AutomationConditionListComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":6,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["fa-icon"],"warnings":[{"kind":"service-state-in-template","message":"template reads ctx.describer from an injected service; OnPush will not see its changes (also lines 318)","line":317,"file":"src/app/pages/automations/fields/automation-fields.ts"}]},{"id":"src/app/pages/automations/fields/automation-fields.ts#AutomationDaysPickerComponent","name":"AutomationDaysPickerComponent","file":"src/app/pages/automations/fields/automation-fields.ts","project":"automatica-web","projectAssigned":true,"selector":"automation-days-picker","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/automations/fields/automation-fields.ts","line":149},"dependencies":[],"dependents":[{"from":"src/app/pages/automations/blocks/automation-condition-list.component.ts#AutomationConditionCardComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/automations/blocks/automation-trigger-card.component.ts#AutomationTriggerCardComponent","kind":"template","ambiguous":false},{"from":"src/app/visualization/automations/automations-visu.component.ts#AutomationsVisuComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":7,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/pages/automations/fields/automation-fields.ts#AutomationDurationInputComponent","name":"AutomationDurationInputComponent","file":"src/app/pages/automations/fields/automation-fields.ts","project":"automatica-web","projectAssigned":true,"selector":"automation-duration-input","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/automations/fields/automation-fields.ts","line":238},"dependencies":[],"dependents":[{"from":"src/app/pages/automations/blocks/automation-action-list.component.ts#AutomationActionCardComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/automations/blocks/automation-trigger-card.component.ts#AutomationTriggerCardComponent","kind":"template","ambiguous":false},{"from":"src/app/visualization/automations/automations-visu.component.ts#AutomationsVisuComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":5,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["dx-number-box","dx-select-box"],"warnings":[{"kind":"service-state-in-template","message":"template reads ctx.optionText from an injected service; OnPush will not see its changes","line":242,"file":"src/app/pages/automations/fields/automation-fields.ts"}]},{"id":"src/app/pages/automations/fields/automation-fields.ts#AutomationNodeFieldComponent","name":"AutomationNodeFieldComponent","file":"src/app/pages/automations/fields/automation-fields.ts","project":"automatica-web","projectAssigned":true,"selector":"automation-node-field","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/automations/fields/automation-fields.ts","line":11},"dependencies":[],"dependents":[{"from":"src/app/pages/automations/blocks/automation-action-list.component.ts#AutomationActionCardComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/automations/blocks/automation-condition-list.component.ts#AutomationConditionCardComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/automations/blocks/automation-trigger-card.component.ts#AutomationTriggerCardComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":6,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["fa-icon"],"warnings":[{"kind":"async-assignment","message":"this.node assigned after await without markForCheck","line":51,"file":"src/app/pages/automations/fields/automation-fields.ts"}]},{"id":"src/app/pages/automations/fields/automation-fields.ts#AutomationTimeInputComponent","name":"AutomationTimeInputComponent","file":"src/app/pages/automations/fields/automation-fields.ts","project":"automatica-web","projectAssigned":true,"selector":"automation-time-input","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/automations/fields/automation-fields.ts","line":185},"dependencies":[],"dependents":[{"from":"src/app/pages/automations/blocks/automation-condition-list.component.ts#AutomationConditionCardComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/automations/blocks/automation-trigger-card.component.ts#AutomationTriggerCardComponent","kind":"template","ambiguous":false},{"from":"src/app/visualization/automations/automations-visu.component.ts#AutomationsVisuComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":7,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["dx-date-box"],"warnings":[]},{"id":"src/app/pages/automations/fields/automation-fields.ts#AutomationValueInputComponent","name":"AutomationValueInputComponent","file":"src/app/pages/automations/fields/automation-fields.ts","project":"automatica-web","projectAssigned":true,"selector":"automation-value-input","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/automations/fields/automation-fields.ts","line":60},"dependencies":[],"dependents":[{"from":"src/app/pages/automations/blocks/automation-action-list.component.ts#AutomationActionCardComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/automations/blocks/automation-condition-list.component.ts#AutomationConditionCardComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/automations/blocks/automation-trigger-card.component.ts#AutomationTriggerCardComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":6,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["dx-number-box","dx-select-box","dx-text-box"],"warnings":[{"kind":"service-state-in-template","message":"template reads ctx.optionText from an injected service; OnPush will not see its changes (also lines 67)","line":63,"file":"src/app/pages/automations/fields/automation-fields.ts"}]},{"id":"src/app/pages/automations/run-history/automation-run-history.component.ts#AutomationRunHistoryComponent","name":"AutomationRunHistoryComponent","file":"src/app/pages/automations/run-history/automation-run-history.component.ts","project":"automatica-web","projectAssigned":true,"selector":"automation-run-history","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/automations/run-history/automation-run-history.component.html","line":1},"dependencies":[{"to":"src/app/shared/skeleton/skeleton.component.ts#SkeletonComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/pages/automations/automation-editor/automation-editor.component.ts#AutomationEditorComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["dx-button","fa-icon"],"warnings":[{"kind":"async-assignment","message":"this.runs assigned after await without markForCheck","line":87,"file":"src/app/pages/automations/run-history/automation-run-history.component.ts"},{"kind":"async-assignment","message":"this.loadError assigned after await without markForCheck (also lines 95)","line":88,"file":"src/app/pages/automations/run-history/automation-run-history.component.ts"},{"kind":"async-assignment","message":"this.selectedId assigned after await without markForCheck","line":90,"file":"src/app/pages/automations/run-history/automation-run-history.component.ts"},{"kind":"async-assignment","message":"this.loaded assigned after await without markForCheck","line":98,"file":"src/app/pages/automations/run-history/automation-run-history.component.ts"}]},{"id":"src/app/pages/category-config/category-config.component.ts#CategoryConfigComponent","name":"CategoryConfigComponent","file":"src/app/pages/category-config/category-config.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-category-config","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/category-config/category-config.component.html","line":1},"dependencies":[{"to":"src/app/shared/propertyeditor/propertyeditor.component.ts#PropertyEditorComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/skeleton/skeleton.component.ts#SkeletonComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":8,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["as-split","as-split-area","dx-color-box","dx-data-grid","dxi-column","dxo-editing","dxo-lookup","dxo-paging","dxo-selection","dxo-texts","router-outlet"],"warnings":[{"kind":"service-state-in-template","message":"template reads viewport.splitDirection from an injected service; OnPush will not see its changes","line":4,"file":"src/app/pages/category-config/category-config.component.html"},{"kind":"async-assignment","message":"this.groups assigned after await without markForCheck","line":51,"file":"src/app/pages/category-config/category-config.component.ts"},{"kind":"async-assignment","message":"this.categories assigned after await without markForCheck","line":52,"file":"src/app/pages/category-config/category-config.component.ts"},{"kind":"async-assignment","message":"this.userGroups assigned after await without markForCheck","line":55,"file":"src/app/pages/category-config/category-config.component.ts"},{"kind":"async-assignment","message":"this.loaded assigned after await without markForCheck","line":60,"file":"src/app/pages/category-config/category-config.component.ts"}]},{"id":"src/app/pages/config/config.component.ts#ConfigComponent","name":"ConfigComponent","file":"src/app/pages/config/config.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-config","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/config/config.component.html","line":1},"dependencies":[{"to":"src/app/shared/config-menu/config-menu.component.ts#ConfigMenuComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/config-tree/config-tree.component.ts#ConfigTreeComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/propertyeditor/propertyeditor.component.ts#PropertyEditorComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":10,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["as-split","as-split-area"],"warnings":[{"kind":"service-state-in-template","message":"template reads viewport.splitDirection from an injected service; OnPush will not see its changes","line":7,"file":"src/app/pages/config/config.component.html"},{"kind":"async-assignment","message":"this.isLoading assigned after await without markForCheck (also lines 82, 103, 121)","line":64,"file":"src/app/pages/config/config.component.ts"},{"kind":"async-assignment","message":"this.userGroups assigned after await without markForCheck","line":74,"file":"src/app/pages/config/config.component.ts"},{"kind":"async-assignment","message":"this.areaInstances assigned after await without markForCheck","line":75,"file":"src/app/pages/config/config.component.ts"},{"kind":"async-assignment","message":"this.categoryInstances assigned after await without markForCheck","line":76,"file":"src/app/pages/config/config.component.ts"},{"kind":"async-assignment","message":"this.loaded assigned after await without markForCheck","line":83,"file":"src/app/pages/config/config.component.ts"}]},{"id":"src/app/pages/home/home.component.ts#HomeComponent","name":"HomeComponent","file":"src/app/pages/home/home.component.ts","project":"automatica-web","projectAssigned":true,"selector":null,"standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/home/home.component.html","line":1},"dependencies":[{"to":"src/app/shared/skeleton/skeleton.component.ts#SkeletonComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["fa-icon"],"warnings":[{"kind":"async-assignment","message":"this.version assigned after await without markForCheck (also lines 208)","line":206,"file":"src/app/pages/home/home.component.ts"},{"kind":"async-assignment","message":"this.serverState assigned after await without markForCheck","line":215,"file":"src/app/pages/home/home.component.ts"},{"kind":"async-assignment","message":"this.serverStateFailed assigned after await without markForCheck","line":217,"file":"src/app/pages/home/home.component.ts"},{"kind":"async-assignment","message":"this.driversRunning assigned after await without markForCheck","line":245,"file":"src/app/pages/home/home.component.ts"},{"kind":"async-assignment","message":"this.driversDisabled assigned after await without markForCheck","line":246,"file":"src/app/pages/home/home.component.ts"},{"kind":"async-assignment","message":"this.driverProblems assigned after await without markForCheck","line":247,"file":"src/app/pages/home/home.component.ts"},{"kind":"async-assignment","message":"this.driversFailed assigned after await without markForCheck","line":249,"file":"src/app/pages/home/home.component.ts"},{"kind":"async-assignment","message":"this.driversLoaded assigned after await without markForCheck","line":251,"file":"src/app/pages/home/home.component.ts"},{"kind":"async-assignment","message":"this.satellitesOnline assigned after await without markForCheck","line":257,"file":"src/app/pages/home/home.component.ts"},{"kind":"async-assignment","message":"this.satellitesOffline assigned after await without markForCheck","line":258,"file":"src/app/pages/home/home.component.ts"},{"kind":"async-assignment","message":"this.satellitesFailed assigned after await without markForCheck","line":260,"file":"src/app/pages/home/home.component.ts"},{"kind":"async-assignment","message":"this.satellitesLoaded assigned after await without markForCheck","line":262,"file":"src/app/pages/home/home.component.ts"},{"kind":"async-assignment","message":"this.pluginsInstalled assigned after await without markForCheck","line":269,"file":"src/app/pages/home/home.component.ts"},{"kind":"async-assignment","message":"this.pluginUpdates assigned after await without markForCheck","line":270,"file":"src/app/pages/home/home.component.ts"},{"kind":"async-assignment","message":"this.pluginsFailed assigned after await without markForCheck","line":272,"file":"src/app/pages/home/home.component.ts"},{"kind":"async-assignment","message":"this.pluginsLoaded assigned after await without markForCheck","line":274,"file":"src/app/pages/home/home.component.ts"},{"kind":"async-assignment","message":"this.licenseInfo assigned after await without markForCheck (also lines 281)","line":279,"file":"src/app/pages/home/home.component.ts"},{"kind":"async-assignment","message":"this.licenseProblems assigned after await without markForCheck (also lines 286)","line":284,"file":"src/app/pages/home/home.component.ts"},{"kind":"async-assignment","message":"this.licenseLoaded assigned after await without markForCheck","line":288,"file":"src/app/pages/home/home.component.ts"},{"kind":"async-assignment","message":"this.errorsLoaded assigned after await without markForCheck (also lines 314)","line":298,"file":"src/app/pages/home/home.component.ts"},{"kind":"async-assignment","message":"this.recentErrors assigned after await without markForCheck","line":310,"file":"src/app/pages/home/home.component.ts"},{"kind":"async-assignment","message":"this.errorsFailed assigned after await without markForCheck","line":312,"file":"src/app/pages/home/home.component.ts"}]},{"id":"src/app/pages/license/license.component.ts#LicenseComponent","name":"LicenseComponent","file":"src/app/pages/license/license.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-license","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/license/license.component.html","line":1},"dependencies":[{"to":"src/app/shared/skeleton/skeleton.component.ts#SkeletonComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["dx-button","dx-text-area","fa-icon"],"warnings":[{"kind":"async-assignment","message":"this.license assigned after await without markForCheck (also lines 85)","line":55,"file":"src/app/pages/license/license.component.ts"},{"kind":"async-assignment","message":"this.savedLicense assigned after await without markForCheck (also lines 101)","line":56,"file":"src/app/pages/license/license.component.ts"},{"kind":"async-assignment","message":"this.loaded assigned after await without markForCheck","line":60,"file":"src/app/pages/license/license.component.ts"},{"kind":"async-assignment","message":"this.fileError assigned after await without markForCheck (also lines 87)","line":82,"file":"src/app/pages/license/license.component.ts"}]},{"id":"src/app/pages/logic-editor/logic-editor.component.ts#LogicEditorComponent","name":"LogicEditorComponent","file":"src/app/pages/logic-editor/logic-editor.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-logic-editor","standalone":false,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/logic-editor/logic-editor.component.html","line":1},"dependencies":[{"to":"src/app/shared/config-menu/config-menu.component.ts#ConfigMenuComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/config-tree/config-tree.component.ts#ConfigTreeComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/propertyeditor/propertyeditor.component.ts#PropertyEditorComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/ruleeditor/ruleeditor.component.ts#RuleEditorComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/skeleton/skeleton.component.ts#SkeletonComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":11,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["as-split","as-split-area","dx-list","dx-popup","dx-tab-panel","dxi-item","fa-icon"],"warnings":[{"kind":"service-state-in-template","message":"template reads viewport.splitDirection from an injected service; OnPush will not see its changes","line":12,"file":"src/app/pages/logic-editor/logic-editor.component.html"}]},{"id":"src/app/pages/logs/logs.component.ts#LogsComponent","name":"LogsComponent","file":"src/app/pages/logs/logs.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-logs","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/logs/logs.component.html","line":1},"dependencies":[{"to":"src/app/shared/skeleton/skeleton.component.ts#SkeletonComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["dx-button","dx-data-grid","dx-list","dx-select-box","dx-tab-panel","dx-tree-list","dxi-column","dxi-item","dxo-editing","dxo-export","dxo-filter-row","dxo-header-filter","dxo-paging","dxo-scrolling","dxo-search-panel","dxo-selection","fa-icon"],"warnings":[{"kind":"async-assignment","message":"this.loaded assigned after await without markForCheck","line":191,"file":"src/app/pages/logs/logs.component.ts"},{"kind":"async-assignment","message":"this.logFileTree assigned after await without markForCheck","line":199,"file":"src/app/pages/logs/logs.component.ts"},{"kind":"async-assignment","message":"this.loggerDataSource assigned after await without markForCheck","line":203,"file":"src/app/pages/logs/logs.component.ts"}]},{"id":"src/app/pages/operating-modes/operating-modes-page/operating-modes-page.component.ts#OperatingModesPageComponent","name":"OperatingModesPageComponent","file":"src/app/pages/operating-modes/operating-modes-page/operating-modes-page.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-operating-modes-page","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/operating-modes/operating-modes-page/operating-modes-page.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["dx-button","dx-check-box","dx-date-box","dx-number-box","dx-select-box","dx-text-box","fa-icon"],"warnings":[{"kind":"async-assignment","message":"this.loadError assigned after await without markForCheck (also lines 126)","line":124,"file":"src/app/pages/operating-modes/operating-modes-page/operating-modes-page.component.ts"},{"kind":"async-assignment","message":"this.loaded assigned after await without markForCheck","line":128,"file":"src/app/pages/operating-modes/operating-modes-page/operating-modes-page.component.ts"},{"kind":"async-assignment","message":"this.holidays assigned after await without markForCheck","line":267,"file":"src/app/pages/operating-modes/operating-modes-page/operating-modes-page.component.ts"},{"kind":"async-assignment","message":"this.saving assigned after await without markForCheck","line":337,"file":"src/app/pages/operating-modes/operating-modes-page/operating-modes-page.component.ts"}]},{"id":"src/app/pages/plugins/plugins.component.ts#PluginsComponent","name":"PluginsComponent","file":"src/app/pages/plugins/plugins.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-plugins","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/plugins/plugins.component.html","line":1},"dependencies":[{"to":"src/app/shared/skeleton/skeleton.component.ts#SkeletonComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["dx-button","dx-menu","dx-progress-bar","dx-text-box","fa-icon"],"warnings":[{"kind":"async-assignment","message":"this.loadError assigned after await without markForCheck","line":361,"file":"src/app/pages/plugins/plugins.component.ts"},{"kind":"async-assignment","message":"this.loaded assigned after await without markForCheck","line":365,"file":"src/app/pages/plugins/plugins.component.ts"},{"kind":"async-assignment","message":"this.isLoading assigned after await without markForCheck","line":366,"file":"src/app/pages/plugins/plugins.component.ts"}]},{"id":"src/app/pages/radio-stations/radio-stations-page/radio-stations-page.component.ts#RadioStationsPageComponent","name":"RadioStationsPageComponent","file":"src/app/pages/radio-stations/radio-stations-page/radio-stations-page.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-radio-stations-page","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/radio-stations/radio-stations-page/radio-stations-page.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["dx-button","dx-data-grid","dxi-column","dxi-validation-rule","dxo-editing","dxo-grouping","dxo-scrolling","dxo-search-panel","fa-icon"],"warnings":[{"kind":"async-assignment","message":"this.builtIn assigned after await without markForCheck","line":73,"file":"src/app/pages/radio-stations/radio-stations-page/radio-stations-page.component.ts"},{"kind":"async-assignment","message":"this.loadError assigned after await without markForCheck (also lines 77)","line":75,"file":"src/app/pages/radio-stations/radio-stations-page/radio-stations-page.component.ts"},{"kind":"async-assignment","message":"this.loaded assigned after await without markForCheck","line":79,"file":"src/app/pages/radio-stations/radio-stations-page/radio-stations-page.component.ts"},{"kind":"async-assignment","message":"this.saving assigned after await without markForCheck","line":132,"file":"src/app/pages/radio-stations/radio-stations-page/radio-stations-page.component.ts"}]},{"id":"src/app/pages/satellite-config/satellite-config.component.ts#SatelliteConfigComponent","name":"SatelliteConfigComponent","file":"src/app/pages/satellite-config/satellite-config.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-satellite-config","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/satellite-config/satellite-config.component.html","line":1},"dependencies":[{"to":"src/app/shared/propertyeditor/propertyeditor.component.ts#PropertyEditorComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/skeleton/skeleton.component.ts#SkeletonComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":8,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["dx-button","dx-popup","dx-text-box","fa-icon"],"warnings":[{"kind":"async-assignment","message":"this.satellites assigned after await without markForCheck (also lines 114)","line":65,"file":"src/app/pages/satellite-config/satellite-config.component.ts"},{"kind":"async-assignment","message":"this.selectedSatellite assigned after await without markForCheck (also lines 115)","line":66,"file":"src/app/pages/satellite-config/satellite-config.component.ts"},{"kind":"async-assignment","message":"this.isDirty assigned after await without markForCheck (also lines 82, 116)","line":67,"file":"src/app/pages/satellite-config/satellite-config.component.ts"},{"kind":"async-assignment","message":"this.loaded assigned after await without markForCheck","line":71,"file":"src/app/pages/satellite-config/satellite-config.component.ts"}]},{"id":"src/app/pages/shading/fields/shading-fields.ts#ShadingCompassComponent","name":"ShadingCompassComponent","file":"src/app/pages/shading/fields/shading-fields.ts","project":"automatica-web","projectAssigned":true,"selector":"shading-compass","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/shading/fields/shading-fields.ts","line":143},"dependencies":[],"dependents":[{"from":"src/app/pages/shading/shading-page/shading-page.component.ts#ShadingPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/pages/shading/fields/shading-fields.ts#ShadingNodeFieldComponent","name":"ShadingNodeFieldComponent","file":"src/app/pages/shading/fields/shading-fields.ts","project":"automatica-web","projectAssigned":true,"selector":"shading-node-field","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/shading/fields/shading-fields.ts","line":8},"dependencies":[],"dependents":[{"from":"src/app/pages/shading/fields/shading-fields.ts#ShadingSignalEditorComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/shading/shading-page/shading-page.component.ts#ShadingPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["dx-button","fa-icon"],"warnings":[{"kind":"async-assignment","message":"this.node assigned after await without markForCheck","line":53,"file":"src/app/pages/shading/fields/shading-fields.ts"}]},{"id":"src/app/pages/shading/fields/shading-fields.ts#ShadingSignalEditorComponent","name":"ShadingSignalEditorComponent","file":"src/app/pages/shading/fields/shading-fields.ts","project":"automatica-web","projectAssigned":true,"selector":"shading-signal-editor","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/shading/fields/shading-signal-editor.component.html","line":1},"dependencies":[{"to":"src/app/pages/shading/fields/shading-fields.ts#ShadingNodeFieldComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/pages/shading/shading-page/shading-page.component.ts#ShadingPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["dx-button","dx-drop-down-button","dx-number-box"],"warnings":[{"kind":"input-mutation","message":"input signal mutated in place; assign a new value instead","line":92,"file":"src/app/pages/shading/fields/shading-fields.ts"},{"kind":"service-state-in-template","message":"template reads ctx.optionText from an injected service; OnPush will not see its changes","line":111,"file":"src/app/pages/shading/fields/shading-signal-editor.component.html"}]},{"id":"src/app/pages/shading/shading-page/shading-page.component.ts#ShadingPageComponent","name":"ShadingPageComponent","file":"src/app/pages/shading/shading-page/shading-page.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-shading-page","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/shading/shading-page/shading-page.component.html","line":1},"dependencies":[{"to":"src/app/pages/shading/fields/shading-fields.ts#ShadingCompassComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/shading/fields/shading-fields.ts#ShadingNodeFieldComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/shading/fields/shading-fields.ts#ShadingSignalEditorComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/config-tree/config-tree.component.ts#ConfigTreeComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/skeleton/skeleton.component.ts#SkeletonComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["dx-button","dx-check-box","dx-number-box","dx-popup","dx-select-box","dx-slider","dx-switch","dx-text-box","fa-icon"],"warnings":[{"kind":"async-assignment","message":"this.facades assigned after await without markForCheck (also lines 541)","line":170,"file":"src/app/pages/shading/shading-page/shading-page.component.ts"},{"kind":"async-assignment","message":"this.blinds assigned after await without markForCheck (also lines 542, 735)","line":171,"file":"src/app/pages/shading/shading-page/shading-page.component.ts"},{"kind":"async-assignment","message":"this.available assigned after await without markForCheck (also lines 574)","line":172,"file":"src/app/pages/shading/shading-page/shading-page.component.ts"},{"kind":"async-assignment","message":"this.loadError assigned after await without markForCheck (also lines 177)","line":173,"file":"src/app/pages/shading/shading-page/shading-page.component.ts"},{"kind":"async-assignment","message":"this.loaded assigned after await without markForCheck","line":179,"file":"src/app/pages/shading/shading-page/shading-page.component.ts"},{"kind":"async-assignment","message":"this.status assigned after await without markForCheck","line":198,"file":"src/app/pages/shading/shading-page/shading-page.component.ts"},{"kind":"async-assignment","message":"this.sunPath assigned after await without markForCheck (also lines 210)","line":207,"file":"src/app/pages/shading/shading-page/shading-page.component.ts"},{"kind":"async-assignment","message":"this.preview assigned after await without markForCheck","line":364,"file":"src/app/pages/shading/shading-page/shading-page.component.ts"},{"kind":"service-state-in-template","message":"template reads ctx.optionText from an injected service; OnPush will not see its changes (also lines 416, 420, 431, 491, 602, 620, 632, 763)","line":405,"file":"src/app/pages/shading/shading-page/shading-page.component.html"},{"kind":"async-assignment","message":"this.savedSettingsJson assigned after await without markForCheck","line":409,"file":"src/app/pages/shading/shading-page/shading-page.component.ts"},{"kind":"async-assignment","message":"this.settings assigned after await without markForCheck","line":410,"file":"src/app/pages/shading/shading-page/shading-page.component.ts"},{"kind":"async-assignment","message":"this.settingsProblems assigned after await without markForCheck","line":417,"file":"src/app/pages/shading/shading-page/shading-page.component.ts"},{"kind":"async-assignment","message":"this.tab assigned after await without markForCheck","line":418,"file":"src/app/pages/shading/shading-page/shading-page.component.ts"},{"kind":"async-assignment","message":"this.savingSettings assigned after await without markForCheck","line":424,"file":"src/app/pages/shading/shading-page/shading-page.component.ts"},{"kind":"async-assignment","message":"this.facadeVisible assigned after await without markForCheck (also lines 543)","line":516,"file":"src/app/pages/shading/shading-page/shading-page.component.ts"},{"kind":"async-assignment","message":"this.facadeProblems assigned after await without markForCheck","line":522,"file":"src/app/pages/shading/shading-page/shading-page.component.ts"},{"kind":"async-assignment","message":"this.addChoice assigned after await without markForCheck","line":579,"file":"src/app/pages/shading/shading-page/shading-page.component.ts"},{"kind":"async-assignment","message":"this.addVisible assigned after await without markForCheck","line":580,"file":"src/app/pages/shading/shading-page/shading-page.component.ts"},{"kind":"async-assignment","message":"this.blindVisible assigned after await without markForCheck (also lines 736)","line":712,"file":"src/app/pages/shading/shading-page/shading-page.component.ts"},{"kind":"async-assignment","message":"this.blindProblems assigned after await without markForCheck","line":718,"file":"src/app/pages/shading/shading-page/shading-page.component.ts"}]},{"id":"src/app/pages/system/system.component.ts#SystemComponent","name":"SystemComponent","file":"src/app/pages/system/system.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-system","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/system/system.component.html","line":1},"dependencies":[{"to":"src/app/shared/skeleton/skeleton.component.ts#SkeletonComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["dx-button","dx-progress-bar","fa-icon"],"warnings":[{"kind":"async-assignment","message":"this.serverVersion assigned after await without markForCheck","line":98,"file":"src/app/pages/system/system.component.ts"},{"kind":"async-assignment","message":"this.alreadyDownloaded assigned after await without markForCheck (also lines 158)","line":108,"file":"src/app/pages/system/system.component.ts"},{"kind":"async-assignment","message":"this.update assigned after await without markForCheck","line":110,"file":"src/app/pages/system/system.component.ts"},{"kind":"async-assignment","message":"this.updateError assigned after await without markForCheck","line":112,"file":"src/app/pages/system/system.component.ts"},{"kind":"async-assignment","message":"this.updateChecked assigned after await without markForCheck","line":114,"file":"src/app/pages/system/system.component.ts"},{"kind":"async-assignment","message":"this.licenseInfo assigned after await without markForCheck","line":120,"file":"src/app/pages/system/system.component.ts"},{"kind":"async-assignment","message":"this.licenseErrors assigned after await without markForCheck","line":127,"file":"src/app/pages/system/system.component.ts"},{"kind":"async-assignment","message":"this.userCount assigned after await without markForCheck","line":135,"file":"src/app/pages/system/system.component.ts"},{"kind":"async-assignment","message":"this.licenseLoaded assigned after await without markForCheck","line":139,"file":"src/app/pages/system/system.component.ts"},{"kind":"async-assignment","message":"this.downloadMaxValue assigned after await without markForCheck","line":146,"file":"src/app/pages/system/system.component.ts"},{"kind":"async-assignment","message":"this.downloadValue assigned after await without markForCheck","line":147,"file":"src/app/pages/system/system.component.ts"},{"kind":"async-assignment","message":"this.fileMax assigned after await without markForCheck (also lines 155)","line":149,"file":"src/app/pages/system/system.component.ts"},{"kind":"async-assignment","message":"this.fileCurrent assigned after await without markForCheck","line":150,"file":"src/app/pages/system/system.component.ts"},{"kind":"async-assignment","message":"this.errorText assigned after await without markForCheck","line":154,"file":"src/app/pages/system/system.component.ts"},{"kind":"async-assignment","message":"this.installing assigned after await without markForCheck","line":172,"file":"src/app/pages/system/system.component.ts"}]},{"id":"src/app/pages/telegram-monitor/telegram-monitor.component.ts#TelegramMonitorComponent","name":"TelegramMonitorComponent","file":"src/app/pages/telegram-monitor/telegram-monitor.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-telegram-monitor","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/telegram-monitor/telegram-monitor.component.html","line":1},"dependencies":[{"to":"src/app/shared/skeleton/skeleton.component.ts#SkeletonComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["dx-button","dx-data-grid","dx-tab-panel","dxi-column","dxo-export","dxo-filter-row","dxo-header-filter","dxo-paging","dxo-scrolling","dxo-search-panel","dxo-selection","fa-icon"],"warnings":[{"kind":"async-assignment","message":"this.monitorInstances assigned after await without markForCheck (also lines 52)","line":50,"file":"src/app/pages/telegram-monitor/telegram-monitor.component.ts"},{"kind":"async-assignment","message":"this.loaded assigned after await without markForCheck","line":55,"file":"src/app/pages/telegram-monitor/telegram-monitor.component.ts"},{"kind":"async-assignment","message":"this.selectedMonitorInstance assigned after await without markForCheck","line":57,"file":"src/app/pages/telegram-monitor/telegram-monitor.component.ts"}]},{"id":"src/app/pages/user-config/user-config.component.ts#UserConfigComponent","name":"UserConfigComponent","file":"src/app/pages/user-config/user-config.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-user-config","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/user-config/user-config.component.html","line":1},"dependencies":[{"to":"src/app/shared/propertyeditor/propertyeditor.component.ts#PropertyEditorComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/skeleton/skeleton.component.ts#SkeletonComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":8,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["dx-button","dx-popup","dx-text-box","fa-icon"],"warnings":[{"kind":"async-assignment","message":"this.users assigned after await without markForCheck (also lines 119, 155)","line":81,"file":"src/app/pages/user-config/user-config.component.ts"},{"kind":"async-assignment","message":"this.userGroups assigned after await without markForCheck","line":82,"file":"src/app/pages/user-config/user-config.component.ts"},{"kind":"async-assignment","message":"this.roles assigned after await without markForCheck","line":83,"file":"src/app/pages/user-config/user-config.component.ts"},{"kind":"async-assignment","message":"this.selectedNode assigned after await without markForCheck (also lines 120, 156)","line":86,"file":"src/app/pages/user-config/user-config.component.ts"},{"kind":"async-assignment","message":"this.loaded assigned after await without markForCheck","line":91,"file":"src/app/pages/user-config/user-config.component.ts"},{"kind":"async-assignment","message":"this.createVisible assigned after await without markForCheck","line":157,"file":"src/app/pages/user-config/user-config.component.ts"}]},{"id":"src/app/pages/usergroup-config/usergroup-config.component.ts#UsergroupConfigComponent","name":"UsergroupConfigComponent","file":"src/app/pages/usergroup-config/usergroup-config.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-usergroup-config","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/usergroup-config/usergroup-config.component.html","line":1},"dependencies":[{"to":"src/app/shared/propertyeditor/propertyeditor.component.ts#PropertyEditorComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/skeleton/skeleton.component.ts#SkeletonComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":8,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["dx-button","dx-popup","dx-text-box","fa-icon"],"warnings":[{"kind":"async-assignment","message":"this.groups assigned after await without markForCheck (also lines 104, 134)","line":66,"file":"src/app/pages/usergroup-config/usergroup-config.component.ts"},{"kind":"async-assignment","message":"this.roles assigned after await without markForCheck","line":67,"file":"src/app/pages/usergroup-config/usergroup-config.component.ts"},{"kind":"async-assignment","message":"this.selectedNode assigned after await without markForCheck (also lines 105, 135)","line":70,"file":"src/app/pages/usergroup-config/usergroup-config.component.ts"},{"kind":"async-assignment","message":"this.loaded assigned after await without markForCheck","line":76,"file":"src/app/pages/usergroup-config/usergroup-config.component.ts"},{"kind":"async-assignment","message":"this.createVisible assigned after await without markForCheck","line":136,"file":"src/app/pages/usergroup-config/usergroup-config.component.ts"}]},{"id":"src/app/pages/visualisation-edit/visualisation-edit.component.ts#VisualisationEditComponent","name":"VisualisationEditComponent","file":"src/app/pages/visualisation-edit/visualisation-edit.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-visualisation-edit","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/pages/visualisation-edit/visualisation-edit.component.html","line":1},"dependencies":[{"to":"src/app/shared/propertyeditor/propertyeditor.component.ts#PropertyEditorComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/skeleton/skeleton.component.ts#SkeletonComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":8,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["as-split","as-split-area","dx-menu","dx-tab-panel","mobile-container"],"warnings":[{"kind":"service-state-in-template","message":"template reads viewport.splitDirection from an injected service; OnPush will not see its changes","line":7,"file":"src/app/pages/visualisation-edit/visualisation-edit.component.html"},{"kind":"async-assignment","message":"this.userGroups assigned after await without markForCheck","line":204,"file":"src/app/pages/visualisation-edit/visualisation-edit.component.ts"},{"kind":"async-assignment","message":"this.areaInstances assigned after await without markForCheck","line":205,"file":"src/app/pages/visualisation-edit/visualisation-edit.component.ts"},{"kind":"async-assignment","message":"this.pages assigned after await without markForCheck","line":222,"file":"src/app/pages/visualisation-edit/visualisation-edit.component.ts"},{"kind":"async-assignment","message":"this.loaded assigned after await without markForCheck","line":249,"file":"src/app/pages/visualisation-edit/visualisation-edit.component.ts"}]},{"id":"src/app/shared/components/header/header.component.ts#HeaderComponent","name":"HeaderComponent","file":"src/app/shared/components/header/header.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-header","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/header/header.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/layouts/side-nav-inner-toolbar/side-nav-inner-toolbar.component.ts#SideNavInnerToolbarComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":3,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["fa-icon"],"warnings":[{"kind":"service-state-in-template","message":"template reads appService.title from an injected service; OnPush will not see its changes","line":9,"file":"src/app/shared/components/header/header.component.html"}]},{"id":"src/app/shared/components/login-form/login-form.component.ts#LoginFormComponent","name":"LoginFormComponent","file":"src/app/shared/components/login-form/login-form.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-login-form","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/login-form/login-form.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["dx-button","dx-check-box","dx-text-box","dx-validation-group","dx-validator","dxi-validation-rule","fa-icon"],"warnings":[]},{"id":"src/app/shared/components/side-navigation-menu/side-navigation-menu.component.ts#SideNavigationMenuComponent","name":"SideNavigationMenuComponent","file":"src/app/shared/components/side-navigation-menu/side-navigation-menu.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-side-navigation-menu","standalone":false,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/components/side-navigation-menu/side-navigation-menu.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/layouts/side-nav-inner-toolbar/side-nav-inner-toolbar.component.ts#SideNavInnerToolbarComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":3,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["dx-load-indicator","fa-icon"],"warnings":[]},{"id":"src/app/shared/config-menu/config-menu.component.ts#ConfigMenuComponent","name":"ConfigMenuComponent","file":"src/app/shared/config-menu/config-menu.component.ts","project":"automatica-web","projectAssigned":true,"selector":"p3-config-menu","standalone":false,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/config-menu/config-menu.component.html","line":1},"dependencies":[{"to":"src/app/shared/logic-block-picker/logic-block-picker.component.ts#LogicBlockPickerComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/pages/config/config.component.ts#ConfigComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/logic-editor/logic-editor.component.ts#LogicEditorComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["dx-menu"],"warnings":[]},{"id":"src/app/shared/config-tree/config-tree.component.ts#ConfigTreeComponent","name":"ConfigTreeComponent","file":"src/app/shared/config-tree/config-tree.component.ts","project":"automatica-web","projectAssigned":true,"selector":"p3-config-tree","standalone":false,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/config-tree/config-tree.component.html","line":1},"dependencies":[{"to":"src/app/shared/skeleton/skeleton.component.ts#SkeletonComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/pages/automations/automation-editor/automation-editor.component.ts#AutomationEditorComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/config/config.component.ts#ConfigComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/logic-editor/logic-editor.component.ts#LogicEditorComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/shading/shading-page/shading-page.component.ts#ShadingPageComponent","kind":"template","ambiguous":false},{"from":"src/app/shared/propertyeditor/propertyeditor.component.ts#PropertyEditorComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":11,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["dx-context-menu","dx-popover","dx-tooltip","dx-tree-list","dxi-column","dxo-load-panel","dxo-paging","dxo-scrolling","dxo-search-panel","dxo-selection","dxo-state-storing","fa-icon"],"warnings":[{"kind":"service-state-in-template","message":"template reads nodeInstanceService.nodeInstanceList from an injected service; OnPush will not see its changes (also lines 15)","line":3,"file":"src/app/shared/config-tree/config-tree.component.html"}]},{"id":"src/app/shared/logic-block-picker/logic-block-picker.component.ts#LogicBlockPickerComponent","name":"LogicBlockPickerComponent","file":"src/app/shared/logic-block-picker/logic-block-picker.component.ts","project":"automatica-web","projectAssigned":true,"selector":"p3-logic-block-picker","standalone":false,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/logic-block-picker/logic-block-picker.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/shared/config-menu/config-menu.component.ts#ConfigMenuComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":3,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["fa-icon"],"warnings":[]},{"id":"src/app/shared/node-value-selector/node-value-selector.component.ts#NodeValueSelectorComponent","name":"NodeValueSelectorComponent","file":"src/app/shared/node-value-selector/node-value-selector.component.ts","project":"automatica-web","projectAssigned":true,"selector":"node-value-selector","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/node-value-selector/node-value-selector.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/shared/propertyeditor/propertyeditor.component.ts#PropertyEditorComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":9,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["dx-box","dx-button","dx-text-box","dxi-item"],"warnings":[]},{"id":"src/app/shared/propertyeditor/learn-mode-dialog/learn-mode-dialog.component.ts#LearnModeDialogComponent","name":"LearnModeDialogComponent","file":"src/app/shared/propertyeditor/learn-mode-dialog/learn-mode-dialog.component.ts","project":"automatica-web","projectAssigned":true,"selector":"p3-learn-mode-dialog","standalone":false,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/propertyeditor/learn-mode-dialog/learn-mode-dialog.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/shared/propertyeditor/propertyeditor.component.ts#PropertyEditorComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":9,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["dx-button","dx-popup","dx-radio-group","dx-scroll-view","dx-select-box","dx-text-box"],"warnings":[]},{"id":"src/app/shared/propertyeditor/node-instance-ets-import/node-instance-import.component.ts#NodeInstanceImportComponent","name":"NodeInstanceImportComponent","file":"src/app/shared/propertyeditor/node-instance-ets-import/node-instance-import.component.ts","project":"automatica-web","projectAssigned":true,"selector":"node-instance-import","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/propertyeditor/node-instance-ets-import/node-instance-import.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/shared/propertyeditor/propertyeditor.component.ts#PropertyEditorComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":9,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["dx-file-uploader","dx-popup","dx-scroll-view","dx-text-box"],"warnings":[{"kind":"async-assignment","message":"this.isVisible assigned after await without markForCheck","line":71,"file":"src/app/shared/propertyeditor/node-instance-ets-import/node-instance-import.component.ts"}]},{"id":"src/app/shared/propertyeditor/propertyeditor.component.ts#PropertyEditorComponent","name":"PropertyEditorComponent","file":"src/app/shared/propertyeditor/propertyeditor.component.ts","project":"automatica-web","projectAssigned":true,"selector":"p3-propertyeditor","standalone":false,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/propertyeditor/propertyeditor.component.html","line":1},"dependencies":[{"to":"src/app/shared/config-tree/config-tree.component.ts#ConfigTreeComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/node-value-selector/node-value-selector.component.ts#NodeValueSelectorComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/propertyeditor/learn-mode-dialog/learn-mode-dialog.component.ts#LearnModeDialogComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/propertyeditor/node-instance-ets-import/node-instance-import.component.ts#NodeInstanceImportComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/radio-station-picker/radio-station-picker.component.ts#RadioStationPickerComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/skeleton/skeleton.component.ts#SkeletonComponent","kind":"template","ambiguous":false},{"to":"src/app/shared/visu-page-list/visu-page-list.component.ts#VisuPageListComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/pages/area-config/area-config.component.ts#AreaConfigComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/category-config/category-config.component.ts#CategoryConfigComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/config/config.component.ts#ConfigComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/logic-editor/logic-editor.component.ts#LogicEditorComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/satellite-config/satellite-config.component.ts#SatelliteConfigComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/user-config/user-config.component.ts#UserConfigComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/usergroup-config/usergroup-config.component.ts#UsergroupConfigComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/visualisation-edit/visualisation-edit.component.ts#VisualisationEditComponent","kind":"template","ambiguous":false}],"transitiveDependencies":7,"transitiveDependents":8,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["dx-button","dx-check-box","dx-color-box","dx-data-grid","dx-date-box","dx-drop-down-box","dx-list","dx-number-box","dx-popup","dx-scheduler","dx-scroll-view","dx-select-box","dx-text-area","dx-text-box","dx-tree-view","dx-validator","dxi-column","dxi-validation-rule","dxo-editing","dxo-group-panel","dxo-grouping","dxo-paging","dxo-scrolling","dxo-search-panel","dxo-selection","fa-icon"],"warnings":[]},{"id":"src/app/shared/radio-station-picker/radio-station-picker.component.ts#RadioStationPickerComponent","name":"RadioStationPickerComponent","file":"src/app/shared/radio-station-picker/radio-station-picker.component.ts","project":"automatica-web","projectAssigned":true,"selector":"radio-station-picker","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/radio-station-picker/radio-station-picker.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/shared/propertyeditor/propertyeditor.component.ts#PropertyEditorComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":9,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["dx-select-box","dx-tag-box","fa-icon"],"warnings":[{"kind":"async-assignment","message":"this.loadError assigned after await without markForCheck (also lines 59)","line":56,"file":"src/app/shared/radio-station-picker/radio-station-picker.component.ts"}]},{"id":"src/app/shared/ruleeditor/ruleeditor.component.ts#RuleEditorComponent","name":"RuleEditorComponent","file":"src/app/shared/ruleeditor/ruleeditor.component.ts","project":"automatica-web","projectAssigned":true,"selector":"p3-ruleeditor","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/ruleeditor/ruleeditor.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/pages/logic-editor/logic-editor.component.ts#LogicEditorComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["fa-icon"],"warnings":[{"kind":"input-mutation","message":"input page mutated in place; assign a new value instead (also lines 1210)","line":1032,"file":"src/app/shared/ruleeditor/ruleeditor.component.ts"}]},{"id":"src/app/shared/skeleton/skeleton.component.ts#SkeletonComponent","name":"SkeletonComponent","file":"src/app/shared/skeleton/skeleton.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-skeleton","standalone":false,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/skeleton/skeleton.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/pages/area-config/area-config.component.ts#AreaConfigComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/automations/automation-editor/automation-editor.component.ts#AutomationEditorComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/automations/automations-list/automations-list.component.ts#AutomationsListComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/automations/run-history/automation-run-history.component.ts#AutomationRunHistoryComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/category-config/category-config.component.ts#CategoryConfigComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/home/home.component.ts#HomeComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/license/license.component.ts#LicenseComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/logic-editor/logic-editor.component.ts#LogicEditorComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/logs/logs.component.ts#LogsComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/plugins/plugins.component.ts#PluginsComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/satellite-config/satellite-config.component.ts#SatelliteConfigComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/shading/shading-page/shading-page.component.ts#ShadingPageComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/system/system.component.ts#SystemComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/telegram-monitor/telegram-monitor.component.ts#TelegramMonitorComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/user-config/user-config.component.ts#UserConfigComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/usergroup-config/usergroup-config.component.ts#UsergroupConfigComponent","kind":"template","ambiguous":false},{"from":"src/app/pages/visualisation-edit/visualisation-edit.component.ts#VisualisationEditComponent","kind":"template","ambiguous":false},{"from":"src/app/shared/config-tree/config-tree.component.ts#ConfigTreeComponent","kind":"template","ambiguous":false},{"from":"src/app/shared/propertyeditor/propertyeditor.component.ts#PropertyEditorComponent","kind":"template","ambiguous":false},{"from":"src/app/visualization/mobile/mobile-container/mobile-container.component.ts#MobileContainerComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":21,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/shared/starting-overlay/starting-overlay.component.ts#StartingOverlayComponent","name":"StartingOverlayComponent","file":"src/app/shared/starting-overlay/starting-overlay.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-starting-overlay","standalone":false,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/starting-overlay/starting-overlay.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/app.component.ts#AppComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["dx-popup"],"warnings":[]},{"id":"src/app/shared/visu-page-list/visu-page-list.component.ts#VisuPageListComponent","name":"VisuPageListComponent","file":"src/app/shared/visu-page-list/visu-page-list.component.ts","project":"automatica-web","projectAssigned":true,"selector":"visu-page-list","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/visu-page-list/visu-page-list.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/shared/propertyeditor/propertyeditor.component.ts#PropertyEditorComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":9,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["dx-list"],"warnings":[{"kind":"async-assignment","message":"this.items assigned after await without markForCheck","line":52,"file":"src/app/shared/visu-page-list/visu-page-list.component.ts"}]},{"id":"src/app/shared/visu-page-selector/visu-page-selector.component.ts#VisuPageSelectorComponent","name":"VisuPageSelectorComponent","file":"src/app/shared/visu-page-selector/visu-page-selector.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-visu-page-selector","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/shared/visu-page-selector/visu-page-selector.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["dx-box","dx-button","dx-text-box","dxi-item"],"warnings":[]},{"id":"src/app/visualization/automations/automations-visu.component.ts#AutomationsVisuComponent","name":"AutomationsVisuComponent","file":"src/app/visualization/automations/automations-visu.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-automations-visu","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/visualization/automations/automations-visu.component.html","line":1},"dependencies":[{"to":"src/app/pages/automations/fields/automation-fields.ts#AutomationDaysPickerComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/automations/fields/automation-fields.ts#AutomationDurationInputComponent","kind":"template","ambiguous":false},{"to":"src/app/pages/automations/fields/automation-fields.ts#AutomationTimeInputComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":3,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["dx-button","dx-number-box","dx-select-box","dx-switch","dx-text-box","fa-icon"],"warnings":[{"kind":"service-state-in-template","message":"template reads ctx.optionText from an injected service; OnPush will not see its changes (also lines 68)","line":63,"file":"src/app/visualization/automations/automations-visu.component.html"},{"kind":"async-assignment","message":"this.automations assigned after await without markForCheck","line":79,"file":"src/app/visualization/automations/automations-visu.component.ts"},{"kind":"async-assignment","message":"this.failed assigned after await without markForCheck (also lines 83)","line":80,"file":"src/app/visualization/automations/automations-visu.component.ts"},{"kind":"async-assignment","message":"this.loaded assigned after await without markForCheck","line":85,"file":"src/app/visualization/automations/automations-visu.component.ts"}]},{"id":"src/app/visualization/mobile/mobile-container/container/container.component.ts#ContainerComponent","name":"ContainerComponent","file":"src/app/visualization/mobile/mobile-container/container/container.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-visualization-container","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/visualization/mobile/mobile-container/container/container.component.html","line":1},"dependencies":[{"to":"src/app/visualization/mobile/mobile-container/container/section/section.component.ts#SectionComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/visualization/mobile/mobile-container/mobile-container.component.ts#MobileContainerComponent","kind":"template","ambiguous":false}],"transitiveDependencies":3,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":3,"unmatchedElements":["dx-scroll-view"],"warnings":[]},{"id":"src/app/visualization/mobile/mobile-container/container/section/element/element.component.ts#ElementComponent","name":"ElementComponent","file":"src/app/visualization/mobile/mobile-container/container/section/element/element.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-visualization-element","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/visualization/mobile/mobile-container/container/section/element/element.component.html","line":1},"dependencies":[{"to":"src/app/base/visu/controls/visu-item.component.ts#VisuItemComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/visualization/mobile/mobile-container/container/section/section.component.ts#SectionComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":3,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/visualization/mobile/mobile-container/container/section/section.component.ts#SectionComponent","name":"SectionComponent","file":"src/app/visualization/mobile/mobile-container/container/section/section.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-visualization-section","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/visualization/mobile/mobile-container/container/section/section.component.html","line":1},"dependencies":[{"to":"src/app/visualization/mobile/mobile-container/container/section/element/element.component.ts#ElementComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/visualization/mobile/mobile-container/container/container.component.ts#ContainerComponent","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["fa-icon"],"warnings":[]},{"id":"src/app/visualization/mobile/mobile-container/mobile-container.component.ts#MobileContainerComponent","name":"MobileContainerComponent","file":"src/app/visualization/mobile/mobile-container/mobile-container.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-mobile-container","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/visualization/mobile/mobile-container/mobile-container.component.html","line":1},"dependencies":[{"to":"src/app/shared/skeleton/skeleton.component.ts#SkeletonComponent","kind":"template","ambiguous":false},{"to":"src/app/visualization/mobile/mobile-container/container/container.component.ts#ContainerComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":4,"unmatchedElements":[],"warnings":[{"kind":"async-assignment","message":"this.loaded assigned after await without markForCheck (also lines 115)","line":106,"file":"src/app/visualization/mobile/mobile-container/mobile-container.component.ts"},{"kind":"async-assignment","message":"this.pageGroupType assigned after await without markForCheck (also lines 148)","line":127,"file":"src/app/visualization/mobile/mobile-container/mobile-container.component.ts"},{"kind":"input-mutation","message":"input page mutated in place; assign a new value instead","line":197,"file":"src/app/visualization/mobile/mobile-container/mobile-container.component.ts"}]},{"id":"src/app/visualization/visualization.component.ts#VisualizationComponent","name":"VisualizationComponent","file":"src/app/visualization/visualization.component.ts","project":"automatica-web","projectAssigned":true,"selector":"app-visualization","standalone":false,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/visualization/visualization.component.html","line":1},"dependencies":[{"to":"src/app/layouts/side-nav-inner-toolbar/side-nav-inner-toolbar.component.ts#SideNavInnerToolbarComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":3,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["router-outlet"],"warnings":[{"kind":"async-assignment","message":"this.menuItems assigned after await without markForCheck","line":126,"file":"src/app/visualization/visualization.component.ts"}]}],"cycles":[["src/app/pages/automations/blocks/automation-action-list.component.ts#AutomationActionCardComponent","src/app/pages/automations/blocks/automation-action-list.component.ts#AutomationActionListComponent"],["src/app/pages/automations/blocks/automation-condition-list.component.ts#AutomationConditionCardComponent","src/app/pages/automations/blocks/automation-condition-list.component.ts#AutomationConditionListComponent"]]}</script>
+<script type="module">
+const report = JSON.parse(document.getElementById("report-data").textContent);
+const { components } = report;
+const byId = new Map(components.map((component) => [component.id, component]));
+
+const POPOVER_LIMIT = 50;
+const STATE_LABELS = { eager: "Eager", onpush: "OnPush" };
+const STATE_ORDER = { eager: 0, onpush: 1 };
+
+const $ = (selector) => document.querySelector(selector);
+const listView = $("#list-view");
+const detailView = $("#detail-view");
+const tbody = $("#rows");
+const filters = {
+  query: $("#query"),
+  project: $("#project"),
+  state: $("#state"),
+  ready: $("#ready"),
+};
+
+/** Filter values set by the summary boxes; "all" resets every filter. */
+const PRESETS = {
+  all: { query: "", project: "", state: "", ready: "" },
+  onpush: { state: "onpush", ready: "" },
+  eager: { state: "eager", ready: "" },
+  ready: { state: "", ready: "ready" },
+};
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
+}
+
+function detailHref(id) {
+  return `#/c/${encodeURIComponent(id)}`;
+}
+
+function stateBadge(component) {
+  return `<span class="badge ${component.changeDetection}">${STATE_LABELS[component.changeDetection]}</span>`;
+}
+
+function componentLink(component) {
+  return `<a href="${detailHref(component.id)}" title="${escapeHtml(component.file)}">${escapeHtml(component.name)}</a>`;
+}
+
+function byStateThenName(a, b) {
+  return STATE_ORDER[a.changeDetection] - STATE_ORDER[b.changeDetection] || compareValues(a.name, b.name) || compareValues(a.id, b.id);
+}
+
+function compareValues(a, b) {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
+function distinctComponents(ids) {
+  return [...new Set(ids)].map((id) => byId.get(id)).sort(byStateThenName);
+}
+
+/** Neighbour components, eager first; edges to one component with several kinds count once. */
+const neighbours = new Map(
+  components.map((component) => [
+    component.id,
+    {
+      dependents: distinctComponents(component.dependents.map(({ from }) => from)),
+      dependencies: distinctComponents(component.dependencies.map(({ to }) => to)),
+    },
+  ]),
+);
+
+const searchText = new Map(
+  components.map((component) => [
+    component.id,
+    `${component.name}\n${component.selector ?? ""}\n${component.file}`.toLowerCase(),
+  ]),
+);
+
+function renderHeader() {
+  const { meta } = report;
+  document.title = `${meta.workspace} - OnPush migration`;
+  $("#workspace").textContent = meta.workspace;
+  const commit = meta.gitCommit === null
+    ? "not a git repository"
+    : `commit <code title="${escapeHtml(meta.gitCommit)}">${escapeHtml(meta.gitCommit.slice(0, 10))}</code>`;
+  $("#meta").innerHTML = [
+    `Angular ${escapeHtml(meta.angularVersion)}`,
+    commit,
+    `generated ${escapeHtml(new Date(meta.generatedAt).toLocaleString())}`,
+  ].join(" &middot; ");
+}
+
+function renderSummary() {
+  const { total, eager, onpush, ready, perWave, cycles } = report.meta.counts;
+  const percent = total === 0 ? 0 : Math.round((onpush / total) * 100);
+  const statContent = (label, value, note) =>
+    `<span class="stat-value">${value}</span><span class="stat-label">${label}</span>${note}`;
+  const stat = (label, value) => `<div class="stat">${statContent(label, value, "")}</div>`;
+  const presetStat = (preset, label, value, note = "") =>
+    `<button type="button" class="stat" data-preset="${preset}">${statContent(label, value, note)}</button>`;
+  const waves = Object.entries(perWave).sort(([a], [b]) => Number(a) - Number(b));
+  const largestWave = Math.max(1, ...waves.map(([, count]) => count));
+  const waveRows = waves
+    .map(
+      ([wave, count]) =>
+        `<div class="wave-row"><span>Wave ${wave}</span><span class="wave-bar"><span style="width:${(count / largestWave) * 100}%"></span></span><span class="num">${count}</span></div>`,
+    )
+    .join("");
+  $("#summary").innerHTML = `
+    <div class="stats">
+      ${presetStat("all", "components", total)}
+      ${presetStat("onpush", "OnPush", `${percent}%`, `<span class="meter" title="${onpush} of ${total} OnPush"><span style="width:${percent}%"></span></span>`)}
+      ${presetStat("eager", "eager", eager)}
+      ${presetStat("ready", "ready now", ready)}
+      ${stat("cycle groups", cycles)}
+    </div>
+    <div class="waves">
+      <h2>Eager components per migration wave</h2>
+      ${waveRows || '<p class="muted">No eager components left.</p>'}
+    </div>`;
+}
+
+function countCell(component, list) {
+  const count = neighbours.get(component.id)[list].length;
+  const content = count === 0
+    ? '<span class="muted">0</span>'
+    : `<button type="button" class="count" data-list="${list}" aria-haspopup="true">${count}</button>`;
+  return `<td class="num">${content}</td>`;
+}
+
+function rowHtml(component) {
+  return `<tr data-id="${escapeHtml(component.id)}">
+    <td class="name">${componentLink(component)}<span class="sub">${escapeHtml(component.project)}</span></td>
+    <td>${stateBadge(component)}</td>
+    <td>${component.ready ? '<span class="badge ready">ready</span>' : ""}</td>
+    <td class="num">${component.wave ?? ""}</td>
+    ${countCell(component, "dependents")}
+    <td class="num">${component.transitiveDependents}</td>
+    ${countCell(component, "dependencies")}
+    <td class="num">${component.transitiveDependencies}</td>
+    <td class="num">${component.warnings.length || ""}</td>
+  </tr>`;
+}
+
+const rows = (() => {
+  const template = document.createElement("template");
+  template.innerHTML = components.map(rowHtml).join("");
+  return new Map([...template.content.children].map((row) => [row.dataset.id, row]));
+})();
+
+/** `value` may return null for "not applicable", which sorts last in both directions. */
+const SORTS = {
+  name: { value: (c) => c.name, firstDirection: 1 },
+  state: { value: (c) => STATE_ORDER[c.changeDetection], firstDirection: 1 },
+  ready: { value: (c) => (c.ready ? 1 : 0), firstDirection: -1 },
+  wave: { value: (c) => c.wave, firstDirection: 1 },
+  dependents: { value: (c) => neighbours.get(c.id).dependents.length, firstDirection: -1 },
+  transitiveDependents: { value: (c) => c.transitiveDependents, firstDirection: -1 },
+  dependencies: { value: (c) => neighbours.get(c.id).dependencies.length, firstDirection: -1 },
+  transitiveDependencies: { value: (c) => c.transitiveDependencies, firstDirection: -1 },
+  warnings: { value: (c) => c.warnings.length, firstDirection: -1 },
+};
+
+const sort = { key: "ready", direction: -1 };
+
+function comparator({ key, direction }) {
+  const { value } = SORTS[key];
+  return (a, b) => {
+    const va = value(a);
+    const vb = value(b);
+    if (va !== vb) {
+      if (va === null) return 1;
+      if (vb === null) return -1;
+      return compareValues(va, vb) * direction;
+    }
+    // Among equals, the components that unblock the most others come first.
+    return b.transitiveDependents - a.transitiveDependents || compareValues(a.name, b.name) || compareValues(a.id, b.id);
+  };
+}
+
+// Already-migrated components are neither ready nor blocked, so "not ready" means eager and blocked.
+function matchesReadiness(component) {
+  switch (filters.ready.value) {
+    case "ready":
+      return component.ready;
+    case "not-ready":
+      return component.changeDetection === "eager" && !component.ready;
+    default:
+      return true;
+  }
+}
+
+function matchesFilters(component) {
+  const query = filters.query.value.trim().toLowerCase();
+  return (
+    (filters.state.value === "" || component.changeDetection === filters.state.value) &&
+    (filters.project.value === "" || component.project === filters.project.value) &&
+    matchesReadiness(component) &&
+    (query === "" || searchText.get(component.id).includes(query))
+  );
+}
+
+function renderRows() {
+  hidePopover();
+  const shown = components.filter(matchesFilters).sort(comparator(sort));
+  tbody.replaceChildren(...shown.map((component) => rows.get(component.id)));
+  $("#match-count").textContent = `${shown.length} of ${components.length} components`;
+  $("#empty").hidden = shown.length > 0;
+  for (const button of document.querySelectorAll("thead [data-sort]")) {
+    const th = button.parentElement;
+    if (button.dataset.sort === sort.key) {
+      th.setAttribute("aria-sort", sort.direction === 1 ? "ascending" : "descending");
+    } else {
+      th.removeAttribute("aria-sort");
+    }
+  }
+  for (const box of document.querySelectorAll("[data-preset]")) {
+    const preset = Object.entries(PRESETS[box.dataset.preset]);
+    box.setAttribute("aria-pressed", String(preset.every(([filter, value]) => filters[filter].value === value)));
+  }
+}
+
+function renderProjectOptions() {
+  const counts = new Map();
+  for (const { project } of components) {
+    counts.set(project, (counts.get(project) ?? 0) + 1);
+  }
+  const options = [...counts].sort(([a], [b]) => compareValues(a, b)).map(([project, count]) => {
+    const option = document.createElement("option");
+    option.value = project;
+    option.textContent = `${project} (${count})`;
+    return option;
+  });
+  filters.project.append(...options);
+}
+
+const popover = document.createElement("div");
+popover.className = "popover";
+popover.hidden = true;
+let popoverAnchor = null;
+let hideTimer;
+
+function showPopover(button) {
+  clearTimeout(hideTimer);
+  if (popoverAnchor === button && !popover.hidden) return;
+  const component = byId.get(button.closest("tr").dataset.id);
+  const list = button.dataset.list;
+  const related = neighbours.get(component.id)[list];
+  const items = related
+    .slice(0, POPOVER_LIMIT)
+    .map((other) => `<li>${stateBadge(other)} ${componentLink(other)} <span class="muted">${escapeHtml(other.project)}</span></li>`)
+    .join("");
+  const more = related.length > POPOVER_LIMIT
+    ? `<a class="more" href="${detailHref(component.id)}">+${related.length - POPOVER_LIMIT} more in the details</a>`
+    : "";
+  const title = `${list === "dependents" ? "Used by" : "Uses"} ${related.length} ${related.length === 1 ? "component" : "components"}`;
+  popover.innerHTML = `<div class="popover-title">${title}</div><ul>${items}</ul>${more}`;
+  popoverAnchor = button;
+  // Inside the cell so that Tab moves from the count into the list.
+  button.after(popover);
+  popover.hidden = false;
+  placePopover(button);
+}
+
+function placePopover(button) {
+  const anchor = button.getBoundingClientRect();
+  const margin = 8;
+  const { offsetWidth: width, offsetHeight: height } = popover;
+  const left = Math.max(margin, Math.min(anchor.right - width, window.innerWidth - width - margin));
+  const fitsBelow = anchor.bottom + height + margin <= window.innerHeight;
+  popover.style.left = `${left}px`;
+  popover.style.top = `${fitsBelow ? anchor.bottom + 4 : Math.max(margin, anchor.top - height - 4)}px`;
+}
+
+function hidePopover() {
+  clearTimeout(hideTimer);
+  popover.hidden = true;
+  popoverAnchor = null;
+}
+
+function scheduleHidePopover() {
+  clearTimeout(hideTimer);
+  hideTimer = setTimeout(hidePopover, 200);
+}
+
+function onPopoverTarget(event, handler) {
+  const button = event.target.closest(".count");
+  if (button !== null) {
+    handler(button);
+  } else if (event.target.closest(".popover") !== null) {
+    clearTimeout(hideTimer);
+  }
+}
+
+function attachListListeners() {
+  $("#filters").addEventListener("input", renderRows);
+  $("#summary").addEventListener("click", (event) => {
+    const preset = event.target.closest("[data-preset]")?.dataset.preset;
+    if (preset === undefined) return;
+    for (const [filter, value] of Object.entries(PRESETS[preset])) {
+      filters[filter].value = value;
+    }
+    renderRows();
+  });
+  $("thead").addEventListener("click", (event) => {
+    const key = event.target.closest("[data-sort]")?.dataset.sort;
+    if (key === undefined) return;
+    sort.direction = sort.key === key ? -sort.direction : SORTS[key].firstDirection;
+    sort.key = key;
+    renderRows();
+  });
+  tbody.addEventListener("mouseover", (event) => onPopoverTarget(event, showPopover));
+  tbody.addEventListener("focusin", (event) => onPopoverTarget(event, showPopover));
+  tbody.addEventListener("click", (event) => onPopoverTarget(event, showPopover));
+  tbody.addEventListener("mouseout", (event) => {
+    if (event.target.closest(".count, .popover") !== null) scheduleHidePopover();
+  });
+  tbody.addEventListener("focusout", scheduleHidePopover);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && popoverAnchor !== null) {
+      // Focus first: focusing the anchor while the popover is hidden would show it again.
+      popoverAnchor.focus();
+      hidePopover();
+    }
+  });
+  const followAnchor = () => {
+    if (popoverAnchor !== null) placePopover(popoverAnchor);
+  };
+  window.addEventListener("scroll", followAnchor, { passive: true });
+  window.addEventListener("resize", followAnchor);
+}
+
+function edgeList(edges, otherId, emptyText) {
+  if (edges.length === 0) return `<p class="muted">${emptyText}</p>`;
+  const items = edges
+    .map((edge) => ({ edge, other: byId.get(otherId(edge)) }))
+    .sort((a, b) => byStateThenName(a.other, b.other) || compareValues(a.edge.kind, b.edge.kind))
+    .map(({ edge, other }) => {
+      const ambiguous = edge.ambiguous
+        ? ' <span class="tag ambiguous" title="The template element also matches other components\' selectors">ambiguous</span>'
+        : "";
+      return `<li>${stateBadge(other)} ${componentLink(other)} <span class="tag">${edge.kind}</span>${ambiguous}<span class="sub">${escapeHtml(other.project)}</span></li>`;
+    })
+    .join("");
+  return `<ul class="edges">${items}</ul>`;
+}
+
+function readiness(component) {
+  if (component.changeDetection === "onpush") return "already OnPush";
+  if (component.ready) {
+    return component.cycleId === null
+      ? "yes, all dependencies are OnPush"
+      : "yes, together with its cycle group: all dependencies outside the group are OnPush";
+  }
+  const blockers = component.dependencies
+    .map(({ to }) => byId.get(to))
+    .filter((other) => other.changeDetection === "eager" && (component.cycleId === null || other.cycleId !== component.cycleId));
+  const count = new Set(blockers).size;
+  return count === 0 ? "no" : `no, waiting for ${count} eager ${count === 1 ? "dependency" : "dependencies"}`;
+}
+
+function detailHtml(component) {
+  const fact = (label, value) => `<dt>${label}</dt><dd>${value}</dd>`;
+  const code = (text) => `<code>${escapeHtml(text)}</code>`;
+  const { dependents, dependencies } = neighbours.get(component.id);
+  const cycle = component.cycleId === null
+    ? ""
+    : `<h3>Cycle group ${component.cycleId}</h3><p class="muted">Members migrate together.</p><ul class="edges">${report.cycles[component.cycleId]
+        .map((id) => byId.get(id))
+        .map((member) => `<li>${stateBadge(member)} ${componentLink(member)}</li>`)
+        .join("")}</ul>`;
+  const warnings = component.warnings.length === 0
+    ? '<p class="muted">None.</p>'
+    : `<table class="warnings"><thead><tr><th>Kind</th><th>Message</th><th>Location</th></tr></thead><tbody>${component.warnings
+        .map((w) => `<tr><td><span class="tag">${escapeHtml(w.kind)}</span></td><td>${escapeHtml(w.message)}</td><td>${code(`${w.file}:${w.line}`)}</td></tr>`)
+        .join("")}</tbody></table>`;
+  const unmatched = component.unmatchedElements.length === 0
+    ? ""
+    : `<h3>Unmatched elements</h3><p class="muted">Custom elements in the template that match no component selector.</p><p>${component.unmatchedElements.map(code).join(" ")}</p>`;
+  const explicit = component.changeDetectionExplicit ? "explicit" : "implicit default";
+  return `
+    <a class="back" href="#/">&larr; All components</a>
+    <h2 class="detail-title">${escapeHtml(component.name)} ${stateBadge(component)}${component.ready ? ' <span class="badge ready">ready</span>' : ""}</h2>
+    <dl class="facts">
+      ${fact("Change detection", `${STATE_LABELS[component.changeDetection]} (${explicit})`)}
+      ${fact("Ready to migrate", readiness(component))}
+      ${fact("Wave", component.wave ?? "-")}
+      ${fact("Project", `${escapeHtml(component.project)}${component.projectAssigned ? "" : ' <span class="muted">(not in angular.json)</span>'}`)}
+      ${fact("File", code(component.file))}
+      ${fact("Selector", component.selector === null ? '<span class="muted">none</span>' : code(component.selector))}
+      ${fact("Template", code(`${component.template.file}:${component.template.line}`))}
+      ${fact("Standalone", component.standalone ? "yes" : "no")}
+      ${fact("Dependents", `${dependents.length} direct, ${component.transitiveDependents} transitive`)}
+      ${fact("Dependencies", `${dependencies.length} direct, ${component.transitiveDependencies} transitive`)}
+    </dl>
+    ${cycle}
+    <h3>Warnings (${component.warnings.length})</h3>
+    ${warnings}
+    ${unmatched}
+    <div class="columns">
+      <div><h3>Dependencies (${dependencies.length})</h3>${edgeList(component.dependencies, (edge) => edge.to, "Uses no other components.")}</div>
+      <div><h3>Dependents (${dependents.length})</h3>${edgeList(component.dependents, (edge) => edge.from, "Not used by other components.")}</div>
+    </div>`;
+}
+
+let listScrollY = 0;
+
+function route() {
+  hidePopover();
+  const match = /^#\/c\/(.+)$/.exec(location.hash);
+  if (match === null) {
+    detailView.hidden = true;
+    listView.hidden = false;
+    window.scrollTo(0, listScrollY);
+    return;
+  }
+  if (!listView.hidden) listScrollY = window.scrollY;
+  const id = decodeURIComponent(match[1]);
+  const component = byId.get(id);
+  detailView.innerHTML = component === undefined
+    ? `<a class="back" href="#/">&larr; All components</a><p>No component with id ${escapeHtml(id)} in this report.</p>`
+    : detailHtml(component);
+  listView.hidden = true;
+  detailView.hidden = false;
+  window.scrollTo(0, 0);
+}
+
+history.scrollRestoration = "manual";
+renderHeader();
+renderSummary();
+renderProjectOptions();
+renderRows();
+attachListListeners();
+window.addEventListener("hashchange", route);
+route();
+
+</script>
+</body>
+</html>

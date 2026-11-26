@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>OnPush migration report</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #f6f7f9;
+  --text: #1c2128;
+  --muted: #5f6b7a;
+  --border: #dde1e6;
+  --accent: #2457c5;
+  --row-hover: #f0f4fb;
+  --eager-bg: #fdf0d5;
+  --eager-text: #8a4b00;
+  --onpush-bg: #dcf3e3;
+  --onpush-text: #1a6b3a;
+  --ready-bg: #dde8fd;
+  --ready-text: #1f4fa8;
+  --ambiguous-bg: #f1e4fb;
+  --ambiguous-text: #6c2c96;
+  --bar: #4f7fd9;
+  --shadow: 0 6px 24px rgb(15 23 42 / 0.16);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171c;
+    --surface: #1c2027;
+    --text: #e3e7ec;
+    --muted: #97a1ad;
+    --border: #2f3540;
+    --accent: #8ab4ff;
+    --row-hover: #1f2631;
+    --eager-bg: #47320d;
+    --eager-text: #f7c96b;
+    --onpush-bg: #173a25;
+    --onpush-text: #7fdc9f;
+    --ready-bg: #1d3157;
+    --ready-text: #a9c6ff;
+    --ambiguous-bg: #3b2450;
+    --ambiguous-text: #d7b0f5;
+    --bar: #5d8ee8;
+    --shadow: 0 6px 24px rgb(0 0 0 / 0.5);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+code {
+  font: 12.5px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+h1 .muted {
+  font-weight: 400;
+}
+
+h2 {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+
+h3 {
+  font-size: 14px;
+  margin: 24px 0 8px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.page-header,
+main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.page-header {
+  padding-top: 20px;
+  padding-bottom: 12px;
+}
+
+main {
+  padding-bottom: 48px;
+}
+
+.page-header p {
+  margin: 4px 0 0;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+  align-content: start;
+}
+
+.stat,
+.waves {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+button.stat {
+  display: flex;
+  flex-direction: column;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+button.stat:hover {
+  border-color: var(--accent);
+}
+
+button.stat:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button.stat[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  background: var(--row-hover);
+}
+
+.stat-value,
+.stat-label {
+  display: block;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  color: var(--muted);
+}
+
+.meter,
+.wave-bar {
+  display: block;
+  height: 6px;
+  margin-top: 6px;
+  border-radius: 3px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.meter span,
+.wave-bar span {
+  display: block;
+  height: 100%;
+  background: var(--bar);
+}
+
+.meter span {
+  background: var(--onpush-text);
+}
+
+.wave-row {
+  display: grid;
+  grid-template-columns: 56px 1fr 40px;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wave-row .wave-bar {
+  height: 10px;
+  margin: 0;
+}
+
+.filters td {
+  background: var(--surface);
+  vertical-align: middle;
+}
+
+.filters input,
+.filters select {
+  font: inherit;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.name-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.name-filters input {
+  flex: 1 1 160px;
+}
+
+.name-filters select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+#match-count {
+  white-space: nowrap;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 6px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.components {
+  min-width: 860px;
+}
+
+.components thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.components thead th {
+  background: var(--surface);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+th.group {
+  text-align: center;
+  color: var(--muted);
+  font-weight: 500;
+  border-bottom: none;
+}
+
+th button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+th[aria-sort] button {
+  color: var(--accent);
+}
+
+th[aria-sort="ascending"] button::after {
+  content: " \25B2";
+  font-size: 10px;
+}
+
+th[aria-sort="descending"] button::after {
+  content: " \25BC";
+  font-size: 10px;
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.components tbody tr:hover {
+  background: var(--row-hover);
+}
+
+.name .sub,
+.edges .sub {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.badge,
+.tag {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.badge.eager {
+  background: var(--eager-bg);
+  color: var(--eager-text);
+}
+
+.badge.onpush {
+  background: var(--onpush-bg);
+  color: var(--onpush-text);
+}
+
+.badge.ready {
+  background: var(--ready-bg);
+  color: var(--ready-text);
+}
+
+.tag {
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.tag.ambiguous {
+  border-color: transparent;
+  background: var(--ambiguous-bg);
+  color: var(--ambiguous-text);
+}
+
+button.count {
+  font: inherit;
+  color: var(--accent);
+  background: none;
+  border: none;
+  border-bottom: 1px dotted var(--accent);
+  padding: 0;
+  cursor: pointer;
+}
+
+.popover {
+  position: fixed;
+  z-index: 10;
+  width: 400px;
+  max-width: calc(100vw - 16px);
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 8px 0;
+  text-align: left;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.popover-title {
+  padding: 0 12px 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.popover ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.popover li {
+  padding: 2px 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.popover .more {
+  display: block;
+  padding: 4px 12px 0;
+}
+
+.empty {
+  padding: 24px 0;
+  text-align: center;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.detail-title {
+  font-size: 20px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+  margin: 12px 0 0;
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 0 32px;
+}
+
+.edges {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.edges li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.warnings th {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+@media (max-width: 760px) {
+  .summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+<body>
+<header class="page-header">
+  <h1><span id="workspace"></span> <span class="muted">OnPush migration</span></h1>
+  <p id="meta" class="muted"></p>
+</header>
+<main>
+  <section id="list-view">
+    <div id="summary" class="summary"></div>
+    <table class="components">
+      <thead>
+        <tr>
+          <th rowspan="2"><button type="button" data-sort="name">Component</button></th>
+          <th rowspan="2"><button type="button" data-sort="state">State</button></th>
+          <th rowspan="2"><button type="button" data-sort="ready">Ready</button></th>
+          <th rowspan="2" class="num"><button type="button" data-sort="wave">Wave</button></th>
+          <th colspan="2" class="group">Dependents</th>
+          <th colspan="2" class="group">Dependencies</th>
+          <th rowspan="2" class="num"><button type="button" data-sort="warnings">Warnings</button></th>
+        </tr>
+        <tr>
+          <th class="num"><button type="button" data-sort="dependents">direct</button></th>
+          <th class="num"><button type="button" data-sort="transitiveDependents">transitive</button></th>
+          <th class="num"><button type="button" data-sort="dependencies">direct</button></th>
+          <th class="num"><button type="button" data-sort="transitiveDependencies">transitive</button></th>
+        </tr>
+        <tr id="filters" class="filters">
+          <td>
+            <div class="name-filters">
+              <input id="query" type="search" placeholder="Search name, selector or file" aria-label="Search name, selector or file">
+              <select id="project" aria-label="Project">
+                <option value="">All projects</option>
+              </select>
+            </div>
+          </td>
+          <td>
+            <select id="state" aria-label="Change detection">
+              <option value="">All states</option>
+              <option value="eager">Eager</option>
+              <option value="onpush">OnPush</option>
+            </select>
+          </td>
+          <td>
+            <select id="ready" aria-label="Ready to migrate">
+              <option value="">All</option>
+              <option value="ready">Ready</option>
+              <option value="not-ready">Not ready</option>
+            </select>
+          </td>
+          <td colspan="6" class="num"><output id="match-count" class="muted"></output></td>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="empty" class="empty muted" hidden>No components match the filters.</p>
+  </section>
+  <section id="detail-view" hidden></section>
+</main>
+<script id="report-data" type="application/json">{"meta":{"generatedAt":"2026-11-18T15:23:09.147Z","workspace":"heddendorp__section-app-client","angularVersion":"22.0.6","gitCommit":"4a3317b852a0e2b588b1c8995d99963f4752babc","counts":{"total":126,"eager":35,"onpush":91,"ready":19,"perWave":{"0":19,"1":11,"2":5},"cycles":0}},"components":[{"id":"src/app/app.component.ts#AppComponent","name":"AppComponent","file":"src/app/app.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-root","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/app.component.html","line":1},"dependencies":[{"to":"src/app/components/nav/nav.component.ts#NavComponent","kind":"template","ambiguous":false},{"to":"src/app/components/navigation/navigation.component.ts#NavigationComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/footer/footer.component.ts#FooterComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["router-outlet"],"warnings":[]},{"id":"src/app/components/auth-button/auth-button.component.ts#AuthButtonComponent","name":"AuthButtonComponent","file":"src/app/components/auth-button/auth-button.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-auth-button","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/auth-button/auth-button.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/components/nav/nav.component.ts#NavComponent","kind":"template","ambiguous":false},{"from":"src/app/components/navigation/navigation.component.ts#NavigationComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":3,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-icon"],"warnings":[{"kind":"async-assignment","message":"this.userPicture assigned inside subscribe() callback without markForCheck","line":69,"file":"src/app/components/auth-button/auth-button.component.ts"}]},{"id":"src/app/components/dynamicForms/form-builder/create-form-field-dialog/create-form-field-dialog.component.ts#CreateFormFieldDialogComponent","name":"CreateFormFieldDialogComponent","file":"src/app/components/dynamicForms/form-builder/create-form-field-dialog/create-form-field-dialog.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-create-form-field-dialog","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/dynamicForms/form-builder/create-form-field-dialog/create-form-field-dialog.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-dialog-actions","mat-dialog-content","mat-form-field","mat-icon","mat-label","mat-option","mat-select"],"warnings":[]},{"id":"src/app/components/dynamicForms/form-builder/form-builder.component.ts#FormBuilderComponent","name":"FormBuilderComponent","file":"src/app/components/dynamicForms/form-builder/form-builder.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-form-builder","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/dynamicForms/form-builder/form-builder.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/settings/tabs/registration-data-settings-tab/registration-data-settings-tab.component.ts#RegistrationDataSettingsTabComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/components/dynamicForms/form-display/form-display.component.ts#FormDisplayComponent","name":"FormDisplayComponent","file":"src/app/components/dynamicForms/form-display/form-display.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-form-display","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/dynamicForms/form-display/form-display.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/profile/pages/new-user-page/new-user-page.component.ts#NewUserPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-error","mat-form-field","mat-label","mat-option","mat-select"],"warnings":[]},{"id":"src/app/components/expired-page/expired-page.component.ts#ExpiredPageComponent","name":"ExpiredPageComponent","file":"src/app/components/expired-page/expired-page.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-expired-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/expired-page/expired-page.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/nav/nav.component.ts#NavComponent","name":"NavComponent","file":"src/app/components/nav/nav.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-nav","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/nav/nav.component.html","line":1},"dependencies":[{"to":"src/app/components/auth-button/auth-button.component.ts#AuthButtonComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/app.component.ts#AppComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/components/navigation/navigation.component.ts#NavigationComponent","name":"NavigationComponent","file":"src/app/components/navigation/navigation.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-navigation","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/navigation/navigation.component.html","line":1},"dependencies":[{"to":"src/app/components/auth-button/auth-button.component.ts#AuthButtonComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/app.component.ts#AppComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/components/page-not-found/page-not-found.component.ts#PageNotFoundComponent","name":"PageNotFoundComponent","file":"src/app/components/page-not-found/page-not-found.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-page-not-found","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/page-not-found/page-not-found.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/components/user-grid/grid-list-filter/grid-list-filter.component.ts#GridListFilterComponent","name":"GridListFilterComponent","file":"src/app/components/user-grid/grid-list-filter/grid-list-filter.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-grid-list-filter","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/user-grid/grid-list-filter/grid-list-filter.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-list-option","mat-selection-list"],"warnings":[]},{"id":"src/app/components/user-grid/user-grid/user-grid.component.ts#UserGridComponent","name":"UserGridComponent","file":"src/app/components/user-grid/user-grid/user-grid.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-user-grid","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/components/user-grid/user-grid/user-grid.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/tenant/pages/tenant-users-page/tenant-users-page.component.ts#TenantUsersPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ag-grid-angular","mat-autocomplete","mat-form-field","mat-hint","mat-label","mat-option"],"warnings":[]},{"id":"src/app/modules/event-templates/components/change-template-category-dialog/change-template-category-dialog.component.ts#ChangeTemplateCategoryDialogComponent","name":"ChangeTemplateCategoryDialogComponent","file":"src/app/modules/event-templates/components/change-template-category-dialog/change-template-category-dialog.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-change-template-category-dialog","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/event-templates/components/change-template-category-dialog/change-template-category-dialog.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-dialog-actions","mat-dialog-content","mat-form-field","mat-label","mat-option","mat-select"],"warnings":[]},{"id":"src/app/modules/event-templates/components/create-event-dialog/create-event-dialog.component.ts#CreateEventDialogComponent","name":"CreateEventDialogComponent","file":"src/app/modules/event-templates/components/create-event-dialog/create-event-dialog.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-create-event-dialog","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/event-templates/components/create-event-dialog/create-event-dialog.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-checkbox","mat-dialog-actions","mat-dialog-content","mat-error","mat-form-field","mat-hint","mat-label","mat-option","mat-select"],"warnings":[]},{"id":"src/app/modules/event-templates/components/event-form-dialog/event-form-dialog.component.ts#EventFormDialogComponent","name":"EventFormDialogComponent","file":"src/app/modules/event-templates/components/event-form-dialog/event-form-dialog.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-event-form-dialog","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/event-templates/components/event-form-dialog/event-form-dialog.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/location-autocomplete/location-autocomplete.component.ts#LocationAutocompleteComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-dialog-actions","mat-dialog-content","mat-error","mat-form-field","mat-hint","mat-label","mat-option","mat-select"],"warnings":[]},{"id":"src/app/modules/event-templates/components/finance-planner/finance-planner-price-model/finance-planner-price-model.component.ts#FinancePlannerPriceModelComponent","name":"FinancePlannerPriceModelComponent","file":"src/app/modules/event-templates/components/finance-planner/finance-planner-price-model/finance-planner-price-model.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-finance-planner-price-model","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/event-templates/components/finance-planner/finance-planner-price-model/finance-planner-price-model.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/event-templates/components/finance-planner/finance-planner.component.ts#FinancePlannerComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/event-templates/components/finance-planner/finance-planner.component.ts#FinancePlannerComponent","name":"FinancePlannerComponent","file":"src/app/modules/event-templates/components/finance-planner/finance-planner.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-finance-planner","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/event-templates/components/finance-planner/finance-planner.component.html","line":1},"dependencies":[{"to":"src/app/modules/event-templates/components/finance-planner/finance-planner-price-model/finance-planner-price-model.component.ts#FinancePlannerPriceModelComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/modules/event-templates/pages/template-details-page/template-details-page.component.ts#TemplateDetailsPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-checkbox","mat-form-field","mat-icon","mat-label"],"warnings":[]},{"id":"src/app/modules/event-templates/components/new-finance-entry-dialog/new-finance-entry-dialog.component.ts#NewFinanceEntryDialogComponent","name":"NewFinanceEntryDialogComponent","file":"src/app/modules/event-templates/components/new-finance-entry-dialog/new-finance-entry-dialog.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-new-finance-entry-dialog","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/event-templates/components/new-finance-entry-dialog/new-finance-entry-dialog.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-checkbox","mat-dialog-actions","mat-dialog-content","mat-form-field","mat-label","mat-option","mat-select"],"warnings":[]},{"id":"src/app/modules/event-templates/components/template-list-entry/template-list-entry.component.ts#TemplateListEntryComponent","name":"TemplateListEntryComponent","file":"src/app/modules/event-templates/components/template-list-entry/template-list-entry.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-template-list-entry","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/event-templates/components/template-list-entry/template-list-entry.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/event-templates/components/template-ratings/template-ratings.component.ts#TemplateRatingsComponent","name":"TemplateRatingsComponent","file":"src/app/modules/event-templates/components/template-ratings/template-ratings.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-template-ratings","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/event-templates/components/template-ratings/template-ratings.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/rating-item/rating-item.component.ts#RatingItemComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/modules/event-templates/pages/template-details-page/template-details-page.component.ts#TemplateDetailsPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/event-templates/pages/template-details-page/template-details-page.component.ts#TemplateDetailsPageComponent","name":"TemplateDetailsPageComponent","file":"src/app/modules/event-templates/pages/template-details-page/template-details-page.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-template-details-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/event-templates/pages/template-details-page/template-details-page.component.html","line":1},"dependencies":[{"to":"src/app/modules/event-templates/components/finance-planner/finance-planner.component.ts#FinancePlannerComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/event-templates/components/template-ratings/template-ratings.component.ts#TemplateRatingsComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/back-button/back-button.component.ts#BackButtonComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":6,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-accordion","mat-card","mat-card-actions","mat-card-content","mat-card-header","mat-card-title","mat-expansion-panel","mat-expansion-panel-header","mat-icon","mat-nav-list","mat-panel-title","mat-progress-bar"],"warnings":[]},{"id":"src/app/modules/event-templates/pages/template-list-page/template-list-page.component.ts#TemplateListPageComponent","name":"TemplateListPageComponent","file":"src/app/modules/event-templates/pages/template-list-page/template-list-page.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-template-list-page","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/event-templates/pages/template-list-page/template-list-page.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/reactive-toolbar/reactive-toolbar.component.ts#ReactiveToolbarComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-accordion","mat-expansion-panel","mat-expansion-panel-header","mat-form-field","mat-icon","mat-nav-list","mat-panel-description","mat-panel-title","mat-progress-bar","mat-toolbar"],"warnings":[]},{"id":"src/app/modules/events/components/add-cost-item-dialog/add-cost-item-dialog.component.ts#AddCostItemDialogComponent","name":"AddCostItemDialogComponent","file":"src/app/modules/events/components/add-cost-item-dialog/add-cost-item-dialog.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-add-cost-item-dialog","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/events/components/add-cost-item-dialog/add-cost-item-dialog.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-dialog-actions","mat-dialog-content","mat-form-field","mat-label"],"warnings":[]},{"id":"src/app/modules/events/components/event-calendar/event-calendar-day-dialog/event-calendar-day-dialog.ts#EventCalendarDayDialogComponent","name":"EventCalendarDayDialogComponent","file":"src/app/modules/events/components/event-calendar/event-calendar-day-dialog/event-calendar-day-dialog.ts","project":"legacy-app","projectAssigned":true,"selector":"app-event-calendar-day-dialog","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/events/components/event-calendar/event-calendar-day-dialog/event-calendar-day-dialog.html","line":1},"dependencies":[{"to":"src/app/modules/events/components/events-list/events-list.component.ts#EventsListComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":3,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/events/components/event-calendar/event-calendar.component.ts#EventCalendarComponent","name":"EventCalendarComponent","file":"src/app/modules/events/components/event-calendar/event-calendar.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-event-calendar","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/events/components/event-calendar/event-calendar.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/events/pages/event-list-page/event-list-page.component.ts#EventListPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/events/components/event-header/event-header.component.ts#EventHeaderComponent","name":"EventHeaderComponent","file":"src/app/modules/events/components/event-header/event-header.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-event-header","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/events/components/event-header/event-header.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/back-button/back-button.component.ts#BackButtonComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/modules/events/pages/event-details-page/event-details-page.component.ts#EventDetailsPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/modules/events/components/event-participants-table/event-participants-table.component.ts#EventParticipantsTableComponent","name":"EventParticipantsTableComponent","file":"src/app/modules/events/components/event-participants-table/event-participants-table.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-event-participants-table","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/events/components/event-participants-table/event-participants-table.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/events/pages/event-manage-page/event-manage-page.component.ts#EventManagePageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/events/pages/event-run-page/event-run-page.component.ts#EventRunPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/events/components/event-submission-overview/event-submission-overview.component.ts#EventSubmissionOverviewComponent","name":"EventSubmissionOverviewComponent","file":"src/app/modules/events/components/event-submission-overview/event-submission-overview.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-event-submission-overview","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/events/components/event-submission-overview/event-submission-overview.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/events/pages/event-run-page/event-run-page.component.ts#EventRunPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/events/components/events-list-item/events-list-item.component.ts#EventsListItemComponent","name":"EventsListItemComponent","file":"src/app/modules/events/components/events-list-item/events-list-item.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-events-list-item","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/events/components/events-list-item/events-list-item.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/events/components/events-list/events-list.component.ts#EventsListComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":3,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/modules/events/components/events-list/events-list.component.ts#EventsListComponent","name":"EventsListComponent","file":"src/app/modules/events/components/events-list/events-list.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-events-list","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/events/components/events-list/events-list.component.html","line":1},"dependencies":[{"to":"src/app/modules/events/components/events-list-item/events-list-item.component.ts#EventsListItemComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/grid/grid.component.ts#GridComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/modules/events/components/event-calendar/event-calendar-day-dialog/event-calendar-day-dialog.ts#EventCalendarDayDialogComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/events/pages/event-list-page/event-list-page.component.ts#EventListPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":2,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/events/components/management/event-manage-finances/event-manage-finances.component.ts#EventManageFinancesComponent","name":"EventManageFinancesComponent","file":"src/app/modules/events/components/management/event-manage-finances/event-manage-finances.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-event-manage-finances","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/events/components/management/event-manage-finances/event-manage-finances.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/modules/events/components/management/event-manage-voting/event-manage-voting.component.ts#EventManageVotingComponent","name":"EventManageVotingComponent","file":"src/app/modules/events/components/management/event-manage-voting/event-manage-voting.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-event-manage-voting","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/events/components/management/event-manage-voting/event-manage-voting.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/events/components/move-event-dialog/move-event-dialog.component.ts#MoveEventDialogComponent","name":"MoveEventDialogComponent","file":"src/app/modules/events/components/move-event-dialog/move-event-dialog.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-move-event-dialog","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/events/components/move-event-dialog/move-event-dialog.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-dialog-actions","mat-dialog-content"],"warnings":[]},{"id":"src/app/modules/events/components/qr-display-dialog/qr-display-dialog.component.ts#QrDisplayDialogComponent","name":"QrDisplayDialogComponent","file":"src/app/modules/events/components/qr-display-dialog/qr-display-dialog.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-qr-display-dialog","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/events/components/qr-display-dialog/qr-display-dialog.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-dialog-actions","mat-dialog-content"],"warnings":[]},{"id":"src/app/modules/events/components/registration/check-additional-data/check-additional-data.component.ts#CheckAdditionalDataComponent","name":"CheckAdditionalDataComponent","file":"src/app/modules/events/components/registration/check-additional-data/check-additional-data.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-check-additional-data","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/events/components/registration/check-additional-data/check-additional-data.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/data-items-collector/data-items-collector.component.ts#DataItemsCollectorComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/modules/events/components/registration/online-event-registration/online-event-registration.component.ts#OnlineEventRegistrationComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/events/components/registration/stripe-event-registration/stripe-event-registration.component.ts#StripeEventRegistrationComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":3,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/events/components/registration/check-registration-time/check-registration-time.component.ts#CheckRegistrationTimeComponent","name":"CheckRegistrationTimeComponent","file":"src/app/modules/events/components/registration/check-registration-time/check-registration-time.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-check-registration-time","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/events/components/registration/check-registration-time/check-registration-time.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/events/pages/event-details-page/event-details-page.component.ts#EventDetailsPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/modules/events/components/registration/external-event-registration/external-event-registration.component.ts#ExternalEventRegistrationComponent","name":"ExternalEventRegistrationComponent","file":"src/app/modules/events/components/registration/external-event-registration/external-event-registration.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-external-event-registration","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/events/components/registration/external-event-registration/external-event-registration.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/events/pages/event-details-page/event-details-page.component.ts#EventDetailsPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/events/components/registration/online-event-registration/online-event-registration.component.ts#OnlineEventRegistrationComponent","name":"OnlineEventRegistrationComponent","file":"src/app/modules/events/components/registration/online-event-registration/online-event-registration.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-online-event-registration","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/events/components/registration/online-event-registration/online-event-registration.component.html","line":1},"dependencies":[{"to":"src/app/modules/events/components/registration/check-additional-data/check-additional-data.component.ts#CheckAdditionalDataComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/modules/events/pages/event-details-page/event-details-page.component.ts#EventDetailsPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-form-field","mat-hint","mat-label","mat-option","mat-progress-bar","mat-select"],"warnings":[]},{"id":"src/app/modules/events/components/registration/stripe-event-registration/stripe-event-registration.component.ts#StripeEventRegistrationComponent","name":"StripeEventRegistrationComponent","file":"src/app/modules/events/components/registration/stripe-event-registration/stripe-event-registration.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-stripe-event-registration","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/events/components/registration/stripe-event-registration/stripe-event-registration.component.html","line":1},"dependencies":[{"to":"src/app/modules/events/components/registration/check-additional-data/check-additional-data.component.ts#CheckAdditionalDataComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/modules/events/pages/event-details-page/event-details-page.component.ts#EventDetailsPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-form-field","mat-hint","mat-icon","mat-label","mat-option","mat-progress-bar","mat-select"],"warnings":[]},{"id":"src/app/modules/events/components/running/add-receipt-dialog/add-receipt-dialog.component.ts#AddReceiptDialogComponent","name":"AddReceiptDialogComponent","file":"src/app/modules/events/components/running/add-receipt-dialog/add-receipt-dialog.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-add-receipt-dialog","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/events/components/running/add-receipt-dialog/add-receipt-dialog.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-dialog-actions","mat-dialog-content","mat-form-field","mat-label","mat-progress-bar"],"warnings":[]},{"id":"src/app/modules/events/components/select-organizer-dialog/select-organizer-dialog.component.ts#SelectOrganizerDialogComponent","name":"SelectOrganizerDialogComponent","file":"src/app/modules/events/components/select-organizer-dialog/select-organizer-dialog.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-select-organizer-dialog","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/events/components/select-organizer-dialog/select-organizer-dialog.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-autocomplete","mat-dialog-actions","mat-dialog-content","mat-form-field","mat-label","mat-option"],"warnings":[]},{"id":"src/app/modules/events/new-events/event-display/event-display.component.ts#EventDisplayComponent","name":"EventDisplayComponent","file":"src/app/modules/events/new-events/event-display/event-display.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-event-display","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/events/new-events/event-display/event-display.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/events/new-events/event-list-shell/event-list-shell.component.ts#EventListShellComponent","name":"EventListShellComponent","file":"src/app/modules/events/new-events/event-list-shell/event-list-shell.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-event-list-shell","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/events/new-events/event-list-shell/event-list-shell.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-icon","router-outlet"],"warnings":[]},{"id":"src/app/modules/events/pages/event-checkin-page/event-checkin-page.component.ts#EventCheckinPageComponent","name":"EventCheckinPageComponent","file":"src/app/modules/events/pages/event-checkin-page/event-checkin-page.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-event-checkin-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/events/pages/event-checkin-page/event-checkin-page.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/back-button/back-button.component.ts#BackButtonComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-form-field","mat-icon","mat-label","mat-option","mat-select"],"warnings":[]},{"id":"src/app/modules/events/pages/event-details-page/event-details-page.component.ts#EventDetailsPageComponent","name":"EventDetailsPageComponent","file":"src/app/modules/events/pages/event-details-page/event-details-page.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-event-details-page","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/events/pages/event-details-page/event-details-page.component.html","line":1},"dependencies":[{"to":"src/app/modules/events/components/event-header/event-header.component.ts#EventHeaderComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/events/components/registration/check-registration-time/check-registration-time.component.ts#CheckRegistrationTimeComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/events/components/registration/external-event-registration/external-event-registration.component.ts#ExternalEventRegistrationComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/events/components/registration/online-event-registration/online-event-registration.component.ts#OnlineEventRegistrationComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/events/components/registration/stripe-event-registration/stripe-event-registration.component.ts#StripeEventRegistrationComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/rate-event/rate-event.component.ts#RateEventComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/rating-item/rating-item.component.ts#RatingItemComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/user-chip/user-chip.component.ts#UserChipComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":12,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["mat-accordion","mat-divider","mat-expansion-panel","mat-expansion-panel-header","mat-icon","mat-list","mat-list-item","mat-panel-title","mat-progress-bar"],"warnings":[]},{"id":"src/app/modules/events/pages/event-edit-page/event-edit-page.component.ts#EventEditPageComponent","name":"EventEditPageComponent","file":"src/app/modules/events/pages/event-edit-page/event-edit-page.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-event-edit-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/events/pages/event-edit-page/event-edit-page.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/back-button/back-button.component.ts#BackButtonComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/data-items-manager/data-items-manager.component.ts#DataItemsManagerComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/user-chip/user-chip.component.ts#UserChipComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":3,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-checkbox","mat-error","mat-form-field","mat-hint","mat-icon","mat-label","mat-option","mat-select","mat-tab","mat-tab-group","mat-toolbar"],"warnings":[]},{"id":"src/app/modules/events/pages/event-list-page/event-list-page.component.ts#EventListPageComponent","name":"EventListPageComponent","file":"src/app/modules/events/pages/event-list-page/event-list-page.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-event-list-page","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/events/pages/event-list-page/event-list-page.component.html","line":1},"dependencies":[{"to":"src/app/modules/events/components/event-calendar/event-calendar.component.ts#EventCalendarComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/events/components/events-list/events-list.component.ts#EventsListComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/reactive-toolbar/reactive-toolbar.component.ts#ReactiveToolbarComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-form-field","mat-icon","mat-progress-bar","mat-slide-toggle","mat-toolbar"],"warnings":[{"kind":"service-state-in-template","message":"template reads config.banners from an injected service; OnPush will not see its changes","line":45,"file":"src/app/modules/events/pages/event-list-page/event-list-page.component.html"}]},{"id":"src/app/modules/events/pages/event-manage-page/event-manage-page.component.ts#EventManagePageComponent","name":"EventManagePageComponent","file":"src/app/modules/events/pages/event-manage-page/event-manage-page.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-event-manage-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/events/pages/event-manage-page/event-manage-page.component.html","line":1},"dependencies":[{"to":"src/app/modules/events/components/event-participants-table/event-participants-table.component.ts#EventParticipantsTableComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/back-button/back-button.component.ts#BackButtonComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/transaction-list/transaction-list.component.ts#TransactionListComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/user-chip/user-chip.component.ts#UserChipComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-accordion","mat-expansion-panel","mat-expansion-panel-header","mat-icon","mat-list","mat-list-item","mat-menu","mat-panel-title","mat-progress-bar","mat-toolbar"],"warnings":[]},{"id":"src/app/modules/events/pages/event-photo-page/event-photo-page.component.ts#EventPhotoPageComponent","name":"EventPhotoPageComponent","file":"src/app/modules/events/pages/event-photo-page/event-photo-page.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-event-photo-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/events/pages/event-photo-page/event-photo-page.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-icon","mat-progress-bar"],"warnings":[]},{"id":"src/app/modules/events/pages/event-receipts-page/event-receipts-page.component.ts#EventReceiptsPageComponent","name":"EventReceiptsPageComponent","file":"src/app/modules/events/pages/event-receipts-page/event-receipts-page.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-event-receipts-page","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/events/pages/event-receipts-page/event-receipts-page.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/back-button/back-button.component.ts#BackButtonComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/grid/grid.component.ts#GridComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/reactive-toolbar/reactive-toolbar.component.ts#ReactiveToolbarComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":3,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-icon","mat-progress-bar","mat-toolbar"],"warnings":[]},{"id":"src/app/modules/events/pages/event-run-page/event-run-page.component.ts#EventRunPageComponent","name":"EventRunPageComponent","file":"src/app/modules/events/pages/event-run-page/event-run-page.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-event-run-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/events/pages/event-run-page/event-run-page.component.html","line":1},"dependencies":[{"to":"src/app/modules/events/components/event-participants-table/event-participants-table.component.ts#EventParticipantsTableComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/events/components/event-submission-overview/event-submission-overview.component.ts#EventSubmissionOverviewComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/back-button/back-button.component.ts#BackButtonComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":3,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-icon","mat-nav-list","mat-progress-bar","mat-toolbar"],"warnings":[]},{"id":"src/app/modules/events/pages/public-registration-codes-page/public-registration-codes-page.component.ts#PublicRegistrationCodesPageComponent","name":"PublicRegistrationCodesPageComponent","file":"src/app/modules/events/pages/public-registration-codes-page/public-registration-codes-page.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-public-registration-codes-page","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/events/pages/public-registration-codes-page/public-registration-codes-page.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/grid/grid.component.ts#GridComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-icon","mat-progress-bar"],"warnings":[]},{"id":"src/app/modules/global-admin/fee-overview/fee-overview.component.ts#FeeOverviewComponent","name":"FeeOverviewComponent","file":"src/app/modules/global-admin/fee-overview/fee-overview.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-fee-overview","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/global-admin/fee-overview/fee-overview.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ag-charts"],"warnings":[]},{"id":"src/app/modules/global-admin/global-admin-landing/global-admin-landing.component.ts#GlobalAdminLandingComponent","name":"GlobalAdminLandingComponent","file":"src/app/modules/global-admin/global-admin-landing/global-admin-landing.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-global-admin-landing","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/global-admin/global-admin-landing/global-admin-landing.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/modules/global-admin/global-statistics/global-statistics.component.ts#GlobalStatisticsComponent","name":"GlobalStatisticsComponent","file":"src/app/modules/global-admin/global-statistics/global-statistics.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-global-statistics","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/global-admin/global-statistics/global-statistics.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/global-admin/invoices/invoices.component.ts#InvoicesComponent","name":"InvoicesComponent","file":"src/app/modules/global-admin/invoices/invoices.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-invoices","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/global-admin/invoices/invoices.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-date-range-input","mat-date-range-picker","mat-datepicker-toggle","mat-form-field","mat-hint","mat-label"],"warnings":[]},{"id":"src/app/modules/global-admin/tenants/add-credit-dialog/add-credit-dialog.component.ts#AddCreditDialogComponent","name":"AddCreditDialogComponent","file":"src/app/modules/global-admin/tenants/add-credit-dialog/add-credit-dialog.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-add-credit-dialog","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/global-admin/tenants/add-credit-dialog/add-credit-dialog.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-dialog-actions","mat-dialog-content","mat-error","mat-form-field","mat-hint","mat-label"],"warnings":[]},{"id":"src/app/modules/global-admin/tenants/tenants.component.ts#TenantsComponent","name":"TenantsComponent","file":"src/app/modules/global-admin/tenants/tenants.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-tenants","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/global-admin/tenants/tenants.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/global-admin/tenants/update-contract-dialog/update-contract-dialog.component.ts#UpdateContractDialogComponent","name":"UpdateContractDialogComponent","file":"src/app/modules/global-admin/tenants/update-contract-dialog/update-contract-dialog.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-update-contract-dialog","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/global-admin/tenants/update-contract-dialog/update-contract-dialog.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-checkbox","mat-datepicker","mat-datepicker-toggle","mat-dialog-actions","mat-dialog-content","mat-form-field","mat-label"],"warnings":[]},{"id":"src/app/modules/home/components/augsburg-home/augsburg-home.component.ts#AugsburgHomeComponent","name":"AugsburgHomeComponent","file":"src/app/modules/home/components/augsburg-home/augsburg-home.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-augsburg-home","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/home/components/augsburg-home/augsburg-home.component.html","line":1},"dependencies":[{"to":"src/app/modules/home/components/technical-support/technical-support.component.ts#TechnicalSupportComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/modules/home/home.component.ts#HomeComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/home/components/cu-prague-home/cu-prague-home.component.ts#CuPragueHomeComponent","name":"CuPragueHomeComponent","file":"src/app/modules/home/components/cu-prague-home/cu-prague-home.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-cu-prague-home","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/home/components/cu-prague-home/cu-prague-home.component.html","line":1},"dependencies":[{"to":"src/app/modules/home/components/technical-support/technical-support.component.ts#TechnicalSupportComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/modules/home/home.component.ts#HomeComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/modules/home/components/kaiserslautern-home/kaiserslautern-home.component.ts#KaiserslauternHomeComponent","name":"KaiserslauternHomeComponent","file":"src/app/modules/home/components/kaiserslautern-home/kaiserslautern-home.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-kaiserslautern-home","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/home/components/kaiserslautern-home/kaiserslautern-home.component.html","line":1},"dependencies":[{"to":"src/app/modules/home/components/technical-support/technical-support.component.ts#TechnicalSupportComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/modules/home/home.component.ts#HomeComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/home/components/mannheim-home/mannheim-home.component.ts#MannheimHomeComponent","name":"MannheimHomeComponent","file":"src/app/modules/home/components/mannheim-home/mannheim-home.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-mannheim-home","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/home/components/mannheim-home/mannheim-home.component.html","line":1},"dependencies":[{"to":"src/app/modules/home/components/technical-support/technical-support.component.ts#TechnicalSupportComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/modules/home/home.component.ts#HomeComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/home/components/technical-support/technical-support.component.ts#TechnicalSupportComponent","name":"TechnicalSupportComponent","file":"src/app/modules/home/components/technical-support/technical-support.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-technical-support","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/home/components/technical-support/technical-support.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/home/components/augsburg-home/augsburg-home.component.ts#AugsburgHomeComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/home/components/cu-prague-home/cu-prague-home.component.ts#CuPragueHomeComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/home/components/kaiserslautern-home/kaiserslautern-home.component.ts#KaiserslauternHomeComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/home/components/mannheim-home/mannheim-home.component.ts#MannheimHomeComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/home/components/technical-support/vub-ehb-home/vub-ehb-home.component.ts#VubEhbHomeComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/home/components/tumi-home/tumi-home.component.ts#TumiHomeComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/home/components/vub-ehb-home/vub-ehb-home.component.ts#VubEhbHomeComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":8,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/home/components/technical-support/vub-ehb-home/vub-ehb-home.component.ts#VubEhbHomeComponent","name":"VubEhbHomeComponent","file":"src/app/modules/home/components/technical-support/vub-ehb-home/vub-ehb-home.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-vub-ehb-home","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/home/components/technical-support/vub-ehb-home/vub-ehb-home.component.html","line":1},"dependencies":[{"to":"src/app/modules/home/components/technical-support/technical-support.component.ts#TechnicalSupportComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/modules/home/home.component.ts#HomeComponent","kind":"template","ambiguous":true}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/home/components/tumi-home/tumi-home.component.ts#TumiHomeComponent","name":"TumiHomeComponent","file":"src/app/modules/home/components/tumi-home/tumi-home.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-tumi-home","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/home/components/tumi-home/tumi-home.component.html","line":1},"dependencies":[{"to":"src/app/modules/home/components/technical-support/technical-support.component.ts#TechnicalSupportComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/grid/grid.component.ts#GridComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/modules/home/home.component.ts#HomeComponent","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/modules/home/components/vub-ehb-home/vub-ehb-home.component.ts#VubEhbHomeComponent","name":"VubEhbHomeComponent","file":"src/app/modules/home/components/vub-ehb-home/vub-ehb-home.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-vub-ehb-home","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/home/components/vub-ehb-home/vub-ehb-home.component.html","line":1},"dependencies":[{"to":"src/app/modules/home/components/technical-support/technical-support.component.ts#TechnicalSupportComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/modules/home/home.component.ts#HomeComponent","kind":"template","ambiguous":true}],"transitiveDependencies":1,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/home/home.component.ts#HomeComponent","name":"HomeComponent","file":"src/app/modules/home/home.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-home","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/home/home.component.html","line":1},"dependencies":[{"to":"src/app/modules/home/components/augsburg-home/augsburg-home.component.ts#AugsburgHomeComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/home/components/cu-prague-home/cu-prague-home.component.ts#CuPragueHomeComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/home/components/kaiserslautern-home/kaiserslautern-home.component.ts#KaiserslauternHomeComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/home/components/mannheim-home/mannheim-home.component.ts#MannheimHomeComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/home/components/technical-support/vub-ehb-home/vub-ehb-home.component.ts#VubEhbHomeComponent","kind":"template","ambiguous":true},{"to":"src/app/modules/home/components/tumi-home/tumi-home.component.ts#TumiHomeComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/home/components/vub-ehb-home/vub-ehb-home.component.ts#VubEhbHomeComponent","kind":"template","ambiguous":true}],"dependents":[],"transitiveDependencies":9,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/page/pages/feedback-page/feedback-page.component.ts#FeedbackPageComponent","name":"FeedbackPageComponent","file":"src/app/modules/page/pages/feedback-page/feedback-page.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-feedback-page","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/page/pages/feedback-page/feedback-page.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/page/pages/privacy-policy-page/privacy-policy-page.component.ts#PrivacyPolicyPageComponent","name":"PrivacyPolicyPageComponent","file":"src/app/modules/page/pages/privacy-policy-page/privacy-policy-page.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-privacy-policy-page","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/page/pages/privacy-policy-page/privacy-policy-page.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/page/pages/show-page-page/show-page-page.component.ts#ShowPagePageComponent","name":"ShowPagePageComponent","file":"src/app/modules/page/pages/show-page-page/show-page-page.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-show-page-page","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/page/pages/show-page-page/show-page-page.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/profile/components/claim-event-dialog/claim-event-dialog.component.ts#ClaimEventDialogComponent","name":"ClaimEventDialogComponent","file":"src/app/modules/profile/components/claim-event-dialog/claim-event-dialog.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-claim-event-dialog","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/profile/components/claim-event-dialog/claim-event-dialog.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-dialog-content","mat-form-field","mat-hint","mat-label","mat-option","mat-select"],"warnings":[]},{"id":"src/app/modules/profile/components/confirm-delete-dialog/confirm-delete-dialog.component.ts#ConfirmDeleteDialogComponent","name":"ConfirmDeleteDialogComponent","file":"src/app/modules/profile/components/confirm-delete-dialog/confirm-delete-dialog.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-confirm-delete-dialog","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/profile/components/confirm-delete-dialog/confirm-delete-dialog.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-dialog-actions","mat-dialog-content"],"warnings":[]},{"id":"src/app/modules/profile/components/event-list/event-list.component.ts#EventListComponent","name":"EventListComponent","file":"src/app/modules/profile/components/event-list/event-list.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-event-list","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/profile/components/event-list/event-list.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/event-list-item/event-list-item.component.ts#EventListItemComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/modules/profile/pages/profile-page/profile-page.component.ts#ProfilePageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":2,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["mat-expansion-panel","mat-expansion-panel-header","mat-icon","mat-nav-list","mat-panel-title"],"warnings":[]},{"id":"src/app/modules/profile/components/profile-card/profile-card.component.ts#ProfileCardComponent","name":"ProfileCardComponent","file":"src/app/modules/profile/components/profile-card/profile-card.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-profile-card","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/profile/components/profile-card/profile-card.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/profile/pages/profile-page/profile-page.component.ts#ProfilePageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-divider"],"warnings":[]},{"id":"src/app/modules/profile/pages/new-user-page/new-user-page.component.ts#NewUserPageComponent","name":"NewUserPageComponent","file":"src/app/modules/profile/pages/new-user-page/new-user-page.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-new-user-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/profile/pages/new-user-page/new-user-page.component.html","line":1},"dependencies":[{"to":"src/app/components/dynamicForms/form-display/form-display.component.ts#FormDisplayComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-checkbox","mat-datepicker","mat-datepicker-toggle","mat-error","mat-form-field","mat-hint","mat-label"],"warnings":[]},{"id":"src/app/modules/profile/pages/photo-journey-page/photo-journey-page.component.ts#PhotoJourneyPageComponent","name":"PhotoJourneyPageComponent","file":"src/app/modules/profile/pages/photo-journey-page/photo-journey-page.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-photo-journey-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/profile/pages/photo-journey-page/photo-journey-page.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/profile/pages/profile-page/profile-page.component.ts#ProfilePageComponent","name":"ProfilePageComponent","file":"src/app/modules/profile/pages/profile-page/profile-page.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-profile-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/profile/pages/profile-page/profile-page.component.html","line":1},"dependencies":[{"to":"src/app/modules/profile/components/event-list/event-list.component.ts#EventListComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/profile/components/profile-card/profile-card.component.ts#ProfileCardComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/rate-event/rate-event.component.ts#RateEventComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":6,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-form-field","mat-icon","mat-label","mat-progress-bar","mat-slide-toggle"],"warnings":[]},{"id":"src/app/modules/settings/settings-tabs/settings-tabs.component.ts#SettingsTabsComponent","name":"SettingsTabsComponent","file":"src/app/modules/settings/settings-tabs/settings-tabs.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-settings-tabs","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/settings/settings-tabs/settings-tabs.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-icon","router-outlet"],"warnings":[]},{"id":"src/app/modules/settings/tabs/de-registration-settings-tab/de-registration-settings-tab.component.ts#DeRegistrationSettingsTabComponent","name":"DeRegistrationSettingsTabComponent","file":"src/app/modules/settings/tabs/de-registration-settings-tab/de-registration-settings-tab.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-de-registration-settings-tab","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/settings/tabs/de-registration-settings-tab/de-registration-settings-tab.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-checkbox","mat-error","mat-form-field","mat-hint","mat-label"],"warnings":[]},{"id":"src/app/modules/settings/tabs/registration-data-settings-tab/registration-data-settings-tab.component.ts#RegistrationDataSettingsTabComponent","name":"RegistrationDataSettingsTabComponent","file":"src/app/modules/settings/tabs/registration-data-settings-tab/registration-data-settings-tab.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-registration-data-settings-tab","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/settings/tabs/registration-data-settings-tab/registration-data-settings-tab.component.html","line":1},"dependencies":[{"to":"src/app/components/dynamicForms/form-builder/form-builder.component.ts#FormBuilderComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/settings/tabs/section-settings-tab/section-settings-tab.component.ts#SectionSettingsTabComponent","name":"SectionSettingsTabComponent","file":"src/app/modules/settings/tabs/section-settings-tab/section-settings-tab.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-section-settings-tab","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/settings/tabs/section-settings-tab/section-settings-tab.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-checkbox","mat-form-field","mat-hint","mat-icon","mat-label","mat-option","mat-select"],"warnings":[]},{"id":"src/app/modules/settings/tabs/site-content-settings-tab/site-content-settings-tab.component.ts#SiteContentSettingsTabComponent","name":"SiteContentSettingsTabComponent","file":"src/app/modules/settings/tabs/site-content-settings-tab/site-content-settings-tab.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-site-content-settings-tab","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/settings/tabs/site-content-settings-tab/site-content-settings-tab.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-form-field","mat-hint","mat-label"],"warnings":[]},{"id":"src/app/modules/shared/components/back-button/back-button.component.ts#BackButtonComponent","name":"BackButtonComponent","file":"src/app/modules/shared/components/back-button/back-button.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-back-button","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/back-button/back-button.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/event-templates/pages/template-details-page/template-details-page.component.ts#TemplateDetailsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/events/components/event-header/event-header.component.ts#EventHeaderComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/events/pages/event-checkin-page/event-checkin-page.component.ts#EventCheckinPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/events/pages/event-edit-page/event-edit-page.component.ts#EventEditPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/events/pages/event-manage-page/event-manage-page.component.ts#EventManagePageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/events/pages/event-receipts-page/event-receipts-page.component.ts#EventReceiptsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/events/pages/event-run-page/event-run-page.component.ts#EventRunPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tenant/pages/events/tenant-event-bookings-page/tenant-event-bookings-page.component.ts#TenantEventBookingsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tenant/pages/events/tenant-event-ratings/tenant-event-ratings.component.ts#TenantEventRatingsComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tenant/pages/events/tenant-events-page/tenant-events-page.component.ts#TenantEventsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tenant/pages/registrations/tenant-move-orders-page/tenant-move-orders-page.component.ts#TenantMoveOrdersPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tenant/pages/registrations/tenant-registration-code-page/tenant-registration-code-page.component.ts#TenantRegistrationCodePageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tenant/pages/registrations/tenant-registration-details-page/tenant-registration-details-page.component.ts#TenantRegistrationDetailsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tenant/pages/registrations/tenant-registrations-page/tenant-registrations-page.component.ts#TenantRegistrationsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tenant/pages/tenant-photos-page/tenant-photos-page.component.ts#TenantPhotosPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tenant/pages/tenant-transactions-page/tenant-transactions-page.component.ts#TenantTransactionsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tenant/pages/tenant-user-info-page/tenant-user-info-page.component.ts#TenantUserInfoPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":18,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/modules/shared/components/data-items-collector/data-items-collector.component.ts#DataItemsCollectorComponent","name":"DataItemsCollectorComponent","file":"src/app/modules/shared/components/data-items-collector/data-items-collector.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-data-items-collector","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/data-items-collector/data-items-collector.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/events/components/registration/check-additional-data/check-additional-data.component.ts#CheckAdditionalDataComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":4,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-checkbox","mat-divider","mat-form-field","mat-label","mat-option","mat-select","mat-slide-toggle"],"warnings":[]},{"id":"src/app/modules/shared/components/data-items-manager/data-items-manager.component.ts#DataItemsManagerComponent","name":"DataItemsManagerComponent","file":"src/app/modules/shared/components/data-items-manager/data-items-manager.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-data-items-manager","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/data-items-manager/data-items-manager.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/events/pages/event-edit-page/event-edit-page.component.ts#EventEditPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/modules/shared/components/event-chip/event-chip.component.ts#EventChipComponent","name":"EventChipComponent","file":"src/app/modules/shared/components/event-chip/event-chip.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-event-chip","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/event-chip/event-chip.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/tenant/pages/events/tenant-event-bookings-page/tenant-event-bookings-page.component.ts#TenantEventBookingsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tenant/pages/events/tenant-event-ratings/tenant-event-ratings.component.ts#TenantEventRatingsComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tenant/pages/events/tenant-events-page/tenant-events-page.component.ts#TenantEventsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tenant/pages/registrations/tenant-move-orders-page/tenant-move-orders-page.component.ts#TenantMoveOrdersPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tenant/pages/registrations/tenant-registration-code-page/tenant-registration-code-page.component.ts#TenantRegistrationCodePageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tenant/pages/registrations/tenant-registration-details-page/tenant-registration-details-page.component.ts#TenantRegistrationDetailsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tenant/pages/registrations/tenant-registrations-page/tenant-registrations-page.component.ts#TenantRegistrationsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tenant/pages/tenant-user-info-page/tenant-user-info-page.component.ts#TenantUserInfoPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":8,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/shared/components/event-list-item/event-list-item.component.ts#EventListItemComponent","name":"EventListItemComponent","file":"src/app/modules/shared/components/event-list-item/event-list-item.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-event-list-item","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/event-list-item/event-list-item.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/user-chip/user-chip.component.ts#UserChipComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/modules/profile/components/event-list/event-list.component.ts#EventListComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tutor-hub/tutor-hub.component.ts#TutorHubComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":3,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/shared/components/footer/footer.component.ts#FooterComponent","name":"FooterComponent","file":"src/app/modules/shared/components/footer/footer.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-footer","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/footer/footer.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/app.component.ts#AppComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/shared/components/grid/grid.component.ts#GridComponent","name":"GridComponent","file":"src/app/modules/shared/components/grid/grid.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-grid","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/grid/grid.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/events/components/events-list/events-list.component.ts#EventsListComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/events/pages/event-receipts-page/event-receipts-page.component.ts#EventReceiptsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/events/pages/public-registration-codes-page/public-registration-codes-page.component.ts#PublicRegistrationCodesPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/home/components/tumi-home/tumi-home.component.ts#TumiHomeComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tutor-hub/tutor-hub.component.ts#TutorHubComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":8,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/shared/components/icon-toast/icon-toast.component.ts#IconToastComponent","name":"IconToastComponent","file":"src/app/modules/shared/components/icon-toast/icon-toast.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-icon-toast","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/icon-toast/icon-toast.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/modules/shared/components/location-autocomplete/location-autocomplete.component.ts#LocationAutocompleteComponent","name":"LocationAutocompleteComponent","file":"src/app/modules/shared/components/location-autocomplete/location-autocomplete.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-location-autocomplete","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/location-autocomplete/location-autocomplete.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/event-templates/components/event-form-dialog/event-form-dialog.component.ts#EventFormDialogComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/shared/components/select-location-dialog/select-location-dialog.component.ts#SelectLocationDialogComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-autocomplete","mat-form-field","mat-label","mat-option"],"warnings":[]},{"id":"src/app/modules/shared/components/markdown-field/markdown-field.component.ts#MarkdownFieldComponent","name":"MarkdownFieldComponent","file":"src/app/modules/shared/components/markdown-field/markdown-field.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-markdown-field","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":false,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/markdown-field/markdown-field.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/shared/components/new-data-item-dialog/new-data-item-dialog.component.ts#NewDataItemDialogComponent","name":"NewDataItemDialogComponent","file":"src/app/modules/shared/components/new-data-item-dialog/new-data-item-dialog.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-new-data-item-dialog","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/new-data-item-dialog/new-data-item-dialog.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-dialog-actions","mat-dialog-content","mat-form-field","mat-icon","mat-label","mat-option","mat-select"],"warnings":[]},{"id":"src/app/modules/shared/components/photo-details-dialog/photo-details-dialog.component.ts#PhotoDetailsDialogComponent","name":"PhotoDetailsDialogComponent","file":"src/app/modules/shared/components/photo-details-dialog/photo-details-dialog.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-photo-details-dialog","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/photo-details-dialog/photo-details-dialog.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-icon","mat-spinner"],"warnings":[]},{"id":"src/app/modules/shared/components/rate-event/rate-event.component.ts#RateEventComponent","name":"RateEventComponent","file":"src/app/modules/shared/components/rate-event/rate-event.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-rate-event","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/rate-event/rate-event.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/rating/rating.component.ts#RatingComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/modules/events/pages/event-details-page/event-details-page.component.ts#EventDetailsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/profile/pages/profile-page/profile-page.component.ts#ProfilePageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":2,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-checkbox","mat-form-field","mat-hint","mat-icon","mat-label","mat-spinner"],"warnings":[]},{"id":"src/app/modules/shared/components/rating-item/rating-item.component.ts#RatingItemComponent","name":"RatingItemComponent","file":"src/app/modules/shared/components/rating-item/rating-item.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-rating-item","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/rating-item/rating-item.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/user-chip/user-chip.component.ts#UserChipComponent","kind":"template","ambiguous":false}],"dependents":[{"from":"src/app/modules/event-templates/components/template-ratings/template-ratings.component.ts#TemplateRatingsComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/events/pages/event-details-page/event-details-page.component.ts#EventDetailsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tenant/pages/events/tenant-event-ratings/tenant-event-ratings.component.ts#TenantEventRatingsComponent","kind":"template","ambiguous":false}],"transitiveDependencies":1,"transitiveDependents":4,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/modules/shared/components/rating/rating.component.ts#RatingComponent","name":"RatingComponent","file":"src/app/modules/shared/components/rating/rating.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-rating","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/rating/rating.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/shared/components/rate-event/rate-event.component.ts#RateEventComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":3,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/modules/shared/components/reactive-toolbar/reactive-toolbar.component.ts#ReactiveToolbarComponent","name":"ReactiveToolbarComponent","file":"src/app/modules/shared/components/reactive-toolbar/reactive-toolbar.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-reactive-toolbar","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/reactive-toolbar/reactive-toolbar.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/event-templates/pages/template-list-page/template-list-page.component.ts#TemplateListPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/events/pages/event-list-page/event-list-page.component.ts#EventListPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/events/pages/event-receipts-page/event-receipts-page.component.ts#EventReceiptsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tenant/pages/events/tenant-event-bookings-page/tenant-event-bookings-page.component.ts#TenantEventBookingsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tenant/pages/events/tenant-event-ratings/tenant-event-ratings.component.ts#TenantEventRatingsComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tenant/pages/events/tenant-events-page/tenant-events-page.component.ts#TenantEventsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tenant/pages/registrations/tenant-move-orders-page/tenant-move-orders-page.component.ts#TenantMoveOrdersPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tenant/pages/registrations/tenant-registration-code-page/tenant-registration-code-page.component.ts#TenantRegistrationCodePageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tenant/pages/registrations/tenant-registration-details-page/tenant-registration-details-page.component.ts#TenantRegistrationDetailsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tenant/pages/registrations/tenant-registrations-page/tenant-registrations-page.component.ts#TenantRegistrationsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tenant/pages/tenant-photos-page/tenant-photos-page.component.ts#TenantPhotosPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tenant/pages/tenant-transactions-page/tenant-transactions-page.component.ts#TenantTransactionsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tenant/pages/tenant-user-info-page/tenant-user-info-page.component.ts#TenantUserInfoPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tutor-hub/tutor-hub.component.ts#TutorHubComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":14,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/shared/components/select-location-dialog/select-location-dialog.component.ts#SelectLocationDialogComponent","name":"SelectLocationDialogComponent","file":"src/app/modules/shared/components/select-location-dialog/select-location-dialog.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-select-location-dialog","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/select-location-dialog/select-location-dialog.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/location-autocomplete/location-autocomplete.component.ts#LocationAutocompleteComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-checkbox","mat-dialog-actions","mat-dialog-content","mat-form-field","mat-hint","mat-icon","mat-label","mat-spinner"],"warnings":[]},{"id":"src/app/modules/shared/components/select-with-autocomplete-dialog/select-with-autocomplete-dialog.component.ts#SelectWithAutocompleteDialogComponent","name":"SelectWithAutocompleteDialogComponent","file":"src/app/modules/shared/components/select-with-autocomplete-dialog/select-with-autocomplete-dialog.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-select-with-autocomplete-dialog","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/select-with-autocomplete-dialog/select-with-autocomplete-dialog.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-autocomplete","mat-dialog-actions","mat-dialog-content","mat-form-field","mat-hint","mat-label","mat-option"],"warnings":[]},{"id":"src/app/modules/shared/components/transaction-list/transaction-list.component.ts#TransactionListComponent","name":"TransactionListComponent","file":"src/app/modules/shared/components/transaction-list/transaction-list.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-transaction-list","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/transaction-list/transaction-list.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/events/pages/event-manage-page/event-manage-page.component.ts#EventManagePageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tenant/pages/registrations/tenant-registration-code-page/tenant-registration-code-page.component.ts#TenantRegistrationCodePageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tenant/pages/registrations/tenant-registration-details-page/tenant-registration-details-page.component.ts#TenantRegistrationDetailsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tenant/pages/registrations/tenant-registrations-page/tenant-registrations-page.component.ts#TenantRegistrationsPageComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":4,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/modules/shared/components/user-chip/user-chip.component.ts#UserChipComponent","name":"UserChipComponent","file":"src/app/modules/shared/components/user-chip/user-chip.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-user-chip","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/shared/components/user-chip/user-chip.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/events/pages/event-details-page/event-details-page.component.ts#EventDetailsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/events/pages/event-edit-page/event-edit-page.component.ts#EventEditPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/events/pages/event-manage-page/event-manage-page.component.ts#EventManagePageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/shared/components/event-list-item/event-list-item.component.ts#EventListItemComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/shared/components/rating-item/rating-item.component.ts#RatingItemComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tenant/pages/registrations/tenant-move-orders-page/tenant-move-orders-page.component.ts#TenantMoveOrdersPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tenant/pages/registrations/tenant-registration-code-page/tenant-registration-code-page.component.ts#TenantRegistrationCodePageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tenant/pages/registrations/tenant-registration-details-page/tenant-registration-details-page.component.ts#TenantRegistrationDetailsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tenant/pages/registrations/tenant-registrations-page/tenant-registrations-page.component.ts#TenantRegistrationsPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tenant/pages/tenant-user-info-page/tenant-user-info-page.component.ts#TenantUserInfoPageComponent","kind":"template","ambiguous":false},{"from":"src/app/modules/tutor-hub/tutor-hub.component.ts#TutorHubComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":16,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/modules/tenant/components/create-transaction-dialog/create-transaction-dialog.component.ts#CreateTransactionDialogComponent","name":"CreateTransactionDialogComponent","file":"src/app/modules/tenant/components/create-transaction-dialog/create-transaction-dialog.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-create-transaction-dialog","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/tenant/components/create-transaction-dialog/create-transaction-dialog.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-autocomplete","mat-dialog-content","mat-form-field","mat-label","mat-option","mat-select"],"warnings":[]},{"id":"src/app/modules/tenant/components/new-event-template-category-dialog/new-event-template-category-dialog.component.ts#NewEventTemplateCategoryDialogComponent","name":"NewEventTemplateCategoryDialogComponent","file":"src/app/modules/tenant/components/new-event-template-category-dialog/new-event-template-category-dialog.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-new-event-template-category-dialog","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/tenant/components/new-event-template-category-dialog/new-event-template-category-dialog.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":["mat-dialog-actions","mat-dialog-content","mat-form-field","mat-hint","mat-label"],"warnings":[]},{"id":"src/app/modules/tenant/components/new-organizer-dialog/new-organizer-dialog.component.ts#NewOrganizerDialogComponent","name":"NewOrganizerDialogComponent","file":"src/app/modules/tenant/components/new-organizer-dialog/new-organizer-dialog.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-new-organizer-dialog","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/tenant/components/new-organizer-dialog/new-organizer-dialog.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-dialog-actions","mat-dialog-content","mat-form-field","mat-hint","mat-label"],"warnings":[]},{"id":"src/app/modules/tenant/components/show-data-dialog/show-data-dialog.component.ts#ShowDataDialogComponent","name":"ShowDataDialogComponent","file":"src/app/modules/tenant/components/show-data-dialog/show-data-dialog.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-show-data-dialog","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/tenant/components/show-data-dialog/show-data-dialog.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-dialog-content"],"warnings":[]},{"id":"src/app/modules/tenant/components/update-user-dialog/update-user-dialog.component.ts#UpdateUserDialogComponent","name":"UpdateUserDialogComponent","file":"src/app/modules/tenant/components/update-user-dialog/update-user-dialog.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-update-user-dialog","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/tenant/components/update-user-dialog/update-user-dialog.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-dialog-actions","mat-dialog-content","mat-form-field","mat-label","mat-option","mat-select"],"warnings":[]},{"id":"src/app/modules/tenant/pages/events/tenant-event-bookings-page/tenant-event-bookings-page.component.ts#TenantEventBookingsPageComponent","name":"TenantEventBookingsPageComponent","file":"src/app/modules/tenant/pages/events/tenant-event-bookings-page/tenant-event-bookings-page.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-tenant-event-bookings-page","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/tenant/pages/events/tenant-event-bookings-page/tenant-event-bookings-page.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/back-button/back-button.component.ts#BackButtonComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/event-chip/event-chip.component.ts#EventChipComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/reactive-toolbar/reactive-toolbar.component.ts#ReactiveToolbarComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":3,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-progress-bar","mat-toolbar"],"warnings":[]},{"id":"src/app/modules/tenant/pages/events/tenant-event-ratings/tenant-event-ratings.component.ts#TenantEventRatingsComponent","name":"TenantEventRatingsComponent","file":"src/app/modules/tenant/pages/events/tenant-event-ratings/tenant-event-ratings.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-tenant-event-ratings","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/tenant/pages/events/tenant-event-ratings/tenant-event-ratings.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/back-button/back-button.component.ts#BackButtonComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/event-chip/event-chip.component.ts#EventChipComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/rating-item/rating-item.component.ts#RatingItemComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/reactive-toolbar/reactive-toolbar.component.ts#ReactiveToolbarComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["mat-progress-bar","mat-toolbar"],"warnings":[]},{"id":"src/app/modules/tenant/pages/events/tenant-event-template-categories-page/tenant-event-template-categories-page.component.ts#TenantEventTemplateCategoriesPageComponent","name":"TenantEventTemplateCategoriesPageComponent","file":"src/app/modules/tenant/pages/events/tenant-event-template-categories-page/tenant-event-template-categories-page.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-tenant-event-template-categories-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/tenant/pages/events/tenant-event-template-categories-page/tenant-event-template-categories-page.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/tenant/pages/events/tenant-events-page/tenant-events-page.component.ts#TenantEventsPageComponent","name":"TenantEventsPageComponent","file":"src/app/modules/tenant/pages/events/tenant-events-page/tenant-events-page.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-tenant-events-page","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/tenant/pages/events/tenant-events-page/tenant-events-page.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/back-button/back-button.component.ts#BackButtonComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/event-chip/event-chip.component.ts#EventChipComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/reactive-toolbar/reactive-toolbar.component.ts#ReactiveToolbarComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":3,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-cell","mat-date-range-input","mat-date-range-picker","mat-datepicker-toggle","mat-form-field","mat-header-cell","mat-header-row","mat-hint","mat-icon","mat-label","mat-progress-bar","mat-row","mat-table","mat-toolbar"],"warnings":[]},{"id":"src/app/modules/tenant/pages/registrations/tenant-move-orders-page/tenant-move-orders-page.component.ts#TenantMoveOrdersPageComponent","name":"TenantMoveOrdersPageComponent","file":"src/app/modules/tenant/pages/registrations/tenant-move-orders-page/tenant-move-orders-page.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-tenant-move-orders-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/tenant/pages/registrations/tenant-move-orders-page/tenant-move-orders-page.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/back-button/back-button.component.ts#BackButtonComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/event-chip/event-chip.component.ts#EventChipComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/reactive-toolbar/reactive-toolbar.component.ts#ReactiveToolbarComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/user-chip/user-chip.component.ts#UserChipComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-paginator","mat-progress-bar","mat-toolbar"],"warnings":[]},{"id":"src/app/modules/tenant/pages/registrations/tenant-registration-code-page/tenant-registration-code-page.component.ts#TenantRegistrationCodePageComponent","name":"TenantRegistrationCodePageComponent","file":"src/app/modules/tenant/pages/registrations/tenant-registration-code-page/tenant-registration-code-page.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-tenant-registration-code-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/tenant/pages/registrations/tenant-registration-code-page/tenant-registration-code-page.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/back-button/back-button.component.ts#BackButtonComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/event-chip/event-chip.component.ts#EventChipComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/reactive-toolbar/reactive-toolbar.component.ts#ReactiveToolbarComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/transaction-list/transaction-list.component.ts#TransactionListComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/user-chip/user-chip.component.ts#UserChipComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-progress-bar","mat-toolbar"],"warnings":[]},{"id":"src/app/modules/tenant/pages/registrations/tenant-registration-details-page/tenant-registration-details-page.component.ts#TenantRegistrationDetailsPageComponent","name":"TenantRegistrationDetailsPageComponent","file":"src/app/modules/tenant/pages/registrations/tenant-registration-details-page/tenant-registration-details-page.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-tenant-registration-details-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/tenant/pages/registrations/tenant-registration-details-page/tenant-registration-details-page.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/back-button/back-button.component.ts#BackButtonComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/event-chip/event-chip.component.ts#EventChipComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/reactive-toolbar/reactive-toolbar.component.ts#ReactiveToolbarComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/transaction-list/transaction-list.component.ts#TransactionListComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/user-chip/user-chip.component.ts#UserChipComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-progress-bar","mat-toolbar"],"warnings":[]},{"id":"src/app/modules/tenant/pages/registrations/tenant-registrations-page/tenant-registrations-page.component.ts#TenantRegistrationsPageComponent","name":"TenantRegistrationsPageComponent","file":"src/app/modules/tenant/pages/registrations/tenant-registrations-page/tenant-registrations-page.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-tenant-registrations-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/tenant/pages/registrations/tenant-registrations-page/tenant-registrations-page.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/back-button/back-button.component.ts#BackButtonComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/event-chip/event-chip.component.ts#EventChipComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/reactive-toolbar/reactive-toolbar.component.ts#ReactiveToolbarComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/transaction-list/transaction-list.component.ts#TransactionListComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/user-chip/user-chip.component.ts#UserChipComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-cell","mat-header-cell","mat-header-row","mat-paginator","mat-progress-bar","mat-row","mat-table","mat-toolbar"],"warnings":[]},{"id":"src/app/modules/tenant/pages/tenant-landing-page/tenant-landing-page.component.ts#TenantLandingPageComponent","name":"TenantLandingPageComponent","file":"src/app/modules/tenant/pages/tenant-landing-page/tenant-landing-page.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-tenant-landing-page","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/tenant/pages/tenant-landing-page/tenant-landing-page.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":true,"wave":0,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/tenant/pages/tenant-organizers-page/tenant-organizers-page.component.ts#TenantOrganizersPageComponent","name":"TenantOrganizersPageComponent","file":"src/app/modules/tenant/pages/tenant-organizers-page/tenant-organizers-page.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-tenant-organizers-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/tenant/pages/tenant-organizers-page/tenant-organizers-page.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[]},{"id":"src/app/modules/tenant/pages/tenant-photos-page/tenant-photos-page.component.ts#TenantPhotosPageComponent","name":"TenantPhotosPageComponent","file":"src/app/modules/tenant/pages/tenant-photos-page/tenant-photos-page.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-tenant-photos-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/tenant/pages/tenant-photos-page/tenant-photos-page.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/back-button/back-button.component.ts#BackButtonComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/reactive-toolbar/reactive-toolbar.component.ts#ReactiveToolbarComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-progress-bar","mat-toolbar"],"warnings":[]},{"id":"src/app/modules/tenant/pages/tenant-stats-page/tenant-stats-page.component.ts#TenantStatsPageComponent","name":"TenantStatsPageComponent","file":"src/app/modules/tenant/pages/tenant-stats-page/tenant-stats-page.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-tenant-stats-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/tenant/pages/tenant-stats-page/tenant-stats-page.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["ag-charts","mat-date-range-input","mat-date-range-picker","mat-datepicker-toggle","mat-form-field","mat-hint","mat-label","mat-option","mat-select"],"warnings":[]},{"id":"src/app/modules/tenant/pages/tenant-transactions-page/tenant-transactions-page.component.ts#TenantTransactionsPageComponent","name":"TenantTransactionsPageComponent","file":"src/app/modules/tenant/pages/tenant-transactions-page/tenant-transactions-page.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-tenant-transactions-page","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/tenant/pages/tenant-transactions-page/tenant-transactions-page.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/back-button/back-button.component.ts#BackButtonComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/reactive-toolbar/reactive-toolbar.component.ts#ReactiveToolbarComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":2,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":1,"unmatchedElements":["mat-date-range-input","mat-date-range-picker","mat-datepicker-toggle","mat-form-field","mat-hint","mat-icon","mat-label","mat-option","mat-paginator","mat-progress-bar","mat-select","mat-toolbar"],"warnings":[]},{"id":"src/app/modules/tenant/pages/tenant-user-info-page/tenant-user-info-page.component.ts#TenantUserInfoPageComponent","name":"TenantUserInfoPageComponent","file":"src/app/modules/tenant/pages/tenant-user-info-page/tenant-user-info-page.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-tenant-user-info-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/tenant/pages/tenant-user-info-page/tenant-user-info-page.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/back-button/back-button.component.ts#BackButtonComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/event-chip/event-chip.component.ts#EventChipComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/reactive-toolbar/reactive-toolbar.component.ts#ReactiveToolbarComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/user-chip/user-chip.component.ts#UserChipComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":4,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-cell","mat-header-cell","mat-header-row","mat-progress-bar","mat-row","mat-table","mat-toolbar"],"warnings":[]},{"id":"src/app/modules/tenant/pages/tenant-users-page/bulk-update-status-dialog.component.ts#BulkUpdateStatusDialogComponent","name":"BulkUpdateStatusDialogComponent","file":"src/app/modules/tenant/pages/tenant-users-page/bulk-update-status-dialog.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-bulk-update-status-dialog","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/tenant/pages/tenant-users-page/bulk-update-status-dialog.component.ts","line":14},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-form-field","mat-label","mat-option","mat-select"],"warnings":[]},{"id":"src/app/modules/tenant/pages/tenant-users-page/grid-list-filter-component/grid-list-filter-component.component.ts#GridListFilterComponentComponent","name":"GridListFilterComponentComponent","file":"src/app/modules/tenant/pages/tenant-users-page/grid-list-filter-component/grid-list-filter-component.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-grid-list-filter-component","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/tenant/pages/tenant-users-page/grid-list-filter-component/grid-list-filter-component.component.html","line":1},"dependencies":[],"dependents":[],"transitiveDependencies":0,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-list-option","mat-selection-list"],"warnings":[]},{"id":"src/app/modules/tenant/pages/tenant-users-page/tenant-users-page.component.ts#TenantUsersPageComponent","name":"TenantUsersPageComponent","file":"src/app/modules/tenant/pages/tenant-users-page/tenant-users-page.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-tenant-users-page","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/tenant/pages/tenant-users-page/tenant-users-page.component.html","line":1},"dependencies":[{"to":"src/app/components/user-grid/user-grid/user-grid.component.ts#UserGridComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":1,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":[],"warnings":[{"kind":"async-assignment","message":"this.selectedUserIds assigned after await without markForCheck","line":66,"file":"src/app/modules/tenant/pages/tenant-users-page/tenant-users-page.component.ts"}]},{"id":"src/app/modules/tutor-hub/semester-navigator/semester-navigator.component.ts#SemesterNavigatorComponent","name":"SemesterNavigatorComponent","file":"src/app/modules/tutor-hub/semester-navigator/semester-navigator.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-semester-navigator","standalone":true,"changeDetection":"onpush","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/tutor-hub/semester-navigator/semester-navigator.component.html","line":1},"dependencies":[],"dependents":[{"from":"src/app/modules/tutor-hub/tutor-hub.component.ts#TutorHubComponent","kind":"template","ambiguous":false}],"transitiveDependencies":0,"transitiveDependents":1,"cycleId":null,"ready":false,"wave":null,"unmatchedElements":["mat-icon"],"warnings":[]},{"id":"src/app/modules/tutor-hub/tutor-hub.component.ts#TutorHubComponent","name":"TutorHubComponent","file":"src/app/modules/tutor-hub/tutor-hub.component.ts","project":"legacy-app","projectAssigned":true,"selector":"app-tutor-hub","standalone":true,"changeDetection":"eager","changeDetectionExplicit":true,"heritage":{"extends":null,"implements":[]},"template":{"file":"src/app/modules/tutor-hub/tutor-hub.component.html","line":1},"dependencies":[{"to":"src/app/modules/shared/components/event-list-item/event-list-item.component.ts#EventListItemComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/grid/grid.component.ts#GridComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/reactive-toolbar/reactive-toolbar.component.ts#ReactiveToolbarComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/shared/components/user-chip/user-chip.component.ts#UserChipComponent","kind":"template","ambiguous":false},{"to":"src/app/modules/tutor-hub/semester-navigator/semester-navigator.component.ts#SemesterNavigatorComponent","kind":"template","ambiguous":false}],"dependents":[],"transitiveDependencies":5,"transitiveDependents":0,"cycleId":null,"ready":false,"wave":2,"unmatchedElements":["mat-divider","mat-form-field","mat-icon","mat-label","mat-nav-list","mat-progress-bar","mat-toolbar"],"warnings":[]}],"cycles":[]}</script>
+<script type="module">
+const report = JSON.parse(document.getElementById("report-data").textContent);
+const { components } = report;
+const byId = new Map(components.map((component) => [component.id, component]));
+
+const POPOVER_LIMIT = 50;
+const STATE_LABELS = { eager: "Eager", onpush: "OnPush" };
+const STATE_ORDER = { eager: 0, onpush: 1 };
+
+const $ = (selector) => document.querySelector(selector);
+const listView = $("#list-view");
+const detailView = $("#detail-view");
+const tbody = $("#rows");
+const filters = {
+  query: $("#query"),
+  project: $("#project"),
+  state: $("#state"),
+  ready: $("#ready"),
+};
+
+/** Filter values set by the summary boxes; "all" resets every filter. */
+const PRESETS = {
+  all: { query: "", project: "", state: "", ready: "" },
+  onpush: { state: "onpush", ready: "" },
+  eager: { state: "eager", ready: "" },
+  ready: { state: "", ready: "ready" },
+};
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
+}
+
+function detailHref(id) {
+  return `#/c/${encodeURIComponent(id)}`;
+}
+
+function stateBadge(component) {
+  return `<span class="badge ${component.changeDetection}">${STATE_LABELS[component.changeDetection]}</span>`;
+}
+
+function componentLink(component) {
+  return `<a href="${detailHref(component.id)}" title="${escapeHtml(component.file)}">${escapeHtml(component.name)}</a>`;
+}
+
+function byStateThenName(a, b) {
+  return STATE_ORDER[a.changeDetection] - STATE_ORDER[b.changeDetection] || compareValues(a.name, b.name) || compareValues(a.id, b.id);
+}
+
+function compareValues(a, b) {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
+function distinctComponents(ids) {
+  return [...new Set(ids)].map((id) => byId.get(id)).sort(byStateThenName);
+}
+
+/** Neighbour components, eager first; edges to one component with several kinds count once. */
+const neighbours = new Map(
+  components.map((component) => [
+    component.id,
+    {
+      dependents: distinctComponents(component.dependents.map(({ from }) => from)),
+      dependencies: distinctComponents(component.dependencies.map(({ to }) => to)),
+    },
+  ]),
+);
+
+const searchText = new Map(
+  components.map((component) => [
+    component.id,
+    `${component.name}\n${component.selector ?? ""}\n${component.file}`.toLowerCase(),
+  ]),
+);
+
+function renderHeader() {
+  const { meta } = report;
+  document.title = `${meta.workspace} - OnPush migration`;
+  $("#workspace").textContent = meta.workspace;
+  const commit = meta.gitCommit === null
+    ? "not a git repository"
+    : `commit <code title="${escapeHtml(meta.gitCommit)}">${escapeHtml(meta.gitCommit.slice(0, 10))}</code>`;
+  $("#meta").innerHTML = [
+    `Angular ${escapeHtml(meta.angularVersion)}`,
+    commit,
+    `generated ${escapeHtml(new Date(meta.generatedAt).toLocaleString())}`,
+  ].join(" &middot; ");
+}
+
+function renderSummary() {
+  const { total, eager, onpush, ready, perWave, cycles } = report.meta.counts;
+  const percent = total === 0 ? 0 : Math.round((onpush / total) * 100);
+  const statContent = (label, value, note) =>
+    `<span class="stat-value">${value}</span><span class="stat-label">${label}</span>${note}`;
+  const stat = (label, value) => `<div class="stat">${statContent(label, value, "")}</div>`;
+  const presetStat = (preset, label, value, note = "") =>
+    `<button type="button" class="stat" data-preset="${preset}">${statContent(label, value, note)}</button>`;
+  const waves = Object.entries(perWave).sort(([a], [b]) => Number(a) - Number(b));
+  const largestWave = Math.max(1, ...waves.map(([, count]) => count));
+  const waveRows = waves
+    .map(
+      ([wave, count]) =>
+        `<div class="wave-row"><span>Wave ${wave}</span><span class="wave-bar"><span style="width:${(count / largestWave) * 100}%"></span></span><span class="num">${count}</span></div>`,
+    )
+    .join("");
+  $("#summary").innerHTML = `
+    <div class="stats">
+      ${presetStat("all", "components", total)}
+      ${presetStat("onpush", "OnPush", `${percent}%`, `<span class="meter" title="${onpush} of ${total} OnPush"><span style="width:${percent}%"></span></span>`)}
+      ${presetStat("eager", "eager", eager)}
+      ${presetStat("ready", "ready now", ready)}
+      ${stat("cycle groups", cycles)}
+    </div>
+    <div class="waves">
+      <h2>Eager components per migration wave</h2>
+      ${waveRows || '<p class="muted">No eager components left.</p>'}
+    </div>`;
+}
+
+function countCell(component, list) {
+  const count = neighbours.get(component.id)[list].length;
+  const content = count === 0
+    ? '<span class="muted">0</span>'
+    : `<button type="button" class="count" data-list="${list}" aria-haspopup="true">${count}</button>`;
+  return `<td class="num">${content}</td>`;
+}
+
+function rowHtml(component) {
+  return `<tr data-id="${escapeHtml(component.id)}">
+    <td class="name">${componentLink(component)}<span class="sub">${escapeHtml(component.project)}</span></td>
+    <td>${stateBadge(component)}</td>
+    <td>${component.ready ? '<span class="badge ready">ready</span>' : ""}</td>
+    <td class="num">${component.wave ?? ""}</td>
+    ${countCell(component, "dependents")}
+    <td class="num">${component.transitiveDependents}</td>
+    ${countCell(component, "dependencies")}
+    <td class="num">${component.transitiveDependencies}</td>
+    <td class="num">${component.warnings.length || ""}</td>
+  </tr>`;
+}
+
+const rows = (() => {
+  const template = document.createElement("template");
+  template.innerHTML = components.map(rowHtml).join("");
+  return new Map([...template.content.children].map((row) => [row.dataset.id, row]));
+})();
+
+/** `value` may return null for "not applicable", which sorts last in both directions. */
+const SORTS = {
+  name: { value: (c) => c.name, firstDirection: 1 },
+  state: { value: (c) => STATE_ORDER[c.changeDetection], firstDirection: 1 },
+  ready: { value: (c) => (c.ready ? 1 : 0), firstDirection: -1 },
+  wave: { value: (c) => c.wave, firstDirection: 1 },
+  dependents: { value: (c) => neighbours.get(c.id).dependents.length, firstDirection: -1 },
+  transitiveDependents: { value: (c) => c.transitiveDependents, firstDirection: -1 },
+  dependencies: { value: (c) => neighbours.get(c.id).dependencies.length, firstDirection: -1 },
+  transitiveDependencies: { value: (c) => c.transitiveDependencies, firstDirection: -1 },
+  warnings: { value: (c) => c.warnings.length, firstDirection: -1 },
+};
+
+const sort = { key: "ready", direction: -1 };
+
+function comparator({ key, direction }) {
+  const { value } = SORTS[key];
+  return (a, b) => {
+    const va = value(a);
+    const vb = value(b);
+    if (va !== vb) {
+      if (va === null) return 1;
+      if (vb === null) return -1;
+      return compareValues(va, vb) * direction;
+    }
+    // Among equals, the components that unblock the most others come first.
+    return b.transitiveDependents - a.transitiveDependents || compareValues(a.name, b.name) || compareValues(a.id, b.id);
+  };
+}
+
+// Already-migrated components are neither ready nor blocked, so "not ready" means eager and blocked.
+function matchesReadiness(component) {
+  switch (filters.ready.value) {
+    case "ready":
+      return component.ready;
+    case "not-ready":
+      return component.changeDetection === "eager" && !component.ready;
+    default:
+      return true;
+  }
+}
+
+function matchesFilters(component) {
+  const query = filters.query.value.trim().toLowerCase();
+  return (
+    (filters.state.value === "" || component.changeDetection === filters.state.value) &&
+    (filters.project.value === "" || component.project === filters.project.value) &&
+    matchesReadiness(component) &&
+    (query === "" || searchText.get(component.id).includes(query))
+  );
+}
+
+function renderRows() {
+  hidePopover();
+  const shown = components.filter(matchesFilters).sort(comparator(sort));
+  tbody.replaceChildren(...shown.map((component) => rows.get(component.id)));
+  $("#match-count").textContent = `${shown.length} of ${components.length} components`;
+  $("#empty").hidden = shown.length > 0;
+  for (const button of document.querySelectorAll("thead [data-sort]")) {
+    const th = button.parentElement;
+    if (button.dataset.sort === sort.key) {
+      th.setAttribute("aria-sort", sort.direction === 1 ? "ascending" : "descending");
+    } else {
+      th.removeAttribute("aria-sort");
+    }
+  }
+  for (const box of document.querySelectorAll("[data-preset]")) {
+    const preset = Object.entries(PRESETS[box.dataset.preset]);
+    box.setAttribute("aria-pressed", String(preset.every(([filter, value]) => filters[filter].value === value)));
+  }
+}
+
+function renderProjectOptions() {
+  const counts = new Map();
+  for (const { project } of components) {
+    counts.set(project, (counts.get(project) ?? 0) + 1);
+  }
+  const options = [...counts].sort(([a], [b]) => compareValues(a, b)).map(([project, count]) => {
+    const option = document.createElement("option");
+    option.value = project;
+    option.textContent = `${project} (${count})`;
+    return option;
+  });
+  filters.project.append(...options);
+}
+
+const popover = document.createElement("div");
+popover.className = "popover";
+popover.hidden = true;
+let popoverAnchor = null;
+let hideTimer;
+
+function showPopover(button) {
+  clearTimeout(hideTimer);
+  if (popoverAnchor === button && !popover.hidden) return;
+  const component = byId.get(button.closest("tr").dataset.id);
+  const list = button.dataset.list;
+  const related = neighbours.get(component.id)[list];
+  const items = related
+    .slice(0, POPOVER_LIMIT)
+    .map((other) => `<li>${stateBadge(other)} ${componentLink(other)} <span class="muted">${escapeHtml(other.project)}</span></li>`)
+    .join("");
+  const more = related.length > POPOVER_LIMIT
+    ? `<a class="more" href="${detailHref(component.id)}">+${related.length - POPOVER_LIMIT} more in the details</a>`
+    : "";
+  const title = `${list === "dependents" ? "Used by" : "Uses"} ${related.length} ${related.length === 1 ? "component" : "components"}`;
+  popover.innerHTML = `<div class="popover-title">${title}</div><ul>${items}</ul>${more}`;
+  popoverAnchor = button;
+  // Inside the cell so that Tab moves from the count into the list.
+  button.after(popover);
+  popover.hidden = false;
+  placePopover(button);
+}
+
+function placePopover(button) {
+  const anchor = button.getBoundingClientRect();
+  const margin = 8;
+  const { offsetWidth: width, offsetHeight: height } = popover;
+  const left = Math.max(margin, Math.min(anchor.right - width, window.innerWidth - width - margin));
+  const fitsBelow = anchor.bottom + height + margin <= window.innerHeight;
+  popover.style.left = `${left}px`;
+  popover.style.top = `${fitsBelow ? anchor.bottom + 4 : Math.max(margin, anchor.top - height - 4)}px`;
+}
+
+function hidePopover() {
+  clearTimeout(hideTimer);
+  popover.hidden = true;
+  popoverAnchor = null;
+}
+
+function scheduleHidePopover() {
+  clearTimeout(hideTimer);
+  hideTimer = setTimeout(hidePopover, 200);
+}
+
+function onPopoverTarget(event, handler) {
+  const button = event.target.closest(".count");
+  if (button !== null) {
+    handler(button);
+  } else if (event.target.closest(".popover") !== null) {
+    clearTimeout(hideTimer);
+  }
+}
+
+function attachListListeners() {
+  $("#filters").addEventListener("input", renderRows);
+  $("#summary").addEventListener("click", (event) => {
+    const preset = event.target.closest("[data-preset]")?.dataset.preset;
+    if (preset === undefined) return;
+    for (const [filter, value] of Object.entries(PRESETS[preset])) {
+      filters[filter].value = value;
+    }
+    renderRows();
+  });
+  $("thead").addEventListener("click", (event) => {
+    const key = event.target.closest("[data-sort]")?.dataset.sort;
+    if (key === undefined) return;
+    sort.direction = sort.key === key ? -sort.direction : SORTS[key].firstDirection;
+    sort.key = key;
+    renderRows();
+  });
+  tbody.addEventListener("mouseover", (event) => onPopoverTarget(event, showPopover));
+  tbody.addEventListener("focusin", (event) => onPopoverTarget(event, showPopover));
+  tbody.addEventListener("click", (event) => onPopoverTarget(event, showPopover));
+  tbody.addEventListener("mouseout", (event) => {
+    if (event.target.closest(".count, .popover") !== null) scheduleHidePopover();
+  });
+  tbody.addEventListener("focusout", scheduleHidePopover);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && popoverAnchor !== null) {
+      // Focus first: focusing the anchor while the popover is hidden would show it again.
+      popoverAnchor.focus();
+      hidePopover();
+    }
+  });
+  const followAnchor = () => {
+    if (popoverAnchor !== null) placePopover(popoverAnchor);
+  };
+  window.addEventListener("scroll", followAnchor, { passive: true });
+  window.addEventListener("resize", followAnchor);
+}
+
+function edgeList(edges, otherId, emptyText) {
+  if (edges.length === 0) return `<p class="muted">${emptyText}</p>`;
+  const items = edges
+    .map((edge) => ({ edge, other: byId.get(otherId(edge)) }))
+    .sort((a, b) => byStateThenName(a.other, b.other) || compareValues(a.edge.kind, b.edge.kind))
+    .map(({ edge, other }) => {
+      const ambiguous = edge.ambiguous
+        ? ' <span class="tag ambiguous" title="The template element also matches other components\' selectors">ambiguous</span>'
+        : "";
+      return `<li>${stateBadge(other)} ${componentLink(other)} <span class="tag">${edge.kind}</span>${ambiguous}<span class="sub">${escapeHtml(other.project)}</span></li>`;
+    })
+    .join("");
+  return `<ul class="edges">${items}</ul>`;
+}
+
+function readiness(component) {
+  if (component.changeDetection === "onpush") return "already OnPush";
+  if (component.ready) {
+    return component.cycleId === null
+      ? "yes, all dependencies are OnPush"
+      : "yes, together with its cycle group: all dependencies outside the group are OnPush";
+  }
+  const blockers = component.dependencies
+    .map(({ to }) => byId.get(to))
+    .filter((other) => other.changeDetection === "eager" && (component.cycleId === null || other.cycleId !== component.cycleId));
+  const count = new Set(blockers).size;
+  return count === 0 ? "no" : `no, waiting for ${count} eager ${count === 1 ? "dependency" : "dependencies"}`;
+}
+
+function detailHtml(component) {
+  const fact = (label, value) => `<dt>${label}</dt><dd>${value}</dd>`;
+  const code = (text) => `<code>${escapeHtml(text)}</code>`;
+  const { dependents, dependencies } = neighbours.get(component.id);
+  const cycle = component.cycleId === null
+    ? ""
+    : `<h3>Cycle group ${component.cycleId}</h3><p class="muted">Members migrate together.</p><ul class="edges">${report.cycles[component.cycleId]
+        .map((id) => byId.get(id))
+        .map((member) => `<li>${stateBadge(member)} ${componentLink(member)}</li>`)
+        .join("")}</ul>`;
+  const warnings = component.warnings.length === 0
+    ? '<p class="muted">None.</p>'
+    : `<table class="warnings"><thead><tr><th>Kind</th><th>Message</th><th>Location</th></tr></thead><tbody>${component.warnings
+        .map((w) => `<tr><td><span class="tag">${escapeHtml(w.kind)}</span></td><td>${escapeHtml(w.message)}</td><td>${code(`${w.file}:${w.line}`)}</td></tr>`)
+        .join("")}</tbody></table>`;
+  const unmatched = component.unmatchedElements.length === 0
+    ? ""
+    : `<h3>Unmatched elements</h3><p class="muted">Custom elements in the template that match no component selector.</p><p>${component.unmatchedElements.map(code).join(" ")}</p>`;
+  const explicit = component.changeDetectionExplicit ? "explicit" : "implicit default";
+  return `
+    <a class="back" href="#/">&larr; All components</a>
+    <h2 class="detail-title">${escapeHtml(component.name)} ${stateBadge(component)}${component.ready ? ' <span class="badge ready">ready</span>' : ""}</h2>
+    <dl class="facts">
+      ${fact("Change detection", `${STATE_LABELS[component.changeDetection]} (${explicit})`)}
+      ${fact("Ready to migrate", readiness(component))}
+      ${fact("Wave", component.wave ?? "-")}
+      ${fact("Project", `${escapeHtml(component.project)}${component.projectAssigned ? "" : ' <span class="muted">(not in angular.json)</span>'}`)}
+      ${fact("File", code(component.file))}
+      ${fact("Selector", component.selector === null ? '<span class="muted">none</span>' : code(component.selector))}
+      ${fact("Template", code(`${component.template.file}:${component.template.line}`))}
+      ${fact("Standalone", component.standalone ? "yes" : "no")}
+      ${fact("Dependents", `${dependents.length} direct, ${component.transitiveDependents} transitive`)}
+      ${fact("Dependencies", `${dependencies.length} direct, ${component.transitiveDependencies} transitive`)}
+    </dl>
+    ${cycle}
+    <h3>Warnings (${component.warnings.length})</h3>
+    ${warnings}
+    ${unmatched}
+    <div class="columns">
+      <div><h3>Dependencies (${dependencies.length})</h3>${edgeList(component.dependencies, (edge) => edge.to, "Uses no other components.")}</div>
+      <div><h3>Dependents (${dependents.length})</h3>${edgeList(component.dependents, (edge) => edge.from, "Not used by other components.")}</div>
+    </div>`;
+}
+
+let listScrollY = 0;
+
+function route() {
+  hidePopover();
+  const match = /^#\/c\/(.+)$/.exec(location.hash);
+  if (match === null) {
+    detailView.hidden = true;
+    listView.hidden = false;
+    window.scrollTo(0, listScrollY);
+    return;
+  }
+  if (!listView.hidden) listScrollY = window.scrollY;
+  const id = decodeURIComponent(match[1]);
+  const component = byId.get(id);
+  detailView.innerHTML = component === undefined
+    ? `<a class="back" href="#/">&larr; All components</a><p>No component with id ${escapeHtml(id)} in this report.</p>`
+    : detailHtml(component);
+  listView.hidden = true;
+  detailView.hidden = false;
+  window.scrollTo(0, 0);
+}
+
+history.scrollRestoration = "manual";
+renderHeader();
+renderSummary();
+renderProjectOptions();
+renderRows();
+attachListListeners();
+window.addEventListener("hashchange", route);
+route();
+
+</script>
+</body>
+</html>

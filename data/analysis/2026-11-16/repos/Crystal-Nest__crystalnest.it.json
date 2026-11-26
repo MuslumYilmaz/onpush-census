@@ -1,0 +1,1573 @@
+{
+ "full_name": "Crystal-Nest/crystalnest.it",
+ "angular_major": 17,
+ "eager_only": false,
+ "main": false,
+ "results": [
+  {
+   "class": "AppComponent",
+   "file": "src/app/app.component.ts",
+   "line": 16,
+   "selector": "cn-root",
+   "strategy": "unspecified",
+   "angular_major": 17,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "FrameComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "FrameComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ErrorComponent",
+   "file": "src/app/feature/error/error.component.ts",
+   "line": 16,
+   "selector": "cn-error",
+   "strategy": "unspecified",
+   "angular_major": 17,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "router.url"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "router": "Router"
+   },
+   "children": {
+    "resolved": [
+     "ButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [
+     "router"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FooterComponent",
+   "file": "src/app/feature/frame/component/footer/footer.component.ts",
+   "line": 14,
+   "selector": "cn-footer",
+   "strategy": "unspecified",
+   "angular_major": 17,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LinkButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "version"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HeaderComponent",
+   "file": "src/app/feature/frame/component/header/header.component.ts",
+   "line": 18,
+   "selector": "cn-header",
+   "strategy": "unspecified",
+   "angular_major": 17,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LinkButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "activeRoute",
+     "menuOpen"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LoaderComponent",
+   "file": "src/app/feature/frame/component/loader/loader.component.ts",
+   "line": 11,
+   "selector": "cn-loader",
+   "strategy": "unspecified",
+   "angular_major": 17,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "loading",
+     "progressMode",
+     "progress"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FrameComponent",
+   "file": "src/app/feature/frame/frame.component.ts",
+   "line": 26,
+   "selector": "cn-frame",
+   "strategy": "unspecified",
+   "angular_major": 17,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "activeRoute written in method via subscribe:call",
+     "file": "src/app/feature/frame/frame.component.ts",
+     "line": 124,
+     "snippet": "this.activeRoute = isValidRoute(route) ? route as ROUTE : ROUTE.HOME",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LoaderComponent",
+     "HeaderComponent",
+     "FooterComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "loading$",
+     "progress$",
+     "loadingType$",
+     "activeRoute"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "SubscriberComponent"
+   ],
+   "base_files": [
+    "src/app/core/abstract/subscriber.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "GeneratorFormComponent",
+   "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+   "line": 40,
+   "selector": "cn-generator-form",
+   "strategy": "unspecified",
+   "angular_major": 17,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 178,
+     "snippet": "this.form.controls.loaders.setValue(Object.keys(MOD_LOADERS).filter(loader => loader !== 'forge') as Lowercase<ModLoader",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 179,
+     "snippet": "this.form.controls.loaders.setValidators([Validators.required, GeneratorValidators.notInclude('forge')])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 183,
+     "snippet": "this.form.controls.loaders.setValue(Object.keys(MOD_LOADERS).filter(loader => loader !== 'neoforge') as Lowercase<ModLoa",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 184,
+     "snippet": "this.form.controls.loaders.setValidators([Validators.required, GeneratorValidators.notInclude('neoforge')])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 188,
+     "snippet": "this.form.controls.loaders.setValue(Object.keys(MOD_LOADERS) as Lowercase<ModLoader>[])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 189,
+     "snippet": "this.form.controls.loaders.setValidators(Validators.required)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 191,
+     "snippet": "this.form.controls.loaders.updateValueAndValidity()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 195,
+     "snippet": "this.form.controls.modId.disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 196,
+     "snippet": "this.form.controls.modIdKebab.disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 199,
+     "snippet": "this.form.controls.modId.enable()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 200,
+     "snippet": "this.form.controls.modIdKebab.enable()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 210,
+     "snippet": "this.form.controls.group.disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 211,
+     "snippet": "this.form.controls.authors.disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 212,
+     "snippet": "this.form.controls.githubUser.disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 213,
+     "snippet": "this.form.controls.license.disable()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 214,
+     "snippet": "this.form.controls.group.setValue(TEMPLATE_GROUP)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 215,
+     "snippet": "this.form.controls.authors.setValue(TEMPLATE_AUTHORS.join(', '))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 216,
+     "snippet": "this.form.controls.githubUser.setValue(TEMPLATE_GITHUB_USER)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 217,
+     "snippet": "this.form.controls.group.setValidators(Validators.required)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 218,
+     "snippet": "this.form.controls.authors.setValidators(Validators.required)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 219,
+     "snippet": "this.form.controls.githubUser.setValidators(Validators.required)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 221,
+     "snippet": "this.form.controls.group.enable()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 222,
+     "snippet": "this.form.controls.authors.enable()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 223,
+     "snippet": "this.form.controls.githubUser.enable()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 224,
+     "snippet": "this.form.controls.license.enable()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 225,
+     "snippet": "this.form.controls.group.setValue('')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 226,
+     "snippet": "this.form.controls.authors.setValue('')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 227,
+     "snippet": "this.form.controls.githubUser.setValue('')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 228,
+     "snippet": "this.form.controls.license.setValue('CNCLv1')",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 229,
+     "snippet": "this.form.controls.group.setValidators([ Validators.required, GeneratorValidators.notInclude( TEMPLATE_GROUP, '.idea', '",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 252,
+     "snippet": "this.form.controls.authors.setValidators([Validators.required, GeneratorValidators.notInclude(...TEMPLATE_AUTHORS)])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 253,
+     "snippet": "this.form.controls.githubUser.setValidators([Validators.required, GeneratorValidators.notMatch(TEMPLATE_GITHUB_USER)])",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 255,
+     "snippet": "this.form.controls.group.markAsPristine()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 256,
+     "snippet": "this.form.controls.group.markAsUntouched()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 257,
+     "snippet": "this.form.controls.authors.markAsPristine()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 258,
+     "snippet": "this.form.controls.authors.markAsUntouched()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 259,
+     "snippet": "this.form.controls.githubUser.markAsPristine()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 260,
+     "snippet": "this.form.controls.githubUser.markAsUntouched()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 261,
+     "snippet": "this.form.controls.license.markAsPristine()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 262,
+     "snippet": "this.form.controls.license.markAsUntouched()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in method via unknown-callback:call",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 366,
+     "snippet": "this.form.controls.modId.setValue(this.parseModTitle(value, '_'))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in method via unknown-callback:call",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 367,
+     "snippet": "this.form.controls.modIdKebab.setValue(this.parseModTitle(value, '-'))",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loaders written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 177,
+     "snippet": "this.loaders = {...MOD_LOADERS}",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loaders written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 182,
+     "snippet": "this.loaders = {...MOD_LOADERS}",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loaders written in unknown-callback (.valueChanges)",
+     "file": "src/app/feature/generator/component/generator-form/generator-form.component.ts",
+     "line": 187,
+     "snippet": "this.loaders = {...MOD_LOADERS}",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-probable",
+     "detail": "StepperComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SelectComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "CheckboxComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InputComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "TextareaComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ToggleComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "loaders.forge (unknown-callback); the same function just assigned loaders",
+     "line": 180
+    },
+    {
+     "note": "mutation-after-reassignment",
+     "detail": "loaders.neoforge (unknown-callback); the same function just assigned loaders",
+     "line": 185
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "StepperComponent",
+     "SelectComponent",
+     "CheckboxComponent",
+     "InputComponent",
+     "TextareaComponent",
+     "ToggleComponent",
+     "ButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form",
+     "steps",
+     "versions",
+     "loaders",
+     "platforms",
+     "licenses"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "stepperOrientation$"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": true,
+   "bases": [
+    "FormComponent",
+    "SubscriberComponent"
+   ],
+   "base_files": [
+    "src/app/core/abstract/form-component.ts",
+    "src/app/core/abstract/subscriber.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "GeneratorComponent",
+   "file": "src/app/feature/generator/generator.component.ts",
+   "line": 23,
+   "selector": "cn-generator",
+   "strategy": "unspecified",
+   "angular_major": 17,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "GeneratorFormComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SectionComponent",
+     "GeneratorFormComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form$",
+     "versions$"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "SubscriberComponent"
+   ],
+   "base_files": [
+    "src/app/core/abstract/subscriber.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "HomeComponent",
+   "file": "src/app/feature/home/home.component.ts",
+   "line": 14,
+   "selector": "cn-home",
+   "strategy": "unspecified",
+   "angular_major": 17,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ButtonComponent",
+     "LinkButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ModsFormComponent",
+   "file": "src/app/feature/mods/component/mods-form/mods-form.component.ts",
+   "line": 24,
+   "selector": "cn-mods-form",
+   "strategy": "unspecified",
+   "angular_major": 17,
+   "verdict": "blocked",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "InputComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ToggleComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SelectComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "CheckboxComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "InputComponent",
+     "ToggleComponent",
+     "SelectComponent",
+     "CheckboxComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form",
+     "minecraftVersions",
+     "loaders"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "FormComponent",
+    "SubscriberComponent"
+   ],
+   "base_files": [
+    "src/app/core/abstract/form-component.ts",
+    "src/app/core/abstract/subscriber.component.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "ModsComponent",
+   "file": "src/app/feature/mods/mods.component.ts",
+   "line": 25,
+   "selector": "cn-mods",
+   "strategy": "unspecified",
+   "angular_major": 17,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "minecraftVersions written in subscribe (.subscribe)",
+     "file": "src/app/feature/mods/mods.component.ts",
+     "line": 73,
+     "snippet": "this.minecraftVersions = this.extractMinecraftVersions(mods)",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ModsFormComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "CardComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ModsFormComponent",
+     "CardComponent",
+     "ScrollToTopComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "form$",
+     "minecraftVersions",
+     "mods$"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "VersioningComponent",
+   "file": "src/app/feature/versioning/versioning.component.ts",
+   "line": 13,
+   "selector": "cn-versioning",
+   "strategy": "unspecified",
+   "angular_major": 17,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "SectionComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [
+     "xmlMavenPackageSnippet"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ButtonComponent",
+   "file": "src/app/shared/component/button/button/button.component.ts",
+   "line": 13,
+   "selector": "cn-button",
+   "strategy": "unspecified",
+   "angular_major": 17,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "stepperKind",
+     "color",
+     "isDisabled",
+     "icon",
+     "label"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LinkButtonComponent",
+   "file": "src/app/shared/component/button/link-button/link-button.component.ts",
+   "line": 11,
+   "selector": "cn-link-button",
+   "strategy": "unspecified",
+   "angular_major": 17,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "link",
+     "disabled",
+     "icon",
+     "text"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CardComponent",
+   "file": "src/app/shared/component/card/card.component.ts",
+   "line": 19,
+   "selector": "cn-card",
+   "strategy": "unspecified",
+   "angular_major": 17,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "scrollableBottom written in after-view-hook",
+     "file": "src/app/shared/component/card/card.component.ts",
+     "line": 176,
+     "snippet": "this.scrollableBottom = offsetHeight < scrollHeight && Math.ceil(scrollTop) < (scrollHeight - offsetHeight)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "scrollableTop written in after-view-hook",
+     "file": "src/app/shared/component/card/card.component.ts",
+     "line": 175,
+     "snippet": "this.scrollableTop = scrollTop > 0",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "LabelComponent",
+     "LinkButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 6,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "picture",
+     "mod",
+     "preview",
+     "scrollableBottom",
+     "scrollableTop",
+     "sideIcon",
+     "side",
+     "template",
+     "api",
+     "wiki",
+     "github",
+     "modrinth",
+     "curseforge"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "CheckboxComponent",
+   "file": "src/app/shared/component/form/checkbox/checkbox.component.ts",
+   "line": 22,
+   "selector": "cn-checkbox",
+   "strategy": "unspecified",
+   "angular_major": 17,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/shared/component/form/cva/control-value-accessor.ts",
+     "line": 189,
+     "snippet": "this.cdr.detectChanges()",
+     "inherited": "CnControlValueAccessor"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isDisabled written in cva-callback",
+     "file": "src/app/shared/component/form/cva/control-value-accessor.ts",
+     "line": 216,
+     "snippet": "this.isDisabled = isDisabled",
+     "inherited": "CnControlValueAccessor"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isDisabled",
+     "isRequired",
+     "indeterminate",
+     "value",
+     "label"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "CnControlValueAccessor"
+   ],
+   "base_files": [
+    "src/app/shared/component/form/cva/control-value-accessor.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "InputComponent",
+   "file": "src/app/shared/component/form/input/input.component.ts",
+   "line": 17,
+   "selector": "cn-input",
+   "strategy": "unspecified",
+   "angular_major": 17,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/shared/component/form/cva/control-value-accessor.ts",
+     "line": 189,
+     "snippet": "this.cdr.detectChanges()",
+     "inherited": "CnControlValueAccessor"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isDisabled written in cva-callback",
+     "file": "src/app/shared/component/form/cva/control-value-accessor.ts",
+     "line": 216,
+     "snippet": "this.isDisabled = isDisabled",
+     "inherited": "CnControlValueAccessor"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 5,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "label",
+     "isDisabled",
+     "errorMatcher",
+     "regex",
+     "isRequired",
+     "value",
+     "hint",
+     "formControl"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "CnControlValueAccessor"
+   ],
+   "base_files": [
+    "src/app/shared/component/form/cva/control-value-accessor.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "SelectComponent",
+   "file": "src/app/shared/component/form/select/select.component.ts",
+   "line": 16,
+   "selector": "cn-select",
+   "strategy": "unspecified",
+   "angular_major": 17,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/shared/component/form/cva/control-value-accessor.ts",
+     "line": 189,
+     "snippet": "this.cdr.detectChanges()",
+     "inherited": "CnControlValueAccessor"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isDisabled written in cva-callback",
+     "file": "src/app/shared/component/form/cva/control-value-accessor.ts",
+     "line": 216,
+     "snippet": "this.isDisabled = isDisabled",
+     "inherited": "CnControlValueAccessor"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 10,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "label",
+     "multiple",
+     "isDisabled",
+     "errorMatcher",
+     "isRequired",
+     "value",
+     "allowDeselect",
+     "options",
+     "hint",
+     "formControl"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "CnControlValueAccessor"
+   ],
+   "base_files": [
+    "src/app/shared/component/form/cva/control-value-accessor.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "StepperComponent",
+   "file": "src/app/shared/component/form/stepper/stepper.component.ts",
+   "line": 17,
+   "selector": "cn-stepper",
+   "strategy": "unspecified",
+   "angular_major": 17,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-query-state",
+     "detail": "contents.get (StepDirective)"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "ButtonComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "orientation",
+     "steps"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": [
+     "contents"
+    ]
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "TextareaComponent",
+   "file": "src/app/shared/component/form/textarea/textarea.component.ts",
+   "line": 18,
+   "selector": "cn-textarea",
+   "strategy": "unspecified",
+   "angular_major": 17,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/shared/component/form/cva/control-value-accessor.ts",
+     "line": 189,
+     "snippet": "this.cdr.detectChanges()",
+     "inherited": "CnControlValueAccessor"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isDisabled written in cva-callback",
+     "file": "src/app/shared/component/form/cva/control-value-accessor.ts",
+     "line": 216,
+     "snippet": "this.isDisabled = isDisabled",
+     "inherited": "CnControlValueAccessor"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 4,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "label",
+     "isDisabled",
+     "errorMatcher",
+     "regex",
+     "isRequired",
+     "value",
+     "hint",
+     "formControl"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "CnControlValueAccessor"
+   ],
+   "base_files": [
+    "src/app/shared/component/form/cva/control-value-accessor.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "ToggleComponent",
+   "file": "src/app/shared/component/form/toggle/toggle.component.ts",
+   "line": 15,
+   "selector": "cn-toggle",
+   "strategy": "unspecified",
+   "angular_major": 17,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/shared/component/form/cva/control-value-accessor.ts",
+     "line": 189,
+     "snippet": "this.cdr.detectChanges()",
+     "inherited": "CnControlValueAccessor"
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "isDisabled written in cva-callback",
+     "file": "src/app/shared/component/form/cva/control-value-accessor.ts",
+     "line": 216,
+     "snippet": "this.isDisabled = isDisabled",
+     "inherited": "CnControlValueAccessor"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "isDisabled",
+     "isRequired",
+     "value",
+     "label"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [
+    "CnControlValueAccessor"
+   ],
+   "base_files": [
+    "src/app/shared/component/form/cva/control-value-accessor.ts"
+   ],
+   "base_unresolved": null
+  },
+  {
+   "class": "ScrollToTopComponent",
+   "file": "src/app/shared/component/scroll-to-top/scroll-to-top.component.ts",
+   "line": 14,
+   "selector": "cn-scroll-to-top",
+   "strategy": "unspecified",
+   "angular_major": 17,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SnackBarComponent",
+   "file": "src/app/shared/component/snack-bar/snack-bar.component.ts",
+   "line": 14,
+   "selector": "cn-snack-bar",
+   "strategy": "unspecified",
+   "angular_major": 17,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "data"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LabelComponent",
+   "file": "src/app/shared/component/text/label/label.component.ts",
+   "line": 39,
+   "selector": "cn-label",
+   "strategy": "unspecified",
+   "angular_major": 17,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "label",
+     "value",
+     "icons"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SectionComponent",
+   "file": "src/app/shared/component/text/section/section.component.ts",
+   "line": 15,
+   "selector": "cn-section",
+   "strategy": "unspecified",
+   "angular_major": 17,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "fragment",
+     "route",
+     "title"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}

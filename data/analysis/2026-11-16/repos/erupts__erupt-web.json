@@ -1,0 +1,2726 @@
+{
+ "full_name": "erupts/erupt-web",
+ "angular_major": 21,
+ "eager_only": false,
+ "main": true,
+ "results": [
+  {
+   "class": "AppComponent",
+   "file": "src/app/app.component.ts",
+   "line": 15,
+   "selector": "app-root",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LayoutBlankComponent",
+   "file": "src/app/layout/blank/blank.component.ts",
+   "line": 3,
+   "selector": "layout-blank",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "AnnouncementDetailComponent",
+   "file": "src/app/layout/erupt/component/announcement-detail/announcement-detail.component.ts",
+   "line": 4,
+   "selector": "app-announcement-detail",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "announcement"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LockScreenComponent",
+   "file": "src/app/layout/erupt/component/lock-screen/lock-screen.component.ts",
+   "line": 27,
+   "selector": "lock-screen",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "now written in timer (setInterval)",
+     "file": "src/app/layout/erupt/component/lock-screen/lock-screen.component.ts",
+     "line": 111,
+     "snippet": "this.now = new Date()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "pwd written in stored-callback (refused)",
+     "file": "src/app/layout/erupt/component/lock-screen/lock-screen.component.ts",
+     "line": 133,
+     "snippet": "this.pwd = \"\"",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in stored-callback (refused)",
+     "file": "src/app/layout/erupt/component/lock-screen/lock-screen.component.ts",
+     "line": 131,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in stored-callback (refused)",
+     "file": "src/app/layout/erupt/component/lock-screen/lock-screen.component.ts",
+     "line": 132,
+     "snippet": "this.error = api?.message || \"\"",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "settings.user"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "settings": "SettingsService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "darkTheme",
+     "appearanceCustomizable",
+     "panel",
+     "LockPanel",
+     "skin",
+     "Skin",
+     "skins",
+     "themeColor",
+     "now",
+     "pwd",
+     "loading",
+     "error"
+    ],
+    "service": [
+     "settings"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NoticeComponent",
+   "file": "src/app/layout/erupt/component/notice/notice.component.ts",
+   "line": 15,
+   "selector": "erupt-notice",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/layout/erupt/component/notice/notice.component.ts",
+     "line": 114,
+     "snippet": "this.cdr.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/layout/erupt/component/notice/notice.component.ts",
+     "line": 132,
+     "snippet": "this.cdr.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R6-detect-changes",
+     "detail": "detectChanges",
+     "file": "src/app/layout/erupt/component/notice/notice.component.ts",
+     "line": 192,
+     "snippet": "this.cdr.detectChanges()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "notices written in subscribe (.subscribe)",
+     "file": "src/app/layout/erupt/component/notice/notice.component.ts",
+     "line": 105,
+     "snippet": "this.notices = result.data.list",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "notices written in subscribe (.subscribe)",
+     "file": "src/app/layout/erupt/component/notice/notice.component.ts",
+     "line": 109,
+     "snippet": "this.notices = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "scenes written in subscribe (.subscribe)",
+     "file": "src/app/layout/erupt/component/notice/notice.component.ts",
+     "line": 59,
+     "snippet": "this.scenes = res.data",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "announcements written in subscribe (.subscribe)",
+     "file": "src/app/layout/erupt/component/notice/notice.component.ts",
+     "line": 123,
+     "snippet": "this.announcements = res.data.list",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "announcements written in subscribe (.subscribe)",
+     "file": "src/app/layout/erupt/component/notice/notice.component.ts",
+     "line": 127,
+     "snippet": "this.announcements = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "total written in subscribe (.subscribe)",
+     "file": "src/app/layout/erupt/component/notice/notice.component.ts",
+     "line": 106,
+     "snippet": "this.total = result.data.total",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "total written in subscribe (.subscribe)",
+     "file": "src/app/layout/erupt/component/notice/notice.component.ts",
+     "line": 110,
+     "snippet": "this.total = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "total written in subscribe (.subscribe)",
+     "file": "src/app/layout/erupt/component/notice/notice.component.ts",
+     "line": 124,
+     "snippet": "this.total = res.data.total",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "total written in subscribe (.subscribe)",
+     "file": "src/app/layout/erupt/component/notice/notice.component.ts",
+     "line": 128,
+     "snippet": "this.total = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#suffixIconSearch -> <nz-input-group [nzSuffix]>"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "ref.componentInstance.messageId = message.id",
+     "line": 156
+    },
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "ref.componentInstance.announcement = announcement",
+     "line": 170
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "DrawerHeaderComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 7,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "selectedChannelIndex",
+     "notices",
+     "channelOptions",
+     "searchKeyword",
+     "onlyUnread",
+     "scenes",
+     "scene",
+     "announcements",
+     "loadingMessages",
+     "NoticeStatus",
+     "total",
+     "pageIndex",
+     "pageSize"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NoticeDetailComponent",
+   "file": "src/app/layout/erupt/component/notice-detail/notice-detail.component.ts",
+   "line": 27,
+   "selector": "app-notice-detail",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/layout/erupt/component/notice-detail/notice-detail.component.ts",
+     "line": 52,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/layout/erupt/component/notice-detail/notice-detail.component.ts",
+     "line": 56,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "noticeMessageDetail written in subscribe (.subscribe)",
+     "file": "src/app/layout/erupt/component/notice-detail/notice-detail.component.ts",
+     "line": 51,
+     "snippet": "this.noticeMessageDetail = result.data",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "loading",
+     "noticeMessageDetail"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LayoutEruptComponent",
+   "file": "src/app/layout/erupt/erupt.component.ts",
+   "line": 76,
+   "selector": "layout-erupt",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "isFetching written in method via subscribe:call",
+     "file": "src/app/layout/erupt/erupt.component.ts",
+     "line": 181,
+     "snippet": "this.isFetching = on",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "nickName written in subscribe (userinfoObservable.subscribe)",
+     "file": "src/app/layout/erupt/erupt.component.ts",
+     "line": 255,
+     "snippet": "this.nickName = watermark",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "menu written in rxjs-operator (tap)",
+     "file": "src/app/layout/erupt/erupt.component.ts",
+     "line": 292,
+     "snippet": "this.menu = res",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "settingSrv.layout"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "HeaderComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "SidebarComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "LockScreenComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "settingSrv": "SettingsService",
+    "session": "SessionService"
+   },
+   "children": {
+    "resolved": [
+     "HeaderComponent",
+     "SidebarComponent",
+     "LockScreenComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 3
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "isFetching",
+     "nickName",
+     "menu",
+     "themes",
+     "nowYear"
+    ],
+    "service": [
+     "settingSrv",
+     "session"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HeaderFullScreenComponent",
+   "file": "src/app/layout/erupt/header/components/fullscreen.component.ts",
+   "line": 4,
+   "selector": "header-fullscreen",
+   "strategy": "OnPush",
+   "angular_major": 21,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HeaderRTLComponent",
+   "file": "src/app/layout/erupt/header/components/rtl.component.ts",
+   "line": 4,
+   "selector": "header-rtl",
+   "strategy": "OnPush",
+   "angular_major": 21,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ScopeFormHostComponent",
+   "file": "src/app/layout/erupt/header/components/scope-form-host.component.ts",
+   "line": 23,
+   "selector": "scope-form-host",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ScopeSwitchComponent",
+   "file": "src/app/layout/erupt/header/components/scope-switch.component.ts",
+   "line": 9,
+   "selector": "header-scope-switch",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "url written in subscribe (.subscribe)",
+     "file": "src/app/layout/erupt/header/components/scope-switch.component.ts",
+     "line": 51,
+     "snippet": "this.url = e.urlAfterRedirects",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "scopeService.of(), summary()"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "scopeService": "ScopeService"
+   },
+   "children": {
+    "resolved": [
+     "ScopeFormHostComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "url",
+     "open"
+    ],
+    "service": [
+     "scopeService"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HeaderSearchComponent",
+   "file": "src/app/layout/erupt/header/components/search.component.ts",
+   "line": 7,
+   "selector": "header-search",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R6-template-moved",
+     "detail": "#suffixTemplateInfo -> <nz-input-group [nzSuffix]>"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#prefixTemplateInfo -> <nz-input-group [nzPrefix]>"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "_menu",
+     "text",
+     "options",
+     "menuMap",
+     "focus"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HeaderStorageComponent",
+   "file": "src/app/layout/erupt/header/components/storage.component.ts",
+   "line": 5,
+   "selector": "header-storage",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HeaderUserComponent",
+   "file": "src/app/layout/erupt/header/components/user.component.ts",
+   "line": 14,
+   "selector": "header-user",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "mfaBound written in subscribe (.subscribe)",
+     "file": "src/app/layout/erupt/header/components/user.component.ts",
+     "line": 108,
+     "snippet": "this.mfaBound = status.bound",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "mfaBound written in subscribe (.subscribe)",
+     "file": "src/app/layout/erupt/header/components/user.component.ts",
+     "line": 130,
+     "snippet": "this.mfaBound = status.bound",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "settings.user"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "settings": "SettingsService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "userTools",
+     "profileEnable",
+     "resetPassword",
+     "mfaEnable",
+     "mfaBound",
+     "lockEnable"
+    ],
+    "service": [
+     "settings"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HeaderComponent",
+   "file": "src/app/layout/erupt/header/header.component.ts",
+   "line": 31,
+   "selector": "layout-header",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "splitTopItems written in subscribe (.subscribe)",
+     "file": "src/app/layout/erupt/header/header.component.ts",
+     "line": 205,
+     "snippet": "this.splitTopItems = topLevelMenus(data)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "unreadCount written in subscribe (.subscribe)",
+     "file": "src/app/layout/erupt/header/header.component.ts",
+     "line": 245,
+     "snippet": "this.unreadCount = res.data",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "refreshing written in timer (setTimeout)",
+     "file": "src/app/layout/erupt/header/header.component.ts",
+     "line": 357,
+     "snippet": "this.refreshing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "settings.user, layout"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "ScopeSwitchComponent"
+    },
+    {
+     "rule": "R3-child-probable",
+     "detail": "SettingsComponent"
+    },
+    {
+     "rule": "R3-child-blocked",
+     "detail": "HeaderUserComponent"
+    }
+   ],
+   "notes": [
+    {
+     "note": "service-call-external",
+     "detail": "menuSrv.getItem()"
+    },
+    {
+     "note": "instance-assignment-unresolved",
+     "detail": "ref.componentInstance.announcement = ann",
+     "line": 236
+    },
+    {
+     "note": "instance-assignment-at-creation",
+     "detail": "ref.componentInstance.messageId = notice.id",
+     "line": 269
+    }
+   ],
+   "injected_types": {
+    "settings": "SettingsService",
+    "menuSrv": "MenuService"
+   },
+   "children": {
+    "resolved": [
+     "ScopeSwitchComponent",
+     "NavComponent",
+     "HeaderI18nComponent",
+     "SettingsComponent",
+     "HeaderUserComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "splitTopItems",
+     "logoPath",
+     "logoFoldPath",
+     "logoText",
+     "r_tools",
+     "menu",
+     "aiLoading",
+     "unreadCount",
+     "refreshing",
+     "isFullScreen",
+     "showI18n",
+     "drawerVisible"
+    ],
+    "service": [
+     "settings",
+     "menuSrv"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SettingsComponent",
+   "file": "src/app/layout/erupt/header/settings/settings.component.ts",
+   "line": 31,
+   "selector": "erupt-settings",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "probable",
+   "own_verdict": "probable",
+   "reasons": [
+    {
+     "rule": "R4-service-state",
+     "detail": "settingSrv.layout"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "rtl.dir"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "settingSrv": "SettingsService",
+    "rtl": "RTLService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 17,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "appearanceCustomizable",
+     "skin",
+     "themeColor",
+     "headerColor",
+     "headerPresets",
+     "darkMode",
+     "compactTheme",
+     "skins",
+     "Skin",
+     "workspaceFrame",
+     "workspaceFrameGroups",
+     "MenuMode",
+     "FormPanelMode"
+    ],
+    "service": [
+     "settingSrv",
+     "rtl"
+    ],
+    "unknown": [],
+    "safe": [
+     "autoWorkspaceFrame"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MenuComponent",
+   "file": "src/app/layout/erupt/menu/menu.component.ts",
+   "line": 42,
+   "selector": "erupt-menu",
+   "strategy": "OnPush",
+   "angular_major": 21,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SidebarComponent",
+   "file": "src/app/layout/erupt/sidebar/sidebar.component.ts",
+   "line": 17,
+   "selector": "layout-sidebar",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "refreshing written in subscribe (.subscribe)",
+     "file": "src/app/layout/erupt/sidebar/sidebar.component.ts",
+     "line": 68,
+     "snippet": "this.refreshing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "refreshing written in subscribe (.subscribe)",
+     "file": "src/app/layout/erupt/sidebar/sidebar.component.ts",
+     "line": 72,
+     "snippet": "this.refreshing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in timer (setTimeout)",
+     "file": "src/app/layout/erupt/sidebar/sidebar.component.ts",
+     "line": 51,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/layout/erupt/sidebar/sidebar.component.ts",
+     "line": 73,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "resizing written in stored-callback (onUp)",
+     "file": "src/app/layout/erupt/sidebar/sidebar.component.ts",
+     "line": 195,
+     "snippet": "this.resizing = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "settings.layout"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#filterPrefix -> <nz-input-group [nzPrefix]>"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#filterSuffix -> <nz-input-group [nzSuffix]>"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "settings": "SettingsService"
+   },
+   "children": {
+    "resolved": [
+     "MenuComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "filterOpen",
+     "filterKeyword",
+     "refreshing",
+     "recent",
+     "loading",
+     "resizing"
+    ],
+    "service": [
+     "settings"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UserLoginComponent",
+   "file": "src/app/layout/passport/login/login.component.ts",
+   "line": 29,
+   "selector": "passport-login",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "mfaTicket written in method via subscribe:call",
+     "file": "src/app/layout/passport/login/login.component.ts",
+     "line": 285,
+     "snippet": "this.mfaTicket = ticket",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "mfaTicket written in method via subscribe:call",
+     "file": "src/app/layout/passport/login/login.component.ts",
+     "line": 292,
+     "snippet": "this.mfaTicket = null",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "recoveryMode written in method via subscribe:call",
+     "file": "src/app/layout/passport/login/login.component.ts",
+     "line": 286,
+     "snippet": "this.recoveryMode = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "recoveryMode written in method via subscribe:call",
+     "file": "src/app/layout/passport/login/login.component.ts",
+     "line": 293,
+     "snippet": "this.recoveryMode = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "ssoLoading written in subscribe (.subscribe)",
+     "file": "src/app/layout/passport/login/login.component.ts",
+     "line": 253,
+     "snippet": "this.ssoLoading = this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "ssoLoading written in subscribe (.subscribe)",
+     "file": "src/app/layout/passport/login/login.component.ts",
+     "line": 257,
+     "snippet": "this.ssoLoading = this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "shaking written in method via subscribe:call",
+     "file": "src/app/layout/passport/login/login.component.ts",
+     "line": 342,
+     "snippet": "this.shaking = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "shaking written in timer (setTimeout)",
+     "file": "src/app/layout/passport/login/login.component.ts",
+     "line": 343,
+     "snippet": "this.shaking = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in method via subscribe:call",
+     "file": "src/app/layout/passport/login/login.component.ts",
+     "line": 341,
+     "snippet": "this.error = reason",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/layout/passport/login/login.component.ts",
+     "line": 196,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/layout/passport/login/login.component.ts",
+     "line": 203,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/layout/passport/login/login.component.ts",
+     "line": 212,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "loading written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/layout/passport/login/login.component.ts",
+     "line": 220,
+     "snippet": "this.loading = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/layout/passport/login/login.component.ts",
+     "line": 222,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/layout/passport/login/login.component.ts",
+     "line": 233,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/layout/passport/login/login.component.ts",
+     "line": 253,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/layout/passport/login/login.component.ts",
+     "line": 257,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in method via subscribe:call",
+     "file": "src/app/layout/passport/login/login.component.ts",
+     "line": 326,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "useVerifyCode written in promise (.then)",
+     "file": "src/app/layout/passport/login/login.component.ts",
+     "line": 136,
+     "snippet": "this.useVerifyCode = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "useVerifyCode written in subscribe (.subscribe)",
+     "file": "src/app/layout/passport/login/login.component.ts",
+     "line": 194,
+     "snippet": "this.useVerifyCode = result.useVerifyCode",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "verifyCodeUrl written in method via subscribe:call",
+     "file": "src/app/layout/passport/login/login.component.ts",
+     "line": 348,
+     "snippet": "this.verifyCodeUrl = DataService.getVerifyCodeUrl(this.verifyCodeMark)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "ssoProviders written in subscribe (.subscribe)",
+     "file": "src/app/layout/passport/login/login.component.ts",
+     "line": 263,
+     "snippet": "this.ssoProviders = providers || []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "ssoProviders written in subscribe (.subscribe)",
+     "file": "src/app/layout/passport/login/login.component.ts",
+     "line": 263,
+     "snippet": "this.ssoProviders = []",
+     "inherited": null
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#accountTip -> <nz-form-control [nzErrorTip]>"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#pwdTip -> <nz-form-control [nzErrorTip]>"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#controlPwd -> <nz-input-group [nzAddOnAfter]>"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 19,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "mfaTicket",
+     "recoveryMode",
+     "ssoLoading",
+     "form",
+     "shaking",
+     "error",
+     "loading",
+     "passwordType",
+     "capsLock",
+     "useVerifyCode",
+     "verifyCodeUrl",
+     "registerPage",
+     "ssoProviders",
+     "tenantLogin"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "LayoutPassportComponent",
+   "file": "src/app/layout/passport/passport.component.ts",
+   "line": 20,
+   "selector": "layout-passport",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "wallpaper written in listener (img.onload)",
+     "file": "src/app/layout/passport/passport.component.ts",
+     "line": 76,
+     "snippet": "this.wallpaper = url",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [
+     "HeaderI18nComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 1
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "layout",
+     "wallpaper",
+     "logoPath",
+     "title",
+     "desc",
+     "darkTheme",
+     "appearanceCustomizable",
+     "skin",
+     "Skin",
+     "layouts",
+     "themeColor",
+     "skins",
+     "copyright",
+     "LoginLayout",
+     "copyrightTxt",
+     "nowYear"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UserTenantLoginComponent",
+   "file": "src/app/layout/passport/tenant-login/tenant-login.component.ts",
+   "line": 18,
+   "selector": "passport-login",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "ssoLoading written in subscribe (.subscribe)",
+     "file": "src/app/layout/passport/tenant-login/tenant-login.component.ts",
+     "line": 190,
+     "snippet": "this.ssoLoading = this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "ssoLoading written in subscribe (.subscribe)",
+     "file": "src/app/layout/passport/tenant-login/tenant-login.component.ts",
+     "line": 194,
+     "snippet": "this.ssoLoading = this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "src/app/layout/passport/tenant-login/tenant-login.component.ts",
+     "line": 143,
+     "snippet": "this.error = result.reason",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "src/app/layout/passport/tenant-login/tenant-login.component.ts",
+     "line": 191,
+     "snippet": "this.error = result.reason",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "useVerifyCode written in promise (.then)",
+     "file": "src/app/layout/passport/tenant-login/tenant-login.component.ts",
+     "line": 96,
+     "snippet": "this.useVerifyCode = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "useVerifyCode written in subscribe (.subscribe)",
+     "file": "src/app/layout/passport/tenant-login/tenant-login.component.ts",
+     "line": 138,
+     "snippet": "this.useVerifyCode = result.useVerifyCode",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "verifyCodeUrl written in method via subscribe:call",
+     "file": "src/app/layout/passport/tenant-login/tenant-login.component.ts",
+     "line": 232,
+     "snippet": "this.verifyCodeUrl = DataService.getVerifyCodeUrl(this.verifyCodeMark)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/layout/passport/tenant-login/tenant-login.component.ts",
+     "line": 142,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/layout/passport/tenant-login/tenant-login.component.ts",
+     "line": 151,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in method via subscribe:call",
+     "file": "src/app/layout/passport/tenant-login/tenant-login.component.ts",
+     "line": 160,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/layout/passport/tenant-login/tenant-login.component.ts",
+     "line": 190,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/layout/passport/tenant-login/tenant-login.component.ts",
+     "line": 194,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-form-stream",
+     "detail": "ssoProviders written in a valueChanges/statusChanges subscription (through a method)",
+     "file": "src/app/layout/passport/tenant-login/tenant-login.component.ts",
+     "line": 205,
+     "snippet": "this.ssoProviders = []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "ssoProviders written in subscribe (.subscribe)",
+     "file": "src/app/layout/passport/tenant-login/tenant-login.component.ts",
+     "line": 209,
+     "snippet": "this.ssoProviders = providers || []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "ssoProviders written in subscribe (.subscribe)",
+     "file": "src/app/layout/passport/tenant-login/tenant-login.component.ts",
+     "line": 209,
+     "snippet": "this.ssoProviders = []",
+     "inherited": null
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#accountTip -> <nz-form-control [nzErrorTip]>"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#pwdTip -> <nz-form-control [nzErrorTip]>"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#controlPwd -> <nz-input-group [nzAddOnAfter]>"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 17,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "tenantDomainInfo",
+     "ssoLoading",
+     "form",
+     "error",
+     "passwordType",
+     "useVerifyCode",
+     "verifyCodeUrl",
+     "registerPage",
+     "loading",
+     "ssoProviders",
+     "tenantLogin"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "Exception403Component",
+   "file": "src/app/routes/exception/403.component.ts",
+   "line": 4,
+   "selector": "exception-403",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "Exception404Component",
+   "file": "src/app/routes/exception/404.component.ts",
+   "line": 4,
+   "selector": "exception-404",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "Exception500Component",
+   "file": "src/app/routes/exception/500.component.ts",
+   "line": 5,
+   "selector": "exception-500",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "message"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "FillComponent",
+   "file": "src/app/routes/fill/fill.component.ts",
+   "line": 4,
+   "selector": "erupt-fill",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 1
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HomeComponent",
+   "file": "src/app/routes/home/home.component.ts",
+   "line": 8,
+   "selector": null,
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "spin written in timer (setTimeout)",
+     "file": "src/app/routes/home/home.component.ts",
+     "line": 45,
+     "snippet": "this.spin = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "spin",
+     "url"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "MfaComponent",
+   "file": "src/app/routes/mfa/mfa.component.ts",
+   "line": 17,
+   "selector": "erupt-mfa",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "src/app/routes/mfa/mfa.component.ts",
+     "line": 84,
+     "snippet": "this.error = res.message",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "src/app/routes/mfa/mfa.component.ts",
+     "line": 101,
+     "snippet": "this.error = res.message",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "src/app/routes/mfa/mfa.component.ts",
+     "line": 120,
+     "snippet": "this.error = res.message",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "src/app/routes/mfa/mfa.component.ts",
+     "line": 140,
+     "snippet": "this.error = res.message",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "status written in subscribe (.subscribe)",
+     "file": "src/app/routes/mfa/mfa.component.ts",
+     "line": 67,
+     "snippet": "this.status = status",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "step written in subscribe (.subscribe)",
+     "file": "src/app/routes/mfa/mfa.component.ts",
+     "line": 82,
+     "snippet": "this.step = 0",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "step written in subscribe (.subscribe)",
+     "file": "src/app/routes/mfa/mfa.component.ts",
+     "line": 99,
+     "snippet": "this.step = 2",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "step written in subscribe (.subscribe)",
+     "file": "src/app/routes/mfa/mfa.component.ts",
+     "line": 118,
+     "snippet": "this.step = 2",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/routes/mfa/mfa.component.ts",
+     "line": 66,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/routes/mfa/mfa.component.ts",
+     "line": 68,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/routes/mfa/mfa.component.ts",
+     "line": 79,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/routes/mfa/mfa.component.ts",
+     "line": 86,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/routes/mfa/mfa.component.ts",
+     "line": 96,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/routes/mfa/mfa.component.ts",
+     "line": 104,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/routes/mfa/mfa.component.ts",
+     "line": 114,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/routes/mfa/mfa.component.ts",
+     "line": 123,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/routes/mfa/mfa.component.ts",
+     "line": 135,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/routes/mfa/mfa.component.ts",
+     "line": 143,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "enroll written in subscribe (.subscribe)",
+     "file": "src/app/routes/mfa/mfa.component.ts",
+     "line": 81,
+     "snippet": "this.enroll = res.data",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "recoveryCodes written in subscribe (.subscribe)",
+     "file": "src/app/routes/mfa/mfa.component.ts",
+     "line": 98,
+     "snippet": "this.recoveryCodes = res.data",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "recoveryCodes written in subscribe (.subscribe)",
+     "file": "src/app/routes/mfa/mfa.component.ts",
+     "line": 116,
+     "snippet": "this.recoveryCodes = res.data",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "recoveryAcknowledged written in subscribe (.subscribe)",
+     "file": "src/app/routes/mfa/mfa.component.ts",
+     "line": 117,
+     "snippet": "this.recoveryAcknowledged = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "recoveryAcknowledged written in promise (.then)",
+     "file": "src/app/routes/mfa/mfa.component.ts",
+     "line": 171,
+     "snippet": "this.recoveryAcknowledged = true",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "form.controls.[] (subscribe); the template only binds form",
+     "line": 102
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "form.controls.[] (subscribe); the template only binds form",
+     "line": 122
+    },
+    {
+     "note": "mutation-not-rendered-inside",
+     "detail": "unbindForm.controls.[] (subscribe); the template only binds unbindForm",
+     "line": 141
+    }
+   ],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 16,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "error",
+     "status",
+     "step",
+     "unbinding",
+     "form",
+     "loading",
+     "unbindForm",
+     "enroll",
+     "secretVisible",
+     "recoveryCodes",
+     "recoveryAcknowledged"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ProfileComponent",
+   "file": "src/app/routes/profile/profile.component.ts",
+   "line": 17,
+   "selector": "erupt-profile",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "src/app/routes/profile/profile.component.ts",
+     "line": 107,
+     "snippet": "this.error = api.message",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/routes/profile/profile.component.ts",
+     "line": 96,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/routes/profile/profile.component.ts",
+     "line": 109,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "settings.user"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#nameTip -> <nz-form-control [nzErrorTip]>"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "settings": "SettingsService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 10,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "form",
+     "error",
+     "uploadAction",
+     "uploadHeaders",
+     "uploading",
+     "avatar",
+     "loading"
+    ],
+    "service": [
+     "settings"
+    ],
+    "unknown": [],
+    "safe": [
+     "beforeUpload"
+    ],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ResetPwdComponent",
+   "file": "src/app/routes/reset-pwd/reset-pwd.component.ts",
+   "line": 12,
+   "selector": "reset-pwd",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "src/app/routes/reset-pwd/reset-pwd.component.ts",
+     "line": 106,
+     "snippet": "this.form.controls[i].markAsDirty()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "src/app/routes/reset-pwd/reset-pwd.component.ts",
+     "line": 107,
+     "snippet": "this.form.controls[i].updateValueAndValidity()",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "form written in subscribe (.subscribe)",
+     "file": "src/app/routes/reset-pwd/reset-pwd.component.ts",
+     "line": 108,
+     "snippet": "this.form.controls[i].setValue(null)",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in subscribe (.subscribe)",
+     "file": "src/app/routes/reset-pwd/reset-pwd.component.ts",
+     "line": 111,
+     "snippet": "this.error = api.message",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/routes/reset-pwd/reset-pwd.component.ts",
+     "line": 101,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "loading written in subscribe (.subscribe)",
+     "file": "src/app/routes/reset-pwd/reset-pwd.component.ts",
+     "line": 114,
+     "snippet": "this.loading = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "settingsService.user"
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "i18n.fanyi()"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#newPwdTip -> <nz-form-control [nzErrorTip]>"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#nzTemplate -> <nz-input-group [nzPopoverContent]>"
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#pwd2Tip -> <nz-form-control [nzErrorTip]>"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "settingsService": "SettingsService",
+    "i18n": "I18NService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 15,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "form",
+     "error",
+     "status",
+     "progress",
+     "passwordProgressMap",
+     "loading"
+    ],
+    "service": [
+     "settingsService",
+     "i18n"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "SiteComponent",
+   "file": "src/app/routes/site/site.component.ts",
+   "line": 9,
+   "selector": "app-site",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "url written in subscribe (.subscribe)",
+     "file": "src/app/routes/site/site.component.ts",
+     "line": 60,
+     "snippet": "this.url = url",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "spin written in subscribe (.subscribe)",
+     "file": "src/app/routes/site/site.component.ts",
+     "line": 53,
+     "snippet": "this.spin = true",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "spin written in timer (setTimeout)",
+     "file": "src/app/routes/site/site.component.ts",
+     "line": 66,
+     "snippet": "this.spin = false",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "iframeManager.isInitialized()"
+    }
+   ],
+   "child_reasons": [
+    {
+     "rule": "R3-child-blocked",
+     "detail": "EruptMicroAppComponent"
+    }
+   ],
+   "notes": [],
+   "injected_types": {
+    "iframeManager": "IframeManagerService"
+   },
+   "children": {
+    "resolved": [
+     "EruptMicroAppComponent"
+    ],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": false,
+   "reads": {
+    "candidates": [
+     "targetUrl",
+     "url",
+     "micro",
+     "spin"
+    ],
+    "service": [
+     "iframeManager"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "DrawerHeaderComponent",
+   "file": "src/app/shared/component/drawer-header.component.ts",
+   "line": 12,
+   "selector": "erupt-drawer-header",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "drawerRef": "NzDrawerRef"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "icon",
+     "title"
+    ],
+    "service": [
+     "drawerRef"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "HeaderI18nComponent",
+   "file": "src/app/shared/component/i18n.component.ts",
+   "line": 7,
+   "selector": "i18n-choice",
+   "strategy": "OnPush",
+   "angular_major": 21,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "IconPickerComponent",
+   "file": "src/app/shared/component/icon-picker/icon-picker.component.ts",
+   "line": 12,
+   "selector": "erupt-icon-picker",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "disabled written in cva-callback",
+     "file": "src/app/shared/component/icon-picker/icon-picker.component.ts",
+     "line": 84,
+     "snippet": "this.disabled = disabled",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "total written in method via promise:call",
+     "file": "src/app/shared/component/icon-picker/icon-picker.component.ts",
+     "line": 136,
+     "snippet": "this.total = this.hits.length",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "error written in promise (.catch)",
+     "file": "src/app/shared/component/icon-picker/icon-picker.component.ts",
+     "line": 121,
+     "snippet": "this.error = 'assets/font-awesome/icons.json'",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "results written in method via promise:call",
+     "file": "src/app/shared/component/icon-picker/icon-picker.component.ts",
+     "line": 137,
+     "snippet": "this.results = this.hits.slice(0, IconPickerComponent.PAGE)",
+     "inherited": null
+    },
+    {
+     "rule": "R4-service-state",
+     "detail": "icons.version"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {
+    "icons": "FaIconService"
+   },
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 3,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "cls",
+     "value",
+     "size",
+     "name",
+     "placeholder",
+     "disabled",
+     "open",
+     "panelWidth",
+     "keyword",
+     "style",
+     "styles",
+     "total",
+     "loading",
+     "error",
+     "results",
+     "color",
+     "showColors",
+     "colors"
+    ],
+    "service": [
+     "icons"
+    ],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EruptIframeComponent",
+   "file": "src/app/shared/component/iframe.component.ts",
+   "line": 5,
+   "selector": "erupt-iframe",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "spin written in timer (setTimeout)",
+     "file": "src/app/shared/component/iframe.component.ts",
+     "line": 50,
+     "snippet": "this.spin = false",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "spin",
+     "url",
+     "style"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "EruptMicroAppComponent",
+   "file": "src/app/shared/component/micro-app.component.ts",
+   "line": 14,
+   "selector": "erupt-micro-app",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "raw written in promise (.then)",
+     "file": "src/app/shared/component/micro-app.component.ts",
+     "line": 231,
+     "snippet": "this.raw = 'HTTP ' + res.status",
+     "inherited": null
+    },
+    {
+     "rule": "R6-template-moved",
+     "detail": "#detailTpl -> <nz-alert [nzDescription]>"
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 2,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "reason",
+     "fatal",
+     "url",
+     "raw",
+     "loading",
+     "style"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PageDescComponent",
+   "file": "src/app/shared/component/page-desc/page-desc.component.ts",
+   "line": 23,
+   "selector": "erupt-page-desc",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "desc",
+     "mode",
+     "PageDescMode",
+     "state"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "PrintTemplate",
+   "file": "src/app/shared/component/print-template/print-template.ts",
+   "line": 120,
+   "selector": "erupt-print-template",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "blocked",
+   "own_verdict": "blocked",
+   "reasons": [
+    {
+     "rule": "R1-async-write",
+     "detail": "templates written in subscribe (.subscribe)",
+     "file": "src/app/shared/component/print-template/print-template.ts",
+     "line": 182,
+     "snippet": "this.templates = res.data || []",
+     "inherited": null
+    },
+    {
+     "rule": "R1-async-write",
+     "detail": "globalVars written in subscribe (.subscribe)",
+     "file": "src/app/shared/component/print-template/print-template.ts",
+     "line": 185,
+     "snippet": "this.globalVars = res.data",
+     "inherited": null
+    }
+   ],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 11,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "showTitle",
+     "configTitle",
+     "templates",
+     "globalVars",
+     "vars",
+     "showPageConfig",
+     "pageConfig",
+     "paperSizeOptions",
+     "orientationOptions",
+     "value"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "ResizableDrawerComponent",
+   "file": "src/app/shared/component/resizable-drawer.component.ts",
+   "line": 23,
+   "selector": "erupt-resizable-drawer",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "minSize",
+     "direction"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "StProgressComponent",
+   "file": "src/app/shared/component/st-progress/st-progress.component.ts",
+   "line": 3,
+   "selector": "app-st-progress",
+   "strategy": "unspecified",
+   "angular_major": 21,
+   "verdict": "ready",
+   "own_verdict": "ready",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 1,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": {
+    "candidates": [
+     "value"
+    ],
+    "service": [],
+    "unknown": [],
+    "safe": [],
+    "query_state": []
+   },
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "UEditorComponent",
+   "file": "src/app/shared/component/ueditor/ueditor.component.ts",
+   "line": 44,
+   "selector": "ueditor",
+   "strategy": "OnPush",
+   "angular_major": 21,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  },
+  {
+   "class": "NavComponent",
+   "file": "src/app/shared/nav/nav.component.ts",
+   "line": 32,
+   "selector": "erupt-nav",
+   "strategy": "OnPush",
+   "angular_major": 21,
+   "verdict": "onpush",
+   "own_verdict": "onpush",
+   "reasons": [],
+   "child_reasons": [],
+   "notes": [],
+   "injected_types": {},
+   "children": {
+    "resolved": [],
+    "ambiguous": [],
+    "library_onpush": 0,
+    "library_unknown": 0
+   },
+   "is_leaf": true,
+   "reads": null,
+   "decided_by_unknown_callback": false,
+   "bases": [],
+   "base_files": [],
+   "base_unresolved": null
+  }
+ ]
+}
