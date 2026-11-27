@@ -42,6 +42,17 @@ npx onpush-census [path] [options]
 
 Exit codes: 0 done, 1 a verdict listed in `--fail-on` occurred, 2 wrong usage. Nothing in the workspace is executed or written; the only output is the report.
 
+## MegaLinter plugin
+
+[MegaLinter](https://megalinter.io/) can run onpush-census as an external plugin. Add the descriptor to `.mega-linter.yml`:
+
+```yaml
+PLUGINS:
+  - https://raw.githubusercontent.com/MuslumYilmaz/onpush-census/main/mega-linter-plugin-onpush-census/onpush-census.megalinter-descriptor.yml
+```
+
+The linter key is `ANGULAR_ONPUSH_CENSUS`. It runs on workspaces that hold an `angular.json` or `nx.json`, installs the pinned onpush-census version when MegaLinter starts, fails the run on blocked components (`ANGULAR_ONPUSH_CENSUS_ARGUMENTS: ["--fail-on", "blocked,probable"]` to tighten it), skips the directories MegaLinter excludes and writes SARIF when `SARIF_REPORTER: true`.
+
 ## The rules
 
 1. **Asynchronous write.** A field the template reads is written inside a `subscribe`, `then`, timer, `requestAnimationFrame`, event listener, `effect`, RxJS operator callback, after an `await`, in a ControlValueAccessor hook or in an after-view hook (`ngAfterViewInit`, `ngAfterViewChecked`, `ngAfterContentChecked`; `ngAfterContentInit` runs before the first check), and nothing in that callback (or the chain that called it) marks the view. Inside an after-view hook only a `detectChanges()` or a mark from a later callback counts: the hook runs while the ancestors are still refreshing, and each clears its own dirty bit when its refresh ends. Since Angular 19 a reactive control's status is a signal, so a form mutation is not counted when the template reads only status members and holds a form directive bound to that form, whose host binding is what subscribes to the status. Not counted: writes that land in a stream the async pipe consumes; writes next to a signal the template reads (inline or through a method called in the same block); writes in an `effect` that depends only on the component's input signals and on signals the template reads, since such an effect runs inside the view's own refresh before the template. A one-argument `set()` is a signal write, not a mutation; a field that aliases a service's signal is a signal; `form()` from `@angular/forms/signals`, `resource()` and friends are signals.
