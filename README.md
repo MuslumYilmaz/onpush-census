@@ -4,6 +4,7 @@ Is this Angular workspace ready for `ChangeDetectionStrategy.OnPush`? `onpush-ce
 
 ```
 npx onpush-census ./path/to/workspace
+npx onpush-census . --fail-on blocked        # CI gate: exit code 1 when a component is blocked
 npx onpush-census . --json --out onpush.json
 ```
 
@@ -21,6 +22,25 @@ Under OnPush, Angular re-renders a component's template only when an input bindi
 | **unknown** | The code needed to decide is not there: dynamic template, missing template file, a library base class whose members the template uses, a template that does not parse. |
 
 A component already on OnPush is reported as such and not judged. Children propagate upward: a container whose child is blocked is reported blocked too, with the child named, so you can read the "own" verdict and the final verdict separately in the JSON output.
+
+## Command line
+
+```
+npx onpush-census [path] [options]
+```
+
+| Option | Effect |
+|---|---|
+| `--format <fmt>` | `text` (default) is the report shown above; `json` carries every component with its reasons; `sarif` is SARIF 2.1.0 for code-scanning tools, with blocked as error, probable as warning and unknown as note. `--json` is short for `--format json`. |
+| `--out <file>` | Write the output to a file instead of stdout. |
+| `--fail-on <verdicts>` | Exit with code 1 when any component has one of the listed verdicts, comma-separated from `blocked`, `probable` and `unknown`. Without it the exit code is always 0. |
+| `--exclude <dir>` | Skip a directory: a name matched at any depth (`vendor`) or a path from the root (`src/legacy`). Repeatable. `node_modules`, `dist`, `coverage`, `.angular` and the other usual output folders are always skipped. |
+| `--major <n>` | The Angular major version, when `package.json` does not name `@angular/core`. |
+| `--include-tests` | Also judge components declared in test files (`*.spec.ts`, `test/`, `e2e/` and the like). |
+| `--classify-onpush` | Judge components that already declare OnPush as if they did not. |
+| `--version`, `--help` | Print the version or the usage. |
+
+Exit codes: 0 done, 1 a verdict listed in `--fail-on` occurred, 2 wrong usage. Nothing in the workspace is executed or written; the only output is the report.
 
 ## The rules
 

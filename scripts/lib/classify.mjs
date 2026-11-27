@@ -8,6 +8,7 @@ import ts from 'typescript';
 import * as ng from '@angular/compiler';
 import { analyzeTemplate } from './template.mjs';
 import { analyzeClass, findClass, parseSource } from './classinfo.mjs';
+import { makeSkip } from './inventory.mjs';
 
 export const ASYNC_KINDS = new Set(['subscribe', 'timer', 'promise', 'listener', 'effect', 'rxjs-operator', 'observable-ctor', 'observer', 'stored-callback', 'unknown-callback', 'after-await', 'cva-callback', 'after-view-hook']);
 // A table data source handed to a CDK/Material table: the table subscribes to it and marks itself for check, so writes to
@@ -43,7 +44,6 @@ function formDirectiveInView(tpl, field) {
 }
 const SAFE_KINDS = new Set(['signal', 'input', 'query', 'output', 'constant']);
 const LIB_ONPUSH_RE = /^(mat-|cdk-|nz-|tui-|ion-)/;
-const SKIP_DIR = new Set(['node_modules', '.git', 'dist', '.angular', '.nx', 'coverage', 'out-tsc', 'tmp', '.cache', 'build']);
 
 function decoratorObject(classNode) {
   const decorators = ts.canHaveDecorators(classNode) ? ts.getDecorators(classNode) || [] : [];
@@ -83,8 +83,9 @@ function bestBySegments(candidates, specifier) {
 }
 
 export class RepoClassifier {
-  constructor(root, scanRecord, { overrides = null, classIndex = null, classifyOnPush = false } = {}) {
+  constructor(root, scanRecord, { overrides = null, classIndex = null, classifyOnPush = false, exclude = [] } = {}) {
     this.root = root;
+    this.skip = makeSkip(root, exclude); // directories left out of the class index, same rule as the inventory walk
     this.scan = scanRecord;
     this.classifyOnPush = classifyOnPush; // natural experiments: judge components that already declare OnPush as if they had not
     this.overrides = overrides; // Map<relative path, text>: in-memory replacements for files (used by the flip tests)
@@ -106,8 +107,8 @@ export class RepoClassifier {
     const index = new Map();
     const walk = async (dir) => {
       for (const e of await fs.readdir(dir, { withFileTypes: true })) {
-        if (SKIP_DIR.has(e.name)) continue;
         const p = path.join(dir, e.name);
+        if (this.skip(p, e.name)) continue;
         if (e.isDirectory()) await walk(p);
         else if (e.name.endsWith('.ts') && !e.name.endsWith('.d.ts')) {
           const text = await fs.readFile(p, 'utf8');
@@ -498,7 +499,7 @@ function elementSelector(el) {
 
 export async function classifyRepo(root, scanRecord, opts = {}) {
   const rc = new RepoClassifier(root, scanRecord, opts);
-  const comps = scanRecord.components.filter((c) => !c.is_test);
+  const comps = opts.includeTests ? scanRecord.components.slice() : scanRecord.components.filter((c) => !c.is_test);
   const byId = new Map();
   comps.forEach((c, i) => { c.id = i; byId.set(i, c); });
   const byClassName = new Map();
