@@ -23,10 +23,18 @@ if [ -n "${INPUT_MAJOR:-}" ]; then args+=(--major "$INPUT_MAJOR"); fi
 if [ -n "${ONPUSH_CENSUS_BIN:-}" ]; then
   # shellcheck disable=SC2086
   $ONPUSH_CENSUS_BIN "${args[@]}"
+  code=$?
 else
-  npx --yes "onpush-census@$version" "${args[@]}"
+  # Install into a scratch prefix instead of npx: npx would match a local project that carries the
+  # same package name (this repository's own checkout, for one) and then fail to find the bin.
+  prefix="$(mktemp -d)"
+  if ! npm install --prefix "$prefix" --no-audit --no-fund --no-package-lock --silent "onpush-census@$version"; then
+    echo "::error title=onpush-census::npm could not install onpush-census@$version."
+    exit 1
+  fi
+  node "$prefix/node_modules/onpush-census/bin/onpush-census.mjs" "${args[@]}"
+  code=$?
 fi
-code=$?
 
 if [ "$code" -ne 0 ] && [ "$code" -ne 1 ]; then
   echo "::error title=onpush-census::onpush-census exited with code $code before producing a report."

@@ -51,3 +51,15 @@ jobs:
           EXIT_CODE: ${{ steps.census.outputs.exit-code }}
         run: |
           test "$OUTCOME" = "failure" && test "$BLOCKED" -ge 1 && test "$GATED" = "$BLOCKED" && test "$EXIT_CODE" = "1"
+
+  committed-code:
+    name: unit tests of the committed action and CLI
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm test
