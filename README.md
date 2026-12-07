@@ -42,6 +42,47 @@ npx onpush-census [path] [options]
 
 Exit codes: 0 done, 1 a verdict listed in `--fail-on` occurred, 2 wrong usage. Nothing in the workspace is executed or written; the only output is the report.
 
+## GitHub Action
+
+The same reading in CI, on every pull request. Blocked components fail the job (configurable), the full report goes to the job summary, and a SARIF file goes to code scanning so each blocked component shows up as an alert on its line.
+
+```yaml
+name: OnPush readiness
+on: [pull_request]
+permissions:
+  contents: read
+  security-events: write   # only for the SARIF upload; drop it with upload-sarif: 'false'
+jobs:
+  onpush:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: MuslumYilmaz/onpush-census@v1
+        with:
+          path: .            # the folder with angular.json or package.json
+          fail-on: blocked   # blocked, probable, unknown; empty = report only
+```
+
+| Input | Default | Effect |
+|---|---|---|
+| `path` | `.` | Workspace directory to read. |
+| `fail-on` | `blocked` | Verdicts that fail the job, comma-separated. Empty reports only. |
+| `exclude` | | Directories to skip, comma-separated or one per line (`--exclude`). |
+| `include-tests` | `false` | Also judge components in test files. |
+| `major` | | Angular major when `package.json` does not name `@angular/core`. |
+| `version` | `0.2` | onpush-census version or range to run from npm. |
+| `sarif-file` | `onpush-census.sarif` | Where the SARIF report is written. |
+| `upload-sarif` | `true` | Upload the report to code scanning (needs `security-events: write`; the upload never fails the job). |
+| `node-version` | `22` | Node.js to set up; empty keeps the runner's Node. |
+
+Outputs: `components`, `onpush`, `ready`, `probable`, `blocked`, `unknown`, `gated`, `exit-code` and `sarif-file`, for a follow-up step that comments on the pull request or tracks the numbers over time. SARIF paths are relative to `path`, so code-scanning alerts resolve when the workspace is the repository root.
+
+Say that the workspace is checked, and link readers to the method:
+
+```markdown
+[![OnPush readiness checked with onpush-census](https://img.shields.io/badge/OnPush%20readiness-checked%20with%20onpush--census-dd0031)](https://frontendatlas.com/research/angular-onpush-readiness)
+```
+
 ## MegaLinter plugin
 
 [MegaLinter](https://megalinter.io/) can run onpush-census as an external plugin. Add the descriptor to `.mega-linter.yml`:

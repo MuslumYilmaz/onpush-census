@@ -1,0 +1,114 @@
+name: 'onpush-census'
+description: 'Read an Angular workspace and report which components are ready for OnPush change detection. Fails the job on the verdicts you choose and uploads SARIF to code scanning.'
+author: 'Müslim Yılmaz'
+branding:
+  icon: 'eye'
+  color: 'red'
+
+inputs:
+  path:
+    description: 'Workspace directory to read: the folder that holds angular.json or package.json.'
+    required: false
+    default: '.'
+  fail-on:
+    description: 'Verdicts that fail the job, comma-separated from blocked, probable and unknown. Leave empty to report only.'
+    required: false
+    default: 'blocked'
+  exclude:
+    description: 'Directories to skip, comma-separated or one per line: a name matched at any depth (vendor) or a path from the workspace root (src/legacy). node_modules, dist and the usual output folders are always skipped.'
+    required: false
+    default: ''
+  include-tests:
+    description: 'Also judge components declared in test files.'
+    required: false
+    default: 'false'
+  major:
+    description: 'Angular major version, when package.json does not name @angular/core.'
+    required: false
+    default: ''
+  version:
+    description: 'onpush-census version or range to run from npm.'
+    required: false
+    default: '0.2'
+  sarif-file:
+    description: 'Where to write the SARIF 2.1.0 report (blocked = error, probable = warning, unknown = note).'
+    required: false
+    default: 'onpush-census.sarif'
+  upload-sarif:
+    description: 'Upload the SARIF report to GitHub code scanning. The job needs the security-events: write permission.'
+    required: false
+    default: 'true'
+  node-version:
+    description: 'Node.js version to set up (22 or newer). Leave empty to use the Node already on the runner.'
+    required: false
+    default: '22'
+
+outputs:
+  sarif-file:
+    description: 'Path of the SARIF report.'
+    value: ${{ steps.census.outputs.sarif-file }}
+  components:
+    description: 'Components read.'
+    value: ${{ steps.census.outputs.components }}
+  onpush:
+    description: 'Components that already declare OnPush.'
+    value: ${{ steps.census.outputs.onpush }}
+  ready:
+    description: 'Components the reading finds ready for OnPush.'
+    value: ${{ steps.census.outputs.ready }}
+  probable:
+    description: 'Components that depend on something a reader should check.'
+    value: ${{ steps.census.outputs.probable }}
+  blocked:
+    description: 'Components with a change path no OnPush trigger covers.'
+    value: ${{ steps.census.outputs.blocked }}
+  unknown:
+    description: 'Components the tool could not decide.'
+    value: ${{ steps.census.outputs.unknown }}
+  gated:
+    description: 'Components that match fail-on.'
+    value: ${{ steps.census.outputs.gated }}
+  exit-code:
+    description: 'Exit code of onpush-census: 0 done, 1 a fail-on verdict occurred.'
+    value: ${{ steps.census.outputs.exit-code }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Node.js
+      if: inputs.node-version != ''
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: ${{ inputs.node-version }}
+
+    - name: Read the workspace with onpush-census
+      id: census
+      shell: bash
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_EXCLUDE: ${{ inputs.exclude }}
+        INPUT_INCLUDE_TESTS: ${{ inputs.include-tests }}
+        INPUT_MAJOR: ${{ inputs.major }}
+        INPUT_VERSION: ${{ inputs.version }}
+        INPUT_SARIF_FILE: ${{ inputs.sarif-file }}
+        ACTION_PATH: ${{ github.action_path }}
+      run: bash "$ACTION_PATH/scripts/action/run.sh"
+
+    - name: Upload the SARIF report to code scanning
+      if: inputs.upload-sarif == 'true'
+      continue-on-error: true
+      uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+      with:
+        sarif_file: ${{ steps.census.outputs.sarif-file }}
+        category: onpush-census
+
+    - name: Apply the fail-on gate
+      if: steps.census.outputs.exit-code != '0'
+      shell: bash
+      env:
+        GATED: ${{ steps.census.outputs.gated }}
+        FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        echo "::error title=onpush-census::$GATED component(s) have a verdict listed in fail-on ($FAIL_ON). See the job summary and the SARIF report."
+        exit 1

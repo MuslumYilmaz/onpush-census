@@ -1,0 +1,53 @@
+name: Action smoke
+
+on:
+  push:
+    branches: [main]
+    paths: ['action.yml', 'scripts/action/**', 'bin/**', 'scripts/lib/**', 'test/fixtures/cli/**', '.github/workflows/action-smoke.yml']
+  pull_request:
+    paths: ['action.yml', 'scripts/action/**', 'bin/**', 'scripts/lib/**', 'test/fixtures/cli/**', '.github/workflows/action-smoke.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ready-workspace:
+    name: ready workspace passes the gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: census
+        uses: ./
+        with:
+          path: test/fixtures/cli/good
+          fail-on: blocked
+          upload-sarif: 'false'
+      - name: Check the outputs
+        env:
+          READY: ${{ steps.census.outputs.ready }}
+          BLOCKED: ${{ steps.census.outputs.blocked }}
+          EXIT_CODE: ${{ steps.census.outputs.exit-code }}
+        run: |
+          test "$READY" = "2" && test "$BLOCKED" = "0" && test "$EXIT_CODE" = "0"
+
+  blocked-workspace:
+    name: blocked workspace fails the gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: census
+        uses: ./
+        continue-on-error: true
+        with:
+          path: test/fixtures/cli/bad
+          fail-on: blocked
+          upload-sarif: 'false'
+      - name: Check that the gate fired
+        env:
+          OUTCOME: ${{ steps.census.outcome }}
+          BLOCKED: ${{ steps.census.outputs.blocked }}
+          GATED: ${{ steps.census.outputs.gated }}
+          EXIT_CODE: ${{ steps.census.outputs.exit-code }}
+        run: |
+          test "$OUTCOME" = "failure" && test "$BLOCKED" -ge 1 && test "$GATED" = "$BLOCKED" && test "$EXIT_CODE" = "1"

@@ -1,8 +1,8 @@
 {
   "name": "onpush-census",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
-  "description": "Is this Angular workspace ready for OnPush? One verdict per component, each traceable to a line of code. Static reading only; nothing is executed.",
+  "description": "Is this Angular workspace ready for OnPush change detection? One verdict per component, each traceable to a line of code: a static reading of ChangeDetectionStrategy.OnPush and zoneless readiness, nothing is executed. CLI, GitHub Action and MegaLinter plugin.",
   "scripts": {
     "census": "node scripts/census.mjs",
     "test": "for f in test/*.test.mjs; do node --test \"$f\" || exit 1; done",
@@ -32,9 +32,13 @@
     "angular",
     "onpush",
     "change-detection",
+    "ChangeDetectionStrategy",
     "zoneless",
     "static-analysis",
-    "migration"
+    "migration",
+    "lint",
+    "github-action",
+    "sarif"
   ],
   "repository": {
     "type": "git",
