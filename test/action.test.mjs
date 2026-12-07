@@ -97,5 +97,7 @@ test('action.yml is well-formed: composite, pinned actions, every output mapped 
   assert.ok(outputs.length >= 9);
   for (const [, name, source] of outputs) assert.equal(name, source);
   assert.match(yaml, /branding:\n  icon: '\w+'\n  color: '\w+'/);
+  // GitHub Marketplace refuses an action whose description is 125 characters or longer.
+  assert.ok(yaml.match(/^description: '(.*)'$/m)[1].length < 125, 'description too long for the Marketplace');
   assert.equal(execFileSync('bash', ['-n', runScript], { encoding: 'utf8' }), '');
 });
